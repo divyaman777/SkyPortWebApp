@@ -18,10 +18,8 @@ const firebaseConfig = {
   appId: "1:125963711659:web:fd8c4d6b27f62c958cf3ee",
 };
 
-// Unique session ID per tab
-const sessionId = typeof crypto !== 'undefined'
-  ? crypto.randomUUID()
-  : Math.random().toString(36).slice(2);
+// Unique session ID per tab. Browsers only offer randomUUID on https and localhost.
+const sessionId = globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2);
 
 let db: ReturnType<typeof getDatabase> | null = null;
 
