@@ -13,6 +13,7 @@
     "build-borders": "node scripts/build-earth-borders.mjs",
     "build-textures": "node scripts/build-earth-textures.mjs",
     "build-sky": "node scripts/build-sky.mjs",
+    "build-models": "node scripts/build-models.mjs",
     "test": "vitest run"
   },
   "dependencies": {
@@ -74,11 +75,16 @@
     "zod": "^3.24.1"
   },
   "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
     "@tailwindcss/postcss": "^4.2.0",
     "@types/node": "^22",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@types/three": "^0.175.0",
+    "draco3dgltf": "^1.5.7",
+    "meshoptimizer": "^1.2.0",
     "postcss": "^8.5",
     "tailwindcss": "^4.2.0",
     "tw-animate-css": "1.3.3",
