@@ -1,40 +1,33 @@
 /**
  * artemis-data.ts
  *
- * Artemis II mission constants, phase definitions, crew data,
- * and free-return trajectory generation for 3D visualization.
+ * Artemis II mission facts and Orion's recorded trajectory. Positions are
+ * real kilometres from JPL Horizons, so the replay runs in the same space as
+ * the Moon and the satellites.
  */
+
+import { j2000ToEci, length, moonPosition, type StateVector, type Vec3 } from './frames';
+import { compressedRadius, EARTH_RADIUS_KM, getScaleBlend, MOON_RADIUS, UNITS_PER_KM } from './space-scale';
 
 // ─── Mission Constants ──────────────────────────────────────
 
 export const ARTEMIS_COLOR = '#448AFF'; // Blue — distinct from LEO/MEO/GEO orbit colors
 
-/** Mission start: April 1, 2026 22:35 UTC (actual SLS launch from KSC LC-39B) */
-export const MISSION_START = new Date('2026-04-01T22:35:00Z');
+/** Liftoff: April 1, 2026 22:35:12 UTC from KSC LC-39B */
+export const MISSION_START = new Date('2026-04-01T22:35:12Z');
 
-/** Total mission duration in hours — Horizons ephemeris ends at splashdown,
- *  2026-Apr-10 ~23:51 UTC (~9 days) */
+/** Horizons data ends just before splashdown, 2026-Apr-10 ~23:50 UTC. */
 export const MISSION_DURATION_HOURS = 217.3;
 
-/** Simulation playback: 1 real second = 2 mission hours */
+/** Playback: 1 real second = 2 mission hours */
 export const SIM_HOURS_PER_SECOND = 2;
 
-/** Closest approach to lunar surface in km (measured from Horizons
- *  Orion-Moon separation at flyby) */
+/** Closest approach to the lunar surface, from the Horizons data. */
 export const PERILUNE_KM = 6546;
 
-// ─── Scene-Scale Constants ──────────────────────────────────
-// Must match earth-scene.tsx values
-
-export const EARTH_RADIUS_SCENE = 2; // Three.js units
-export const MOON_ORBIT_RADIUS = 20; // Three.js units (from earth-scene.tsx)
-export const MOON_RADIUS_SCENE = 0.55; // Three.js units (from earth-scene.tsx)
-
-/** Visual perilune clearance — Moon radius + buffer so path visibly clears the Moon */
-export const PERILUNE_RADIUS_SCENE = MOON_RADIUS_SCENE + 0.6;
-
-/** LEO departure altitude in scene units */
-export const LEO_RADIUS_SCENE = 2.4;
+/** Farthest from Earth's surface, as records are quoted (Horizons data, T+120.6 h). */
+export const MAX_DISTANCE_KM = 406771;
+export const APOLLO_13_RECORD_KM = 400171;
 
 // ─── Mission Phases ─────────────────────────────────────────
 
@@ -45,42 +38,42 @@ export interface MissionPhase {
   startHour: number;
   endHour: number;
   description: string;
-  velocity: number; // approximate km/s during this phase
-  color: string;
 }
 
+// Boundaries follow the Horizons trajectory: the engine burn shows as a jump
+// in orbital energy between T+25.23 h and T+25.36 h.
 export const MISSION_PHASES: MissionPhase[] = [
   {
     id: 'launch',
-    name: 'Launch & Earth Orbit',
+    name: 'Launch & Parking Orbit',
     shortName: 'LAUNCH',
     startHour: 0,
-    endHour: 2,
-    description: 'SLS launches from Kennedy Space Center LC-39B. Orion reaches low Earth orbit for systems checkout.',
-    velocity: 7.8,
-    color: '#00FF41',
+    endHour: 1.8,
+    description: 'SLS lifts off from Kennedy Space Center LC-39B and the upper stage (ICPS) puts Orion into Earth orbit.',
+  },
+  {
+    id: 'high-orbit',
+    name: 'High Earth Orbit Checkout',
+    shortName: 'HIGH ORBIT',
+    startHour: 1.8,
+    endHour: 25.2,
+    description: 'ICPS boosts Orion into a long ellipse reaching about 70,000 km up. The crew spends a day testing life support and flying Orion by hand before committing to the Moon.',
   },
   {
     id: 'tli',
     name: 'Trans-Lunar Injection',
     shortName: 'TLI',
-    startHour: 2,
-    endHour: 4,
-    description: 'ICPS upper stage fires to accelerate Orion from LEO to trans-lunar velocity, escaping Earth orbit.',
-    velocity: 10.8,
-    color: '#FFB300',
+    startHour: 25.2,
+    endHour: 25.4,
+    description: "Skimming past Earth at 10.6 km/s, Orion's own main engine fires for about six minutes and sends the crew to the Moon.",
   },
-  // Phase boundaries follow the fetched Horizons trajectory — closest lunar
-  // approach in the data is at hour ~120 (max geocentric distance 413,140 km)
   {
     id: 'outbound',
     name: 'Outbound Transit',
     shortName: 'OUTBOUND',
-    startHour: 4,
+    startHour: 25.4,
     endHour: 115,
-    description: 'Orion coasts toward the Moon on a free-return trajectory. Crew conducts deep-space operations and system tests.',
-    velocity: 3.5,
-    color: ARTEMIS_COLOR,
+    description: 'Orion coasts toward the Moon on a free-return trajectory: with no further burns, lunar gravity would bring the crew home.',
   },
   {
     id: 'flyby',
@@ -88,9 +81,7 @@ export const MISSION_PHASES: MissionPhase[] = [
     shortName: 'FLYBY',
     startHour: 115,
     endHour: 126,
-    description: 'Orion swings behind the far side of the Moon at closest approach of 6,546 km — the farthest humans have traveled from Earth since Apollo 17.',
-    velocity: 1.2,
-    color: '#FFFFFF',
+    description: `Orion swings behind the far side, ${PERILUNE_KM.toLocaleString('en-US')} km above the surface, and reaches ${MAX_DISTANCE_KM.toLocaleString('en-US')} km from Earth: farther than any humans before, beating Apollo 13's ${APOLLO_13_RECORD_KM.toLocaleString('en-US')} km.`,
   },
   {
     id: 'return',
@@ -98,29 +89,20 @@ export const MISSION_PHASES: MissionPhase[] = [
     shortName: 'RETURN',
     startHour: 126,
     endHour: 215,
-    description: 'Free-return trajectory brings Orion back toward Earth. Crew prepares for re-entry.',
-    velocity: 4.0,
-    color: ARTEMIS_COLOR,
+    description: "The Moon's gravity has turned Orion around. It falls back toward Earth, picking up speed all the way.",
   },
   {
     id: 'reentry',
     name: 'Earth Return & Splashdown',
     shortName: 'SPLASHDOWN',
     startHour: 215,
-    endHour: 217.3,
-    description: 'Orion re-enters atmosphere at ~11 km/s using skip re-entry, deploys parachutes, and splashes down in the Pacific Ocean.',
-    velocity: 11.0,
-    color: '#00D4FF',
+    endHour: MISSION_DURATION_HOURS,
+    description: 'Orion hits the atmosphere at about 11 km/s, slows down behind its heat shield, opens its parachutes and splashes down in the Pacific Ocean.',
   },
 ];
 
 export function getCurrentPhase(elapsedHours: number): MissionPhase {
-  for (const phase of MISSION_PHASES) {
-    if (elapsedHours >= phase.startHour && elapsedHours < phase.endHour) {
-      return phase;
-    }
-  }
-  return MISSION_PHASES[MISSION_PHASES.length - 1];
+  return MISSION_PHASES.find(phase => elapsedHours < phase.endHour) ?? MISSION_PHASES[MISSION_PHASES.length - 1];
 }
 
 // ─── Crew ───────────────────────────────────────────────────
@@ -138,297 +120,135 @@ export const ARTEMIS_CREW: CrewMember[] = [
   { name: 'Jeremy Hansen', role: 'Mission Specialist 2', agency: 'CSA' },
 ];
 
-// ─── Trajectory Generation ──────────────────────────────────
+// ─── Trajectory ─────────────────────────────────────────────
 
 export interface TrajectoryPoint {
-  x: number;
-  y: number;
-  z: number;
-  hour: number; // mission elapsed hours at this point
+  hour: number;
+  /** Orion, km, in the app's inertial frame. */
+  r: Vec3;
+  v: Vec3; // km/s
+  /** The Moon at the same moment, km. */
+  moon: Vec3;
+  /** Reconstructed, not from Horizons (the first ~3.4 h). */
+  estimated: boolean;
 }
 
-/**
- * Generate the full Artemis II free-return trajectory in scene coordinates.
- *
- * The trajectory forms an elongated figure-8:
- *   1. Earth departure arc (LEO → outward, curving up)
- *   2. Outbound coast (gentle arc, upper path toward Moon)
- *   3. Lunar flyby (semicircle around Moon's far side)
- *   4. Return coast (lower path back toward Earth)
- *   5. Earth arrival arc (converging back to LEO)
- *
- * Coordinate system (scene space):
- *   x = toward Moon (positive), y = up, z = lateral
- *   Earth at origin, Moon at (MOON_ORBIT_RADIUS, 0, 0)
- */
-export function generateTrajectory(numPoints: number = 600): TrajectoryPoint[] {
-  const points: TrajectoryPoint[] = [];
-  const moonX = MOON_ORBIT_RADIUS;
+export const dateAtHour = (hour: number): Date => new Date(MISSION_START.getTime() + hour * 3600000);
+export const hourAtDate = (date: Date): number => (date.getTime() - MISSION_START.getTime()) / 3600000;
 
-  // Vertical separation between outbound (positive z) and return (negative z) paths
-  const pathSpread = 1.8;
+let trajectory: TrajectoryPoint[] | null = null;
 
-  // ── Phase 1: Earth departure spiral (hours 0–4) ───────────
-  // From LEO orbit arc up to departure direction
-  const departurePoints = Math.floor(numPoints * 0.05);
-  for (let i = 0; i <= departurePoints; i++) {
-    const t = i / departurePoints; // 0→1
-    const hour = t * 4; // hours 0–4
-
-    // Spiral outward from LEO
-    const r = LEO_RADIUS_SCENE + t * 1.5;
-    const angle = -Math.PI / 2 + t * Math.PI * 0.4; // arc from bottom up
-
-    points.push({
-      x: r * Math.cos(angle) + t * 2,
-      y: 0,
-      z: r * Math.sin(angle) + t * pathSpread * 0.5,
-      hour,
-    });
-  }
-
-  // ── Phase 2: Outbound transit (hours 4–115) ───────────────
-  // Smooth Bezier-like curve from departure to near-Moon, upper path
-  const outboundPoints = Math.floor(numPoints * 0.35);
-  const departEnd = points[points.length - 1];
-  for (let i = 1; i <= outboundPoints; i++) {
-    const t = i / outboundPoints; // 0→1
-    const hour = 4 + t * 111; // hours 4–115
-
-    // Cubic interpolation with control points for gentle arc
-    const cp1x = departEnd.x + (moonX - departEnd.x) * 0.3;
-    const cp1z = pathSpread * 0.8;
-    const cp2x = departEnd.x + (moonX - departEnd.x) * 0.7;
-    const cp2z = pathSpread * 0.5;
-    const endX = moonX - PERILUNE_RADIUS_SCENE;
-    const endZ = PERILUNE_RADIUS_SCENE;
-
-    // Cubic Bezier
-    const mt = 1 - t;
-    const x = mt * mt * mt * departEnd.x + 3 * mt * mt * t * cp1x + 3 * mt * t * t * cp2x + t * t * t * endX;
-    const z = mt * mt * mt * departEnd.z + 3 * mt * mt * t * cp1z + 3 * mt * t * t * cp2z + t * t * t * endZ;
-
-    points.push({ x, y: 0, z, hour });
-  }
-
-  // ── Phase 3: Lunar flyby — semicircle around far side (hours 115–126) ──
-  // Arc from +z side → far side → -z side (around x > moonX)
-  const flybyPoints = Math.floor(numPoints * 0.15);
-  for (let i = 1; i <= flybyPoints; i++) {
-    const t = i / flybyPoints; // 0→1
-    const hour = 115 + t * 11; // hours 115–126
-
-    // Semicircular arc: angle from +90° to -90° (far side of Moon)
-    const angle = (Math.PI / 2) - t * Math.PI; // π/2 → -π/2
-    const x = moonX + Math.cos(angle) * PERILUNE_RADIUS_SCENE;
-    const z = Math.sin(angle) * PERILUNE_RADIUS_SCENE;
-
-    points.push({ x, y: 0, z, hour });
-  }
-
-  // ── Phase 4: Return transit (hours 126–215) ───────────────
-  // Lower path (negative z) from near-Moon back to Earth
-  const returnPoints = Math.floor(numPoints * 0.35);
-  const returnStart = points[points.length - 1];
-  const returnEndX = LEO_RADIUS_SCENE + 1.5;
-  const returnEndZ = -pathSpread * 0.5;
-  for (let i = 1; i <= returnPoints; i++) {
-    const t = i / returnPoints; // 0→1
-    const hour = 126 + t * 89; // hours 126–215
-
-    // Cubic Bezier return path (mirror of outbound, lower)
-    const cp1x = returnStart.x - (returnStart.x - returnEndX) * 0.3;
-    const cp1z = -pathSpread * 0.5;
-    const cp2x = returnStart.x - (returnStart.x - returnEndX) * 0.7;
-    const cp2z = -pathSpread * 0.8;
-
-    const mt = 1 - t;
-    const x = mt * mt * mt * returnStart.x + 3 * mt * mt * t * cp1x + 3 * mt * t * t * cp2x + t * t * t * returnEndX;
-    const z = mt * mt * mt * returnStart.z + 3 * mt * mt * t * cp1z + 3 * mt * t * t * cp2z + t * t * t * returnEndZ;
-
-    points.push({ x, y: 0, z, hour });
-  }
-
-  // ── Phase 5: Earth return spiral (hours 215–217.3) ────────
-  const arrivalPoints = Math.floor(numPoints * 0.05);
-  const arriveStart = points[points.length - 1];
-  for (let i = 1; i <= arrivalPoints; i++) {
-    const t = i / arrivalPoints; // 0→1
-    const hour = 215 + t * 2.3; // hours 215–217.3
-
-    // Spiral inward to Earth
-    const r = arriveStart.x * (1 - t) + LEO_RADIUS_SCENE * t;
-    const angle = -Math.PI * 0.4 * t;
-
-    points.push({
-      x: r * Math.cos(angle) * (1 - t * 0.5),
-      y: 0,
-      z: arriveStart.z * (1 - t) + Math.sin(angle) * r * 0.3,
-      hour,
-    });
-  }
-
-  return points;
+export function getTrajectory(): TrajectoryPoint[] | null {
+  return trajectory;
 }
 
-// ─── Helpers ────────────────────────────────────────────────
-
-/** Get distance from Earth in km — uses live Horizons data when available. */
-export function getDistanceFromEarth(elapsedHours: number): number {
-  const live = interpolateLive(elapsedHours, 'distanceKm');
-  if (live !== null) return live;
-
-  // Fallback: approximate profile
-  const t = Math.min(elapsedHours / MISSION_DURATION_HOURS, 1);
-  const phase = getCurrentPhase(elapsedHours);
-
-  // Rough distance profile (Earth surface = 0, Moon = 384,400 km)
-  if (phase.id === 'launch') return 200 + (elapsedHours / 2) * 200;
-  if (phase.id === 'tli') return 400 + ((elapsedHours - 2) / 2) * 5000;
-
-  // Outbound: 5400 → ~384400
-  if (phase.id === 'outbound') {
-    const pt = (elapsedHours - 4) / 111;
-    return 5400 + pt * (384400 - 5400);
-  }
-  // Flyby: near Moon
-  if (phase.id === 'flyby') return 384400 - PERILUNE_KM + Math.abs(elapsedHours - 120.5) * 1000;
-
-  // Return: ~384400 → 5400
-  if (phase.id === 'return') {
-    const pt = (elapsedHours - 126) / 89;
-    return 384400 - pt * (384400 - 5400);
-  }
-  // Reentry: 5400 → 0
-  const pt = (elapsedHours - 215) / 2.3;
-  return 5400 * (1 - pt);
+interface TrajectoryFile {
+  frame: string;
+  trajectory: { hour: number; p: Vec3; v: Vec3; est?: 1 }[];
 }
 
-/** Get velocity in km/s — uses live Horizons data when available. */
-export function getVelocity(elapsedHours: number): number {
-  const live = interpolateLive(elapsedHours, 'velocityKmS');
-  if (live !== null) return live;
-
-  // Fallback: approximate interpolation between phases
-  const phase = getCurrentPhase(elapsedHours);
-  const phaseProgress = (elapsedHours - phase.startHour) / (phase.endHour - phase.startHour);
-
-  // Smooth interpolation between phase start/end velocities
-  const nextPhaseIdx = MISSION_PHASES.indexOf(phase) + 1;
-  const nextVelocity = nextPhaseIdx < MISSION_PHASES.length
-    ? MISSION_PHASES[nextPhaseIdx].velocity
-    : phase.velocity;
-
-  return phase.velocity + (nextVelocity - phase.velocity) * phaseProgress;
+/** Turn the baked J2000 file into the app's frame. */
+export function parseTrajectory(file: TrajectoryFile): TrajectoryPoint[] {
+  if (file.frame !== 'j2000-km') throw new Error(`Unknown trajectory frame: ${file.frame}`);
+  return file.trajectory.map(({ hour, p, v, est }) => {
+    const date = dateAtHour(hour);
+    return { hour, r: j2000ToEci(p, date), v: j2000ToEci(v, date), moon: moonPosition(date), estimated: est === 1 };
+  });
 }
 
-/** Format elapsed hours as T+Xd XXh XXm */
-export function formatMET(elapsedHours: number): string {
-  const totalSeconds = Math.max(0, elapsedHours * 3600);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = Math.floor(totalSeconds % 60);
-
-  if (days > 0) {
-    return `T+${days}d ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-  }
-  return `T+${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-}
-
-/** Get interpolated position on trajectory for a given elapsed hour */
-export function getPositionAtTime(trajectory: TrajectoryPoint[], elapsedHours: number): TrajectoryPoint {
-  const clamped = Math.max(0, Math.min(elapsedHours, MISSION_DURATION_HOURS));
-
-  // Find surrounding points
-  for (let i = 0; i < trajectory.length - 1; i++) {
-    if (trajectory[i].hour <= clamped && trajectory[i + 1].hour >= clamped) {
-      const segT = (clamped - trajectory[i].hour) / (trajectory[i + 1].hour - trajectory[i].hour);
-      return {
-        x: trajectory[i].x + (trajectory[i + 1].x - trajectory[i].x) * segT,
-        y: trajectory[i].y + (trajectory[i + 1].y - trajectory[i].y) * segT,
-        z: trajectory[i].z + (trajectory[i + 1].z - trajectory[i].z) * segT,
-        hour: clamped,
-      };
-    }
-  }
-
-  return trajectory[trajectory.length - 1];
-}
-
-/** Get trajectory point index closest to given elapsed hours */
-export function getTrajectoryIndex(trajectory: TrajectoryPoint[], elapsedHours: number): number {
-  const clamped = Math.max(0, Math.min(elapsedHours, MISSION_DURATION_HOURS));
-  for (let i = 0; i < trajectory.length - 1; i++) {
-    if (trajectory[i + 1].hour >= clamped) return i;
-  }
-  return trajectory.length - 1;
-}
-
-// ─── Live Trajectory Data (JPL Horizons) ──────────────────
-
-export interface LiveTrajectoryPoint extends TrajectoryPoint {
-  distanceKm: number;
-  velocityKmS: number;
-}
-
-// Module-level cache for real ephemeris data
-let _liveCache: LiveTrajectoryPoint[] | null = null;
-let _liveSource: string | null = null;
-
-export function getLiveTrajectory(): LiveTrajectoryPoint[] | null {
-  return _liveCache;
-}
-
-export function getLiveDataSource(): string | null {
-  return _liveSource;
-}
-
-/**
- * Fetch real Orion trajectory from pre-generated Horizons data.
- * Data is generated by: node scripts/fetch-artemis-trajectory.mjs
- * Falls back silently to parametric trajectory if file not found.
- */
-export async function fetchLiveTrajectory(): Promise<LiveTrajectoryPoint[] | null> {
-  if (_liveCache) return _liveCache;
-
+/** Loads the data baked by scripts/fetch-artemis-trajectory.mjs; null on failure. */
+export async function loadTrajectory(): Promise<TrajectoryPoint[] | null> {
+  if (trajectory) return trajectory;
   try {
     const res = await fetch('/artemis-live-trajectory.json', { cache: 'no-cache' });
-    if (!res.ok) return null;
-
-    const data = await res.json();
-    if (!data.trajectory?.length) return null;
-    // Older cached files are in a detached fixed frame that no longer matches
-    // the scene — only accept the scene-mapped ECI format
-    if (data.frame !== 'eci-scene') return null;
-
-    _liveCache = data.trajectory as LiveTrajectoryPoint[];
-    _liveSource = data.source || 'JPL Horizons';
-    return _liveCache;
-  } catch {
-    return null;
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    trajectory = parseTrajectory(await res.json());
+  } catch (err) {
+    console.warn('[SKYPORT] Artemis trajectory unavailable:', err);
   }
+  return trajectory;
 }
 
-/** Interpolate a field from live trajectory data at given elapsed hours. */
-function interpolateLive(
-  elapsedHours: number,
-  field: 'velocityKmS' | 'distanceKm',
-): number | null {
-  if (!_liveCache) return null;
-  const h = Math.max(0, Math.min(elapsedHours, MISSION_DURATION_HOURS));
+/** Index of the last trajectory point at or before `hour`. */
+export function trajectoryIndex(points: TrajectoryPoint[], hour: number): number {
+  let low = 0;
+  let high = points.length - 1;
+  while (low < high) {
+    const middle = Math.ceil((low + high) / 2);
+    if (points[middle].hour <= hour) low = middle;
+    else high = middle - 1;
+  }
+  return low;
+}
 
-  for (let i = 0; i < _liveCache.length - 1; i++) {
-    const a = _liveCache[i];
-    const b = _liveCache[i + 1];
-    if (a.hour <= h && b.hour >= h) {
-      const t = (h - a.hour) / (b.hour - a.hour || 1);
-      return a[field] + (b[field] - a[field]) * t;
-    }
-  }
-  // Past the end — return last value
-  if (_liveCache.length > 0) {
-    return _liveCache[_liveCache.length - 1][field];
-  }
-  return null;
+/** Orion's state between samples: a cubic that matches position and velocity. */
+export function orionStateAt(points: TrajectoryPoint[], hour: number): StateVector {
+  const i = Math.min(trajectoryIndex(points, hour), points.length - 2);
+  const [a, b] = [points[i], points[i + 1]];
+  const span = (b.hour - a.hour) * 3600;
+  const t = Math.max(0, Math.min(1, (hour - a.hour) / (b.hour - a.hour)));
+  // The estimated ascent has rough velocities, so join its points directly
+  if (a.estimated) return { r: mix(a.r, b.r, t), v: mix(a.v, b.v, t) };
+
+  const [t2, t3] = [t * t, t * t * t];
+  const r = a.r.map((_, k) =>
+    (2 * t3 - 3 * t2 + 1) * a.r[k] + (t3 - 2 * t2 + t) * span * a.v[k] +
+    (3 * t2 - 2 * t3) * b.r[k] + (t3 - t2) * span * b.v[k]) as Vec3;
+  return { r, v: mix(a.v, b.v, t) };
+}
+
+const mix = (a: Vec3, b: Vec3, t: number): Vec3 => a.map((c, k) => c + (b[k] - c) * t) as Vec3;
+
+/** Orion for the camera and the panel; null until the data has loaded. */
+export function getOrionState(date: Date): StateVector | null {
+  return trajectory && orionStateAt(trajectory, clampHour(hourAtDate(date)));
+}
+
+export const clampHour = (hour: number): number => Math.max(0, Math.min(hour, MISSION_DURATION_HOURS));
+
+/** Distance from Earth's surface in km; 0 until the data has loaded. */
+export function getDistanceFromEarth(elapsedHours: number): number {
+  return trajectory ? Math.max(0, length(orionStateAt(trajectory, elapsedHours).r) - EARTH_RADIUS_KM) : 0;
+}
+
+/** Speed relative to Earth in km/s; 0 until the data has loaded. */
+export function getVelocity(elapsedHours: number): number {
+  return trajectory ? length(orionStateAt(trajectory, elapsedHours).v) : 0;
+}
+
+// ─── Placing Orion in the scene ─────────────────────────────
+
+/**
+ * The compressed scale squeezes the flyby so hard that Orion would pass
+ * through the drawn Moon. This softly pushes it clear; the effect is ~0 away
+ * from the Moon and off entirely at true scale.
+ */
+const FLYBY_CLEARANCE = MOON_RADIUS * 1.9;
+
+export function orionScenePosition(r: Vec3, moon: Vec3): Vec3 {
+  const blend = getScaleBlend();
+  const compress = (p: Vec3): Vec3 => {
+    const distance = Math.hypot(...p);
+    return p.map(c => c * (compressedRadius(distance) / distance)) as Vec3;
+  };
+  const orion = compress(r);
+  const moonScene = compress(moon);
+  const offset = orion.map((c, k) => c - moonScene[k]);
+  const gap = Math.max(1e-6, Math.hypot(...offset));
+  const widened = Math.hypot(gap, FLYBY_CLEARANCE) / gap;
+
+  const [x, y, z] = moonScene.map((c, k) => {
+    const compressed = c + offset[k] * widened;
+    return compressed + (r[k] * UNITS_PER_KM - compressed) * blend;
+  });
+  return [x, z, -y];
+}
+
+/** Format elapsed hours as T+Xd HH:MM:SS */
+export function formatMET(elapsedHours: number): string {
+  const totalSeconds = Math.max(0, elapsedHours * 3600);
+  const pad = (n: number) => Math.floor(n).toString().padStart(2, '0');
+  const days = Math.floor(totalSeconds / 86400);
+  const clock = `${pad((totalSeconds % 86400) / 3600)}:${pad((totalSeconds % 3600) / 60)}:${pad(totalSeconds % 60)}`;
+  return days > 0 ? `T+${days}d ${clock}` : `T+${clock}`;
 }

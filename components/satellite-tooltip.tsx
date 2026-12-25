@@ -3,26 +3,25 @@
 import { Satellite, categoryColors } from '@/lib/satellite-data';
 
 interface SatelliteTooltipProps {
-  satellite: Satellite | null;
+  satellite: Satellite;
+  /** The satellite's position on screen, client pixels. */
   x: number;
   y: number;
-  onClick?: (satellite: Satellite) => void;
 }
 
-export function SatelliteTooltip({ satellite, x, y, onClick }: SatelliteTooltipProps) {
-  if (!satellite) return null;
+const SIZE = { width: 190, height: 130 }; // roughly; keeps it on screen
+const GAP = 15;
 
+export function SatelliteTooltip({ satellite, x, y }: SatelliteTooltipProps) {
+  const left = x + GAP + SIZE.width > window.innerWidth ? x - GAP - SIZE.width : x + GAP;
+  const top = y + GAP + SIZE.height > window.innerHeight ? y - GAP - SIZE.height : y + GAP;
   const color = categoryColors[satellite.category];
 
   return (
     <div
-      className={`fixed z-[100] glass-panel p-2 rounded text-xs scan-reveal ${onClick ? 'cursor-pointer pointer-events-auto hover:brightness-125' : 'pointer-events-none'}`}
-      style={{
-        left: x + 15,
-        top: y + 15,
-        borderColor: color,
-      }}
-      onClick={() => onClick?.(satellite)}
+      role="tooltip"
+      className="fixed z-[100] glass-panel p-2 rounded text-xs scan-reveal pointer-events-none"
+      style={{ left, top, borderColor: color }}
     >
       <div className="space-y-1 min-w-[140px]">
         <div className="flex items-center gap-2 border-b border-[rgba(0,255,65,0.2)] pb-1 mb-1">

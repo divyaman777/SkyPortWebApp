@@ -69,7 +69,7 @@ export function SpaceEventsPanel({ isOpen, onClose }: SpaceEventsPanelProps) {
               LIVE
             </span>
           </div>
-          <button onClick={onClose} className="text-muted-foreground hover:text-foreground transition-colors">
+          <button onClick={onClose} aria-label="Close" className="text-muted-foreground hover:text-foreground transition-colors">
             <X className="w-4 h-4" />
           </button>
         </div>

@@ -1,14 +1,17 @@
 /**
  * satellite-engine.ts
  *
- * Fetches real TLE data from Celestrak, computes real-time ECI positions
- * using satellite.js, converts to lat/lng/alt and Three.js coordinates.
- * Handles Moon position via astronomy-engine.
+ * Fetches real TLE data from Celestrak and computes positions, orbits and
+ * passes with satellite.js (SGP4). JWST comes from a JPL ephemeris and the
+ * Moon and Sun from astronomy-engine. Everything is in the inertial frame
+ * described in frames.ts.
  */
 
 import * as satellite from 'satellite.js';
 import * as Astronomy from 'astronomy-engine';
-import { SATELLITE_REGISTRY, REGISTRY_BY_NORAD, type SatelliteRegistryEntry } from './satellite-registry';
+import { SATELLITE_REGISTRY, REGISTRY_BY_NORAD } from './satellite-registry';
+import { dot, length, moonPosition, sunPosition, sunlitFraction, type StateVector, type Vec3 } from './frames';
+import { getJwstState, loadJwstEphemeris } from './jwst';
 
 // ─── Types ───────────────────────────────────────────────────
 
@@ -29,7 +32,8 @@ export interface MoonPosition {
   distance: number; // km from Earth center
   phase: string;
   illumination: number; // 0-100%
-  phaseAngle: number; // degrees
+  /** Ahead of the Sun, degrees: 0 = new, 90 = first quarter, 180 = full. */
+  phaseAngle: number;
 }
 
 interface TLEData {
@@ -116,6 +120,7 @@ export async function initializeTLEs(): Promise<void> {
 
   tleInitPromise = (async () => {
     console.log('[SKYPORT] Fetching TLE data for all satellites...');
+    const jwstReady = loadJwstEphemeris();
 
     // Load cache first
     const cache = loadTLECache();
@@ -168,6 +173,7 @@ export async function initializeTLEs(): Promise<void> {
       console.log(`[SKYPORT] TLE fetch complete: ${succeeded}/${toFetch.length} succeeded`);
     }
 
+    await jwstReady;
     tleInitialized = true;
     console.log(`[SKYPORT] Satellite engine initialized with ${tleStore.size} TLEs`);
   })();
@@ -175,7 +181,99 @@ export async function initializeTLEs(): Promise<void> {
   return tleInitPromise;
 }
 
-// ─── Position Computation ────────────────────────────────────
+/** Make a satellite from the full catalogue available to every function here. */
+export function registerTLE(noradId: number, line1: string, line2: string): void {
+  if (tleStore.has(noradId)) return;
+  const satrec = satellite.twoline2satrec(line1, line2);
+  tleStore.set(noradId, { noradId, line1, line2, satrec, fetchedAt: Date.now() });
+}
+
+export function getTLE(noradId: number): { line1: string; line2: string; epoch: Date } | null {
+  const tle = tleStore.get(noradId);
+  if (!tle) return null;
+  const { epochyr, epochdays } = tle.satrec;
+  const year = epochyr < 57 ? 2000 + epochyr : 1900 + epochyr;
+  return {
+    line1: tle.line1,
+    line2: tle.line2,
+    epoch: new Date(Date.UTC(year, 0, 1) + (epochdays - 1) * 86400000),
+  };
+}
+
+// ─── State vectors (what the 3D scene draws) ─────────────────
+
+export interface OrbitTarget {
+  noradId: number;
+  special?: 'GEOSTATIONARY' | 'L2_POINT' | 'MOON';
+}
+
+/** Position and velocity in km and km/s, or null if the orbit is unknown. */
+export function getStateVector(target: OrbitTarget, date: Date): StateVector | null {
+  if (target.special === 'L2_POINT') return getJwstState(date);
+  if (target.special === 'MOON') return getMoonState(date);
+
+  const tle = tleStore.get(target.noradId);
+  if (!tle) return null;
+  const { position, velocity } = satellite.propagate(tle.satrec, date);
+  if (!position || typeof position === 'boolean' || !velocity || typeof velocity === 'boolean') return null;
+  if (!Number.isFinite(position.x)) return null;
+  return { r: [position.x, position.y, position.z], v: [velocity.x, velocity.y, velocity.z] };
+}
+
+const MOON_VELOCITY_STEP_MS = 60000;
+
+function getMoonState(date: Date): StateVector {
+  const r = moonPosition(date);
+  const next = moonPosition(new Date(date.getTime() + MOON_VELOCITY_STEP_MS));
+  const seconds = MOON_VELOCITY_STEP_MS / 1000;
+  return { r, v: r.map((c, i) => (next[i] - c) / seconds) as Vec3 };
+}
+
+/**
+ * One full revolution around `middle`, as inertial positions in km. Orbits
+ * drift, so the ends do not quite meet; this keeps the gap on the far side.
+ */
+export function getOrbitPath(target: OrbitTarget, middle: Date, steps = 240): Vec3[] {
+  const tle = tleStore.get(target.noradId);
+  if (!tle) return [];
+  const periodMs = ((2 * Math.PI) / tle.satrec.no) * 60000;
+  const path: Vec3[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const state = getStateVector(target, new Date(middle.getTime() + (i / steps - 0.5) * periodMs));
+    if (state) path.push(state.r);
+  }
+  return path;
+}
+
+export interface EclipseForecast {
+  /** Share of the Sun visible right now, 0..1. */
+  sunlit: number;
+  /** When the satellite next crosses into or out of shadow; null if it does not soon. */
+  nextChange: Date | null;
+}
+
+const ECLIPSE_STEP_MS = 20000;
+const ECLIPSE_LOOKAHEAD_MS = 3 * 3600000;
+
+export function forecastEclipse(target: OrbitTarget, date: Date): EclipseForecast | null {
+  const sun = sunPosition(date); // moves < 0.15 deg over the lookahead
+  const litAt = (ms: number) => {
+    const state = getStateVector(target, new Date(ms));
+    return state ? sunlitFraction(state.r, sun) : null;
+  };
+  const start = date.getTime();
+  const sunlit = litAt(start);
+  if (sunlit === null) return null;
+
+  const isLit = sunlit > 0.5;
+  for (let t = ECLIPSE_STEP_MS; t <= ECLIPSE_LOOKAHEAD_MS; t += ECLIPSE_STEP_MS) {
+    const later = litAt(start + t);
+    if (later !== null && later > 0.5 !== isLit) return { sunlit, nextChange: new Date(start + t) };
+  }
+  return { sunlit, nextChange: null };
+}
+
+// ─── Position Computation (what the panels display) ──────────
 
 export function computeSatellitePosition(noradId: number, date?: Date): SatellitePosition | null {
   const tle = tleStore.get(noradId);
@@ -220,180 +318,43 @@ export function computeSatellitePosition(noradId: number, date?: Date): Satellit
   };
 }
 
-// Compute future positions for orbit path — computes one full orbital period
-// and closes the loop by appending the first point at the end
-export function computeOrbitPath(noradId: number, durationMinutes: number = 0, stepSeconds: number = 20): SatellitePosition[] {
-  const tle = tleStore.get(noradId);
-  if (!tle) return [];
-
-  // Use actual orbital period to draw one complete orbit
-  const periodMinutes = (2 * Math.PI) / tle.satrec.no;
-  const actualDuration = durationMinutes > 0 ? durationMinutes : Math.ceil(periodMinutes);
-
-  const positions: SatellitePosition[] = [];
-  const now = Date.now();
-
-  for (let t = 0; t <= actualDuration * 60; t += stepSeconds) {
-    const date = new Date(now + t * 1000);
-    const pos = computeSatellitePosition(noradId, date);
-    if (pos) positions.push(pos);
-  }
-
-  // Close the loop: append the first point again so the line connects
-  if (positions.length > 2) {
-    positions.push({ ...positions[0] });
-  }
-
-  return positions;
-}
-
-// ─── Three.js Coordinate Conversion ─────────────────────────
-
-const EARTH_RADIUS_VISUAL = 2; // Three.js units (matches earth-scene.tsx)
-
-// Visual orbit radius mapping (matches earth-scene.tsx)
-function getVisualOrbitRadius(altitudeKm: number): number {
-  if (altitudeKm <= 2000) {
-    const t = (altitudeKm - 160) / (2000 - 160);
-    return 2.3 + t * (3.5 - 2.3);
-  } else if (altitudeKm <= 35786) {
-    const t = (altitudeKm - 2000) / (35786 - 2000);
-    return 3.5 + t * (4.5 - 3.5);
-  } else {
-    // Beyond GEO: linear out to the Moon's mean distance at scene radius 20
-    // (matches earth-scene.tsx getOrbitRadius)
-    const MOON_MEAN_ALT = 384400 - 6371;
-    return 4.5 + ((altitudeKm - 35786) / (MOON_MEAN_ALT - 35786)) * (20 - 4.5);
-  }
-}
-
-export function latLonAltToThreeJS(lat: number, lon: number, altitudeKm: number): { x: number; y: number; z: number } {
-  const radius = getVisualOrbitRadius(altitudeKm);
-  const phi = (90 - lat) * (Math.PI / 180);
-  const theta = (lon + 180) * (Math.PI / 180);
-
-  return {
-    x: -(radius * Math.sin(phi) * Math.cos(theta)),
-    y: radius * Math.cos(phi),
-    z: radius * Math.sin(phi) * Math.sin(theta),
-  };
-}
-
 // ─── Moon Position ───────────────────────────────────────────
 
-export async function computeMoonPosition(date?: Date): Promise<MoonPosition> {
-  const now = date || new Date();
+const PHASE_NAMES = [
+  'New Moon', 'Waxing Crescent', 'First Quarter', 'Waxing Gibbous',
+  'Full Moon', 'Waning Gibbous', 'Third Quarter', 'Waning Crescent',
+];
 
-  // Get Moon equatorial position
-  const equ = Astronomy.Equator(Astronomy.Body.Moon, now, new Astronomy.Observer(0, 0, 0), true, true);
-
-  // Get Moon ecliptic longitude for phase calculation
-  const moonIllum = Astronomy.Illumination(Astronomy.Body.Moon, now);
-
-  // Approximate lat/lon from equatorial coordinates
-  // RA (hours) -> longitude, Dec -> latitude
-  // Adjust for Earth rotation (GMST)
-  const gmst = Astronomy.SiderealTime(now);
-  let moonLon = (equ.ra * 15) - (gmst * 15); // Convert RA hours to degrees, subtract Earth rotation
-  while (moonLon > 180) moonLon -= 360;
-  while (moonLon < -180) moonLon += 360;
-  const moonLat = equ.dec;
-
-  // Distance in km
-  const distance = equ.dist * 149597870.7; // AU to km
-
-  // Illuminated fraction straight from astronomy-engine
-  const illumination = moonIllum.phase_fraction * 100;
-
-  // Phase name from the ecliptic phase angle (0 = new, 90 = first quarter,
-  // 180 = full, 270 = third quarter) — unlike the Sun-Moon-Earth phase angle,
-  // this distinguishes waxing from waning
-  const phaseDeg = Astronomy.MoonPhase(now);
-  let phase: string;
-  if (phaseDeg < 22.5 || phaseDeg >= 337.5) phase = 'New Moon';
-  else if (phaseDeg < 67.5) phase = 'Waxing Crescent';
-  else if (phaseDeg < 112.5) phase = 'First Quarter';
-  else if (phaseDeg < 157.5) phase = 'Waxing Gibbous';
-  else if (phaseDeg < 202.5) phase = 'Full Moon';
-  else if (phaseDeg < 247.5) phase = 'Waning Gibbous';
-  else if (phaseDeg < 292.5) phase = 'Third Quarter';
-  else phase = 'Waning Crescent';
-
+/** The Moon's sub-Earth point, centre-to-centre distance and phase. */
+export function computeMoonPosition(date: Date): MoonPosition {
+  const r = moonPosition(date);
+  const geo = satellite.eciToGeodetic({ x: r[0], y: r[1], z: r[2] }, satellite.gstime(date));
+  const phaseAngle = Astronomy.MoonPhase(date);
   return {
-    latitude: moonLat,
-    longitude: moonLon,
-    distance,
-    phase,
-    illumination,
-    phaseAngle: moonIllum.phase_angle,
+    latitude: satellite.degreesLat(geo.latitude),
+    longitude: satellite.degreesLong(geo.longitude),
+    distance: length(r),
+    phase: PHASE_NAMES[Math.round(phaseAngle / 45) % 8],
+    illumination: Astronomy.Illumination(Astronomy.Body.Moon, date).phase_fraction * 100,
+    phaseAngle,
   };
 }
 
 // ─── JWST Position (L2 Point) ────────────────────────────────
 
-export function getJWSTPosition(): { latitude: number; longitude: number; altitude: number } {
-  // JWST orbits the Sun-Earth L2 point, ~1.5 million km from Earth
-  // For visualization, we place it at a fixed position opposite the Sun
-  const now = new Date();
-  // L2 is always roughly anti-sunward
-  // Sun's ecliptic longitude advances ~1 degree/day
-  const dayOfYear = Math.floor((now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / 86400000);
-  const sunLon = (dayOfYear * 360 / 365.25 + 180) % 360 - 180; // Opposite sun
-
+/** JWST's sub-Earth point, distance and speed relative to Earth. */
+export function getJWSTPosition(date: Date): SatellitePosition {
+  const { r, v } = getJwstState(date);
+  const geo = satellite.eciToGeodetic({ x: r[0], y: r[1], z: r[2] }, satellite.gstime(date));
   return {
-    latitude: 0, // Near ecliptic plane
-    longitude: sunLon,
-    altitude: 1500000,
-  };
-}
-
-// ─── Compute All Positions ───────────────────────────────────
-
-export interface AllPositions {
-  satellites: SatellitePosition[];
-  moon: MoonPosition | null;
-  jwst: SatellitePosition | null;
-}
-
-export async function computeAllPositions(): Promise<AllPositions> {
-  const positions: SatellitePosition[] = [];
-
-  for (const entry of SATELLITE_REGISTRY) {
-    if (entry.special === 'MOON') continue;
-
-    if (entry.special === 'L2_POINT') {
-      // JWST special case
-      const jwstPos = getJWSTPosition();
-      positions.push({
-        id: entry.id,
-        noradId: entry.noradId,
-        latitude: jwstPos.latitude,
-        longitude: jwstPos.longitude,
-        altitude: jwstPos.altitude,
-        velocity: 0.3, // ~0.3 km/s orbital velocity at L2
-        inclination: 0,
-        period: 0, // Not applicable
-      });
-      continue;
-    }
-
-    const pos = computeSatellitePosition(entry.noradId);
-    if (pos) {
-      positions.push(pos);
-    }
-  }
-
-  let moon: MoonPosition | null = null;
-  try {
-    moon = await computeMoonPosition();
-  } catch (err) {
-    console.warn('[SKYPORT] Moon position computation failed:', err);
-  }
-
-  return {
-    satellites: positions,
-    moon,
-    jwst: positions.find(p => p.id === 'jwst') || null,
+    id: 'jwst',
+    noradId: 50463,
+    latitude: satellite.degreesLat(geo.latitude),
+    longitude: satellite.degreesLong(geo.longitude),
+    altitude: geo.height,
+    velocity: length(v),
+    inclination: 0,
+    period: 0, // it circles the L2 point, not Earth
   };
 }
 
@@ -401,167 +362,115 @@ export async function computeAllPositions(): Promise<AllPositions> {
 
 export interface PassPrediction {
   start: Date;
+  peak: Date;
+  end: Date;
   maxElevation: number; // degrees
+  startAzimuth: number; // degrees, clockwise from north
+  endAzimuth: number;
   duration: number; // seconds
+  /** Naked-eye visible: the satellite is sunlit while the ground is dark. */
+  visible: boolean;
 }
 
-export function predictNextPass(
+const PASS_STEP_MS = 30000;
+const DARK_SKY_SUN_ELEVATION = -6; // end of civil twilight
+const toDegrees = (rad: number) => rad * (180 / Math.PI);
+
+const observerLocation = (lat: number, lon: number, altitudeM: number): satellite.GeodeticLocation => ({
+  latitude: satellite.degreesToRadians(lat),
+  longitude: satellite.degreesToRadians(lon),
+  height: altitudeM / 1000,
+});
+
+function lookAngles(r: Vec3, observer: satellite.GeodeticLocation, date: Date) {
+  const ecf = satellite.eciToEcf({ x: r[0], y: r[1], z: r[2] }, satellite.gstime(date));
+  const { azimuth, elevation } = satellite.ecfToLookAngles(observer, ecf);
+  return { azimuth: toDegrees(azimuth), elevation: toDegrees(elevation) };
+}
+
+export interface PassSearch {
+  from?: Date;
+  hours?: number;
+  minElevation?: number; // skip passes that peak below this
+  limit?: number;
+}
+
+export function predictPasses(
   noradId: number,
   observerLat: number,
   observerLon: number,
-  observerAlt: number = 0,
-  maxHoursAhead: number = 24
-): PassPrediction | null {
-  const tle = tleStore.get(noradId);
-  if (!tle) return null;
+  { from = new Date(), hours = 24, minElevation = 0, limit = Infinity }: PassSearch = {},
+): PassPrediction[] {
+  const observer = observerLocation(observerLat, observerLon, 0);
+  const passes: PassPrediction[] = [];
+  let current: PassPrediction | null = null;
 
-  const observerGd: satellite.GeodeticLocation = {
-    longitude: satellite.degreesToRadians(observerLon),
-    latitude: satellite.degreesToRadians(observerLat),
-    height: observerAlt / 1000, // meters to km
-  };
-
-  const now = Date.now();
-  const stepMs = 30000; // 30 second steps
-  const maxMs = maxHoursAhead * 3600000;
-
-  let inPass = false;
-  let passStart: Date | null = null;
-  let maxEl = 0;
-
-  for (let t = 0; t < maxMs; t += stepMs) {
-    const date = new Date(now + t);
-    const posVel = satellite.propagate(tle.satrec, date);
-
-    if (!posVel.position || typeof posVel.position === 'boolean') continue;
-
-    const posEci = posVel.position as satellite.EciVec3<number>;
-    const gmstVal = satellite.gstime(date);
-    const lookAngles = satellite.ecfToLookAngles(
-      observerGd,
-      satellite.eciToEcf(posEci, gmstVal)
-    );
-
-    const elevation = lookAngles.elevation * (180 / Math.PI);
+  for (let t = 0; t < hours * 3600000 && passes.length < limit; t += PASS_STEP_MS) {
+    const date = new Date(from.getTime() + t);
+    const state = getStateVector({ noradId }, date);
+    if (!state) return passes;
+    const { azimuth, elevation } = lookAngles(state.r, observer, date);
 
     if (elevation > 0) {
-      if (!inPass) {
-        inPass = true;
-        passStart = date;
-        maxEl = elevation;
-      } else {
-        maxEl = Math.max(maxEl, elevation);
-      }
-    } else if (inPass && passStart) {
-      return {
-        start: passStart,
-        maxElevation: maxEl,
-        duration: (now + t - passStart.getTime()) / 1000,
+      current ??= {
+        start: date, peak: date, end: date, maxElevation: 0,
+        startAzimuth: azimuth, endAzimuth: azimuth, duration: 0, visible: false,
       };
+      if (elevation > current.maxElevation) {
+        current.maxElevation = elevation;
+        current.peak = date;
+      }
+      current.end = date;
+      current.endAzimuth = azimuth;
+      if (!current.visible && elevation > 10) {
+        const sun = sunPosition(date);
+        current.visible =
+          sunlitFraction(state.r, sun) > 0.5 &&
+          lookAngles(sun, observer, date).elevation < DARK_SKY_SUN_ELEVATION;
+      }
+    } else if (current) {
+      current.duration = (date.getTime() - current.start.getTime()) / 1000;
+      if (current.maxElevation >= minElevation) passes.push(current);
+      current = null;
     }
   }
+  return passes;
+}
 
+export function predictNextPass(noradId: number, lat: number, lon: number, from: Date, hours = 24): PassPrediction | null {
+  return predictPasses(noradId, lat, lon, { from, hours, limit: 1 })[0] ?? null;
+}
+
+/** An observer's position in the inertial frame, km (spherical Earth, as drawn). */
+export function observerEci(lat: number, lon: number, date: Date, radiusKm: number): Vec3 {
+  const phi = satellite.degreesToRadians(lat);
+  const theta = satellite.degreesToRadians(lon) + satellite.gstime(date);
+  return [
+    radiusKm * Math.cos(phi) * Math.cos(theta),
+    radiusKm * Math.cos(phi) * Math.sin(theta),
+    radiusKm * Math.sin(phi),
+  ];
+}
+
+/** Greenwich Mean Sidereal Time in radians: how far the Earth has turned. */
+const TRACK_STEP_MS = 60000;
+const TRACK_STEPS = 100; // a full low orbit
+const PHOTO_SUN_ELEVATION = 25; // degrees: high enough for a clear photo
+
+/** The latest point on the ground track in good daylight, or null if none. */
+export function lastDaylitGroundPoint(noradId: number, date: Date): { lat: number; lon: number } | null {
+  for (let step = 0; step <= TRACK_STEPS; step++) {
+    const when = new Date(date.getTime() - step * TRACK_STEP_MS);
+    const position = computeSatellitePosition(noradId, when);
+    if (!position) return null;
+    const { latitude: lat, longitude: lon } = position;
+    const sun = sunPosition(when);
+    const sinElevation = dot(observerEci(lat, lon, when, 1), sun) / length(sun);
+    if (sinElevation > Math.sin((PHOTO_SUN_ELEVATION * Math.PI) / 180)) return { lat, lon };
+  }
   return null;
 }
 
-// ─── ECI Position Functions (for 3D rendering) ──────────────
-
-/** Returns GMST in radians for the given date */
 export function getGMST(date: Date): number {
   return satellite.gstime(date);
-}
-
-/** Compute raw ECI position for a satellite (km) */
-export function computeECIPosition(noradId: number, date?: Date): { eciX: number; eciY: number; eciZ: number; altitude: number; velocity: number } | null {
-  const tle = tleStore.get(noradId);
-  if (!tle) return null;
-
-  const now = date || new Date();
-  const posVel = satellite.propagate(tle.satrec, now);
-  if (!posVel.position || typeof posVel.position === 'boolean') return null;
-
-  const posEci = posVel.position as satellite.EciVec3<number>;
-  const velEci = posVel.velocity as satellite.EciVec3<number>;
-
-  const distKm = Math.sqrt(posEci.x ** 2 + posEci.y ** 2 + posEci.z ** 2);
-  const altitude = distKm - 6371;
-  const velocity = Math.sqrt(velEci.x ** 2 + velEci.y ** 2 + velEci.z ** 2);
-
-  return { eciX: posEci.x, eciY: posEci.y, eciZ: posEci.z, altitude, velocity };
-}
-
-/** Compute one full orbit in ECI coordinates, starting from given epoch (or now) */
-export function computeOrbitPathECI(noradId: number, stepSeconds: number = 30, startDate?: Date): { eciX: number; eciY: number; eciZ: number; altitude: number }[] {
-  const tle = tleStore.get(noradId);
-  if (!tle) return [];
-
-  const periodMinutes = (2 * Math.PI) / tle.satrec.no;
-  const epoch = startDate ? startDate.getTime() : Date.now();
-  const points: { eciX: number; eciY: number; eciZ: number; altitude: number }[] = [];
-
-  for (let t = 0; t <= periodMinutes * 60; t += stepSeconds) {
-    const date = new Date(epoch + t * 1000);
-    const posVel = satellite.propagate(tle.satrec, date);
-    if (!posVel.position || typeof posVel.position === 'boolean') continue;
-    const posEci = posVel.position as satellite.EciVec3<number>;
-    const distKm = Math.sqrt(posEci.x ** 2 + posEci.y ** 2 + posEci.z ** 2);
-    points.push({ eciX: posEci.x, eciY: posEci.y, eciZ: posEci.z, altitude: distKm - 6371 });
-  }
-
-  if (points.length > 2) points.push({ ...points[0] });
-  return points;
-}
-
-/** Compute Moon position as ECI unit vector (geocentric, equatorial J2000 —
- *  matches the Horizons frame used for the Artemis trajectory) */
-export function computeMoonPositionECI(date?: Date): { eciX: number; eciY: number; eciZ: number; distance: number } {
-  const now = date || new Date();
-  const AU_KM = 149597870.7;
-  const vec = Astronomy.GeoVector(Astronomy.Body.Moon, now, true);
-  const distance = Math.sqrt(vec.x ** 2 + vec.y ** 2 + vec.z ** 2) * AU_KM;
-
-  return {
-    eciX: (vec.x * AU_KM) / distance,
-    eciY: (vec.y * AU_KM) / distance,
-    eciZ: (vec.z * AU_KM) / distance,
-    distance,
-  };
-}
-
-/** Compute Moon orbital plane normal via cross product of two positions ~7 days apart */
-export function computeMoonOrbitNormal(): { eciX: number; eciY: number; eciZ: number } {
-  const now = new Date();
-  const pos1 = computeMoonPositionECI(now);
-  const pos2 = computeMoonPositionECI(new Date(now.getTime() + 7 * 86400000));
-
-  // Cross product pos1 × pos2 = normal to orbital plane
-  const nx = pos1.eciY * pos2.eciZ - pos1.eciZ * pos2.eciY;
-  const ny = pos1.eciZ * pos2.eciX - pos1.eciX * pos2.eciZ;
-  const nz = pos1.eciX * pos2.eciY - pos1.eciY * pos2.eciX;
-  const len = Math.sqrt(nx * nx + ny * ny + nz * nz);
-
-  return { eciX: nx / len, eciY: ny / len, eciZ: nz / len };
-}
-
-/** Sun direction as ECI unit vector (geocentric, equatorial J2000).
- *  Drives the scene's sunlight so the Earth terminator, Moon phase, and
- *  spacecraft shading are all real for the current sim time. */
-export function getSunDirectionECI(date?: Date): { eciX: number; eciY: number; eciZ: number } {
-  const now = date || new Date();
-  const v = Astronomy.GeoVector(Astronomy.Body.Sun, now, true);
-  const len = Math.sqrt(v.x ** 2 + v.y ** 2 + v.z ** 2);
-  return { eciX: v.x / len, eciY: v.y / len, eciZ: v.z / len };
-}
-
-/** JWST position as anti-sunward ECI unit vector */
-export function getJWSTPositionECI(date?: Date): { eciX: number; eciY: number; eciZ: number } {
-  const now = date || new Date();
-  const sunEqu = Astronomy.Equator(Astronomy.Body.Sun, now, new Astronomy.Observer(0, 0, 0), true, true);
-  const raRad = sunEqu.ra * (Math.PI / 12);
-  const decRad = sunEqu.dec * (Math.PI / 180);
-  return {
-    eciX: -Math.cos(decRad) * Math.cos(raRad),
-    eciY: -Math.cos(decRad) * Math.sin(raRad),
-    eciZ: -Math.sin(decRad),
-  };
 }

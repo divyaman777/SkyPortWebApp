@@ -36,7 +36,7 @@
   
   /* Muted */
   --muted: #1a1a24;
-  --muted-foreground: #666666;
+  --muted-foreground: #8f949c; /* 6.4:1 on the background */
   
   /* Accent */
   --accent: #00D4FF;
@@ -361,4 +361,56 @@
   50%  { transform: translateY(-52px); }
   90%  { opacity: 1; }
   100% { left: 105%; transform: translateY(0);     opacity: 0; }
+}
+
+/* Time bar slider */
+.time-scrubber {
+  appearance: none;
+  height: 14px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.time-scrubber::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(to right, rgba(0, 212, 255, 0.35) 49.7%, #00FF41 49.7% 50.3%, rgba(0, 255, 65, 0.35) 50.3%);
+}
+
+.time-scrubber::-moz-range-track {
+  height: 2px;
+  background: rgba(0, 255, 65, 0.35);
+}
+
+.time-scrubber::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #00FF41;
+  box-shadow: 0 0 8px rgba(0, 255, 65, 0.7);
+}
+
+.time-scrubber::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: #00FF41;
+}
+
+/* Keyboard focus must stay visible on the dark panels */
+:where(button, a, input, [role='switch']):focus-visible {
+  outline: 2px solid #00D4FF;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

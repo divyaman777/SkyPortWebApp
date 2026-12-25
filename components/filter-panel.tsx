@@ -16,12 +16,13 @@ const categories: SatelliteCategory[] = [
   'EARTH_OBS',
   'GPS_GNSS',
   'COMMS',
+  'OTHER',
 ];
 
 export function FilterPanel({ isOpen, filters, categoryCounts, onFilterChange }: FilterPanelProps) {
-  const totalActive = Object.entries(filters)
-    .filter(([_, enabled]) => enabled)
-    .reduce((sum, [cat]) => sum + (categoryCounts[cat as SatelliteCategory] || 0), 0);
+  const totalActive = categories
+    .filter(category => filters[category])
+    .reduce((sum, category) => sum + (categoryCounts[category] || 0), 0);
 
   if (!isOpen) return null;
 
@@ -46,6 +47,8 @@ export function FilterPanel({ isOpen, filters, categoryCounts, onFilterChange }:
               <button
                 key={category}
                 onClick={() => onFilterChange(category, !enabled)}
+                role="switch"
+                aria-checked={enabled}
                 className="w-full flex items-center gap-3 hover:bg-[rgba(0,255,65,0.05)] py-2 px-2 rounded transition-colors text-left"
               >
                 {/* Terminal-style checkbox - fixed width with inline-block for consistent sizing */}
@@ -74,10 +77,10 @@ export function FilterPanel({ isOpen, filters, categoryCounts, onFilterChange }:
 
                 {/* Count - fixed width */}
                 <span 
-                  className="text-sm font-mono w-8 text-right flex-shrink-0"
-                  style={{ color: enabled ? color : '#666' }}
+                  className="text-sm font-mono w-14 text-right flex-shrink-0"
+                  style={{ color: enabled ? color : 'var(--muted-foreground)' }}
                 >
-                  {count}
+                  {count.toLocaleString('en-US')}
                 </span>
               </button>
             );
@@ -90,7 +93,7 @@ export function FilterPanel({ isOpen, filters, categoryCounts, onFilterChange }:
         {/* Total */}
         <div className="flex items-center justify-between text-sm">
           <span className="text-[#00D4FF]">TOTAL_OBJECTS:</span>
-          <span className="text-[#00FF41] font-vt323 text-lg glow-green">{totalActive}</span>
+          <span className="text-[#00FF41] font-vt323 text-lg glow-green">{totalActive.toLocaleString('en-US')}</span>
         </div>
 
         {/* Legend */}
@@ -116,7 +119,7 @@ export function FilterPanel({ isOpen, filters, categoryCounts, onFilterChange }:
     </aside>
     
     {/* Mobile bottom sheet */}
-    <aside className="md:hidden fixed left-0 right-0 bottom-10 max-h-[50vh] glass-panel border-t border-[rgba(0,255,65,0.2)] z-40 scan-reveal overflow-auto">
+    <aside className="md:hidden fixed left-0 right-0 bottom-10 max-h-[50vh] glass-panel border-t border-[rgba(0,255,65,0.2)] z-[55] scan-reveal overflow-auto">
       <div className="p-4">
         {/* Title */}
         <div className="text-muted-foreground text-sm mb-3">
@@ -134,6 +137,8 @@ export function FilterPanel({ isOpen, filters, categoryCounts, onFilterChange }:
               <button
                 key={`mobile-${category}`}
                 onClick={() => onFilterChange(category, !enabled)}
+                role="switch"
+                aria-checked={enabled}
                 className="flex items-center gap-2 p-2 glass-panel rounded text-xs"
               >
                 <span className="text-[#00FF41] font-mono flex-shrink-0 inline-flex items-center">
@@ -152,7 +157,7 @@ export function FilterPanel({ isOpen, filters, categoryCounts, onFilterChange }:
                 <span className={`truncate flex-1 ${enabled ? 'text-foreground' : 'text-muted-foreground'}`}>
                   {categoryLabels[category].split(' ')[0]}
                 </span>
-                <span className="text-muted-foreground w-6 text-right flex-shrink-0">{count}</span>
+                <span className="text-muted-foreground text-right flex-shrink-0">{count.toLocaleString('en-US')}</span>
               </button>
             );
           })}
@@ -161,7 +166,7 @@ export function FilterPanel({ isOpen, filters, categoryCounts, onFilterChange }:
         {/* Total */}
         <div className="flex items-center justify-between text-sm mt-3 pt-3 border-t border-[rgba(0,255,65,0.2)]">
           <span className="text-[#00D4FF]">TOTAL:</span>
-          <span className="text-[#00FF41] font-vt323 text-lg glow-green">{totalActive}</span>
+          <span className="text-[#00FF41] font-vt323 text-lg glow-green">{totalActive.toLocaleString('en-US')}</span>
         </div>
       </div>
     </aside>

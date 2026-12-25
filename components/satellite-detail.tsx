@@ -1,12 +1,17 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { X, Radio, Tv, Antenna, Wifi, ExternalLink, RefreshCw, Image as ImageIcon } from 'lucide-react';
+import { SidePanel } from '@/components/side-panel';
+import { MoonPhase } from '@/components/moon-phase';
+import { OrbitForecast } from '@/components/orbit-forecast';
+import { daysAgo, gibsTrueColorUrl } from '@/lib/gibs';
 import { Satellite, categoryColors } from '@/lib/satellite-data';
-import { REGISTRY_MAP, type SatelliteRegistryEntry, type DataFeed } from '@/lib/satellite-registry';
+import { REGISTRY_MAP } from '@/lib/satellite-registry';
 import { cachedFetch } from '@/lib/api-cache';
 import { trackAudioPlay, trackAudioStop, trackDataFeedConnect, trackVideoStream } from '@/lib/analytics';
-import { computeSatellitePosition, predictNextPass } from '@/lib/satellite-engine';
+import { computeMoonPosition, computeSatellitePosition, getTLE, lastDaylitGroundPoint, predictNextPass } from '@/lib/satellite-engine';
+import { getSimDate } from '@/lib/sim-clock';
 import { isSatelliteInView } from '@/lib/observer-location';
 import { fetchIssPackets, timeAgo, type IssPacket } from '@/lib/aprs-feed';
 
@@ -73,98 +78,35 @@ function ScrambleText({ text, className }: { text: string; className?: string })
   return <span className={className}>{displayText}</span>;
 }
 
-function CountdownTimer({ initialTime }: { initialTime: string }) {
-  const [time, setTime] = useState(initialTime);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const parts = time.split(':').map(Number);
-      let [hours, minutes, seconds] = parts;
-      
-      seconds--;
-      if (seconds < 0) {
-        seconds = 59;
-        minutes--;
-        if (minutes < 0) {
-          minutes = 59;
-          hours--;
-          if (hours < 0) {
-            hours = 23;
-          }
-        }
-      }
-      
-      setTime(
-        `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`
-      );
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [time]);
-
-  return <span className="text-[#00D4FF] font-vt323 text-lg glow-cyan">{time}</span>;
-}
-
-// Determine media type based on satellite category
-function getMediaType(category: string): 'text' | 'audio' | 'video' {
-  switch (category) {
-    case 'WEATHER_SAT':
-    case 'EARTH_OBS':
-      return 'video'; // Weather/Earth observation satellites send imagery
-    case 'AMATEUR_RADIO':
-    case 'GPS_GNSS':
-      return 'audio'; // Amateur radio and GPS send audio/signals
-    default:
-      return 'text'; // Most satellites send telemetry data
-  }
-}
-
-// Text data stream component
-function TextDataStream({ satellite }: { satellite: Satellite }) {
-  const [dataLines, setDataLines] = useState<string[]>([]);
-  
-  useEffect(() => {
-    const generateData = () => {
-      const dataTypes = [
-        `[TELEMETRY] TEMP: ${(Math.random() * 60 - 20).toFixed(1)}°C | PWR: ${(Math.random() * 100).toFixed(0)}%`,
-        `[BEACON] ${satellite.noradId} | ALT: ${satellite.altitude.toFixed(0)}km | VEL: ${satellite.velocity.toFixed(2)}km/s`,
-        `[SIGNAL] RSSI: -${(Math.random() * 40 + 60).toFixed(0)}dBm | SNR: ${(Math.random() * 20 + 5).toFixed(1)}dB`,
-        `[STATUS] SYS_OK | BAT: ${(Math.random() * 30 + 70).toFixed(0)}% | SOLAR: NOMINAL`,
-        `[DATA] PKT_${Math.floor(Math.random() * 9999).toString().padStart(4, '0')} | CRC: OK`,
-        `[POS] LAT: ${satellite.latitude.toFixed(4)} | LON: ${satellite.longitude.toFixed(4)}`,
-      ];
-      return dataTypes[Math.floor(Math.random() * dataTypes.length)];
-    };
-    
-    const interval = setInterval(() => {
-      setDataLines(prev => {
-        const newLines = [...prev, generateData()];
-        return newLines.slice(-8);
-      });
-    }, 800);
-    
-    return () => clearInterval(interval);
-  }, [satellite]);
-  
+// Shown for satellites without a public data feed of their own: what we
+// really know about them, instead of invented telemetry
+function OrbitDataFeed({ satellite }: { satellite: Satellite }) {
+  const tle = getTLE(satellite.noradId);
   return (
-    <div className="bg-[rgba(0,0,0,0.5)] border border-[rgba(0,255,65,0.3)] rounded p-3 font-mono text-xs max-h-48 overflow-y-auto">
-      <div className="flex items-center gap-2 mb-2 text-[#00FF41]">
-        <span className="status-dot active" />
-        <span>TEXT_TELEMETRY</span>
-      </div>
-      {dataLines.map((line, i) => (
-        <div key={i} className="text-[#00D4FF] opacity-90 leading-relaxed">
-          <span className="text-muted-foreground">&gt;</span> {line}
+    <div className="space-y-3">
+      <div className="bg-[rgba(0,0,0,0.5)] border border-[rgba(0,255,65,0.3)] rounded p-3 font-mono text-xs">
+        <div className="flex items-center gap-2 mb-2 text-[#00FF41]">
+          <span className="status-dot active" />
+          <span>ORBITAL_ELEMENTS</span>
         </div>
-      ))}
-      {dataLines.length === 0 && (
-        <div className="text-muted-foreground">Receiving data...</div>
-      )}
+        {tle ? (
+          <>
+            <pre className="text-[#00D4FF] text-[10px] whitespace-pre-wrap break-all leading-relaxed">{tle.line1}{'\n'}{tle.line2}</pre>
+            <p className="text-[10px] text-muted-foreground mt-2">
+              Measured {tle.epoch.toISOString().slice(0, 16).replace('T', ' ')} UTC by the US Space Force, via CelesTrak.
+              Everything shown here is computed from these two lines.
+            </p>
+          </>
+        ) : (
+          <p className="text-[#FFB300]">[SIGNAL_LOST] No orbit data right now</p>
+        )}
+      </div>
+      <SatNOGSLink noradId={satellite.noradId} />
     </div>
   );
 }
 
-// Audio stream component with visualizer and playable radio signal
+// Synthesized radio sound with a visualizer. It is made in the browser, not received.
 function AudioStream({ satellite }: { satellite: Satellite }) {
   const [bars, setBars] = useState<number[]>(Array(20).fill(0));
   // Show this satellite's actual downlink frequency, not a random scan
@@ -176,17 +118,15 @@ function AudioStream({ satellite }: { satellite: Satellite }) {
   const gainRef = useRef<GainNode | null>(null);
   const noiseIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
+  useEffect(() => stopAudio, []);
+
   useEffect(() => {
-    // Simulate audio visualization
+    if (!isPlaying) return;
     const interval = setInterval(() => {
       setBars(prev => prev.map(() => Math.random() * 100));
     }, 100);
-
-    return () => {
-      clearInterval(interval);
-      stopAudio();
-    };
-  }, []);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
 
   const stopAudio = () => {
     oscillatorsRef.current.forEach(osc => { try { osc.stop(); } catch {} });
@@ -288,9 +228,9 @@ function AudioStream({ satellite }: { satellite: Satellite }) {
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2 text-[#00D4FF]">
           <span className="status-dot active" style={{ background: '#00D4FF', boxShadow: '0 0 6px #00D4FF' }} />
-          <span className="text-xs font-mono">AUDIO_STREAM</span>
+          <span className="text-xs font-mono">RADIO_SOUND</span>
         </div>
-        <div className="text-xs font-mono text-[#FFB300]">{frequency} MHz</div>
+        <div className="text-[10px] font-mono text-[#FFB300]">SIMULATED</div>
       </div>
 
       {/* Audio visualizer bars */}
@@ -319,128 +259,15 @@ function AudioStream({ satellite }: { satellite: Satellite }) {
         }`}
       >
         {isPlaying ? (
-          <><span className="inline-block w-2.5 h-2.5 bg-[#FF4444] rounded-sm" /> STOP RADIO</>
+          <><span className="inline-block w-2.5 h-2.5 bg-[#FF4444] rounded-sm" /> STOP SOUND</>
         ) : (
-          <><span className="inline-block w-0 h-0 border-l-[8px] border-l-[#00FF41] border-y-[5px] border-y-transparent" /> PLAY RADIO SIGNAL</>
+          <><span className="inline-block w-0 h-0 border-l-[8px] border-l-[#00FF41] border-y-[5px] border-y-transparent" /> PLAY SIMULATED SIGNAL</>
         )}
       </button>
 
-      <div className="flex items-center justify-between mt-3 text-xs font-mono">
-        <span className="text-muted-foreground">SIGNAL: {isPlaying ? 'RECEIVING' : 'STANDBY'}</span>
-        <span className={isPlaying ? 'text-[#00FF41]' : 'text-muted-foreground'}>{isPlaying ? 'DECODING...' : 'IDLE'}</span>
-      </div>
-
-      {/* Simulated decoded messages */}
-      <div className="mt-2 text-xs font-mono text-[#00D4FF] opacity-80">
-        <div>&gt; CQ CQ CQ DE {satellite.name.substring(0, 6).toUpperCase()}</div>
-        <div>&gt; QTH: ORBIT {satellite.altitude.toFixed(0)}KM</div>
-      </div>
-    </div>
-  );
-}
-
-// Video stream component
-function VideoStream({ satellite }: { satellite: Satellite }) {
-  const [frame, setFrame] = useState(0);
-  const [noiseLevel, setNoiseLevel] = useState(0.3);
-  
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setFrame(f => f + 1);
-      setNoiseLevel(0.1 + Math.random() * 0.2);
-    }, 100);
-    
-    return () => clearInterval(interval);
-  }, []);
-  
-  // Generate noise pattern
-  const noisePattern = Array(12).fill(0).map((_, i) => (
-    <div 
-      key={i} 
-      className="absolute inset-0 opacity-20"
-      style={{
-        background: `repeating-linear-gradient(
-          ${Math.random() * 360}deg,
-          transparent,
-          transparent ${Math.random() * 3}px,
-          rgba(0,255,65,${noiseLevel}) ${Math.random() * 3}px,
-          transparent ${Math.random() * 6}px
-        )`,
-        animation: `flicker ${0.1 + Math.random() * 0.2}s infinite`
-      }}
-    />
-  ));
-  
-  return (
-    <div className="bg-[rgba(0,0,0,0.5)] border border-[rgba(255,179,0,0.3)] rounded p-3">
-      <div className="flex items-center justify-between mb-2">
-        <div className="flex items-center gap-2 text-[#FFB300]">
-          <span className="status-dot active" style={{ background: '#FFB300', boxShadow: '0 0 6px #FFB300' }} />
-          <span className="text-xs font-mono">VIDEO_FEED</span>
-        </div>
-        <div className="flex items-center gap-2 text-xs font-mono">
-          <span className="text-muted-foreground">FRM:</span>
-          <span className="text-[#00FF41]">{frame.toString().padStart(6, '0')}</span>
-        </div>
-      </div>
-      
-      {/* Simulated video display */}
-      <div className="relative aspect-video bg-[#0a0a0f] rounded overflow-hidden">
-        {/* Earth view simulation */}
-        <div 
-          className="absolute inset-0"
-          style={{
-            background: `
-              radial-gradient(ellipse at ${50 + Math.sin(frame * 0.02) * 20}% ${50 + Math.cos(frame * 0.02) * 10}%, 
-                #0a3d62 0%, 
-                #1a5276 30%, 
-                #0c1821 70%,
-                #000 100%
-              )
-            `
-          }}
-        />
-        
-        {/* Cloud patterns */}
-        <div 
-          className="absolute inset-0 opacity-40"
-          style={{
-            background: `
-              radial-gradient(circle at ${30 + frame % 100}% 40%, white 0%, transparent 20%),
-              radial-gradient(circle at ${60 + (frame * 0.5) % 80}% 60%, white 0%, transparent 15%)
-            `
-          }}
-        />
-        
-        {/* Noise overlay */}
-        {noisePattern}
-        
-        {/* Scanlines */}
-        <div className="absolute inset-0 pointer-events-none" style={{
-          background: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.3) 2px, rgba(0,0,0,0.3) 4px)'
-        }} />
-        
-        {/* HUD overlay */}
-        <div className="absolute top-2 left-2 text-xs font-mono text-[#00FF41] opacity-80">
-          <div>LAT: {satellite.latitude.toFixed(2)}</div>
-          <div>LON: {satellite.longitude.toFixed(2)}</div>
-        </div>
-        <div className="absolute top-2 right-2 text-xs font-mono text-[#FFB300]">
-          REC
-          <span className="inline-block w-2 h-2 bg-[#FF4444] rounded-full ml-1 animate-pulse" />
-        </div>
-        <div className="absolute bottom-2 left-2 text-xs font-mono text-[#00D4FF]">
-          ALT: {satellite.altitude.toFixed(0)}km
-        </div>
-        <div className="absolute bottom-2 right-2 text-xs font-mono text-muted-foreground">
-          {satellite.name}
-        </div>
-      </div>
-      
-      <div className="flex items-center justify-between mt-2 text-xs font-mono">
-        <span className="text-muted-foreground">SSTV MODE: PD120</span>
-        <span className="text-[#00FF41]">LIVE</span>
-      </div>
+      <p className="mt-3 text-[10px] font-mono text-muted-foreground leading-relaxed">
+        A sound effect of what a {frequency} MHz downlink is like. For real recordings, see SatNOGS below.
+      </p>
     </div>
   );
 }
@@ -480,7 +307,7 @@ function IssPacketsFeed() {
           <span className="status-dot active" />
           <span>HEARD VIA ISS — 145.825 MHz</span>
         </div>
-        <span className="text-[9px] font-mono text-muted-foreground">APRS-IS</span>
+        <span className="text-[10px] font-mono text-muted-foreground">APRS-IS</span>
       </div>
 
       {packets.length > 0 ? (
@@ -489,7 +316,7 @@ function IssPacketsFeed() {
             <div key={`${p.ts}-${i}`} className="text-[10px] font-mono leading-snug">
               <div className="flex items-center justify-between">
                 <span className="text-[#00D4FF] font-bold">{p.source}</span>
-                <span className="text-muted-foreground text-[9px]">{timeAgo(p.ts)}</span>
+                <span className="text-muted-foreground text-[10px]">{timeAgo(p.ts)}</span>
               </div>
               <div className="text-foreground/80 truncate">{p.info}</div>
             </div>
@@ -503,7 +330,7 @@ function IssPacketsFeed() {
         </div>
       )}
 
-      <div className="text-[8px] text-muted-foreground mt-2">
+      <div className="text-[10px] text-muted-foreground mt-2">
         Real amateur-radio packets digipeated through the ISS, heard by ground stations worldwide
       </div>
     </div>
@@ -511,7 +338,7 @@ function IssPacketsFeed() {
 }
 
 // Real ISS radio reception via the Goonhilly WebSDR. Uses REAL wall-clock
-// time (not the 30x sim clock) — radio visibility is a real-world event.
+// time, not the simulation clock — radio visibility is a real-world event.
 function IssListenLive() {
   const [inRange, setInRange] = useState(false);
   const [nextPass, setNextPass] = useState<Date | null>(null);
@@ -527,7 +354,7 @@ function IssListenLive() {
       setInRange(visible);
       if (!visible && (!nextPassCache || nextPassCache.getTime() < Date.now())) {
         // Predict the next pass over the receiver (24h lookahead, 30s steps)
-        const pass = predictNextPass(ISS_NORAD, GOONHILLY.lat, GOONHILLY.lon, 0, 24);
+        const pass = predictNextPass(ISS_NORAD, GOONHILLY.lat, GOONHILLY.lon, new Date());
         nextPassCache = pass?.start ?? null;
         setNextPass(nextPassCache);
       }
@@ -558,7 +385,7 @@ function IssListenLive() {
           />
           <span className={inRange ? 'text-[#00FF41]' : 'text-[#00D4FF]'}>REAL RADIO — GOONHILLY UK</span>
         </div>
-        <span className="text-[9px] font-mono text-muted-foreground">WebSDR</span>
+        <span className="text-[10px] font-mono text-muted-foreground">WebSDR</span>
       </div>
 
       {inRange ? (
@@ -610,7 +437,7 @@ function IssListenLive() {
           </a>
         </>
       )}
-      <div className="text-[8px] text-muted-foreground mt-2">
+      <div className="text-[10px] text-muted-foreground mt-2">
         SSTV image broadcasts only during scheduled ARISS events · APRS packets most days
       </div>
     </div>
@@ -677,8 +504,8 @@ function ISSDataFeed({ satellite }: { satellite: Satellite }) {
             />
           </div>
         ) : (
-          <div className="aspect-video relative">
-            <VideoStream satellite={satellite} />
+          <div className="aspect-video flex items-center justify-center p-4 text-center text-xs font-mono text-[#FFB300]">
+            [SIGNAL_LOST] None of NASA&apos;s streams would play here. NASA LIVE below has the current one.
           </div>
         )}
         {/* Controls below video */}
@@ -690,9 +517,6 @@ function ISSDataFeed({ satellite }: { satellite: Satellite }) {
             >
               VIDEO UNAVAILABLE? TRY NEXT →
             </button>
-          )}
-          {showFallback && (
-            <span className="text-[10px] font-mono text-muted-foreground">SIMULATED FEED — OPEN LIVE ↗</span>
           )}
           <a
             href="https://www.nasa.gov/live/"
@@ -898,7 +722,6 @@ function NASAImagesFeed({ query, label }: { query: string; label: string }) {
 function SatNOGSFeed({ satellite }: { satellite: Satellite }) {
   return (
     <div className="space-y-3">
-      {/* Live audio visualizer for the radio signal */}
       <AudioStream satellite={satellite} />
 
       <div className="bg-[rgba(0,0,0,0.5)] border border-[rgba(0,212,255,0.3)] rounded p-3">
@@ -910,15 +733,62 @@ function SatNOGSFeed({ satellite }: { satellite: Satellite }) {
         ))}
       </div>
 
-      <a
-        href={`https://network.satnogs.org/observations/?satellite__norad_cat_id=${satellite.noradId}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="flex items-center gap-2 w-full py-2 px-3 text-xs font-mono text-[#00D4FF] bg-[rgba(0,212,255,0.1)] border border-[rgba(0,212,255,0.3)] rounded hover:bg-[rgba(0,212,255,0.2)]"
-      >
-        <ExternalLink className="w-3 h-3" />
-        VIEW ON SATNOGS NETWORK →
-      </a>
+      <SatNOGSLink noradId={satellite.noradId} />
+    </div>
+  );
+}
+
+function SatNOGSLink({ noradId }: { noradId: number }) {
+  return (
+    <a
+      href={`https://network.satnogs.org/observations/?satellite__norad_cat_id=${noradId}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-center gap-2 w-full py-2 px-3 text-xs font-mono text-[#00D4FF] bg-[rgba(0,212,255,0.1)] border border-[rgba(0,212,255,0.3)] rounded hover:bg-[rgba(0,212,255,0.2)]"
+    >
+      <ExternalLink className="w-3 h-3" />
+      REAL RECORDINGS ON SATNOGS →
+    </a>
+  );
+}
+
+const GROUND_PHOTO_SPAN_DEG = 16;
+const GROUND_PHOTO_PX = 640;
+
+// Yesterday's NASA photo of the ground below the satellite. It is taken once,
+// when the panel opens or on refresh, so it does not reload every second.
+function GroundPhoto({ satellite }: { satellite: Satellite }) {
+  const locate = () =>
+    lastDaylitGroundPoint(satellite.noradId, getSimDate()) ?? { lat: satellite.latitude, lon: satellite.longitude };
+  const [center, setCenter] = useState(locate);
+  const [failed, setFailed] = useState(false);
+  const half = GROUND_PHOTO_SPAN_DEG / 2;
+  const lat = Math.max(-90 + half, Math.min(90 - half, center.lat));
+  const lon = Math.max(-180 + half, Math.min(180 - half, center.lon));
+  const date = daysAgo(1);
+  const url = gibsTrueColorUrl(date, [lat - half, lon - half, lat + half, lon + half].map(n => n.toFixed(2)).join(','), GROUND_PHOTO_PX, GROUND_PHOTO_PX);
+
+  return (
+    <div className="bg-[rgba(0,0,0,0.5)] border border-[rgba(255,140,0,0.3)] rounded overflow-hidden">
+      <div className="flex items-center justify-between px-3 py-2 text-xs text-[#FF8C00]">
+        <span><ImageIcon className="w-3 h-3 inline mr-1" />LAST DAYLIT GROUND BELOW</span>
+        <button
+          onClick={() => { setFailed(false); setCenter(locate()); }}
+          aria-label="Update to the current position"
+          className="text-muted-foreground hover:text-[#FF8C00]"
+        >
+          <RefreshCw className="w-3 h-3" />
+        </button>
+      </div>
+      {failed ? (
+        <div className="aspect-square flex items-center justify-center text-xs text-[#FFB300]">[SIGNAL_LOST] Photo unavailable</div>
+      ) : (
+        <img src={url} alt={`Satellite photo around ${lat.toFixed(1)}, ${lon.toFixed(1)}`} className="w-full aspect-square bg-black" onError={() => setFailed(true)} />
+      )}
+      <p className="px-3 py-1.5 text-[10px] text-muted-foreground">
+        {Math.abs(lat).toFixed(1)}°{lat >= 0 ? 'N' : 'S'} {Math.abs(lon).toFixed(1)}°{lon >= 0 ? 'E' : 'W'}, photographed {date} by
+        NOAA-20, not Landsat. Source: NASA GIBS.
+      </p>
     </div>
   );
 }
@@ -927,8 +797,7 @@ function SatNOGSFeed({ satellite }: { satellite: Satellite }) {
 function LandsatFeed({ satellite }: { satellite: Satellite }) {
   return (
     <div className="space-y-3">
-      {/* Live earth observation video simulation */}
-      <VideoStream satellite={satellite} />
+      <GroundPhoto satellite={satellite} />
       <div className="bg-[rgba(0,0,0,0.5)] border border-[rgba(255,140,0,0.3)] rounded p-3 text-xs">
         <div className="text-[#FF8C00] mb-2">EARTH OBSERVATION DATA</div>
         <div className="text-muted-foreground mb-2">
@@ -965,35 +834,7 @@ function LandsatFeed({ satellite }: { satellite: Satellite }) {
 
 // Moon data feed — phase visualization + stats
 function MoonDataFeed({ satellite }: { satellite: Satellite }) {
-  const [phase, setPhase] = useState({ name: 'Waxing Crescent', illumination: 0.35, angle: 45 });
-
-  useEffect(() => {
-    // Compute approximate moon phase from current date
-    // Synodic month = 29.53059 days, known new moon: Jan 6, 2000
-    const now = new Date();
-    const knownNew = new Date(2000, 0, 6, 18, 14, 0); // Jan 6, 2000 18:14 UTC
-    const daysSince = (now.getTime() - knownNew.getTime()) / 86400000;
-    const synodicMonth = 29.53059;
-    const cycleProgress = ((daysSince % synodicMonth) + synodicMonth) % synodicMonth;
-    const illum = 0.5 * (1 - Math.cos((cycleProgress / synodicMonth) * 2 * Math.PI));
-    const angleVal = (cycleProgress / synodicMonth) * 360;
-
-    let phaseName = 'New Moon';
-    if (cycleProgress < 1.85) phaseName = 'New Moon';
-    else if (cycleProgress < 7.38) phaseName = 'Waxing Crescent';
-    else if (cycleProgress < 9.23) phaseName = 'First Quarter';
-    else if (cycleProgress < 14.77) phaseName = 'Waxing Gibbous';
-    else if (cycleProgress < 16.61) phaseName = 'Full Moon';
-    else if (cycleProgress < 22.15) phaseName = 'Waning Gibbous';
-    else if (cycleProgress < 23.99) phaseName = 'Third Quarter';
-    else phaseName = 'Waning Crescent';
-
-    setPhase({ name: phaseName, illumination: illum, angle: angleVal });
-  }, []);
-
-  // CSS moon phase: circle with shadow overlay
-  const isWaxing = phase.angle <= 180;
-  const shadowPercent = Math.abs(Math.cos((phase.angle / 180) * Math.PI));
+  const { phase, illumination, phaseAngle, distance } = computeMoonPosition(getSimDate());
 
   return (
     <div className="space-y-3">
@@ -1004,39 +845,24 @@ function MoonDataFeed({ satellite }: { satellite: Satellite }) {
             <span className="status-dot active" style={{ background: '#ccc', boxShadow: '0 0 6px #aaa' }} />
             <span className="text-xs font-mono">LUNAR_PHASE</span>
           </div>
-          <span className="text-xs font-mono text-[#FFB300]">{phase.name.toUpperCase()}</span>
+          <span className="text-xs font-mono text-[#FFB300]">{phase.toUpperCase()}</span>
         </div>
 
         {/* Moon disc */}
         <div className="flex justify-center mb-3">
-          <div className="relative w-24 h-24 rounded-full overflow-hidden" style={{ background: '#e8e8d0' }}>
-            {/* Shadow side */}
-            <div
-              className="absolute inset-0 rounded-full"
-              style={{
-                background: isWaxing
-                  ? `linear-gradient(to right, #111 0%, #111 ${shadowPercent * 50}%, transparent ${shadowPercent * 50}%)`
-                  : `linear-gradient(to left, #111 0%, #111 ${shadowPercent * 50}%, transparent ${shadowPercent * 50}%)`,
-              }}
-            />
-            {/* Crater textures */}
-            <div className="absolute rounded-full bg-[rgba(0,0,0,0.12)]" style={{ width: 18, height: 18, top: 15, left: 40 }} />
-            <div className="absolute rounded-full bg-[rgba(0,0,0,0.10)]" style={{ width: 12, height: 12, top: 50, left: 25 }} />
-            <div className="absolute rounded-full bg-[rgba(0,0,0,0.08)]" style={{ width: 22, height: 22, top: 55, left: 55 }} />
-            <div className="absolute rounded-full bg-[rgba(0,0,0,0.10)]" style={{ width: 8, height: 8, top: 30, left: 65 }} />
-          </div>
+          <MoonPhase phaseAngle={phaseAngle} label={`${phase}, ${illumination.toFixed(0)}% lit`} />
         </div>
 
         {/* Moon stats */}
         <div className="grid grid-cols-2 gap-1 text-xs font-mono">
           <span className="text-muted-foreground">ILLUMINATION:</span>
-          <span className="text-[#FFB300]">{(phase.illumination * 100).toFixed(1)}%</span>
+          <span className="text-[#FFB300]">{illumination.toFixed(1)}%</span>
           <span className="text-muted-foreground">DISTANCE:</span>
-          <span className="text-[#cccccc]">{satellite.altitude.toFixed(0)} km</span>
+          <span className="text-[#cccccc]">{Math.round(distance).toLocaleString('en-US')} km</span>
           <span className="text-muted-foreground">PHASE ANGLE:</span>
-          <span className="text-[#cccccc]">{phase.angle.toFixed(1)}°</span>
-          <span className="text-muted-foreground">POSITION:</span>
-          <span className="text-[#cccccc]">{satellite.latitude.toFixed(2)}°, {satellite.longitude.toFixed(2)}°</span>
+          <span className="text-[#cccccc]">{phaseAngle.toFixed(1)}°</span>
+          <span className="text-muted-foreground">OVERHEAD AT:</span>
+          <span className="text-[#cccccc]">{formatPosition(satellite)}</span>
         </div>
       </div>
 
@@ -1068,7 +894,7 @@ function ConnectButton({ satellite }: { satellite: Satellite }) {
 
   const handleConnect = () => {
     setConnecting(true);
-    const feedType = registryEntry ? 'live' : 'simulated';
+    const feedType = 'live';
     trackDataFeedConnect(satellite.name, feedType, satellite.registryId || satellite.category);
     setTimeout(() => {
       setConnecting(false);
@@ -1102,15 +928,7 @@ function ConnectButton({ satellite }: { satellite: Satellite }) {
       case 'moon':
         return <MoonDataFeed satellite={satellite} />;
       default:
-        // Fallback: show original simulated data streams
-        const mediaType = getMediaType(satellite.category);
-        return (
-          <>
-            {mediaType === 'text' && <TextDataStream satellite={satellite} />}
-            {mediaType === 'audio' && <AudioStream satellite={satellite} />}
-            {mediaType === 'video' && <VideoStream satellite={satellite} />}
-          </>
-        );
+        return <OrbitDataFeed satellite={satellite} />;
     }
   };
 
@@ -1145,12 +963,12 @@ function ConnectButton({ satellite }: { satellite: Satellite }) {
               <span className="text-[#00FF41] text-sm font-mono">CONNECTED</span>
             </div>
             <span className="text-xs text-muted-foreground font-mono">
-              {registryEntry ? 'LIVE DATA' : 'TELEMETRY'}
+              {registryEntry ? 'LIVE DATA' : 'ORBIT DATA'}
             </span>
           </div>
 
           {/* Real data feed */}
-          {renderDataFeed()}
+          <div key={satellite.id}>{renderDataFeed()}</div>
 
           {/* Disconnect button */}
           <button
@@ -1166,13 +984,21 @@ function ConnectButton({ satellite }: { satellite: Satellite }) {
   );
 }
 
+const formatPosition = ({ latitude, longitude }: Satellite) =>
+  `${Math.abs(latitude).toFixed(1)}°${latitude >= 0 ? 'N' : 'S'} ${Math.abs(longitude).toFixed(1)}°${longitude >= 0 ? 'E' : 'W'}`;
+
+const LONG_PERIOD_MINUTES = 2 * 1440;
+
+/** Where a position comes from, when it is not a TLE. */
+const ORBIT_SOURCE: Record<string, string> = { MOON: 'EPHEMERIS', L2_POINT: 'JPL_EPHEMERIS' };
+
 export function SatelliteDetail({ satellite, onClose }: SatelliteDetailProps) {
   if (!satellite) return null;
 
   const color = categoryColors[satellite.category];
 
   return (
-    <aside className="fixed right-0 top-14 bottom-10 w-full md:w-[380px] glass-panel border-l border-[rgba(0,255,65,0.2)] z-50 scan-reveal overflow-hidden flex flex-col bg-[#0a0a0f]">
+    <SidePanel label="Satellite details">
       {/* Title bar */}
       <div className="flex items-center justify-between px-4 py-2 border-b border-[rgba(0,255,65,0.2)] bg-[rgba(0,0,0,0.3)]">
         <div className="flex items-center gap-2">
@@ -1180,8 +1006,9 @@ export function SatelliteDetail({ satellite, onClose }: SatelliteDetailProps) {
           <span className="text-[#00D4FF] text-sm">SATELLITE_DETAIL</span>
           <span className="text-[#00FF41]">─</span>
         </div>
-        <button 
+        <button
           onClick={onClose}
+          aria-label="Close"
           className="text-muted-foreground hover:text-[#00FF41] transition-colors"
         >
           <X className="w-4 h-4" />
@@ -1197,10 +1024,12 @@ export function SatelliteDetail({ satellite, onClose }: SatelliteDetailProps) {
             <ScrambleText text={satellite.name} className="text-foreground font-bold" />
           </div>
           <div className="pl-4 space-y-1 text-sm">
-            <div className="flex items-center gap-2">
-              <span className="text-muted-foreground">NORAD_ID:</span>
-              <span className="text-[#00D4FF] font-vt323">{satellite.noradId}</span>
-            </div>
+            {satellite.noradId > 0 && (
+              <div className="flex items-center gap-2">
+                <span className="text-muted-foreground">NORAD_ID:</span>
+                <span className="text-[#00D4FF] font-vt323">{satellite.noradId}</span>
+              </div>
+            )}
             {satellite.type && (
               <div className="flex items-center gap-2">
                 <span className="text-muted-foreground">TYPE:</span>
@@ -1225,16 +1054,17 @@ export function SatelliteDetail({ satellite, onClose }: SatelliteDetailProps) {
             )}
             <div className="flex items-center gap-2">
               <span className="text-muted-foreground">STATUS:</span>
-              <span className={`px-2 py-0.5 rounded text-xs ${satellite.status === 'ACTIVE' ? 'bg-[rgba(0,255,65,0.2)] text-[#00FF41]' : 'bg-[rgba(102,102,102,0.2)] text-[#666]'}`}>
+              <span className={`px-2 py-0.5 rounded text-xs ${satellite.status === 'ACTIVE' ? 'bg-[rgba(0,255,65,0.2)] text-[#00FF41]' : 'bg-[rgba(102,102,102,0.2)] text-muted-foreground'}`}>
                 [{satellite.status}]
               </span>
               {satellite.isReal && (
                 <span className="flex items-center gap-1 text-[#00D4FF] text-xs">
                   <span className="status-dot active" style={{ background: '#00D4FF', boxShadow: '0 0 6px #00D4FF' }} />
-                  LIVE_TLE
+                  {ORBIT_SOURCE[satellite.special ?? 'TLE'] ?? 'LIVE_TLE'}
                 </span>
               )}
             </div>
+            {satellite.statusNote && <p className="text-xs text-[#FFB300]">{satellite.statusNote}</p>}
           </div>
         </div>
 
@@ -1259,33 +1089,31 @@ export function SatelliteDetail({ satellite, onClose }: SatelliteDetailProps) {
                 <AnimatedNumber value={satellite.velocity} decimals={2} /> km/s
               </span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">INCLINATION:</span>
-              <span className="text-foreground font-vt323 text-base">
-                <AnimatedNumber value={satellite.inclination} decimals={1} /> deg
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-muted-foreground">PERIOD:</span>
-              <span className="text-foreground font-vt323 text-base">
-                <AnimatedNumber value={satellite.period} decimals={1} /> min
-              </span>
-            </div>
-            {satellite.nextPass && (
+            {satellite.inclination > 0 && (
               <div className="flex justify-between">
-                <span className="text-muted-foreground">NEXT_PASS:</span>
-                <div className="flex items-center gap-2">
-                  <CountdownTimer initialTime={satellite.nextPass} />
-                  <span className="text-[#FFB300]">←</span>
-                </div>
+                <span className="text-muted-foreground">INCLINATION:</span>
+                <span className="text-foreground font-vt323 text-base">
+                  <AnimatedNumber value={satellite.inclination} decimals={1} /> deg
+                </span>
+              </div>
+            )}
+            {satellite.period > 0 && (
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">PERIOD:</span>
+                <span className="text-foreground font-vt323 text-base">
+                  {satellite.period < LONG_PERIOD_MINUTES
+                    ? <><AnimatedNumber value={satellite.period} decimals={1} /> min</>
+                    : `${(satellite.period / 1440).toFixed(1)} days`}
+                </span>
               </div>
             )}
             <div className="flex justify-between">
               <span className="text-muted-foreground">POSITION:</span>
               <span className="text-foreground font-vt323 text-base">
-                {satellite.latitude.toFixed(1)}°{satellite.latitude >= 0 ? 'N' : 'S'} {Math.abs(satellite.longitude).toFixed(1)}°{satellite.longitude >= 0 ? 'E' : 'W'}
+                {formatPosition(satellite)}
               </span>
             </div>
+            <OrbitForecast satellite={satellite} />
           </div>
         </div>
 
@@ -1339,13 +1167,13 @@ export function SatelliteDetail({ satellite, onClose }: SatelliteDetailProps) {
       </div>
 
       {/* Connect button */}
-      <div className="border-t border-[rgba(0,255,65,0.2)] p-4">
+      <div className="border-t border-[rgba(0,255,65,0.2)] p-4 max-h-[60%] overflow-y-auto flex-shrink-0">
         <div className="flex items-center gap-2 mb-3">
           <span className="text-[#00FF41]">└─</span>
           <span className="text-[#00FF41] flex-1">─</span>
         </div>
         <ConnectButton satellite={satellite} />
       </div>
-    </aside>
+    </SidePanel>
   );
 }

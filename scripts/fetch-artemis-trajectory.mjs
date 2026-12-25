@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
- * Fetch Artemis II (Orion) real trajectory from JPL Horizons
- * and convert to scene coordinates for the Skyport 3D visualizer.
+ * Fetch Artemis II (Orion) real trajectory from JPL Horizons.
  *
- * The trajectory is stored in the SCENE'S ECI FRAME — the same axis mapping
- * (ECI X → scene X, ECI Z → scene Y, ECI Y → -scene Z) and the same radial
- * compression used by earth-scene.tsx for satellites and the Moon. That way
- * Orion, the Earth's rotation, the Moon (astronomy-engine), and the TLE
- * satellites all live in one consistent space, and during playback the whole
- * scene can replay the mission window together.
+ * Stored as real kilometres in the equatorial J2000 frame, so the app can draw
+ * it at either scale (lib/space-scale.ts) next to the Moon and satellites.
+ *
+ * Horizons starts ~3.4 h after liftoff. The missing hours are reconstructed:
+ * the first real state is integrated backwards to its perigee, and the ascent
+ * and parking orbit before that are an approximate arc from the launch pad.
+ * Those points carry `est: 1`.
  *
  * Usage: node scripts/fetch-artemis-trajectory.mjs
  * Output: public/artemis-live-trajectory.json
@@ -49,28 +49,21 @@ function gmstRad(dateMs) {
   return (gmstDeg * Math.PI) / 180;
 }
 
-// ── Scene radial compression — MUST match getOrbitRadius() in earth-scene.tsx ──
 const EARTH_R_KM = 6371;
-const MOON_MEAN_DIST_KM = 384400;
-const MOON_MEAN_ALT_KM = MOON_MEAN_DIST_KM - EARTH_R_KM; // 378029
-const SCENE_MOON_R = 20;
-const SCENE_MOON_RADIUS = 0.55;
+const MOON_R_KM = 1737.4;
+const MU_EARTH = 398600.4418; // km³/s²
+const PARKING_ORBIT_KM = 185; // altitude; the estimated perigee must not dip below
 
-function radialMapKm(geocentricKm) {
-  const alt = geocentricKm - EARTH_R_KM;
-  if (alt <= 160) return 2.0 + Math.max(0, alt / 160) * 0.3; // surface → LEO floor
-  if (alt <= 2000) return 2.3 + ((alt - 160) / (2000 - 160)) * (3.5 - 2.3);
-  if (alt <= 35786) return 3.5 + ((alt - 2000) / (35786 - 2000)) * (4.5 - 3.5);
-  // Beyond GEO: linear out to the Moon's mean distance at scene radius 20
-  return 4.5 + ((alt - 35786) / (MOON_MEAN_ALT_KM - 35786)) * (SCENE_MOON_R - 4.5);
-}
-
-/** ECI (km) → scene coords: ECI X → x, ECI Z → y (north up), ECI Y → -z */
-function eciToScene(x, y, z) {
-  const r = Math.sqrt(x * x + y * y + z * z);
-  const s = radialMapKm(r) / r;
-  return { x: x * s, y: z * s, z: -y * s };
-}
+const length = v => Math.hypot(v[0], v[1], v[2]);
+const scale = (v, k) => v.map(c => c * k);
+const add = (a, b) => a.map((c, i) => c + b[i]);
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const raiseToOrbit = r => scale(r, Math.max(1, (EARTH_R_KM + PARKING_ORBIT_KM) / length(r)));
+const cross = (a, b) => [
+  a[1] * b[2] - a[2] * b[1],
+  a[2] * b[0] - a[0] * b[2],
+  a[0] * b[1] - a[1] * b[0],
+];
 
 function parseVectors(raw) {
   const soe = raw.indexOf('$$SOE');
@@ -146,71 +139,95 @@ function mergeDense(coarse, dense) {
     .sort((a, b) => a.jd - b.jd);
 }
 
-function toSceneTrajectory(orion, moon) {
-  // Orion and Moon queries share START/STOP/STEP, so indices line up
-  const pts = [];
-  let periluneKm = Infinity;
+/** One RK4 step of two-body motion; a negative dt runs time backwards. */
+function stepTwoBody(r, v, dt) {
+  const accel = p => scale(p, -MU_EARTH / length(p) ** 3);
+  const k1v = accel(r), k1r = v;
+  const k2v = accel(add(r, scale(k1r, dt / 2))), k2r = add(v, scale(k1v, dt / 2));
+  const k3v = accel(add(r, scale(k2r, dt / 2))), k3r = add(v, scale(k2v, dt / 2));
+  const k4v = accel(add(r, scale(k3r, dt))), k4r = add(v, scale(k3v, dt));
+  const blend = (a, b, c, d) => a.map((_, i) => (a[i] + 2 * b[i] + 2 * c[i] + d[i]) / 6);
+  return {
+    r: add(r, scale(blend(k1r, k2r, k3r, k4r), dt)),
+    v: add(v, scale(blend(k1v, k2v, k3v, k4v), dt)),
+  };
+}
 
-  // Synthetic hour-0 point: KSC LC-39B's ECI direction at liftoff, on the
-  // Earth's surface. With the scene Earth rotated to GMST(launch), this sits
-  // exactly over the Cape.
-  {
-    const lat = (KSC_LAT_DEG * Math.PI) / 180;
-    const lonEci = gmstRad(MISSION_START_MS) + (KSC_LON_DEG * Math.PI) / 180;
-    const r = 2.01; // just above the scene Earth surface
-    pts.push({
-      x: parseFloat((r * Math.cos(lat) * Math.cos(lonEci)).toFixed(6)),
-      y: parseFloat((r * Math.sin(lat)).toFixed(6)),
-      z: parseFloat((-r * Math.cos(lat) * Math.sin(lonEci)).toFixed(6)),
-      hour: 0,
-      distanceKm: 0,
-      velocityKmS: 0.4, // Earth-surface rotation speed at the Cape
-    });
+function toPoint(hour, r, v, estimated) {
+  const point = {
+    hour: +hour.toFixed(4),
+    p: r.map(c => +c.toFixed(1)),
+    v: v.map(c => +c.toFixed(4)),
+  };
+  if (estimated) point.est = 1;
+  return point;
+}
+
+/** Launch pad to the first Horizons state (see the file header). */
+function reconstructAscent(first) {
+  const STEP_S = 20;
+  const points = [];
+  let { hour, r, v } = first;
+
+  // Backwards along the real high Earth orbit until perigee
+  while (hour > 0.2) {
+    const previous = stepTwoBody(r, v, -STEP_S);
+    if (length(previous.r) > length(r) && length(r) < EARTH_R_KM + 3000) break;
+    ({ r, v } = previous);
+    hour -= STEP_S / 3600;
+    points.push(toPoint(hour, raiseToOrbit(r), v, true));
   }
 
-  for (let i = 0; i < orion.length; i++) {
-    const o = orion[i];
-    const epochMs = (o.jd - 2440587.5) * 86400000;
-    const hour = (epochMs - MISSION_START_MS) / 3600000;
-    if (hour < 0) continue;
+  r = raiseToOrbit(r);
 
-    const distKm = Math.sqrt(o.x * o.x + o.y * o.y + o.z * o.z);
-    const velKmS = Math.sqrt(o.vx * o.vx + o.vy * o.vy + o.vz * o.vz);
+  // Parking orbit: sweep from the pad's direction to perigee in the same plane
+  const normal = scale(cross(r, v), 1 / length(cross(r, v)));
+  const lat = (KSC_LAT_DEG * Math.PI) / 180;
+  const lon = gmstRad(MISSION_START_MS) + (KSC_LON_DEG * Math.PI) / 180;
+  const pad = scale([Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat)], EARTH_R_KM);
+  const angleBetween = (a, b) => {
+    const angle = Math.atan2(dot(cross(a, b), normal), dot(a, b));
+    return (angle + 2 * Math.PI) % (2 * Math.PI);
+  };
+  const LEO_RATE = (2 * Math.PI) / 1.5; // rad/h, a ~90 min parking orbit
+  let sweep = angleBetween(pad, r);
+  sweep += 2 * Math.PI * Math.max(0, Math.round((hour * LEO_RATE - sweep) / (2 * Math.PI)));
 
-    let s = eciToScene(o.x, o.y, o.z);
-
-    // The scene Moon is rendered ~6x oversized (0.55 units vs true-scale 0.09),
-    // so the real ~7,000 km flyby clearance would put Orion visually inside the
-    // Moon sphere. Clamp only the RENDERED point away from the Moon's scene
-    // position at that instant — distanceKm/velocityKmS stay untouched.
-    const m = moon[i];
-    if (m) {
-      const moonDistKm = Math.sqrt(
-        (o.x - m.x) ** 2 + (o.y - m.y) ** 2 + (o.z - m.z) ** 2
-      );
-      periluneKm = Math.min(periluneKm, moonDistKm);
-
-      const ms = eciToScene(m.x, m.y, m.z);
-      const dx = s.x - ms.x, dy = s.y - ms.y, dz = s.z - ms.z;
-      const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
-      const MIN_CLEAR = SCENE_MOON_RADIUS + 0.2;
-      if (d > 0.001 && d < MIN_CLEAR) {
-        const f = MIN_CLEAR / d;
-        s = { x: ms.x + dx * f, y: ms.y + dy * f, z: ms.z + dz * f };
-      }
-    }
-
-    pts.push({
-      x: parseFloat(s.x.toFixed(6)),
-      y: parseFloat(s.y.toFixed(6)),
-      z: parseFloat(s.z.toFixed(6)),
-      hour: parseFloat(hour.toFixed(4)),
-      distanceKm: parseFloat(distKm.toFixed(1)),
-      velocityKmS: parseFloat(velKmS.toFixed(4)),
-    });
+  const xAxis = scale(r, 1 / length(r));
+  const yAxis = cross(normal, xAxis);
+  const padHeight = dot(pad, normal); // the pad is slightly out of the plane
+  const steps = Math.max(12, Math.ceil(sweep / 0.05));
+  const ascent = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const angle = -sweep * (1 - t);
+    const climb = Math.min(1, t * 8);
+    const radius = EARTH_R_KM + (length(r) - EARTH_R_KM) * climb * (2 - climb);
+    const inPlane = add(scale(xAxis, Math.cos(angle)), scale(yAxis, Math.sin(angle)));
+    const direction = add(inPlane, scale(normal, (padHeight / EARTH_R_KM) * (1 - climb)));
+    const speed = 0.4 + (length(v) - 0.4) * climb;
+    const forward = add(scale(xAxis, -Math.sin(angle)), scale(yAxis, Math.cos(angle)));
+    ascent.push(toPoint(hour * t, scale(direction, radius / length(direction)), scale(forward, speed), true));
   }
+  ascent.pop(); // perigee itself is already the last back-propagated point
 
-  return { pts, periluneKm };
+  return [...ascent, ...points.reverse()];
+}
+
+function buildTrajectory(orion, moon) {
+  let perilune = Infinity;
+  const real = [];
+  orion.forEach((o, i) => {
+    const hour = ((o.jd - 2440587.5) * 86400000 - MISSION_START_MS) / 3600000;
+    if (hour < 0) return;
+    real.push({ hour, r: [o.x, o.y, o.z], v: [o.vx, o.vy, o.vz] });
+    const m = moon[i]; // Orion and Moon queries share times, so indices line up
+    if (m) perilune = Math.min(perilune, Math.hypot(o.x - m.x, o.y - m.y, o.z - m.z));
+  });
+  return {
+    points: [...reconstructAscent(real[0]), ...real.map(s => toPoint(s.hour, s.r, s.v))],
+    periluneAltKm: Math.round(perilune - MOON_R_KM),
+  };
 }
 
 async function main() {
@@ -238,43 +255,28 @@ async function main() {
     process.exit(1);
   }
 
-  console.log('\n  Converting to scene ECI coordinates...');
-  const { pts: trajectory, periluneKm } = toSceneTrajectory(orion, moon);
-
-  // Perilune above the lunar surface (Moon radius 1737.4 km)
-  const periluneAltKm = Math.round(periluneKm - 1737.4);
-
+  const { points, periluneAltKm } = buildTrajectory(orion, moon);
   const output = {
-    trajectory,
+    trajectory: points,
     source: 'JPL Horizons',
-    frame: 'eci-scene', // scene-mapped ECI — checked at load time
+    frame: 'j2000-km', // checked at load time
     orionId: ORION_CMD,
     noradId: 68538,
     cospar: '2026-069A',
     missionStart: new Date(MISSION_START_MS).toISOString(),
     periluneAltKm,
-    pointCount: trajectory.length,
     fetchedAt: new Date().toISOString(),
-    hourRange: trajectory.length > 0
-      ? [trajectory[0].hour, trajectory[trajectory.length - 1].hour]
-      : [],
   };
 
-  const outPath = resolve(__dirname, '..', 'public', 'artemis-live-trajectory.json');
-  writeFileSync(outPath, JSON.stringify(output));
+  const json = JSON.stringify(output);
+  writeFileSync(resolve(__dirname, '..', 'public', 'artemis-live-trajectory.json'), json);
 
-  const sizeKB = (Buffer.byteLength(JSON.stringify(output)) / 1024).toFixed(1);
-  console.log(`\n[ARTEMIS] Wrote ${trajectory.length} points to public/artemis-live-trajectory.json (${sizeKB} KB)`);
-
-  if (trajectory.length > 0) {
-    const first = trajectory[0];
-    const last = trajectory[trajectory.length - 1];
-    const maxDist = Math.max(...trajectory.map(p => p.distanceKm));
-    console.log(`  Time range: T+${first.hour.toFixed(1)}h to T+${last.hour.toFixed(1)}h`);
-    console.log(`  Max distance: ${(maxDist / 1000).toFixed(0)}k km`);
-    console.log(`  Perilune altitude: ${periluneAltKm.toLocaleString()} km above lunar surface`);
-    console.log(`  Velocity range: ${Math.min(...trajectory.map(p => p.velocityKmS)).toFixed(2)} - ${Math.max(...trajectory.map(p => p.velocityKmS)).toFixed(2)} km/s`);
-  }
+  const farthest = points.reduce((a, b) => (length(b.p) > length(a.p) ? b : a));
+  const estimated = points.filter(p => p.est);
+  console.log(`\n[ARTEMIS] Wrote ${points.length} points (${(json.length / 1024).toFixed(0)} KB)`);
+  console.log(`  Reconstructed: T+0 to T+${estimated.at(-1).hour.toFixed(2)}h (${estimated.length} points)`);
+  console.log(`  Farthest: ${length(farthest.p).toFixed(0)} km at T+${farthest.hour.toFixed(1)}h`);
+  console.log(`  Perilune: ${periluneAltKm} km above the lunar surface`);
 }
 
 main().catch(err => {

@@ -1,11 +1,17 @@
 /**
  * observer-location.ts
  *
- * IP-based approximate observer location (no permission popup).
- * Fetched once and shared between the 3D scene (YOU marker) and the
- * status bar (overhead count). Returns null on failure — callers must
- * handle "location unknown" instead of assuming a default city.
+ * Where the user is. Starts as an approximate IP-based location (no permission
+ * popup), which the user can replace with device GPS or typed coordinates for
+ * the "My Sky" view. It can be null: callers must handle "location unknown"
+ * instead of assuming a default city.
+ *
+ * A location the user chose stays on their device. Only the approximate
+ * IP-based one is ever shared (lib/presence.ts).
  */
+
+import { useSyncExternalStore } from 'react';
+import { getCached, setCache } from './api-cache';
 
 export interface ObserverLocation {
   lat: number;
@@ -13,25 +19,97 @@ export interface ObserverLocation {
   city?: string;
 }
 
+const STORAGE_KEY = 'skyport_observer';
+let chosen: ObserverLocation | null = null;
+let approximate: ObserverLocation | null = null;
+const listeners = new Set<() => void>();
+
+export function isValidLocation(lat: number, lon: number): boolean {
+  return Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180;
+}
+
+function readSaved(): ObserverLocation | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
+    return saved && isValidLocation(saved.lat, saved.lon) ? saved : null;
+  } catch {
+    return null;
+  }
+}
+chosen = readSaved();
+
+/** The user's chosen location if they set one, else the approximate one. */
+export function getObserver(): ObserverLocation | null {
+  return chosen ?? approximate;
+}
+
+export function useObserver(): ObserverLocation | null {
+  return useSyncExternalStore(
+    listener => {
+      listeners.add(listener);
+      return () => { listeners.delete(listener); };
+    },
+    getObserver,
+    () => null,
+  );
+}
+
+export function chooseObserver(location: ObserverLocation): void {
+  chosen = location;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(location));
+  } catch {
+    // private browsing: kept for this visit only
+  }
+  listeners.forEach(listener => listener());
+}
+
+/** Ask the device for its position; rejects if the user declines. */
+export function locateDevice(): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) return reject(new Error('Geolocation is not supported'));
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        chooseObserver({ lat: coords.latitude, lon: coords.longitude });
+        resolve();
+      },
+      reject,
+      { maximumAge: 10 * 60 * 1000, timeout: 15000 },
+    );
+  });
+}
+
+// ─── Approximate, IP-based ───────────────────────────────────
+
+const CACHE_KEY = 'ip_location';
+const CACHE_MS = 24 * 3600 * 1000; // the free service allows few requests per visitor
 let locationPromise: Promise<ObserverLocation | null> | null = null;
 
-export function getObserverLocation(): Promise<ObserverLocation | null> {
-  if (!locationPromise) {
-    locationPromise = fetch('https://ipapi.co/json/')
-      .then(r => r.json())
-      .then(data => {
-        if (typeof data.latitude === 'number' && typeof data.longitude === 'number') {
-          console.log(`[SKYPORT] Observer location (IP): ${data.latitude.toFixed(2)}, ${data.longitude.toFixed(2)} (${data.city || 'unknown'})`);
-          return { lat: data.latitude, lon: data.longitude, city: data.city };
-        }
-        console.log('[SKYPORT] IP geolocation returned no coordinates (rate-limited?)');
-        return null;
-      })
-      .catch(() => {
-        console.log('[SKYPORT] IP geolocation failed');
-        return null;
-      });
+async function fetchApproximate(): Promise<ObserverLocation | null> {
+  const cached = getCached<ObserverLocation>(CACHE_KEY);
+  if (cached) return cached;
+  try {
+    const data = await (await fetch('https://ipapi.co/json/')).json();
+    if (typeof data.latitude !== 'number' || typeof data.longitude !== 'number') {
+      console.log('[SKYPORT] IP geolocation returned no coordinates (rate-limited?)');
+      return null;
+    }
+    const location: ObserverLocation = { lat: data.latitude, lon: data.longitude, city: data.city };
+    setCache(CACHE_KEY, location, CACHE_MS);
+    return location;
+  } catch {
+    console.log('[SKYPORT] IP geolocation failed');
+    return null;
   }
+}
+
+export function getObserverLocation(): Promise<ObserverLocation | null> {
+  locationPromise ??= fetchApproximate().then(location => {
+    approximate = location;
+    listeners.forEach(listener => listener());
+    return location;
+  });
   return locationPromise;
 }
 

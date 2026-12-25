@@ -1,7 +1,9 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { Search, SlidersHorizontal, Coffee, Settings2, ChevronUp, ChevronDown, Check } from 'lucide-react';
+import { SlidersHorizontal, Coffee, Settings2, ChevronUp, ChevronDown, Check } from 'lucide-react';
+import { SearchBox } from '@/components/search-box';
+import type { Satellite } from '@/lib/satellite-data';
 
 interface SimulationOption {
   id: string;
@@ -15,14 +17,14 @@ const SIMULATIONS: SimulationOption[] = [
   {
     id: 'artemis-ii',
     name: 'Artemis II',
-    description: 'NASA crewed lunar flyby mission — LIVE',
+    description: "Replay the April 2026 crewed flight around the Moon on NASA's recorded path",
     agency: 'NASA',
-    status: 'ACTIVE',
+    status: 'COMPLETED',
   },
   {
     id: 'starlink',
     name: 'Starlink',
-    description: '1,584 satellites — inter-satellite laser mesh network',
+    description: 'Every Starlink in orbit, with its likely laser links to neighbours',
     agency: 'SpaceX',
     status: 'ACTIVE',
   },
@@ -31,13 +33,16 @@ const SIMULATIONS: SimulationOption[] = [
 interface NavigationBarProps {
   searchQuery: string;
   onSearchChange: (query: string) => void;
+  /** The hand-modelled satellites and the Moon, listed first in search results. */
+  tracked: Satellite[];
+  onResultSelect: (satellite: Satellite) => void;
   onFilterToggle: () => void;
   onSupportClick: () => void;
   activeSimulations?: string[];
   onSimulationToggle?: (id: string) => void;
 }
 
-export function NavigationBar({ searchQuery, onSearchChange, onFilterToggle, onSupportClick, activeSimulations = [], onSimulationToggle }: NavigationBarProps) {
+export function NavigationBar({ searchQuery, onSearchChange, tracked, onResultSelect, onFilterToggle, onSupportClick, activeSimulations = [], onSimulationToggle }: NavigationBarProps) {
   const [cursorVisible, setCursorVisible] = useState(true);
   const [simDropdownOpen, setSimDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -81,29 +86,20 @@ export function NavigationBar({ searchQuery, onSearchChange, onFilterToggle, onS
 
         {/* Right side controls */}
         <div className="flex items-center gap-1.5 sm:gap-4 min-w-0">
-          {/* Search */}
-          <div className="flex items-center gap-1.5 sm:gap-2 glass-panel px-2 sm:px-3 py-1.5 rounded min-w-0">
-            <span className="text-[#00FF41] text-sm flex-shrink-0">&gt;</span>
-            <span className="text-muted-foreground text-sm hidden md:inline">search_satellite:</span>
-            <div className="relative min-w-0">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="[_________]"
-                className="bg-transparent border-none outline-none text-[#00D4FF] placeholder:text-muted-foreground w-20 sm:w-32 md:w-48 text-sm min-w-0"
-              />
-              {searchQuery === '' && (
-                <span className={`absolute right-0 top-0 text-[#00FF41] hidden sm:inline ${cursorVisible ? 'opacity-100' : 'opacity-0'}`}>|</span>
-              )}
-            </div>
-            <Search className="w-4 h-4 text-muted-foreground flex-shrink-0" />
-          </div>
+          <SearchBox
+            query={searchQuery}
+            onQueryChange={onSearchChange}
+            tracked={tracked}
+            onSelect={onResultSelect}
+            isCursorVisible={cursorVisible}
+          />
 
           {/* Simulate dropdown */}
           <div className="relative group/sim flex-shrink-0" ref={dropdownRef}>
             <button
               onClick={() => setSimDropdownOpen(prev => !prev)}
+              aria-label="Simulations"
+              aria-expanded={simDropdownOpen}
               className={`flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 rounded transition-all text-sm ${
                 activeCount > 0
                   ? 'bg-[rgba(0,212,255,0.1)] border border-[rgba(0,212,255,0.4)]'
@@ -173,6 +169,11 @@ export function NavigationBar({ searchQuery, onSearchChange, onFilterToggle, onS
                                 ACTIVE
                               </span>
                             )}
+                            {sim.status === 'COMPLETED' && (
+                              <span className="text-[9px] bg-[rgba(68,138,255,0.18)] text-[#7FB0FF] px-1.5 py-0.5 rounded font-bold">
+                                MISSION COMPLETE
+                              </span>
+                            )}
                           </div>
                           <p className="text-[11px] text-muted-foreground mt-0.5">{sim.description}</p>
                           <p className="text-[10px] text-muted-foreground/60 mt-0.5">{sim.agency}</p>
@@ -196,6 +197,7 @@ export function NavigationBar({ searchQuery, onSearchChange, onFilterToggle, onS
           {/* Filter toggle */}
           <button
             onClick={onFilterToggle}
+            aria-label="Filter satellites by category"
             className="flex items-center gap-2 glass-panel px-2 sm:px-3 py-1.5 rounded hover:border-[#00FF41] transition-colors text-sm flex-shrink-0"
           >
             <SlidersHorizontal className="w-4 h-4 text-[#00FF41]" />
@@ -207,6 +209,7 @@ export function NavigationBar({ searchQuery, onSearchChange, onFilterToggle, onS
             onClick={onSupportClick}
             className="p-1.5 rounded transition-all duration-200 hover:bg-[rgba(255,180,0,0.15)] flex-shrink-0"
             title="Fuel the mission"
+            aria-label="Support Skyport"
           >
             <Coffee className="w-4 h-4 text-[#FFB300]" />
           </button>

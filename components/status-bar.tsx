@@ -1,13 +1,16 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { Eye, Rocket, Calendar, Bell, BellRing } from 'lucide-react';
+import { MiniMap } from '@/components/mini-map';
+import type { Satellite } from '@/lib/satellite-data';
 import { fetchUpcomingLaunches, formatCountdown } from '@/lib/space-events';
 import { fetchKpIndex, kpColor } from '@/lib/space-weather';
 import { pushSupported, alertsEnabled, enablePassAlerts, disablePassAlerts } from '@/lib/push-alerts';
 
 interface StatusBarProps {
   overheadCount: number;
+  selectedSatellite: Satellite | null;
   onSupportClick?: () => void;
   onViewListClick?: () => void;
   onEventsClick?: () => void;
@@ -118,84 +121,7 @@ function KpChip() {
   );
 }
 
-function MiniWorldMap() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas?.getContext('2d');
-    if (!canvas || !ctx) return;
-
-    const width = 120;
-    const height = 60;
-
-    // Clear
-    ctx.clearRect(0, 0, width, height);
-
-    // Background
-    ctx.fillStyle = '#0a0a0f';
-    ctx.fillRect(0, 0, width, height);
-
-    // Simple world outline
-    ctx.strokeStyle = 'rgba(0, 255, 65, 0.3)';
-    ctx.lineWidth = 1;
-
-    // Draw simplified continents as rectangles
-    ctx.fillStyle = 'rgba(0, 255, 65, 0.15)';
-    
-    // North America
-    ctx.fillRect(15, 15, 25, 20);
-    
-    // South America
-    ctx.fillRect(25, 35, 12, 18);
-    
-    // Europe
-    ctx.fillRect(55, 12, 15, 12);
-    
-    // Africa
-    ctx.fillRect(55, 25, 18, 25);
-    
-    // Asia
-    ctx.fillRect(72, 10, 35, 25);
-    
-    // Australia
-    ctx.fillRect(95, 38, 15, 12);
-
-    // Draw horizon circle
-    ctx.strokeStyle = 'rgba(0, 212, 255, 0.5)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(60, 30, 20, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // Observer dot
-    ctx.fillStyle = '#00D4FF';
-    ctx.beginPath();
-    ctx.arc(60, 30, 2, 0, Math.PI * 2);
-    ctx.fill();
-    
-    // Glow
-    const gradient = ctx.createRadialGradient(60, 30, 0, 60, 30, 20);
-    gradient.addColorStop(0, 'rgba(0, 212, 255, 0.3)');
-    gradient.addColorStop(1, 'transparent');
-    ctx.fillStyle = gradient;
-    ctx.beginPath();
-    ctx.arc(60, 30, 20, 0, Math.PI * 2);
-    ctx.fill();
-
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      width={120}
-      height={60}
-      className="rounded border border-[rgba(0,255,65,0.2)]"
-    />
-  );
-}
-
-export function StatusBar({ overheadCount, onSupportClick, onViewListClick, onEventsClick }: StatusBarProps) {
+export function StatusBar({ overheadCount, selectedSatellite, onSupportClick, onViewListClick, onEventsClick }: StatusBarProps) {
   const [cursorVisible, setCursorVisible] = useState(true);
 
   useEffect(() => {
@@ -233,7 +159,7 @@ export function StatusBar({ overheadCount, onSupportClick, onViewListClick, onEv
 
         {/* Center - Mini world map */}
         <div className="hidden lg:block">
-          <MiniWorldMap />
+          <MiniMap selected={selectedSatellite} />
         </div>
 
         {/* Right - Live chips + overhead count */}

@@ -1,4 +1,5 @@
-import { SatelliteCategory } from './satellite-data';
+import type { AttitudeMode } from './attitude';
+import type { SatelliteCategory } from './satellite-data';
 
 export interface SatelliteRegistryEntry {
   id: string;
@@ -18,6 +19,11 @@ export interface SatelliteRegistryEntry {
   }[];
   dataFeeds: DataFeed[];
   special?: 'GEOSTATIONARY' | 'L2_POINT' | 'MOON';
+  /** How the spacecraft holds itself; defaults to 'earth-pointing'. */
+  attitude?: AttitudeMode;
+  /** Defaults to ACTIVE. */
+  status?: 'ACTIVE' | 'INACTIVE';
+  statusNote?: string;
 }
 
 export interface DataFeed {
@@ -53,6 +59,22 @@ export const SATELLITE_REGISTRY: SatelliteRegistryEntry[] = [
     ],
   },
   {
+    id: 'tiangong',
+    noradId: 48274,
+    name: 'TIANGONG (CSS)',
+    category: 'SPACE_STATION',
+    type: 'Space Station',
+    nominalAltitude: 389,
+    launchDate: '2021-04-29',
+    country: 'China',
+    signals: [
+      { type: 'TELEMETRY', description: 'S-band and Ka-band via Tianlian relay satellites' },
+    ],
+    dataFeeds: [
+      { id: 'tiangong-satnogs', label: 'SatNOGS Observations', type: 'link', url: 'https://network.satnogs.org/observations/?satellite__norad_cat_id=48274', refreshInterval: 0 },
+    ],
+  },
+  {
     id: 'hubble',
     noradId: 20580,
     name: 'HUBBLE SPACE TELESCOPE',
@@ -61,6 +83,7 @@ export const SATELLITE_REGISTRY: SatelliteRegistryEntry[] = [
     nominalAltitude: 547,
     launchDate: '1990-04-24',
     country: 'USA',
+    attitude: 'star-pointing',
     signals: [
       { type: 'TELEMETRY', description: 'S-band telemetry' },
     ],
@@ -116,9 +139,11 @@ export const SATELLITE_REGISTRY: SatelliteRegistryEntry[] = [
     nominalAltitude: 870,
     launchDate: '2009-02-06',
     country: 'USA',
+    status: 'INACTIVE',
+    statusNote: 'Decommissioned by NOAA on 13 August 2025',
     signals: [
-      { type: 'BROADCAST', frequency: '137.100 MHz', mode: 'APT', status: 'continuous' },
-      { type: 'BROADCAST', frequency: '1698.0 MHz', mode: 'HRPT', status: 'continuous' },
+      { type: 'BROADCAST', frequency: '137.100 MHz', mode: 'APT', status: 'off since August 2025' },
+      { type: 'BROADCAST', frequency: '1698.0 MHz', mode: 'HRPT', status: 'off since August 2025' },
     ],
     dataFeeds: [
       { id: 'noaa19-satnogs', label: 'SatNOGS Observations', type: 'link', url: 'https://network.satnogs.org/observations/?satellite__norad_cat_id=33591', refreshInterval: 0 },
@@ -151,6 +176,7 @@ export const SATELLITE_REGISTRY: SatelliteRegistryEntry[] = [
     launchDate: '2021-12-25',
     country: 'International',
     special: 'L2_POINT',
+    attitude: 'sun-shielded',
     signals: [
       { type: 'TELEMETRY', description: 'Ka-band science data' },
     ],
@@ -167,6 +193,9 @@ export const SATELLITE_REGISTRY: SatelliteRegistryEntry[] = [
     nominalAltitude: 550,
     launchDate: '2017-11-18',
     country: 'USA',
+    attitude: 'tumbling',
+    status: 'INACTIVE',
+    statusNote: 'Batteries failed; it only transmits now and then in sunlight',
     signals: [
       { type: 'AMATEUR_RADIO', frequency: '145.960 MHz', mode: 'FM transponder', status: 'inactive (battery failure)' },
       { type: 'TELEMETRY', frequency: '435.250 MHz', mode: 'DUV telemetry', status: 'inactive' },
@@ -179,7 +208,7 @@ export const SATELLITE_REGISTRY: SatelliteRegistryEntry[] = [
     id: 'moon',
     noradId: 0,
     name: 'MOON',
-    category: 'EARTH_OBS',
+    category: 'OTHER',
     type: 'Natural Satellite',
     nominalAltitude: 384400,
     launchDate: '~4.5 billion years ago',
