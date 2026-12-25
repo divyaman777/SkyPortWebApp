@@ -6,16 +6,17 @@ import { Suspense, useCallback, useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import type * as THREE from 'three';
 import { getOrionState } from '@/lib/artemis-data';
-import { catalogId, isCatalogSatellite, toSatellite, useCatalog } from '@/lib/catalog';
+import { catalogId, toSatellite, useCatalog } from '@/lib/catalog';
 import type { Satellite, SatelliteCategory } from '@/lib/satellite-data';
 import { getGMST, getStateVector } from '@/lib/satellite-engine';
 import { getFrameDate } from '@/lib/sim-clock';
 import { getView, setView, useView } from '@/lib/view-store';
-import { ArtemisSimulation } from '@/components/simulations/artemis-ii-simulation';
+import { ArtemisSimulation, ORION_SIZE } from '@/components/simulations/artemis-ii-simulation';
 import { Aurora } from './scene/aurora';
 import { CameraRig, type CameraFocus } from './scene/camera-rig';
 import { CatalogLayer, type CatalogPicker } from './scene/catalog-layer';
 import { advanceFrame } from './scene/frame-state';
+import { isTap } from './scene/pointer';
 import { HorizonLabels } from './scene/horizon-labels';
 import { HoloEarth } from './scene/holo-earth';
 import { Lights } from './scene/lights';
@@ -23,7 +24,7 @@ import { Moon } from './scene/moon';
 import { OrbitZones } from './scene/orbit-zones';
 import { PostEffects } from './scene/post-effects';
 import { Atmosphere, EarthSurface } from './scene/realistic-earth';
-import { Satellites } from './scene/satellites';
+import { closeUpSize, Satellites } from './scene/satellites';
 import { Sky } from './scene/sky';
 import { BordersAndGrid, ObserverMarker, UserPresenceDots } from './scene/surface-markers';
 
@@ -80,7 +81,7 @@ function Earth({ onClick }: { onClick: (x: number, y: number) => void }) {
       {/* Having handlers makes the globe solid: nothing behind it can be clicked */}
       <group
         ref={ground}
-        onClick={e => { e.stopPropagation(); onClick(e.nativeEvent.clientX, e.nativeEvent.clientY); }}
+        onClick={e => { e.stopPropagation(); if (isTap(e)) onClick(e.nativeEvent.clientX, e.nativeEvent.clientY); }}
         onPointerOver={e => e.stopPropagation()}
       >
         {isReal ? <EarthSurface /> : <HoloEarth />}
@@ -163,17 +164,18 @@ export function EarthScene({
   }, [selectedSatellite, onSatelliteClick, onBackgroundClick]);
 
   const focus = useMemo<CameraFocus | null>(() => {
-    if (isOrionSelected) return { id: 'orion', kind: 'deep-space', getState: getOrionState };
+    if (isOrionSelected) return { id: 'orion', kind: 'deep-space', size: ORION_SIZE, getState: getOrionState };
     if (!selectedSatellite) return null;
     const { id, noradId, special } = selectedSatellite;
     const kind = special === 'MOON' ? 'moon' : special === 'L2_POINT' ? 'deep-space' : 'satellite';
-    return { id, kind, isSmall: isCatalogSatellite(selectedSatellite), getState: date => getStateVector({ noradId, special }, date) };
+    return { id, kind, size: closeUpSize(selectedSatellite), getState: date => getStateVector({ noradId, special }, date) };
   }, [isOrionSelected, selectedSatellite?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <Canvas
       camera={{ position: [0, 3, 10], fov: 45, far: 3000 }}
       dpr={quality === 'high' ? [1, 2] : [1, 1.5]}
+      shadows={quality === 'high'}
       gl={{ antialias: true, powerPreference: 'high-performance' }}
       onPointerMissed={e => handleBackground(e.clientX, e.clientY)}
     >

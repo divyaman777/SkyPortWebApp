@@ -127,8 +127,8 @@ export default function Skyport() {
   }, []);
 
   const handleSatelliteClick = useCallback((satellite: Satellite) => {
-    if (selectedSatellite?.id === satellite.id) deselect();
-    else select(satellite);
+    if (selectedSatellite?.id !== satellite.id) select(satellite);
+    else if (getView().cameraMode === 'globe') deselect(); // up close, it would send the user back home
   }, [selectedSatellite?.id, select, deselect]);
 
   const handleMoonClick = () => {

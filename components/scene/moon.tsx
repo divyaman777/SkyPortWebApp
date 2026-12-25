@@ -9,6 +9,7 @@ import { getFrameDate } from '@/lib/sim-clock';
 import { MOON_RADIUS } from '@/lib/space-scale';
 import { isOverview, useView } from '@/lib/view-store';
 import { frameState, toScene } from './frame-state';
+import { isTap } from './pointer';
 import { SpaceLine } from './scene-lines';
 import { SceneLabel } from './scene-label';
 
@@ -66,7 +67,7 @@ export function Moon({ isSelected, onClick }: { isSelected: boolean; onClick: ()
       <group ref={group}>
         <mesh
           ref={globe}
-          onClick={e => { e.stopPropagation(); onClick(); }}
+          onClick={e => { e.stopPropagation(); if (isTap(e)) onClick(); }}
           onPointerOver={e => {
             e.stopPropagation();
             setHovered(true);

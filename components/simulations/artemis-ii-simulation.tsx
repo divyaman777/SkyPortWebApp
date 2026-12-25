@@ -30,130 +30,22 @@ import { moonPosition, sunlitFraction, type Vec3 } from '@/lib/frames';
 import { setSimTimeOverride } from '@/lib/sim-clock';
 import { getScaleBlend } from '@/lib/space-scale';
 import { isOverview, useView } from '@/lib/view-store';
-import { followSunlight, type SunlitUniform } from '@/components/scene/eclipse-shading';
 import { frameState } from '@/components/scene/frame-state';
-import { solarCells } from '@/components/scene/satellite-models';
 import { MIN_MODEL_SCALE } from '@/components/scene/satellites';
+import { isTap } from '@/components/scene/pointer';
 import { SpaceLine } from '@/components/scene/scene-lines';
 import { SceneLabel } from '@/components/scene/scene-label';
-
-// ─── Orion MPCV 3D Model ──────────────────────────────────
-// Accurate model based on NASA specs:
-// Crew Module (truncated cone, 5.02m base), Spacecraft Adapter,
-// European Service Module (cylinder, 4.5m dia), 4 X-config solar wings (19m span),
-// AJ10-190 engine nozzle, auxiliary thrusters, S-band/Ka-band antennas
-
-function OrionModel() {
-  // Artemis Orion's crew module backshell is dark mirror-silver thermal tile,
-  // not white — with the brown AVCOAT ablative heat shield below it
-  const tileSilver = { color: '#7f858c', roughness: 0.2, metalness: 0.95, emissive: '#33363b', emissiveIntensity: 0.12 };
-  const avcoat = { color: '#5a4331', roughness: 0.75, metalness: 0.15, emissive: '#241a12', emissiveIntensity: 0.15 };
-  const esmSilver = { color: '#c3c6cb', roughness: 0.3, metalness: 0.8, emissive: '#54565a', emissiveIntensity: 0.1 };
-  const cells = { color: '#12213c', roughness: 0.25, metalness: 0.65, emissive: '#091223', emissiveIntensity: 0.3 };
-
-  return (
-    <group scale={1.8}>
-      {/* Crew Module — truncated cone, dark silver tile */}
-      <mesh position={[0, 0.06, 0]}>
-        <cylinderGeometry args={[0.02, 0.055, 0.07, 40]} />
-        <meshStandardMaterial {...tileSilver} />
-      </mesh>
-      {/* AVCOAT heat shield — brown ablative disc with a slight curve */}
-      <mesh position={[0, 0.022, 0]}>
-        <cylinderGeometry args={[0.055, 0.052, 0.006, 40]} />
-        <meshStandardMaterial {...avcoat} />
-      </mesh>
-      {/* Forward bay cover + docking ring */}
-      <mesh position={[0, 0.1, 0]}>
-        <cylinderGeometry args={[0.012, 0.019, 0.015, 40]} />
-        <meshStandardMaterial {...esmSilver} />
-      </mesh>
-      <mesh position={[0, 0.108, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[0.011, 0.0018, 8, 18]} />
-        <meshStandardMaterial color="#9a9da2" roughness={0.3} metalness={0.8} />
-      </mesh>
-      {/* Crew windows — 4 dark panes near the apex */}
-      {[0, Math.PI / 2, Math.PI, -Math.PI / 2].map((angle, i) => (
-        <mesh key={`win-${i}`} position={[Math.sin(angle) * 0.03, 0.078, Math.cos(angle) * 0.03]} rotation={[0.42, angle, 0, 'YXZ']}>
-          <boxGeometry args={[0.009, 0.006, 0.0015]} />
-          <meshStandardMaterial color="#0a0f14" roughness={0.1} metalness={0.9} emissive="#05080c" emissiveIntensity={0.4} />
-        </mesh>
-      ))}
-      {/* Side hatch */}
-      <mesh position={[0.038, 0.052, 0]} rotation={[0, 0, -0.45]}>
-        <cylinderGeometry args={[0.009, 0.009, 0.002, 12]} />
-        <meshStandardMaterial color="#6a7077" roughness={0.3} metalness={0.9} />
-      </mesh>
-      {/* Crew Module Adapter */}
-      <mesh position={[0, 0.01, 0]}>
-        <cylinderGeometry args={[0.055, 0.048, 0.02, 40]} />
-        <meshStandardMaterial {...esmSilver} roughness={0.45} />
-      </mesh>
-      {/* ESM — silver MLI cylinder */}
-      <mesh position={[0, -0.035, 0]}>
-        <cylinderGeometry args={[0.048, 0.048, 0.06, 40]} />
-        <meshStandardMaterial {...esmSilver} />
-      </mesh>
-      {/* White radiator band around the ESM */}
-      <mesh position={[0, -0.028, 0]}>
-        <cylinderGeometry args={[0.0485, 0.0485, 0.03, 40, 1, true]} />
-        <meshStandardMaterial color="#e8eaec" roughness={0.45} metalness={0.2} emissive="#6f7173" emissiveIntensity={0.08} side={THREE.DoubleSide} />
-      </mesh>
-      {/* 4 Solar Array Wings — X-config, each with 3 segmented panels */}
-      {[Math.PI / 4, (3 * Math.PI) / 4, (5 * Math.PI) / 4, (7 * Math.PI) / 4].map((angle, i) => (
-        <group key={`wing-${i}`} rotation={[0, angle, 0]} position={[0, -0.035, 0]}>
-          {/* boom, angled slightly up like the real flight config */}
-          <group rotation={[0, 0, 0.18]}>
-            <mesh position={[0.062, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-              <cylinderGeometry args={[0.0018, 0.0018, 0.032, 6]} />
-              <meshStandardMaterial color="#8f8f8d" roughness={0.5} metalness={0.6} />
-            </mesh>
-            {[0, 1, 2].map(j => (
-              <mesh key={`seg-${j}`} position={[0.092 + j * 0.032, 0, 0]}>
-                <boxGeometry args={[0.03, 0.002, 0.028]} />
-                <meshStandardMaterial {...cells} map={solarCells()} />
-              </mesh>
-            ))}
-            {/* rounded wing tip */}
-            <mesh position={[0.16, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-              <cylinderGeometry args={[0.014, 0.014, 0.002, 12, 1, false, -Math.PI / 2, Math.PI]} />
-              <meshStandardMaterial {...cells} />
-            </mesh>
-          </group>
-        </group>
-      ))}
-      {/* AJ10-190 engine — dark bell */}
-      <mesh position={[0, -0.074, 0]}>
-        <cylinderGeometry args={[0.007, 0.017, 0.022, 40]} />
-        <meshStandardMaterial color="#3d3f42" roughness={0.35} metalness={0.85} emissive="#191a1c" emissiveIntensity={0.15} />
-      </mesh>
-      {/* Aux thruster pods — R-4D clusters around the aft */}
-      {[0, Math.PI / 2, Math.PI, -Math.PI / 2].map((angle, i) => (
-        <group key={`pod-${i}`} position={[Math.sin(angle) * 0.049, -0.058, Math.cos(angle) * 0.049]}>
-          <mesh>
-            <boxGeometry args={[0.007, 0.006, 0.007]} />
-            <meshStandardMaterial color="#84878c" roughness={0.4} metalness={0.7} />
-          </mesh>
-          <mesh position={[0, -0.005, 0]}>
-            <coneGeometry args={[0.0025, 0.004, 8]} />
-            <meshStandardMaterial color="#2e3033" roughness={0.4} metalness={0.8} />
-          </mesh>
-        </group>
-      ))}
-      {/* Ka/S-band phased arrays on the CM shoulder */}
-      {[0.6, -2.2].map((a, i) => (
-        <mesh key={`ant-${i}`} position={[Math.sin(a) * 0.036, 0.068, Math.cos(a) * 0.036]} rotation={[0.4, a, 0, 'YXZ']}>
-          <boxGeometry args={[0.011, 0.008, 0.0018]} />
-          <meshStandardMaterial color="#26282c" roughness={0.3} metalness={0.7} emissive="#101114" emissiveIntensity={0.2} />
-        </mesh>
-      ))}
-    </group>
-  );
-}
+import { castSunShadowOn } from '@/components/scene/lights';
+import { useSpacecraft } from '@/components/scene/spacecraft-loader';
+import type { SunlitUniform } from '@/components/scene/spacecraft-surfaces';
 
 // ─── Orion Spacecraft wrapper with click/select ────────────
 
 const NOSE = new THREE.Vector3(0, 1, 0);
+/** Wing tip to wing tip in the globe view, scene units. */
+const ORION_SPAN = 0.62;
+/** The same, once the camera is close to it. */
+export const ORION_SIZE = ORION_SPAN * MIN_MODEL_SCALE;
 const awayFromSun = new THREE.Vector3();
 
 type MissionStatus = 'REPLAY' | 'COMPLETE';
@@ -170,6 +62,7 @@ function OrionSpacecraft({ trajectory, elapsed, isSelected, onClick, status }: {
   const sunlit = useRef<SunlitUniform>({ value: 1 });
   const [hovered, setHovered] = useState(false);
   const { cameraMode } = useView();
+  const spacecraft = useSpacecraft('orion', { lite: false, detailed: true }, sunlit.current);
 
   useFrame(({ camera }) => {
     if (!craft.current || !attitude.current) return;
@@ -178,15 +71,15 @@ function OrionSpacecraft({ trajectory, elapsed, isSelected, onClick, status }: {
 
     const distance = camera.position.distanceTo(craft.current.position);
     const shrink = THREE.MathUtils.lerp(1, 0.4, getScaleBlend());
-    craft.current.scale.setScalar(Math.max(MIN_MODEL_SCALE, Math.min(1, distance / 2) * shrink) * (hovered ? 1.15 : 1));
+    const scale = Math.max(MIN_MODEL_SCALE, Math.min(1, distance / 2) * shrink) * (hovered ? 1.15 : 1);
+    craft.current.scale.setScalar(scale);
+    if (isSelected && !isOverview(cameraMode)) castSunShadowOn(craft.current.position, ORION_SPAN * scale);
 
     sunlit.current.value = sunlitFraction(r, frameState.sun);
 
     // Orion coasts with its tail to the Sun, which lights the solar wings
     attitude.current.quaternion.setFromUnitVectors(NOSE, awayFromSun.copy(frameState.sunDirection).negate());
   });
-
-  useEffect(() => { if (attitude.current) followSunlight(attitude.current, sunlit.current); }, []);
 
   // Reset the cursor if we unmount mid-hover (e.g. simulation toggled off)
   useEffect(() => () => { document.body.style.cursor = 'auto'; }, []);
@@ -196,7 +89,7 @@ function OrionSpacecraft({ trajectory, elapsed, isSelected, onClick, status }: {
       <group
         ref={attitude}
         visible={cameraMode !== 'earth'}
-        onClick={e => { e.stopPropagation(); onClick?.(); }}
+        onClick={e => { e.stopPropagation(); if (isTap(e)) onClick?.(); }}
         onPointerOver={e => {
           e.stopPropagation();
           setHovered(true);
@@ -207,7 +100,7 @@ function OrionSpacecraft({ trajectory, elapsed, isSelected, onClick, status }: {
           document.body.style.cursor = 'auto';
         }}
       >
-        <OrionModel />
+        {spacecraft && <primitive object={spacecraft.root} scale={ORION_SPAN / spacecraft.metres} dispose={null} />}
         {isOverview(cameraMode) && (
           <mesh>
             <sphereGeometry args={[0.2, 16, 16]} />

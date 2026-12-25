@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { X, Radio, Tv, Antenna, Wifi, ExternalLink, RefreshCw, Image as ImageIcon } from 'lucide-react';
 import { SidePanel } from '@/components/side-panel';
+import { ModelSource } from '@/components/model-source';
 import { MoonPhase } from '@/components/moon-phase';
 import { OrbitForecast } from '@/components/orbit-forecast';
 import { daysAgo, gibsTrueColorUrl } from '@/lib/gibs';
@@ -1064,6 +1065,7 @@ export function SatelliteDetail({ satellite, onClose }: SatelliteDetailProps) {
                 </span>
               )}
             </div>
+            {satellite.special !== 'MOON' && <ModelSource satellite={satellite} />}
             {satellite.statusNote && <p className="text-xs text-[#FFB300]">{satellite.statusNote}</p>}
           </div>
         </div>

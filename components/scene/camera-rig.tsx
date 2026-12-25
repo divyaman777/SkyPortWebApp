@@ -24,8 +24,8 @@ import { frameState, toScene } from './frame-state';
 export interface CameraFocus {
   id: string;
   kind: 'satellite' | 'moon' | 'deep-space';
-  /** A catalogue satellite: drawn with a compact generic model. */
-  isSmall?: boolean;
+  /** Length of a spacecraft's model close up, scene units. */
+  size: number;
   getState: (date: Date) => StateVector | null;
 }
 
@@ -57,6 +57,21 @@ const LOW_ORBIT = EARTH_RADIUS * 1.5;
 
 const sunAzimuth = () => Math.atan2(frameState.sunDirection.z, frameState.sunDirection.x);
 
+/** The Sun's direction around the current frame's vertical. */
+function sunYaw(): number {
+  look.copy(frameState.sunDirection).applyQuaternion(IDENTITY.clone().copy(frame).invert());
+  return Math.atan2(look.z, look.x);
+}
+
+/** Close-ups start with the Sun over one's shoulder, so the craft is well lit. */
+const SHOULDER_ANGLE = rad(48);
+/** JWST shows its mirror from the side: its lit face is only sunshield. */
+const TELESCOPE_ANGLE = rad(98);
+const CLOSE_UP_LENGTHS = 1.75;
+const STATION_LENGTHS = 1.05; // the ISS may fill the view edge to edge
+const STATION_SIZE = 0.012;
+const closeUpDistance = (size: number) => size * (size > STATION_SIZE ? STATION_LENGTHS : CLOSE_UP_LENGTHS);
+
 function defaultAim(mode: CameraMode, focus: CameraFocus | null, focusRadius: number): Aim {
   switch (mode) {
     case 'globe':
@@ -66,10 +81,14 @@ function defaultAim(mode: CameraMode, focus: CameraFocus | null, focusRadius: nu
       return { yaw: Math.atan2(target.z, target.x) + missionSide() * (Math.PI / 2), pitch: rad(-32), distance: 1.45, fov: 45 };
     case 'orbit':
       if (focus?.kind === 'moon') return { yaw: sunAzimuth() + Math.PI + 0.7, pitch: rad(-8), distance: 2.4, fov: 45 };
-      if (focus?.kind === 'deep-space') return { yaw: sunAzimuth() + Math.PI + 0.9, pitch: rad(-14), distance: 0.013, fov: 45 };
-      return { yaw: rad(-38), pitch: rad(-20), distance: focus?.isSmall ? 0.0075 : 0.013, fov: 45 };
+      return {
+        yaw: sunYaw() + Math.PI + (focus?.kind === 'deep-space' && focus.id !== 'orion' ? TELESCOPE_ANGLE : SHOULDER_ANGLE),
+        pitch: rad(focus?.kind === 'deep-space' ? -14 : -20),
+        distance: closeUpDistance(focus?.size ?? 0),
+        fov: 45,
+      };
     case 'ride':
-      return { yaw: 0, pitch: rad(-11), distance: 0.011, fov: 60 };
+      return { yaw: 0, pitch: rad(-11), distance: Math.min(0.011, (focus?.size ?? 0) * 2.2), fov: 60 };
     case 'earth':
       if (focus?.kind === 'moon') return { yaw: 0, pitch: rad(-3), distance: 0, fov: 26 };
       if (focusRadius < LOW_ORBIT) {
@@ -102,7 +121,7 @@ function limitsFor(mode: CameraMode, focus: CameraFocus | null): Limits {
   if (mode === 'mission') return { distance: [0.15, 3], fov: [45, 45], pitch };
   if (isViewpoint(mode)) return { distance: [0, 0], fov: [0.5, 85], pitch };
   if (focus?.kind === 'moon') return { distance: [MOON_RADIUS * 1.35, 60], fov: [45, 45], pitch };
-  return { distance: [0.005, 1.5], fov: [30, 70], pitch };
+  return { distance: [Math.min(0.005, (focus?.size ?? 0) * 0.7), 1.5], fov: [30, 70], pitch };
 }
 
 // ─── Poses ───────────────────────────────────────────────────
@@ -126,6 +145,7 @@ const north = new THREE.Vector3();
 const east = new THREE.Vector3();
 const matrix = new THREE.Matrix4();
 const ORIGIN = new THREE.Vector3();
+const IDENTITY = new THREE.Quaternion();
 
 /** Set `frame` from a zenith direction and whichever way counts as forward. */
 function frameFrom(zenith: THREE.Vector3, forward: THREE.Vector3): void {
@@ -222,7 +242,6 @@ const ease = (t: number) => t * t * t * (t * (6 * t - 15) + 10);
 const fromDirection = new THREE.Vector3();
 const toDirection = new THREE.Vector3();
 const swing = new THREE.Quaternion();
-const IDENTITY = new THREE.Quaternion();
 
 /**
  * Swing around the Earth first, then change height, so the path stays outside

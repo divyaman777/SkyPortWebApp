@@ -1,6 +1,7 @@
 'use client';
 
 import { X, Satellite, Radio, Zap, Rocket } from 'lucide-react';
+import { ModelSource } from '@/components/model-source';
 import { SidePanel } from '@/components/side-panel';
 import { launchYear, useCatalog } from '@/lib/catalog';
 import type { Satellite as TrackedSatellite } from '@/lib/satellite-data';
@@ -69,6 +70,7 @@ export function StarlinkDetail({ satellite, onClose }: StarlinkDetailProps) {
               <span className="text-muted-foreground">NORAD_ID:</span>
               <span className="text-[#00D4FF] font-vt323">{satellite.noradId}</span>
             </div>
+            <ModelSource satellite={satellite} />
             <div className="flex items-center gap-2">
               <span className="text-muted-foreground">STATUS:</span>
               <span className="px-2 py-0.5 rounded text-xs bg-[rgba(0,255,65,0.2)] text-[#00FF41]">

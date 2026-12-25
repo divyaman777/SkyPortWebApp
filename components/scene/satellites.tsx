@@ -9,15 +9,17 @@ import { computeAttitude, sunTrackingAngle } from '@/lib/attitude';
 import { sunlitFraction, type Vec3 } from '@/lib/frames';
 import { categoryColors, type Satellite, type SatelliteCategory } from '@/lib/satellite-data';
 import { getOrbitPath, getStateVector } from '@/lib/satellite-engine';
-import { REGISTRY_MAP } from '@/lib/satellite-registry';
 import { getFrameDate, getSimDate } from '@/lib/sim-clock';
 import { getScaleBlend } from '@/lib/space-scale';
+import { getSpacecraftModel } from '@/lib/spacecraft-models';
 import { isOverview, useView } from '@/lib/view-store';
-import { followSunlight, type SunlitUniform } from './eclipse-shading';
 import { frameState, toScene } from './frame-state';
-import { SatelliteModel } from './satellite-models';
+import { castSunShadowOn } from './lights';
+import { isTap } from './pointer';
 import { SpaceLine } from './scene-lines';
 import { SceneLabel } from './scene-label';
+import { useSpacecraft } from './spacecraft-loader';
+import type { SunlitUniform } from './spacecraft-surfaces';
 
 /** Models are drawn far larger than life; they shrink as the camera closes in. */
 export const MIN_MODEL_SCALE = 1 / 60;
@@ -25,6 +27,12 @@ const FULL_SIZE_DISTANCE = 2;
 const TRUE_SCALE_SHRINK = 0.4;
 
 const STATION_SCALE = 1.5;
+
+/** How long the model is, in scene units, once the camera is close to it. */
+export function closeUpSize(satellite: Satellite): number {
+  const emphasis = satellite.category === 'SPACE_STATION' ? STATION_SCALE : 1;
+  return getSpacecraftModel(satellite).span * MIN_MODEL_SCALE * emphasis;
+}
 
 const parentRotation = new THREE.Quaternion();
 const localSun = new THREE.Vector3();
@@ -49,22 +57,15 @@ interface MarkerProps {
 function SatelliteMarker({ satellite, isSelected, onClick, onHover }: MarkerProps) {
   const marker = useRef<THREE.Group>(null);
   const body = useRef<THREE.Group>(null);
-  const hinges = useRef<THREE.Object3D[]>([]);
   const sunlit = useRef<SunlitUniform>({ value: 1 });
   const [hovered, setHovered] = useState(false);
   const { cameraMode } = useView();
 
   const color = categoryColors[satellite.category];
-  const attitude = REGISTRY_MAP.get(satellite.registryId ?? '')?.attitude ?? 'earth-pointing';
+  const model = useMemo(() => getSpacecraftModel(satellite), [satellite.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  const spacecraft = useSpacecraft(model.file, { lite: model.isOnGlobe, detailed: isSelected }, sunlit.current);
   const isOnBoard = isSelected && (cameraMode === 'earth' || cameraMode === 'cupola');
   const emphasis = satellite.category === 'SPACE_STATION' ? STATION_SCALE : hovered ? 1.2 : 1;
-
-  useEffect(() => {
-    hinges.current = [];
-    if (!body.current) return;
-    body.current.traverse(object => { if (object.userData.sunHinge) hinges.current.push(object); });
-    followSunlight(body.current, sunlit.current);
-  }, [satellite.id]);
 
   useFrame(({ camera }) => {
     if (!marker.current || !body.current) return;
@@ -74,16 +75,17 @@ function SatelliteMarker({ satellite, isSelected, onClick, onHover }: MarkerProp
     if (!state) return;
 
     toScene(state.r, marker.current.position);
-    computeAttitude(attitude, state, frameState.sunDirection, date, body.current.quaternion);
+    computeAttitude(model.attitude, state, frameState.sunDirection, date, body.current.quaternion);
 
     const distance = camera.position.distanceTo(marker.current.position);
     const shrink = THREE.MathUtils.lerp(1, TRUE_SCALE_SHRINK, getScaleBlend());
     const scale = Math.max(MIN_MODEL_SCALE, Math.min(1, distance / FULL_SIZE_DISTANCE) * shrink);
     marker.current.scale.setScalar(scale * emphasis);
 
-    aimSolarArrays(hinges.current);
-
     sunlit.current.value = sunlitFraction(state.r, frameState.sun);
+    if (!spacecraft) return;
+    aimSolarArrays(spacecraft.hinges);
+    if (isSelected && !isOverview(cameraMode)) castSunShadowOn(marker.current.position, model.span * scale * emphasis);
   });
 
   // Reset the cursor if this marker unmounts mid-hover (e.g. selection hides others)
@@ -94,7 +96,7 @@ function SatelliteMarker({ satellite, isSelected, onClick, onHover }: MarkerProp
     <group ref={marker} visible={false}>
       <group
         ref={body}
-        onClick={e => { e.stopPropagation(); onClick(); }}
+        onClick={e => { e.stopPropagation(); if (isTap(e)) onClick(); }}
         onPointerOver={e => {
           e.stopPropagation();
           setHovered(true);
@@ -107,7 +109,7 @@ function SatelliteMarker({ satellite, isSelected, onClick, onHover }: MarkerProp
           onHover(null, 0, 0);
         }}
       >
-        <SatelliteModel satellite={satellite} color={color} />
+        {spacecraft && <primitive object={spacecraft.root} scale={model.span / spacecraft.metres} dispose={null} />}
         <HitArea />
       </group>
       {isOverview(cameraMode) && <Halo color={color} isBright={hovered || isSelected} />}

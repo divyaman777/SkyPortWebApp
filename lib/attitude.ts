@@ -14,11 +14,19 @@ export type AttitudeMode =
   | 'earth-pointing' // ISS, weather and imaging satellites
   | 'star-pointing' // Hubble: fixed on a target, solar arrays kept sunward
   | 'sun-shielded' // JWST: sunshield always between the Sun and the telescope
+  | 'sun-pointing' // solar observatories: +Y stares at the Sun
+  | 'spinning' // field and particle probes: turning about the ecliptic's pole
   | 'tumbling'; // passive CubeSats
 
 /** Hubble Ultra Deep Field: RA 53.16 deg, Dec -27.79 deg. */
 const HUBBLE_TARGET = new THREE.Vector3(...eciToSceneAxes([0.5304, 0.7081, -0.4662])).normalize();
 const TUMBLE_PERIOD_S = 240;
+const SPIN_PERIOD_S = 20;
+/** The ecliptic's north pole: 23.44 deg from the equator's. */
+const ECLIPTIC_POLE = new THREE.Vector3(...eciToSceneAxes([0, -0.3978, 0.9175]));
+
+const turnAt = (date: Date, periodSeconds: number): number =>
+  (((date.getTime() / 1000) % periodSeconds) / periodSeconds) * 2 * Math.PI;
 
 const forward = new THREE.Vector3();
 const up = new THREE.Vector3();
@@ -65,10 +73,20 @@ export function computeAttitude(
       forward.set(0, 1, 0).cross(up);
       return fromUpAndForward(out);
 
-    case 'tumbling': {
-      const turn = ((date.getTime() / 1000) % TUMBLE_PERIOD_S) / TUMBLE_PERIOD_S;
-      return out.setFromAxisAngle(up.set(0.36, 0.8, 0.48), turn * 2 * Math.PI);
+    case 'sun-pointing':
+      up.copy(sun);
+      forward.set(0, 1, 0).cross(up);
+      return fromUpAndForward(out);
+
+    case 'spinning': {
+      const angle = turnAt(date, SPIN_PERIOD_S);
+      up.copy(ECLIPTIC_POLE);
+      forward.set(1, 0, 0).applyAxisAngle(up, angle);
+      return fromUpAndForward(out);
     }
+
+    case 'tumbling':
+      return out.setFromAxisAngle(up.set(0.36, 0.8, 0.48), turnAt(date, TUMBLE_PERIOD_S));
   }
 }
 
