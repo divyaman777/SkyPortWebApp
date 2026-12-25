@@ -1,0 +1,33 @@
+# Republishes every active satellite's orbit twice a day, as the only commit on
+# the `catalog-data` branch, so the site stays current without redeploying.
+name: Update satellite catalogue
+on:
+  schedule:
+    - cron: '17 4,16 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: update-catalog
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/fetch-catalog.mjs
+      - name: Publish to the catalog-data branch
+        run: |
+          mkdir "$RUNNER_TEMP/publish"
+          cp public/data/catalog.json "$RUNNER_TEMP/publish/"
+          git switch --orphan catalog-data
+          cp "$RUNNER_TEMP/publish/catalog.json" .
+          git add catalog.json
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit --quiet -m 'Update satellite catalogue'
+          git push --force origin catalog-data

@@ -4,7 +4,7 @@ How Skyport is built, and what to know before changing it.
 
 ## What this is
 
-Skyport (skyport.space) — a browser-based real-time 3D satellite tracker. Static Next.js export (no backend, no API routes), Three.js via React Three Fiber, deployed to GitHub Pages on every push to `main`.
+Skyport (skyport.space) — a browser-based real-time 3D satellite tracker. Static Next.js export (no server code in this repo; a few features call a separate AWS backend, see below), Three.js via React Three Fiber, deployed to GitHub Pages on every push to `main`.
 
 ## Commands
 
@@ -13,14 +13,25 @@ Uses npm (a stale `pnpm-lock.yaml` exists; ignore it).
 ```bash
 npm run dev            # dev server at localhost:3000
 npm run build          # static export to ./out — this is the deploy artifact
-npm run lint           # eslint .
-npm run fetch-artemis  # re-fetch Artemis II trajectory from JPL Horizons → public/artemis-live-trajectory.json
-npm run build-borders  # re-bake country/state borders from GeoJSON → lib/earth-borders.json
+npx tsc --noEmit       # typecheck (the build does not do this)
+npm test               # vitest; one file: npx vitest run tests/orbits.test.ts, one test: add -t "name"
+
+# Data baked into the repo; each script documents its source and output
+npm run fetch-catalog  # all active satellites, CelesTrak → public/data/catalog.json
+npm run fetch-artemis  # Artemis II trajectory, JPL Horizons → public/artemis-live-trajectory.json
+npm run fetch-jwst     # JWST path, JPL Horizons → public/data/jwst-ephemeris.json
+npm run build-borders  # country/state borders → lib/earth-borders.json
+npm run build-textures # NASA GIBS → public/textures/earth-*.jpg
+npm run build-sky      # star catalogue and Milky Way → public/data/stars.bin, public/textures/milkyway-2k.jpg
 ```
 
-There is no test suite. `next.config.mjs` sets `typescript.ignoreBuildErrors: true`, so **a passing build does not mean the types are clean** — run `npx tsc --noEmit` to typecheck.
+`npm run lint` does not work: eslint is neither a dependency nor configured. `next.config.mjs` sets `typescript.ignoreBuildErrors: true`, so **a passing build does not mean the types are clean**.
 
-Generated files `lib/earth-borders.json` and `public/artemis-live-trajectory.json` must never be hand-edited; regenerate them with the scripts above.
+The tests cover positions, eclipses, clock, scale, catalogue and the Artemis trajectory, checked against JPL Horizons values in `tests/fixtures/`. Nothing tests the UI or rendering; check those in a browser.
+
+Never hand-edit the baked files; rerun the scripts. None of them runs as part of `npm run build`. The JWST file ends on 2029-01-01; after that the app falls back to the L2 point until it is refetched.
+
+`README.md` and `SUMMARY.md` are partly out of date (e.g. they list GOES-16, which is not in the registry). Trust the code.
 
 ## Architecture
 
@@ -28,32 +39,51 @@ Generated files `lib/earth-borders.json` and `public/artemis-live-trajectory.jso
 
 All app state lives in `app/page.tsx` via `useState` (no state library): satellite list, selection, search, filters, active simulations, support modal. Props are drilled down. `components/earth-globe.tsx` is a thin `next/dynamic` wrapper with `ssr: false` — Three.js cannot be server-rendered; never import `earth-scene.tsx` directly from a server-rendered path.
 
-`components/earth-scene.tsx` (~1600 lines) is the core: the R3F `<Canvas>` with Earth, Moon, orbit zones, grid, presence dots, observer marker, and all satellite 3D models (every spacecraft is hand-built from Three.js primitives in `*Model()` functions — no GLTF imports).
+`components/earth-scene.tsx` wires up the R3F `<Canvas>`; the parts are in `components/scene/`. Every spacecraft is hand-built from Three.js primitives in `scene/satellite-models.tsx` — no GLTF imports.
+
+`lib/view-store.ts` holds how the user looks at the scene (camera mode, real/holo Earth, true scale, graphics quality), because both the panels and the canvas, which is a separate React root, need it. `scene/camera-rig.tsx` is the only thing that moves the camera: add a view by giving it a `CameraMode`, a default aim and limits there, and a button in `components/view-controls.tsx`.
+
+`useFrame` priorities matter: Artemis playback (−200) sets the date, `FrameClock` (−100) latches it and updates `frameState` (Sun, Moon, scale), `CameraRig` (−50) moves the camera, then everything else (0), then `PostEffects` (1), which takes over rendering in high quality only.
 
 ### Coordinate system (the part that's easy to get wrong)
 
-- Satellites are computed in the **ECI inertial frame** and never rotate. The Earth group rotates under them each frame via `earthRef.rotation.y = getGMST(simDate)`. Anything pinned to the ground (borders, grid, observer marker, presence dots) must be a child of the rotating Earth group; anything orbiting must not be.
-- ECI → Three.js axis mapping in `eciToThreeJSSat()`: ECI.x → Three.x, ECI.z → Three.y (north pole = up), ECI.y → −Three.z.
-- Altitudes are **non-linearly compressed** so LEO/MEO/GEO fit one viewport (`getVisualOrbitRadius()` in `lib/satellite-engine.ts`, duplicated in `earth-scene.tsx` — keep them in sync): Earth radius = 2 units, LEO 2.3–3.5, GEO ~4.5, Moon at 20. Real distances are never used directly for scene positions.
-- Simulation time runs at `TIME_SCALE = 30` (30× real time, defined in `earth-scene.tsx`); the Moon additionally uses `MOON_SPEED_MULT = 15` with its own `getMoonSimDate()`.
+- `lib/frames.ts` defines the one inertial frame, "ECI": the true equator **of date**, in km. SGP4 already outputs it. Anything in J2000 (astronomy-engine vectors, star catalogues, Horizons data) must go through `j2000ToEci()`.
+- Satellites never rotate with the Earth: the Earth group turns under them each frame via `getGMST()`. Anything pinned to the ground (borders, grid, aurora, observer marker, presence dots) must be a child of the rotating group (`GroundFixed`); anything orbiting must not be.
+- ECI → Three.js axes: x → x, z → y (north pole = up), y → −z. Use `toScene()` (`scene/frame-state.ts`) for positions and `eciToSceneAxes()` for directions.
+- Distances come in two scales, defined once in `lib/space-scale.ts` for both CPU and shaders: **compressed** (Earth radius 2 units, LEO 2.3–3.5, GEO 4.5, Moon 20) and **true** (1 unit = 3,185.5 km). Overviews use the compressed scale unless the user picks true distances; every close-up, Cupola and My Sky view uses the true one. Never hardcode an orbit radius; call `sceneRadius()`.
+- Spacecraft models use body axes: +X forward, −Y toward Earth, +Z starboard. `lib/attitude.ts` turns them; parts tagged `userData.sunHinge` rotate to face the Sun.
+
+### Simulation clock
+
+`lib/sim-clock.ts` is the single source of time for the scene **and** the panels, for every object including the Moon and Starlink. It runs at real speed; the time bar can pause, speed up (to 1000×) or scrub it by up to 7 days, beyond which TLEs are useless.
+
+- In `useFrame`, read `getFrameDate()`: at 1000× two reads within one frame would be kilometres apart. Everywhere else use `getSimDate()`. Never use `new Date()` for anything tied to the sky.
+- `setSimTimeOverride()` replaces the clock during Artemis playback, and must be cleared on stop/unmount.
 
 ### Satellite data flow
 
-1. `lib/satellite-registry.ts` defines the tracked satellites (NORAD IDs, category, signals, data feeds). **To add a satellite**: add a registry entry, then a 3D model case in `earth-scene.tsx`. Special cases use the `special` flag (`MOON`, `L2_POINT`, `GEOSTATIONARY`).
-2. `lib/satellite-engine.ts` fetches TLEs from CelesTrak (localStorage cache, 1 h TTL), runs SGP4 via satellite.js per frame, and exposes ECI position/orbit-path helpers. JWST has no TLE — placed anti-sunward via astronomy-engine.
-3. External data feeds (GOES imagery, NASA images, SatNOGS, Open Notify) are fetched client-side with localStorage caching in `lib/api-cache.ts`; some need the corsproxy.io fallback. Failure states show `[SIGNAL_LOST]` — degrade gracefully, never crash the scene.
+1. `lib/satellite-registry.ts` defines the tracked satellites (NORAD IDs, category, signals, data feeds). **To add a satellite**: add a registry entry, a model case in `SatelliteModel()` (`scene/satellite-models.tsx`), and a feed case in `ConnectButton`'s `renderDataFeed()` (`satellite-detail.tsx`). Both dispatch on the registry `id`; without a case you get a generic model and a feed that only shows the orbital elements. The `special` flag marks `MOON`, `L2_POINT` and `GEOSTATIONARY`.
+2. `lib/satellite-engine.ts` fetches their TLEs from CelesTrak once at startup (own localStorage cache, 1 h TTL) and runs SGP4 via satellite.js. It also predicts passes and eclipses. Positions are computed per frame for rendering and every second in `page.tsx` for the panels. JWST comes from its baked ephemeris (`lib/jwst.ts`).
+3. `lib/catalog.ts` loads every other active satellite (~15,700). `lib/catalog.worker.ts` propagates them in a web worker at keyframes, and `scene/catalog-layer.tsx` interpolates between those on the GPU and draws them in one call. **Performance-sensitive: no React state or objects per satellite.** `.github/workflows/update-catalog.yml` republishes the file twice a day to the `catalog-data` branch, which the deployed site reads through `NEXT_PUBLIC_CATALOG_URL`; the copy in the repo is the fallback. The layer hides itself when the clock is over 14 days from the data.
+4. External feeds are fetched client-side, mostly through `cachedFetch()` in `lib/api-cache.ts` (localStorage TTL cache, optional corsproxy.io fallback, returns `null` on failure). Feed modules in `lib/` (`space-events`, `conjunctions`, `space-weather`, `dsn`, `aprs-feed`) return empty/`null` instead of throwing, and the UI shows `[SIGNAL_LOST]` or similar. New sources must allow CORS or go through the proxy. Watch upstream limits: Launch Library 2 allows 15 requests/hour per IP, and the SOCRATES CSV is ~17 MB, so only its head is streamed.
 
 ### Simulations (opt-in via nav dropdown)
 
-- **Artemis II** (`components/simulations/artemis-ii-simulation.tsx` + `lib/artemis-data.ts`): real JPL Horizons trajectory fetched at build time by `scripts/fetch-artemis-trajectory.mjs`, projected onto a fixed Earth-Moon frame with the Moon at scene (20, 0, 0). Falls back to a parametric Bezier trajectory if the JSON is missing. Has real-time and fast-forward playback modes.
-- **Starlink** (`components/simulations/starlink-simulation.tsx` + `lib/starlink-data.ts`): 1,584 satellites, Walker Delta 53:1584/72/45, pure Keplerian propagation (no TLEs). Rendered as a single `InstancedMesh` with custom raycasting; laser links update a shared `Float32Array` per frame. Performance-sensitive — avoid per-satellite React state here.
+- **Artemis II** (`components/simulations/artemis-ii-simulation.tsx` + `lib/artemis-data.ts`): replays the flown mission on its JPL Horizons trajectory (J2000 km), driving the whole scene's date. The first ~3.4 h are reconstructed, because Horizons starts later. Distances quoted to the user are from Earth's surface.
+- **Starlink**: highlights the real Starlinks in the catalogue and draws *estimated* laser links between neighbours (`lib/starlink-links.ts`); SpaceX does not publish the real ones.
+
+### Lighting
+
+`scene/realistic-earth.tsx` and `scene/atmosphere-glsl.ts` do single-scattering in shaders. `scene/lights.tsx` lights the spacecraft (Sun, earthshine) and adapts the exposure like an eye. `scene/eclipse-shading.ts` removes direct sunlight from models in Earth's shadow. `scene/holo-earth.tsx` is the original neon look, which must keep working. `THREE.MathUtils.smoothstep` does not support reversed limits.
 
 ### Other integrations
 
-- **Firebase Realtime DB** (`lib/presence.ts`): live visitor dots on the globe. Presence at `/presence/{sessionId}`, cleanup via `onDisconnect` + heartbeat.
+- **SkyPortService backend** (AWS Lambda, source not in this repo): one Function URL serves ISS APRS packets and ARISS contacts (`lib/aprs-feed.ts`) and stores Web Push subscriptions for ISS pass alerts (`lib/push-alerts.ts`, received by `public/sw.js`). The URL is hardcoded in both `lib` files.
+- **Observer location** (`lib/observer-location.ts`): approximate and IP-based (cached for a day), until the user sets one with GPS or by typing it. A location the user sets must stay on the device; only the approximate one goes to presence. It can be `null`; handle "unknown" rather than assuming a default city.
+- **Firebase Realtime DB** (`lib/presence.ts`): live visitor dots on the globe. Presence at `/presence/{sessionId}`, cleanup via `onDisconnect` + heartbeat. `database.rules.json` validates the exact entry shape (`lat`, `lon`, `t`) and rejects extra fields; the deploy workflow does not deploy it.
 - **GA4** (`lib/analytics.ts`): typed event helpers (e.g. `trackSatelliteClick`). Use these rather than calling `gtag` directly.
-- **UI**: full shadcn/ui set in `components/ui/` (scaffolded; much of it unused). Terminal aesthetic — green-on-black (#00FF41 / #00D4FF / #FFB300 accents), glass panels, scanlines — defined in `app/globals.css`. New UI should match this look.
+- **UI**: full shadcn/ui set in `components/ui/` (scaffolded; much of it unused). Terminal aesthetic — green-on-black (#00FF41 / #00D4FF / #FFB300 accents), glass panels, scanlines — defined in `app/globals.css`. New UI should match this look, and anything simulated must be labelled as such.
 
 ### Deploy
 
-Push to `main` → GitHub Actions (`.github/workflows/deploy.yml`) → `npm run build` → publish `./out` to GitHub Pages with CNAME skyport.space. Because of `output: 'export'`, nothing server-side will ever run — don't add API routes, server actions, or middleware.
+Push to `main` → GitHub Actions (`.github/workflows/deploy.yml`) → `npm run build` → publish `./out` to GitHub Pages with CNAME skyport.space. Because of `output: 'export'`, nothing server-side will ever run here — don't add API routes, server actions, or middleware.
