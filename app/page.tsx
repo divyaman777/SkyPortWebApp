@@ -8,6 +8,7 @@ import { EarthGlobe } from '@/components/earth-globe';
 import { FilterPanel } from '@/components/filter-panel';
 import { MySkyPanel } from '@/components/my-sky-panel';
 import { NavigationBar } from '@/components/navigation-bar';
+import { OnlineCount } from '@/components/online-count';
 import { SatelliteDetail } from '@/components/satellite-detail';
 import { SatelliteTooltip } from '@/components/satellite-tooltip';
 import { SpaceEventsPanel } from '@/components/space-events-panel';
@@ -244,6 +245,7 @@ export default function Skyport() {
           />
           {cameraMode === 'cupola' && <CupolaFrame />}
           <DisplayOptions trackedCount={satellites.length} />
+          <OnlineCount />
           {hasPanel && cameraMode !== 'sky' && (
             <CameraControls isIss={selectedSatellite?.id === 'iss'} isMission={showArtemisDetail} />
           )}

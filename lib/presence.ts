@@ -35,6 +35,13 @@ export interface ActiveUser {
   lat: number;
   lon: number;
   t: number;
+  /** This tab's own entry. */
+  isYou: boolean;
+}
+
+/** Everyone here now. You always count, even if your location, and so your entry, is missing. */
+export function countOnline(users: ActiveUser[]): number {
+  return users.filter(user => !user.isYou).length + 1;
 }
 
 /**
@@ -94,7 +101,7 @@ export function subscribePresence(callback: (users: ActiveUser[]) => void): () =
         const entry = val[key];
         // Filter out stale entries (older than 2 minutes)
         if (entry && typeof entry.lat === 'number' && typeof entry.lon === 'number' && (now - entry.t) < 120000) {
-          users.push({ lat: entry.lat, lon: entry.lon, t: entry.t });
+          users.push({ lat: entry.lat, lon: entry.lon, t: entry.t, isYou: key === sessionId });
         }
       }
 
