@@ -7,12 +7,13 @@
  * Baking it once for everyone respects CelesTrak's usage policy (one download
  * per group per update) instead of sending every visitor there for 2.6 MB.
  *
- * Usage: node scripts/fetch-catalog.mjs [--from <dir with GROUP.tle files>]
+ * Usage: node scripts/fetch-catalog.mjs [--from <dir with GROUP.csv files>]
  */
 
 import { mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
+import { ommToTle, parseOmmCsv } from './omm-to-tle.mjs';
 
 const OUT_FILE = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'data', 'catalog.json');
 const MIN_EXPECTED = 5000; // refuse to overwrite good data with a truncated reply
@@ -40,24 +41,22 @@ const isGeostationary = line2 => {
   return Math.abs(MINUTES_PER_DAY / revsPerDay - 1436) < 15;
 };
 
-function parseTle(text) {
-  const lines = text.split('\n').map(l => l.trimEnd()).filter(Boolean);
-  const sats = [];
-  for (let i = 0; i + 2 < lines.length; i += 3) {
-    const [name, line1, line2] = [lines[i].trim(), lines[i + 1], lines[i + 2]];
-    if (line1.startsWith('1 ') && line2.startsWith('2 ')) sats.push({ name, line1, line2 });
+function parseGroup(csv) {
+  const omms = parseOmmCsv(csv);
+  const sats = omms.map(ommToTle).filter(Boolean);
+  if (sats.length < omms.length) {
+    console.warn(`[CATALOG] Left out ${omms.length - sats.length} satellites whose numbers do not fit a TLE`);
   }
   return sats;
 }
 
 async function loadGroup(group, fromDir) {
-  if (fromDir) return parseTle(readFileSync(resolve(fromDir, `${group}.tle`), 'utf8'));
-  const res = await fetch(`https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=TLE`);
+  if (fromDir) return parseGroup(readFileSync(resolve(fromDir, `${group}.csv`), 'utf8'));
+  // Not FORMAT=TLE: that leaves out every satellite launched since July 2026
+  const res = await fetch(`https://celestrak.org/NORAD/elements/gp.php?GROUP=${group}&FORMAT=CSV`);
   if (!res.ok) throw new Error(`CelesTrak returned ${res.status} for ${group}`);
-  return parseTle(await res.text());
+  return parseGroup(await res.text());
 }
-
-const noradOf = sat => sat.line1.slice(2, 7);
 
 async function main() {
   const flag = process.argv.indexOf('--from');
@@ -69,12 +68,12 @@ async function main() {
   const categoryByNorad = new Map();
   for (const [group, category] of CATEGORY_GROUPS) {
     for (const sat of await loadGroup(group, fromDir)) {
-      if (!categoryByNorad.has(noradOf(sat))) categoryByNorad.set(noradOf(sat), category);
+      if (!categoryByNorad.has(sat.noradId)) categoryByNorad.set(sat.noradId, category);
     }
   }
 
   const categorize = sat =>
-    categoryByNorad.get(noradOf(sat)) ??
+    categoryByNorad.get(sat.noradId) ??
     NAME_RULES.find(([, pattern]) => pattern.test(sat.name))?.[0] ??
     (isGeostationary(sat.line2) ? 'COMMS' : 'OTHER');
 

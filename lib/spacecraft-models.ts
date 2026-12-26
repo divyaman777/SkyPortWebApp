@@ -34,7 +34,7 @@ const DEFAULT_SPAN = 0.2;
 const SPANS: Record<string, number> = {
   iss: 0.54, tiangong: 0.4, hubble: 0.27, jwst: 0.3, goes: 0.3, landsat: 0.24, poes: 0.2, cubesat: 0.1, cubesat3u: 0.1,
 };
-const HANDMADE = new Set(['tiangong', 'starlink', 'starlink-v1', 'navigation', 'smallcomms', 'imager']);
+const HANDMADE = new Set(['tiangong', 'starlink', 'starlink-v1', 'navigation', 'smallcomms', 'imager', 'orion']);
 
 const REGISTRY_FILES: Record<string, string> = {
   iss: 'iss', tiangong: 'tiangong', hubble: 'hubble', jwst: 'jwst', 'goes-19': 'goes', 'goes-18': 'goes',
@@ -77,6 +77,9 @@ const BY_NAME: [pattern: RegExp, file: string, attitude?: AttitudeMode][] = [
 /** Navigation satellites that CelesTrak's groups file under something else. */
 const NAVIGATION = /^(NAVSTAR|BEIDOU|QZS-)/;
 
+/** Crew and cargo ships: a capsule with solar wings is far closer than a CubeSat. */
+const STATION_SHIPS = /^(SOYUZ|PROGRESS|SHENZHOU|TIANZHOU|CREW DRAGON|DRAGON|CYGNUS|HTV|STARLINER)\b/;
+
 /** First launch of the larger two-winged Starlinks (V2 Mini). */
 const STARLINK_V2_YEAR = 2023;
 const GEO_MIN_ALTITUDE_KM = 30000;
@@ -107,6 +110,7 @@ export function getSpacecraftModel(satellite: Satellite): SpacecraftModel {
     return describe((launchYear(satellite.noradId) ?? STARLINK_V2_YEAR) >= STARLINK_V2_YEAR ? 'starlink' : 'starlink-v1', 'exact');
   }
   if (NAVIGATION.test(satellite.name)) return describe('navigation', 'typical');
+  if (STATION_SHIPS.test(satellite.name)) return describe('orion', 'typical');
   const own = BY_NAME.find(([pattern]) => pattern.test(satellite.name));
   if (own) return describe(own[1], SISTER_FILES.has(own[1]) ? 'sister' : 'exact', own[2]);
   return describe(typicalFile(satellite.category, satellite.altitude), 'typical');

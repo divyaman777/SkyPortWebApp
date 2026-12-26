@@ -360,6 +360,11 @@ export function getJWSTPosition(date: Date): SatellitePosition {
 
 // ─── Satellite Pass Prediction ───────────────────────────────
 
+export interface LookAngles {
+  azimuth: number; // degrees, clockwise from north
+  elevation: number; // degrees above the horizon
+}
+
 export interface PassPrediction {
   start: Date;
   peak: Date;
@@ -368,8 +373,8 @@ export interface PassPrediction {
   startAzimuth: number; // degrees, clockwise from north
   endAzimuth: number;
   duration: number; // seconds
-  /** Naked-eye visible: the satellite is sunlit while the ground is dark. */
-  visible: boolean;
+  /** When and where it first can be seen: sunlit, while the ground is dark. Null if it cannot. */
+  firstSeen: ({ at: Date } & LookAngles) | null;
 }
 
 const PASS_STEP_MS = 30000;
@@ -382,16 +387,48 @@ const observerLocation = (lat: number, lon: number, altitudeM: number): satellit
   height: altitudeM / 1000,
 });
 
-function lookAngles(r: Vec3, observer: satellite.GeodeticLocation, date: Date) {
+function lookAngles(r: Vec3, observer: satellite.GeodeticLocation, date: Date): LookAngles {
   const ecf = satellite.eciToEcf({ x: r[0], y: r[1], z: r[2] }, satellite.gstime(date));
   const { azimuth, elevation } = satellite.ecfToLookAngles(observer, ecf);
   return { azimuth: toDegrees(azimuth), elevation: toDegrees(elevation) };
 }
 
+/** Where in an observer's sky an inertial position (km) is. */
+export const lookAnglesFrom = (lat: number, lon: number, r: Vec3, date: Date): LookAngles =>
+  lookAngles(r, observerLocation(lat, lon, 0), date);
+
+/** An observer's inertial position (km) and straight up, on the real, flattened Earth. */
+export function observerAxes(lat: number, lon: number, date: Date): { origin: Vec3; up: Vec3 } {
+  const observer = observerLocation(lat, lon, 0);
+  const gmst = satellite.gstime(date);
+  const { x, y, z } = satellite.ecfToEci(satellite.geodeticToEcf(observer), gmst);
+  const theta = observer.longitude + gmst;
+  const flat = Math.cos(observer.latitude);
+  return { origin: [x, y, z], up: [flat * Math.cos(theta), flat * Math.sin(theta), Math.sin(observer.latitude)] };
+}
+
+/** Dark enough on the ground for satellites to stand out? */
+export const isSkyDark = (lat: number, lon: number, date: Date): boolean =>
+  lookAnglesFrom(lat, lon, sunPosition(date), date).elevation < DARK_SKY_SUN_ELEVATION;
+
+/** Lower than this it hides behind buildings and haze. */
+export const MIN_VIEWING_ELEVATION = 10;
+
+/** Bright satellites can be seen while they are sunlit and the ground is dark. */
+export function isVisibleFrom(lat: number, lon: number, r: Vec3, date: Date): boolean {
+  return lookAnglesFrom(lat, lon, r, date).elevation > MIN_VIEWING_ELEVATION &&
+    sunlitFraction(r, sunPosition(date)) > 0.5 &&
+    isSkyDark(lat, lon, date);
+}
+
+/** No satellite climbs faster than this while below the horizon, so a search can skip ahead. */
+const MAX_CLIMB_PER_STEP = 3; // degrees
+
 export interface PassSearch {
   from?: Date;
   hours?: number;
   minElevation?: number; // skip passes that peak below this
+  visibleOnly?: boolean;
   limit?: number;
 }
 
@@ -399,22 +436,24 @@ export function predictPasses(
   noradId: number,
   observerLat: number,
   observerLon: number,
-  { from = new Date(), hours = 24, minElevation = 0, limit = Infinity }: PassSearch = {},
+  { from = new Date(), hours = 24, minElevation = 0, visibleOnly = false, limit = Infinity }: PassSearch = {},
 ): PassPrediction[] {
   const observer = observerLocation(observerLat, observerLon, 0);
   const passes: PassPrediction[] = [];
   let current: PassPrediction | null = null;
 
-  for (let t = 0; t < hours * 3600000 && passes.length < limit; t += PASS_STEP_MS) {
+  let steps = 1;
+  for (let t = 0; t < hours * 3600000 && passes.length < limit; t += steps * PASS_STEP_MS) {
     const date = new Date(from.getTime() + t);
     const state = getStateVector({ noradId }, date);
     if (!state) return passes;
     const { azimuth, elevation } = lookAngles(state.r, observer, date);
+    steps = Math.max(1, Math.floor(-elevation / MAX_CLIMB_PER_STEP));
 
     if (elevation > 0) {
       current ??= {
         start: date, peak: date, end: date, maxElevation: 0,
-        startAzimuth: azimuth, endAzimuth: azimuth, duration: 0, visible: false,
+        startAzimuth: azimuth, endAzimuth: azimuth, duration: 0, firstSeen: null,
       };
       if (elevation > current.maxElevation) {
         current.maxElevation = elevation;
@@ -422,15 +461,12 @@ export function predictPasses(
       }
       current.end = date;
       current.endAzimuth = azimuth;
-      if (!current.visible && elevation > 10) {
-        const sun = sunPosition(date);
-        current.visible =
-          sunlitFraction(state.r, sun) > 0.5 &&
-          lookAngles(sun, observer, date).elevation < DARK_SKY_SUN_ELEVATION;
+      if (!current.firstSeen && isVisibleFrom(observerLat, observerLon, state.r, date)) {
+        current.firstSeen = { at: date, azimuth, elevation };
       }
     } else if (current) {
       current.duration = (date.getTime() - current.start.getTime()) / 1000;
-      if (current.maxElevation >= minElevation) passes.push(current);
+      if (current.maxElevation >= minElevation && (current.firstSeen || !visibleOnly)) passes.push(current);
       current = null;
     }
   }

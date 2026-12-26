@@ -2,7 +2,7 @@
  * observer-location.ts
  *
  * Where the user is. Starts as an approximate IP-based location (no permission
- * popup), which the user can replace with device GPS or typed coordinates for
+ * popup), which the user can replace with device GPS, a city or coordinates for
  * the "My Sky" view. It can be null: callers must handle "location unknown"
  * instead of assuming a default city.
  *
@@ -22,6 +22,7 @@ export interface ObserverLocation {
 const STORAGE_KEY = 'skyport_observer';
 let chosen: ObserverLocation | null = null;
 let approximate: ObserverLocation | null = null;
+let isSearching = true; // until the approximate location is known, or known to be unavailable
 const listeners = new Set<() => void>();
 
 export function isValidLocation(lat: number, lon: number): boolean {
@@ -44,15 +45,23 @@ export function getObserver(): ObserverLocation | null {
   return chosen ?? approximate;
 }
 
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+}
+
 export function useObserver(): ObserverLocation | null {
-  return useSyncExternalStore(
-    listener => {
-      listeners.add(listener);
-      return () => { listeners.delete(listener); };
-    },
-    getObserver,
-    () => null,
-  );
+  return useSyncExternalStore(subscribe, getObserver, () => null);
+}
+
+/** Only the approximate location: the one that alerts and presence may use. */
+export function useApproximateLocation(): ObserverLocation | null {
+  return useSyncExternalStore(subscribe, () => approximate, () => null);
+}
+
+/** Is it too early to say that the location is unknown? */
+export function useIsLocating(): boolean {
+  return useSyncExternalStore(subscribe, () => isSearching && !getObserver(), () => true);
 }
 
 export function chooseObserver(location: ObserverLocation): void {
@@ -84,13 +93,14 @@ export function locateDevice(): Promise<void> {
 
 const CACHE_KEY = 'ip_location';
 const CACHE_MS = 24 * 3600 * 1000; // the free service allows few requests per visitor
+const LOOKUP_TIMEOUT_MS = 8000;
 let locationPromise: Promise<ObserverLocation | null> | null = null;
 
 async function fetchApproximate(): Promise<ObserverLocation | null> {
   const cached = getCached<ObserverLocation>(CACHE_KEY);
   if (cached) return cached;
   try {
-    const data = await (await fetch('https://ipapi.co/json/')).json();
+    const data = await (await fetch('https://ipapi.co/json/', { signal: AbortSignal.timeout(LOOKUP_TIMEOUT_MS) })).json();
     if (typeof data.latitude !== 'number' || typeof data.longitude !== 'number') {
       console.log('[SKYPORT] IP geolocation returned no coordinates (rate-limited?)');
       return null;
@@ -107,6 +117,7 @@ async function fetchApproximate(): Promise<ObserverLocation | null> {
 export function getObserverLocation(): Promise<ObserverLocation | null> {
   locationPromise ??= fetchApproximate().then(location => {
     approximate = location;
+    isSearching = false;
     listeners.forEach(listener => listener());
     return location;
   });

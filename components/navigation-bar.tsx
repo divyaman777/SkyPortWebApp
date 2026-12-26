@@ -30,6 +30,8 @@ const SIMULATIONS: SimulationOption[] = [
   },
 ];
 
+export const SIMULATION_IDS = SIMULATIONS.map(simulation => simulation.id);
+
 interface NavigationBarProps {
   searchQuery: string;
   onSearchChange: (query: string) => void;

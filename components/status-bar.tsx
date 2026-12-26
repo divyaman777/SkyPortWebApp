@@ -6,10 +6,12 @@ import { MiniMap } from '@/components/mini-map';
 import type { Satellite } from '@/lib/satellite-data';
 import { fetchUpcomingLaunches, formatCountdown } from '@/lib/space-events';
 import { fetchKpIndex, kpColor } from '@/lib/space-weather';
-import { pushSupported, alertsEnabled, enablePassAlerts, disablePassAlerts } from '@/lib/push-alerts';
+import { pushSupport, togglePassAlerts, usePassAlerts } from '@/lib/push-alerts';
 
 interface StatusBarProps {
-  overheadCount: number;
+  /** Satellites over the user's horizon; null while their location is unknown. */
+  overheadCount: number | null;
+  onOverheadClick: () => void;
   selectedSatellite: Satellite | null;
   onSupportClick?: () => void;
   onViewListClick?: () => void;
@@ -49,34 +51,14 @@ function NextLaunchChip({ onClick }: { onClick?: () => void }) {
 // "ISS overhead" push alerts toggle — backed by SkyPortService on AWS
 function AlertsChip() {
   const [supported, setSupported] = useState(false);
-  const [enabled, setEnabled] = useState(false);
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    setSupported(pushSupported());
-    setEnabled(alertsEnabled());
-  }, []);
+  const { isOn: enabled, isBusy: busy } = usePassAlerts();
+  useEffect(() => setSupported(pushSupport() === 'supported'), []);
 
   if (!supported) return null;
 
   const toggle = async () => {
-    if (busy) return;
-    setBusy(true);
-    try {
-      if (enabled) {
-        await disablePassAlerts();
-        setEnabled(false);
-      } else {
-        const error = await enablePassAlerts();
-        if (error) {
-          window.alert(`[SKYPORT] ${error}`);
-        } else {
-          setEnabled(true);
-        }
-      }
-    } finally {
-      setBusy(false);
-    }
+    const error = await togglePassAlerts();
+    if (error) window.alert(`[SKYPORT] ${error}`);
   };
 
   return (
@@ -121,7 +103,7 @@ function KpChip() {
   );
 }
 
-export function StatusBar({ overheadCount, selectedSatellite, onSupportClick, onViewListClick, onEventsClick }: StatusBarProps) {
+export function StatusBar({ overheadCount, onOverheadClick, selectedSatellite, onSupportClick, onViewListClick, onEventsClick }: StatusBarProps) {
   const [cursorVisible, setCursorVisible] = useState(true);
 
   useEffect(() => {
@@ -163,15 +145,20 @@ export function StatusBar({ overheadCount, selectedSatellite, onSupportClick, on
         </div>
 
         {/* Right - Live chips + overhead count */}
-        <div className="flex items-center gap-1.5 sm:gap-3 text-xs min-w-0">
+        <div className="flex items-center gap-1.5 sm:gap-3 text-xs flex-shrink-0">
           <NextLaunchChip onClick={onEventsClick} />
           <KpChip />
           <AlertsChip />
-          <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+          <button
+            onClick={onOverheadClick}
+            title="Satellites over your horizon. Click to look up"
+            className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 hover:text-foreground"
+          >
             <span className="text-muted-foreground hidden sm:inline">overhead_now:</span>
-            <span className="text-[#00FF41] font-vt323 text-base glow-green">{overheadCount}</span>
+            <span className="text-[#00FF41] font-vt323 text-base glow-green">{overheadCount?.toLocaleString('en-US') ?? '?'}</span>
             <span className="text-muted-foreground hidden sm:inline">objects</span>
-          </div>
+            <span className="text-muted-foreground sm:hidden">above you</span>
+          </button>
           <button
             onClick={onViewListClick}
             className="hidden md:flex items-center gap-2 px-2 py-1 glass-panel rounded hover:bg-[rgba(0,255,65,0.1)] transition-colors flex-shrink-0"

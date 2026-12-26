@@ -161,7 +161,7 @@ describe('passes', () => {
 
   it('only calls a pass visible when the Sun is down for the observer', () => {
     const from = new Date(horizons.issVectors[0].utcMs);
-    for (const pass of predictPasses(ISS, 51.5, -0.1, { from, hours: 72 }).filter(p => p.visible)) {
+    for (const pass of predictPasses(ISS, 51.5, -0.1, { from, hours: 72 }).filter(p => p.firstSeen)) {
       const observer = new Astronomy.Observer(51.5, -0.1, 0);
       const equator = Astronomy.Equator(Astronomy.Body.Sun, pass.peak, observer, true, true);
       const { altitude } = Astronomy.Horizon(pass.peak, observer, equator.ra, equator.dec);

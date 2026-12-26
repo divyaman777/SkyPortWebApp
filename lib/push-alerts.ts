@@ -7,6 +7,8 @@
  * user's approximate location to the AWS Lambda subscription endpoint.
  */
 
+import { useSyncExternalStore } from 'react';
+import { trackPassAlerts } from './analytics';
 import { getObserverLocation } from './observer-location';
 
 // From SkyportServiceStack outputs (SkyPortCDK)
@@ -15,14 +17,24 @@ const VAPID_PUBLIC_KEY = 'BNx7MB-8DPCtGCfHx1_9wOc8yD2PqRgnIPZFV5P5lb-Y9z5JVUDW9j
 
 const ENABLED_KEY = 'skyport_pass_alerts';
 
-export function pushSupported(): boolean {
-  return typeof window !== 'undefined'
-    && 'serviceWorker' in navigator
-    && 'PushManager' in window
-    && 'Notification' in window;
+export type PushSupport =
+  | 'supported'
+  | 'needs-home-screen' // iPhones and iPads allow it only for sites added to the Home Screen
+  | 'unsupported';
+
+function isIos(): boolean {
+  const isIpadPosingAsMac = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  return /iPhone|iPad|iPod/.test(navigator.userAgent) || isIpadPosingAsMac;
 }
 
-export function alertsEnabled(): boolean {
+export function pushSupport(): PushSupport {
+  if (typeof window === 'undefined') return 'unsupported';
+  if ('serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window) return 'supported';
+  const isInstalled = window.matchMedia('(display-mode: standalone)').matches;
+  return isIos() && !isInstalled ? 'needs-home-screen' : 'unsupported';
+}
+
+function alertsEnabled(): boolean {
   try {
     return localStorage.getItem(ENABLED_KEY) === '1' && Notification.permission === 'granted';
   } catch {
@@ -42,14 +54,16 @@ function urlBase64ToUint8Array(base64: string): Uint8Array {
  * Full enable flow: permission → service worker → push subscription → backend.
  * Returns an error message on failure, null on success.
  */
-export async function enablePassAlerts(): Promise<string | null> {
-  if (!pushSupported()) return 'Notifications are not supported in this browser';
+async function enablePassAlerts(): Promise<string | null> {
+  if (pushSupport() !== 'supported') return 'Notifications are not supported in this browser';
+
+  // First, while the tap still counts: Safari ignores requests made later
+  const permission = await Notification.requestPermission();
+  if (permission === 'denied') return "Notifications are blocked for this site. Allow them in your browser's settings, then try again.";
+  if (permission !== 'granted') return 'Alerts need your permission to show notifications.';
 
   const location = await getObserverLocation();
-  if (!location) return 'Could not determine your location';
-
-  const permission = await Notification.requestPermission();
-  if (permission !== 'granted') return 'Notification permission was denied';
+  if (!location) return 'Your approximate location could not be found, so there is nowhere to predict passes for. An ad blocker may be stopping it.';
 
   try {
     const reg = await navigator.serviceWorker.register('/sw.js');
@@ -79,11 +93,11 @@ export async function enablePassAlerts(): Promise<string | null> {
     return null;
   } catch (err) {
     console.warn('[SKYPORT] Pass alert subscribe failed:', err);
-    return 'Subscription failed — please try again';
+    return 'Alerts could not be turned on. Please try again.';
   }
 }
 
-export async function disablePassAlerts(): Promise<void> {
+async function disablePassAlerts(): Promise<void> {
   try {
     const reg = await navigator.serviceWorker.getRegistration('/sw.js');
     const subscription = await reg?.pushManager.getSubscription();
@@ -100,4 +114,46 @@ export async function disablePassAlerts(): Promise<void> {
   }
   try { localStorage.removeItem(ENABLED_KEY); } catch {}
   console.log('[SKYPORT] Pass alerts disabled');
+}
+
+// ─── Shared state: the offer appears in several places ───────
+
+export interface PassAlertState {
+  isOn: boolean;
+  isBusy: boolean;
+  /** Why the last attempt failed. */
+  error: string | null;
+}
+
+const OFF: PassAlertState = { isOn: false, isBusy: false, error: null };
+let state: PassAlertState = typeof window === 'undefined' ? OFF : { ...OFF, isOn: pushSupport() === 'supported' && alertsEnabled() };
+const listeners = new Set<() => void>();
+
+function publish(patch: Partial<PassAlertState>): void {
+  state = { ...state, ...patch };
+  listeners.forEach(listener => listener());
+}
+
+/** Turns the alerts on or off; returns what went wrong, or null. */
+export async function togglePassAlerts(): Promise<string | null> {
+  if (state.isBusy) return null;
+  const wasOn = state.isOn;
+  publish({ isBusy: true, error: null });
+  let error: string | null = null;
+  if (wasOn) await disablePassAlerts();
+  else error = await enablePassAlerts();
+  publish({ isBusy: false, isOn: !wasOn && error === null, error });
+  if (!error) trackPassAlerts(!wasOn);
+  return error;
+}
+
+export function usePassAlerts(): PassAlertState {
+  return useSyncExternalStore(
+    listener => {
+      listeners.add(listener);
+      return () => { listeners.delete(listener); };
+    },
+    () => state,
+    () => OFF,
+  );
 }

@@ -1,12 +1,13 @@
 /**
  * catalog.ts
  *
- * Every active satellite (~15,700) beyond the hand-modelled registry ones.
+ * Every active satellite (~17,000) beyond the hand-modelled registry ones.
  * A scheduled GitHub Action republishes the orbits twice a day; the copy
  * bundled with the site is the fallback.
  */
 
 import { useSyncExternalStore } from 'react';
+import { noradIdOf } from './norad-id.mjs';
 import type { Satellite, SatelliteCategory } from './satellite-data';
 import { computeSatellitePosition, getTLE, registerTLE } from './satellite-engine';
 import { REGISTRY_BY_NORAD } from './satellite-registry';
@@ -56,7 +57,7 @@ async function fetchCatalog(): Promise<Catalog | null> {
     try {
       const file = await fetchFile(url);
       const all = file.sats.map(([name, category, line1, line2]): CatalogEntry => ({
-        noradId: parseInt(line1.slice(2, 7), 10), name, category, line1, line2,
+        noradId: noradIdOf(line1), name, category, line1, line2,
       }));
       // Registry satellites have their own models; just lend them an orbit if
       // their own download failed
@@ -90,7 +91,8 @@ export function useCatalog(): Catalog | null {
   );
 }
 
-const CATEGORY_TYPES: Record<SatelliteCategory, string> = {
+/** What a catalogue satellite is, as far as its category tells. */
+export const CATEGORY_TYPES: Record<SatelliteCategory, string> = {
   WEATHER_SAT: 'Weather Satellite',
   SPACE_STATION: 'Space Station Module or Visitor',
   AMATEUR_RADIO: 'Amateur Radio Satellite',

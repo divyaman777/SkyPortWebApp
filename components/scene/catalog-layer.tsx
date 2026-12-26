@@ -12,7 +12,9 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { isCatalogUsable, type Catalog, type CatalogEntry } from '@/lib/catalog';
+import { publishKeyframes, readPositions, type KeyframePair } from '@/lib/catalog-positions';
 import type { CatalogKeyframe, CatalogRequest } from '@/lib/catalog.worker';
+import type { Vec3 } from '@/lib/frames';
 import { categoryColors, type SatelliteCategory } from '@/lib/satellite-data';
 import { getClockSnapshot, getFrameDate } from '@/lib/sim-clock';
 import { EARTH_RADIUS, getScaleBlend, SCALE_GLSL, sceneRadius } from '@/lib/space-scale';
@@ -166,7 +168,7 @@ class KeyframeTimeline {
   }
 
   /** The keyframes on either side of `ms`, or the closest available pair. */
-  at(ms: number, stepMs: number): [CatalogKeyframe, CatalogKeyframe] | null {
+  at(ms: number, stepMs: number): KeyframePair | null {
     const { frames } = this;
     while (frames.length > 2 && frames[1].ms <= ms) frames.shift();
 
@@ -205,7 +207,7 @@ const candidate = new THREE.Vector3();
 const projected = new THREE.Vector3();
 
 interface PickContext {
-  pair: [CatalogKeyframe, CatalogKeyframe];
+  pair: KeyframePair;
   phase: number;
   isShown: (index: number) => boolean;
   camera: THREE.Camera;
@@ -213,21 +215,16 @@ interface PickContext {
 }
 
 function pickNearest(count: number, x: number, y: number, radiusPx: number, context: PickContext): number {
-  const { pair: [a, b], phase: t, isShown, camera, canvas } = context;
+  const { pair, phase, isShown, camera, canvas } = context;
   const rect = canvas.getBoundingClientRect();
-  const span = (b.ms - a.ms) / 1000;
-  const [t2, t3] = [t * t, t * t * t];
-  const weights = [2 * t3 - 3 * t2 + 1, (t3 - 2 * t2 + t) * span, 3 * t2 - 2 * t3, (t3 - t2) * span];
+  const readPosition = readPositions(pair, phase);
+  const km: Vec3 = [0, 0, 0];
   let best = -1;
   let bestDistance = radiusPx;
 
   for (let i = 0; i < count; i++) {
-    const o = i * 4;
-    if (a.positions[o + 3] * b.positions[o + 3] === 0 || !isShown(i)) continue;
-    const axis = (k: number) =>
-      weights[0] * a.positions[o + k] + weights[1] * a.velocities[o + k] +
-      weights[2] * b.positions[o + k] + weights[3] * b.velocities[o + k];
-    const [kx, ky, kz] = [axis(0), axis(1), axis(2)];
+    if (!isShown(i) || !readPosition(i, km)) continue;
+    const [kx, ky, kz] = km;
     const distance = Math.hypot(kx, ky, kz);
     candidate.set(kx, kz, -ky).multiplyScalar(sceneRadius(distance) / distance);
 
@@ -344,7 +341,7 @@ export function CatalogLayer({ catalog, filters, isStarlinkMode, matches, isAnyS
 
   const timeline = useRef<KeyframeTimeline | null>(null);
   const textures = useRef(new Map<CatalogKeyframe, [THREE.DataTexture, THREE.DataTexture]>());
-  const current = useRef<{ pair: [CatalogKeyframe, CatalogKeyframe]; phase: number } | null>(null);
+  const current = useRef<{ pair: KeyframePair; phase: number } | null>(null);
 
   useEffect(() => {
     const created = new KeyframeTimeline(entries, texelCount);
@@ -359,6 +356,7 @@ export function CatalogLayer({ catalog, filters, isStarlinkMode, matches, isAnyS
     const held = textures.current;
     return () => {
       created.dispose();
+      publishKeyframes(entries, null);
       timeline.current = null;
       current.current = null;
       held.forEach(pair => pair.forEach(texture => texture.dispose()));
@@ -381,16 +379,15 @@ export function CatalogLayer({ catalog, filters, isStarlinkMode, matches, isAnyS
     if (!root.current || !timeline.current) return;
     const ms = getFrameDate().getTime();
     const isCurrent = isCatalogUsable(catalog, ms);
-    if (!isActive || !isCurrent) {
-      root.current.visible = false;
+    timeline.current.wantsLinks = isStarlinkMode;
+    // Kept up even while nothing is drawn: "what is above me" counts them all
+    const pair = isCurrent ? timeline.current.at(ms, keyframeStepMs(getClockSnapshot().rate)) : null;
+    publishKeyframes(entries, pair);
+    root.current.visible = isActive && pair !== null;
+    if (!isActive || !pair) {
       current.current = null;
       return;
     }
-
-    timeline.current.wantsLinks = isStarlinkMode;
-    const pair = timeline.current.at(ms, keyframeStepMs(getClockSnapshot().rate));
-    root.current.visible = pair !== null;
-    if (!pair) return;
     // In a daytime sky they are really invisible; leave just a hint of them
     const halfHeight = Math.tan(THREE.MathUtils.degToRad((camera as THREE.PerspectiveCamera).fov / 2));
     const earthPx = (EARTH_RADIUS / camera.position.length() / halfHeight) * (size.height / 2);

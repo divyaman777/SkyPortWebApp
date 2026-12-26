@@ -6,6 +6,7 @@ import { SidePanel } from '@/components/side-panel';
 import { ModelSource } from '@/components/model-source';
 import { MoonPhase } from '@/components/moon-phase';
 import { OrbitForecast } from '@/components/orbit-forecast';
+import { PassAlerts } from '@/components/pass-alerts';
 import { daysAgo, gibsTrueColorUrl } from '@/lib/gibs';
 import { Satellite, categoryColors } from '@/lib/satellite-data';
 import { REGISTRY_MAP } from '@/lib/satellite-registry';
@@ -1116,6 +1117,7 @@ export function SatelliteDetail({ satellite, onClose }: SatelliteDetailProps) {
               </span>
             </div>
             <OrbitForecast satellite={satellite} />
+            {satellite.registryId === 'iss' && <div className="pt-2"><PassAlerts /></div>}
           </div>
         </div>
 

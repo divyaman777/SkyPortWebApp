@@ -101,3 +101,21 @@ export function trackVideoStream(satellite: string, action: 'play' | 'next' | 'f
     video_action: action,
   });
 }
+
+// ─── Sharing, the first button and alerts ───────────────────
+
+export function trackShare(title: string) {
+  trackEvent('share', { event_category: 'share', item_name: title });
+}
+
+export function trackSharedLinkOpen(target: string) {
+  trackEvent('shared_link_open', { event_category: 'share', item_name: target });
+}
+
+export function trackAboveMe() {
+  trackEvent('above_me_click', { event_category: 'my_sky' });
+}
+
+export function trackPassAlerts(enabled: boolean) {
+  trackEvent('pass_alerts', { event_category: 'my_sky', alerts_enabled: enabled });
+}

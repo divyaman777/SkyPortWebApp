@@ -14,6 +14,7 @@
     "build-textures": "node scripts/build-earth-textures.mjs",
     "build-sky": "node scripts/build-sky.mjs",
     "build-models": "node scripts/build-models.mjs",
+    "build-cities": "node scripts/build-cities.mjs",
     "test": "vitest run"
   },
   "dependencies": {

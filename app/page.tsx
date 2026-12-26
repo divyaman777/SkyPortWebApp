@@ -1,29 +1,34 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { AboveMeButton } from '@/components/above-me-button';
 import { ArtemisDetail } from '@/components/artemis-detail';
 import { BootScreen } from '@/components/boot-screen';
 import { CupolaFrame } from '@/components/cupola-frame';
 import { EarthGlobe } from '@/components/earth-globe';
 import { FilterPanel } from '@/components/filter-panel';
 import { MySkyPanel } from '@/components/my-sky-panel';
-import { NavigationBar } from '@/components/navigation-bar';
+import { NavigationBar, SIMULATION_IDS } from '@/components/navigation-bar';
+import { Notice } from '@/components/notice';
 import { OnlineCount } from '@/components/online-count';
 import { SatelliteDetail } from '@/components/satellite-detail';
 import { SatelliteTooltip } from '@/components/satellite-tooltip';
+import { ShareButton } from '@/components/share-button';
 import { SpaceEventsPanel } from '@/components/space-events-panel';
 import { StarlinkDetail } from '@/components/starlink-detail';
 import { StatusBar } from '@/components/status-bar';
 import { SupportModal } from '@/components/support-modal';
 import { TimeBar } from '@/components/time-bar';
 import { CameraControls, DisplayOptions } from '@/components/view-controls';
-import { trackFilterPanelToggle, trackFilterToggle, trackMoonClick, trackSatelliteClick, trackSearch } from '@/lib/analytics';
+import { useShareableView } from '@/hooks/use-shareable-view';
+import { trackAboveMe, trackFilterPanelToggle, trackFilterToggle, trackMoonClick, trackSatelliteClick, trackSearch } from '@/lib/analytics';
 import { isCatalogSatellite, loadCatalog, useCatalog } from '@/lib/catalog';
 import { createRegistrySatellites, withLivePosition } from '@/lib/live-satellites';
-import { getObserver, getObserverLocation } from '@/lib/observer-location';
+import { getObserver, getObserverLocation, useObserver } from '@/lib/observer-location';
 import { categoryColors, getCategoryCounts, matchesAlias, type Satellite, type SatelliteCategory } from '@/lib/satellite-data';
 import { initializeTLEs } from '@/lib/satellite-engine';
-import { getClockSnapshot, getSimDate, setClockPaused } from '@/lib/sim-clock';
+import { getClockSnapshot, getSimDate, resetClockToNow, setClockPaused } from '@/lib/sim-clock';
+import { surveySky } from '@/lib/sky-watch';
 import { isStarlink } from '@/lib/starlink-links';
 import { getView, setView, useView } from '@/lib/view-store';
 
@@ -49,6 +54,7 @@ export default function Skyport() {
     () => Object.fromEntries(ALL_CATEGORIES.map(category => [category, true])) as Record<SatelliteCategory, boolean>,
   );
   const catalog = useCatalog();
+  const observer = useObserver();
   const { cameraMode } = useView();
 
   const isArtemisActive = activeSimulations.includes('artemis-ii');
@@ -97,7 +103,10 @@ export default function Skyport() {
     catalog?.entries.forEach(({ category }) => { counts[category] = (counts[category] ?? 0) + 1; });
     return counts;
   }, [satellites, catalog]);
-  const overheadCount = filteredSatellites.filter(satellite => satellite.inView && filters[satellite.category]).length;
+
+  // `satellites` is renewed every second, and the survey with it
+  const survey = useMemo(() => (observer && isLoaded ? surveySky(observer, getSimDate(), satellites) : null), [observer, isLoaded, satellites]);
+  const overheadCount = survey && ALL_CATEGORIES.reduce((sum, category) => sum + (filters[category] ? survey.byCategory[category] ?? 0 : 0), 0);
 
   const handleSearchChange = (query: string) => {
     setSearchQuery(query);
@@ -114,18 +123,22 @@ export default function Skyport() {
     if (getView().cameraMode !== 'sky') setView({ cameraMode: 'globe' });
   }, []);
 
-  const select = useCallback((satellite: Satellite) => {
+  const flyTo = useCallback((satellite: Satellite) => {
     setHover(null);
     setShowArtemisDetail(false);
     setSelectedSatellite(refreshed(satellite));
     setView({ cameraMode: 'orbit' });
+  }, []);
+
+  const select = useCallback((satellite: Satellite) => {
+    flyTo(satellite);
     if (satellite.special === 'MOON') {
       trackMoonClick();
       return;
     }
     const orbit = satellite.altitude > 35000 ? 'GEO' : satellite.altitude > 2000 ? 'MEO' : 'LEO';
     trackSatelliteClick(satellite.name, satellite.category, orbit, satellite.registryId);
-  }, []);
+  }, [flyTo]);
 
   const handleSatelliteClick = useCallback((satellite: Satellite) => {
     if (selectedSatellite?.id !== satellite.id) select(satellite);
@@ -177,6 +190,25 @@ export default function Skyport() {
     setView({ cameraMode: 'mission' });
   };
 
+  // ── Links and the first button ──
+  const { getLink, notice, dismissNotice } = useShareableView({
+    tracked,
+    selected: selectedSatellite,
+    simulations: activeSimulations,
+    openSatellite: flyTo,
+    openSimulation: handleSimulationToggle,
+    knownSimulations: SIMULATION_IDS,
+  });
+
+  const showWhatIsAbove = () => {
+    trackAboveMe();
+    setIsArtemisPlayback(false); // the replay has a date of its own
+    resetClockToNow();
+    setSelectedSatellite(null);
+    setShowArtemisDetail(false);
+    setView({ cameraMode: 'sky' });
+  };
+
   // ── Keyboard: space pauses, escape steps back ──
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -226,7 +258,7 @@ export default function Skyport() {
           hasPanel ? 'md:pr-[380px] max-md:pb-[calc(45dvh_+_2.5rem)]' : ''
         }`}
       >
-        <div className="relative w-full h-full">
+        <div className="@container relative w-full h-full">
           <EarthGlobe
             satellites={filteredSatellites}
             selectedSatellite={selectedSatellite}
@@ -247,9 +279,13 @@ export default function Skyport() {
           <DisplayOptions trackedCount={satellites.length} />
           <OnlineCount />
           {hasPanel && cameraMode !== 'sky' && (
-            <CameraControls isIss={selectedSatellite?.id === 'iss'} isMission={showArtemisDetail} />
+            <CameraControls isIss={selectedSatellite?.id === 'iss'} isMission={showArtemisDetail}>
+              <ShareButton title={selectedSatellite?.name ?? 'Artemis II'} getLink={getLink} className="glass-panel rounded px-2.5 py-2" />
+            </CameraControls>
           )}
-          {cameraMode === 'sky' && <MySkyPanel />}
+          {cameraMode === 'sky' && <MySkyPanel survey={survey} onSatelliteSelect={select} getLink={getLink} />}
+          {cameraMode === 'globe' && !hasPanel && <AboveMeButton survey={survey} onClick={showWhatIsAbove} />}
+          {notice && <Notice text={notice} onDismiss={dismissNotice} />}
           <TimeBar />
         </div>
       </main>
@@ -279,6 +315,7 @@ export default function Skyport() {
 
       <StatusBar
         overheadCount={overheadCount}
+        onOverheadClick={showWhatIsAbove}
         selectedSatellite={selectedSatellite}
         onSupportClick={() => setShowSupportModal(true)}
         onViewListClick={() => setFilterPanelOpen(previous => !previous)}

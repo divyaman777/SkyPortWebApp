@@ -9,14 +9,16 @@
 import { useSyncExternalStore } from 'react';
 import { setTrueScale } from './space-scale';
 
-export type CameraMode =
-  | 'globe' // the whole Earth
-  | 'mission' // Earth and the Moon together, for the Artemis replay
-  | 'orbit' // free camera around the selected object
-  | 'ride' // chase camera behind it
-  | 'earth' // looking at Earth from it
-  | 'cupola' // through the ISS's window
-  | 'sky'; // standing at the observer's location, looking up
+export const CAMERA_MODES = [
+  'globe', // the whole Earth
+  'mission', // Earth and the Moon together, for the Artemis replay
+  'orbit', // free camera around the selected object
+  'ride', // chase camera behind it
+  'earth', // looking at Earth from it
+  'cupola', // through the ISS's window
+  'sky', // standing at the observer's location, looking up
+] as const;
+export type CameraMode = (typeof CAMERA_MODES)[number];
 
 export type EarthStyle = 'real' | 'holo';
 export type Quality = 'high' | 'low';

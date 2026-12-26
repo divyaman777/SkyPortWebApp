@@ -2,7 +2,7 @@
 
 /** How to look at the scene: camera views for the selected object, and display options. */
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Binoculars, Eye, Globe, Orbit, Plane, Telescope } from 'lucide-react';
 import { isCatalogUsable, useCatalog } from '@/lib/catalog';
 import { getSimDate } from '@/lib/sim-clock';
@@ -28,8 +28,8 @@ const MISSION_OPTION: CameraOption = {
   mode: 'mission', label: 'MISSION', hint: 'Earth, the Moon and the whole flight path', icon: Orbit,
 };
 
-/** Camera views for whatever is selected. */
-export function CameraControls({ isIss, isMission }: { isIss: boolean; isMission: boolean }) {
+/** Camera views for whatever is selected, with room for an action on it. */
+export function CameraControls({ isIss, isMission, children }: { isIss: boolean; isMission: boolean; children?: ReactNode }) {
   const { cameraMode } = useView();
   const options = [
     ...(isMission ? [MISSION_OPTION] : []),
@@ -37,28 +37,28 @@ export function CameraControls({ isIss, isMission }: { isIss: boolean; isMission
     ...(isIss ? [CUPOLA_OPTION] : []),
   ];
   return (
-    <div
-      role="group"
-      aria-label="Camera view"
-      className="absolute top-14 xl:top-3 left-1/2 -translate-x-1/2 z-20 flex max-w-[calc(100%-1rem)] overflow-x-auto glass-panel rounded font-mono text-[11px]"
-    >
-      {options.map(({ mode, label, hint, icon: Icon }) => (
-        <button
-          key={mode}
-          onClick={() => setView({ cameraMode: mode })}
-          aria-pressed={cameraMode === mode}
-          aria-label={label}
-          title={hint}
-          className={`flex items-center gap-1.5 px-2.5 py-2 whitespace-nowrap transition-colors ${
-            cameraMode === mode
-              ? 'bg-[rgba(0,255,65,0.18)] text-[#00FF41]'
-              : 'text-muted-foreground hover:text-foreground'
-          }`}
-        >
-          <Icon className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">{label}</span>
-        </button>
-      ))}
+    // Up beside the other buttons only where the panels leave room for them all
+    <div className="absolute top-14 @min-[60rem]:top-3 left-1/2 -translate-x-1/2 z-20 flex gap-2 max-w-[calc(100%-1rem)] font-mono text-[11px]">
+      <div role="group" aria-label="Camera view" className="flex min-w-0 overflow-x-auto glass-panel rounded">
+        {options.map(({ mode, label, hint, icon: Icon }) => (
+          <button
+            key={mode}
+            onClick={() => setView({ cameraMode: mode })}
+            aria-pressed={cameraMode === mode}
+            aria-label={label}
+            title={hint}
+            className={`flex items-center gap-1.5 px-2.5 py-2 whitespace-nowrap transition-colors ${
+              cameraMode === mode
+                ? 'bg-[rgba(0,255,65,0.18)] text-[#00FF41]'
+                : 'text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            <Icon className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">{label}</span>
+          </button>
+        ))}
+      </div>
+      {children}
     </div>
   );
 }

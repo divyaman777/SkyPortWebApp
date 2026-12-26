@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Satellite, SatelliteCategory } from '@/lib/satellite-data';
+import { noradIdOf } from '@/lib/norad-id.mjs';
 import { registerTLE } from '@/lib/satellite-engine';
 import { SATELLITE_REGISTRY } from '@/lib/satellite-registry';
 import { getSpacecraftModel } from '@/lib/spacecraft-models';
@@ -18,7 +19,7 @@ function satellite(overrides: Partial<Satellite>): Satellite {
 function fromCatalog(name: string, altitude = LEO_KM): Satellite {
   const row = catalog.find(([rowName]) => rowName.startsWith(name));
   if (!row) throw new Error(`${name} is not in the catalogue`);
-  const noradId = parseInt(row[2].slice(2, 7), 10);
+  const noradId = noradIdOf(row[2]);
   registerTLE(noradId, row[2], row[3]);
   return satellite({ name: row[0], category: row[1], noradId, altitude });
 }
@@ -54,6 +55,7 @@ describe('getSpacecraftModel', () => {
   });
 
   it('says so when a model is only typical', () => {
+    expect(getSpacecraftModel(fromCatalog('SOYUZ-MS'))).toMatchObject({ file: 'orion', match: 'typical' });
     expect(getSpacecraftModel(satellite({ category: 'COMMS', altitude: GEO_KM }))).toMatchObject({ file: 'geocomms', match: 'typical' });
     expect(getSpacecraftModel(satellite({ category: 'COMMS' }))).toMatchObject({ file: 'smallcomms', match: 'typical' });
   });
