@@ -7,8 +7,9 @@
  */
 
 import * as THREE from 'three';
-import { extractCloudMask } from './cloud-mask.mjs';
+import { closeDateLine, DATE_LINE_SHARE, extractCloudMask } from './cloud-mask.mjs';
 import { daysAgo, gibsTrueColorUrl } from './gibs';
+import { START_MAPS } from './start/maps';
 import type { Quality } from './view-store';
 
 export interface EarthMaps {
@@ -42,6 +43,8 @@ export async function loadEarthMaps(quality: Quality, onMaps: (maps: EarthMaps) 
 
 const CLOUD_WIDTH = 2048;
 const CLOUD_HEIGHT = 1024;
+const STRIP_WIDTH = CLOUD_WIDTH * DATE_LINE_SHARE;
+const STRIP_BBOX = `-90,-180,90,${-180 + 360 * DATE_LINE_SHARE}`;
 /** The winter pole alone is ~15% dark; more means the mosaic is incomplete. */
 const MAX_MISSING = 0.3;
 const DAYS_TO_TRY = [1, 2, 3];
@@ -52,34 +55,51 @@ export interface LiveClouds {
   date: string;
 }
 
-async function loadPixels(url: string): Promise<Uint8ClampedArray> {
+/** The picture at `drawnWidth`, or only its left part if `width` is less. */
+async function loadPixels(url: string, width: number, drawnWidth = width): Promise<Uint8ClampedArray> {
   const image = new Image();
   image.crossOrigin = 'anonymous';
   image.src = url;
   await image.decode();
   const canvas = document.createElement('canvas');
-  canvas.width = CLOUD_WIDTH;
+  canvas.width = width;
   canvas.height = CLOUD_HEIGHT;
   const context = canvas.getContext('2d', { willReadFrequently: true });
   if (!context) throw new Error('2D canvas unavailable');
-  context.drawImage(image, 0, 0, CLOUD_WIDTH, CLOUD_HEIGHT);
-  return context.getImageData(0, 0, CLOUD_WIDTH, CLOUD_HEIGHT).data;
+  context.drawImage(image, 0, 0, drawnWidth, CLOUD_HEIGHT);
+  return context.getImageData(0, 0, width, CLOUD_HEIGHT).data;
+}
+
+/** Bundled clouds, for wherever a photo has no data. */
+const cloudChannel = (masks: Uint8ClampedArray): Uint8Array => Uint8Array.from({ length: masks.length / 4 }, (_, i) => masks[i * 4 + 2]);
+
+async function loadDateLineStrip(date: string): Promise<Uint8Array> {
+  const [photo, ground, masks] = await Promise.all([
+    loadPixels(gibsTrueColorUrl(date, STRIP_BBOX, STRIP_WIDTH, CLOUD_HEIGHT), STRIP_WIDTH),
+    loadPixels(START_MAPS.day, STRIP_WIDTH, CLOUD_WIDTH),
+    loadPixels(START_MAPS.masks, STRIP_WIDTH, CLOUD_WIDTH),
+  ]);
+  return extractCloudMask(photo, ground, cloudChannel(masks)).mask;
 }
 
 export async function loadLiveClouds(): Promise<LiveClouds | null> {
   try {
     const [ground, masks] = await Promise.all([
-      loadPixels('/textures/earth-day-2k.jpg'),
-      loadPixels('/textures/earth-masks-2k.jpg'),
+      loadPixels(START_MAPS.day, CLOUD_WIDTH),
+      loadPixels(START_MAPS.masks, CLOUD_WIDTH),
     ]);
-    const fallback = new Uint8Array(CLOUD_WIDTH * CLOUD_HEIGHT);
-    for (let i = 0; i < fallback.length; i++) fallback[i] = masks[i * 4 + 2];
+    const fallback = cloudChannel(masks);
 
     for (const days of DAYS_TO_TRY) {
       const date = daysAgo(days);
-      const photo = await loadPixels(gibsTrueColorUrl(date, '-90,-180,90,180', CLOUD_WIDTH, CLOUD_HEIGHT));
+      const photo = await loadPixels(gibsTrueColorUrl(date, '-90,-180,90,180', CLOUD_WIDTH, CLOUD_HEIGHT), CLOUD_WIDTH);
       const { mask, missing } = extractCloudMask(photo, ground, fallback);
       if (missing > MAX_MISSING) continue;
+      try {
+        closeDateLine(mask, await loadDateLineStrip(daysAgo(days + 1)), CLOUD_WIDTH, STRIP_WIDTH);
+      } catch (err) {
+        console.warn('[SKYPORT] The clouds keep their edge at the date line:', err);
+      }
       return { texture: createMaskTexture(mask), date };
     }
   } catch (err) {

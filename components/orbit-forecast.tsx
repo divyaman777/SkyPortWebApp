@@ -33,11 +33,12 @@ function usePassText(satellite: Satellite, now: Date): string | null {
   const observer = useObserver();
   const isTooHigh = satellite.altitude > MAX_PASS_ALTITUDE_KM;
   const timeSlot = Math.floor(now.getTime() / PASS_REFRESH_MS);
+  const orbit = getTLE(satellite.noradId)?.line1; // may arrive, or be replaced by a newer one, while this is open
   const pass = useMemo(
     () => (observer && !isTooHigh
       ? predictNextPass(satellite.noradId, observer.lat, observer.lon, now)
       : null),
-    [satellite.noradId, observer, isTooHigh, timeSlot],
+    [satellite.noradId, orbit, observer, isTooHigh, timeSlot],
   );
   if (!observer || satellite.special === 'MOON') return null;
   if (satellite.inView) return 'above your horizon now';

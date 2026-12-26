@@ -12,7 +12,7 @@ import { useObserver, type ObserverLocation } from '@/lib/observer-location';
 import type { Satellite } from '@/lib/satellite-data';
 import { isSkyDark, MIN_VIEWING_ELEVATION } from '@/lib/satellite-engine';
 import { getClockSnapshot, getSimDate, seekClock, subscribeClock } from '@/lib/sim-clock';
-import { compass, nextVisiblePass, upcomingPasses, visibleNow, type SkySurvey } from '@/lib/sky-watch';
+import { brightOrbits, compass, nextVisiblePass, upcomingPasses, visibleNow, type SkySurvey } from '@/lib/sky-watch';
 import { setView } from '@/lib/view-store';
 
 const HOURS_AHEAD = 36;
@@ -111,7 +111,8 @@ function AboveYou({ observer, survey, onSatelliteSelect }: AboveYouProps) {
 function Sightings({ observer }: { observer: ObserverLocation }) {
   const now = getSimDate();
   const slot = timeSlot(SIGHTING_REFRESH_MS);
-  const next = useMemo(() => nextVisiblePass(observer, getSimDate(), DAYS_AHEAD), [observer, slot]);
+  const orbits = brightOrbits();
+  const next = useMemo(() => nextVisiblePass(observer, getSimDate(), DAYS_AHEAD), [observer, slot, orbits]);
   const sightings = visibleNow(observer, now);
 
   const nextText = next?.firstSeen
@@ -129,13 +130,18 @@ function Sightings({ observer }: { observer: ObserverLocation }) {
 
 function Passes({ observer }: { observer: ObserverLocation }) {
   const slot = timeSlot(PASSES_REFRESH_MS);
-  const passes = useMemo(() => upcomingPasses(observer, getSimDate(), HOURS_AHEAD).slice(0, MAX_ROWS), [observer, slot]);
+  const orbits = brightOrbits();
+  const passes = useMemo(() => upcomingPasses(observer, getSimDate(), HOURS_AHEAD).slice(0, MAX_ROWS), [observer, slot, orbits]);
 
   return (
     <>
       <h3 className="text-muted-foreground mt-3 mb-1.5">NEXT PASSES <span className="text-[10px]">(your device&apos;s time)</span></h3>
       <PassAlerts />
-      {passes.length === 0 && <p className="text-muted-foreground mt-2">None above {MIN_VIEWING_ELEVATION}° in the next {HOURS_AHEAD} hours.</p>}
+      {passes.length === 0 && (
+        <p className="text-muted-foreground mt-2">
+          {orbits ? `None above ${MIN_VIEWING_ELEVATION}° in the next ${HOURS_AHEAD} hours.` : 'Waiting for the orbits…'}
+        </p>
+      )}
       <ul className="space-y-1 mt-2">
         {passes.map(pass => (
           <li key={`${pass.name}-${pass.start.getTime()}`}>

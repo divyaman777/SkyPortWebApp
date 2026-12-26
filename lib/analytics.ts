@@ -15,6 +15,13 @@ function trackEvent(eventName: string, params?: GtagEvent) {
   }
 }
 
+// ─── Start Page ─────────────────────────────────────────────
+
+/** How someone left the start page: straight to the globe, or to their own sky. */
+export function trackStart(choice: 'globe' | 'sky') {
+  trackEvent('start_choice', { event_category: 'start', choice });
+}
+
 // ─── Satellite Interactions ─────────────────────────────────
 
 export function trackSatelliteClick(name: string, category: string, orbit: string, registryId?: string) {

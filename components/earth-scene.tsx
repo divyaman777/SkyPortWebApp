@@ -10,6 +10,7 @@ import { catalogId, toSatellite, useCatalog } from '@/lib/catalog';
 import type { Satellite, SatelliteCategory } from '@/lib/satellite-data';
 import { getGMST, getStateVector } from '@/lib/satellite-engine';
 import { getFrameDate } from '@/lib/sim-clock';
+import { getStart } from '@/lib/start/start-store';
 import { getView, setView, useView } from '@/lib/view-store';
 import { visitSite } from '@/lib/sites/site-store';
 import { openWorld, useWorld } from '@/lib/world-store';
@@ -17,6 +18,7 @@ import { ArtemisSimulation, ORION_SIZE } from '@/components/simulations/artemis-
 import { Aurora } from './scene/aurora';
 import { CameraRig, type CameraFocus } from './scene/camera-rig';
 import { CatalogLayer, type CatalogPicker } from './scene/catalog-layer';
+import { OVERVIEW_EXPOSURE } from './scene/earth-glsl';
 import { advanceFrame } from './scene/frame-state';
 import { isTap } from './scene/pointer';
 import { HorizonLabels } from './scene/horizon-labels';
@@ -131,7 +133,7 @@ function CatalogHover({ picker, sitePicker, onHover }: {
     let hoveredPlace: string | undefined;
     const onMove = (e: PointerEvent) => {
       const now = performance.now();
-      if (e.buttons || e.pointerType === 'touch' || now - last < HOVER_INTERVAL_MS) return;
+      if (getStart().isWelcoming || e.buttons || e.pointerType === 'touch' || now - last < HOVER_INTERVAL_MS) return;
       last = now;
       const place = sitePicker.current?.pick(e.clientX, e.clientY, SITE_RADIUS_PX) ?? null;
       if (place?.id !== hoveredPlace) {
@@ -199,7 +201,7 @@ export function EarthScene({
       camera={{ position: [0, 3, 10], fov: 45, far: 3000 }}
       dpr={quality === 'high' ? [1, 2] : [1, 1.5]}
       shadows={quality === 'high'}
-      gl={{ antialias: true, powerPreference: 'high-performance' }}
+      gl={{ antialias: true, powerPreference: 'high-performance', toneMappingExposure: OVERVIEW_EXPOSURE }}
       onPointerMissed={e => handleBackground(e.clientX, e.clientY)}
     >
       <color attach="background" args={['#000000']} />

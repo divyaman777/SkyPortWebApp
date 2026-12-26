@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { eciToEcf, gstime, propagate, twoline2satrec, type EciVec3 } from 'satellite.js';
 import type { CatalogEntry } from '@/lib/catalog';
 import { catalogAt, publishKeyframes } from '@/lib/catalog-positions';
@@ -146,5 +146,21 @@ describe('passes', () => {
       const justBefore = visibleNow(place, new Date(at.getTime() - 30000)).map(({ name }) => name);
       expect(justBefore).not.toContain(next.name);
     }
+  });
+});
+
+describe('the orbits that passes follow from', () => {
+  it('are noticed when they arrive, so that a panel opened earlier searches again', async () => {
+    vi.resetModules(); // a page that has just been opened knows no orbits
+    const engine = await import('@/lib/satellite-engine');
+    const { brightOrbits } = await import('@/lib/sky-watch');
+    const seen = [brightOrbits()];
+    for (const noradId of [25544, 48274]) {
+      const { line1, line2 } = all.find(entry => entry.noradId === noradId)!;
+      engine.registerTLE(noradId, line1, line2);
+      seen.push(brightOrbits());
+    }
+    expect(seen[0]).toBe('');
+    expect(new Set(seen).size).toBe(3);
   });
 });

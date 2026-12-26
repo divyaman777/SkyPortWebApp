@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from 'next'
 import { JetBrains_Mono, VT323, Share_Tech_Mono } from 'next/font/google'
 import { GoogleAnalytics } from '@next/third-parties/google'
+import { ARRIVAL_SCRIPT } from '@/lib/start/arrival'
+import { START_MAPS } from '@/lib/start/maps'
 import './globals.css'
 
 const jetbrainsMono = JetBrains_Mono({ 
@@ -21,9 +23,11 @@ const shareTechMono = Share_Tech_Mono({
 })
 
 const SITE_URL = 'https://skyport.space';
+/** Taken from the start page itself; DEVELOPMENT.md says how. A new picture needs a new name, or sites keep showing the old one. */
+const SHARE_IMAGE = '/share-earth.jpg';
 const TITLE = 'Skyport — Real-Time 3D Satellite Tracker | ISS, Starlink, JWST Live';
 const DESCRIPTION =
-  'Skyport is a free real-time 3D satellite tracker. Watch ISS, Hubble, JWST, Starlink, and Artemis II orbit Earth live in your browser — with weather imagery, NASA feeds, and radio transmissions.';
+  'Free real-time 3D satellite tracker. See the ISS, Starlink and thousands of other satellites live, find what is above you, then fly to the Moon, Mars and beyond.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -74,10 +78,10 @@ export const metadata: Metadata = {
     locale: 'en_US',
     images: [
       {
-        url: '/og-image.png',
+        url: SHARE_IMAGE,
         width: 1200,
         height: 630,
-        alt: 'Skyport — Real-time 3D satellite tracker showing Earth with orbiting satellites',
+        alt: 'The Earth in Skyport, half in daylight, surrounded by the satellites in orbit',
       },
     ],
   },
@@ -85,7 +89,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    images: ['/og-image.png'],
+    images: [SHARE_IMAGE],
     creator: '@divyaman',
   },
   icons: {
@@ -135,13 +139,15 @@ export default function RootLayout({
     author: { '@type': 'Person', name: 'Divyaman', url: SITE_URL },
     creator: { '@type': 'Person', name: 'Divyaman' },
     keywords: 'satellite tracker, ISS tracker, Starlink, Artemis II, 3D, real-time, space',
-    image: `${SITE_URL}/og-image.png`,
-    screenshot: `${SITE_URL}/og-image.png`,
+    image: `${SITE_URL}${SHARE_IMAGE}`,
+    screenshot: `${SITE_URL}${SHARE_IMAGE}`,
     featureList: [
       'Real-time satellite positions via SGP4 propagation',
-      '10 hand-modelled 3D spacecraft',
-      'Starlink constellation simulation (1,584 satellites)',
-      'Live Artemis II mission tracking',
+      'Every active satellite, about 17,000, at its live position',
+      'What is above you now, and when the ISS passes next',
+      'Every active Starlink satellite',
+      'Replay of the Artemis II flight around the Moon on its recorded path',
+      'The solar system, with landing places on the Moon and Mars',
       'GOES weather satellite imagery',
       'ISS live audio streams',
       'Deep Space Network status',
@@ -174,7 +180,7 @@ export default function RootLayout({
         name: 'What is Skyport?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Skyport is a free, real-time 3D satellite tracker that runs entirely in your browser. It shows the live positions of ISS, Hubble, JWST, Starlink, Tiangong, GOES weather satellites, and more using real TLE data from CelesTrak.',
+          text: 'Skyport is a free, real-time 3D satellite tracker that runs entirely in your browser. It shows the live positions of about 17,000 active satellites, among them the ISS, Hubble, Starlink, Tiangong and the GOES weather satellites, from real orbital data published by CelesTrak.',
         },
       },
       {
@@ -182,7 +188,7 @@ export default function RootLayout({
         name: 'How does Skyport track satellites in real time?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Skyport uses SGP4 orbital propagation with Two-Line Element (TLE) data updated hourly from CelesTrak. Each satellite\'s position is calculated using real orbital mechanics — the same math used by NASA and NORAD.',
+          text: 'Skyport calculates each satellite\'s position with SGP4, the standard model for this kind of data, from orbital data published by CelesTrak. The full list is renewed twice a day.',
         },
       },
       {
@@ -198,7 +204,7 @@ export default function RootLayout({
         name: 'Does Skyport track Starlink satellites?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Skyport simulates the full Starlink Shell 1 constellation — 1,584 satellites across 72 orbital planes at 550 km altitude, with inter-satellite laser links visualized in real time. Click any Starlink satellite for detailed specs from FCC filings.',
+          text: 'Yes. Skyport shows every active Starlink satellite at its live position and can draw the likely laser links between neighbours. Click any of them for its orbit and specifications.',
         },
       },
       {
@@ -206,15 +212,20 @@ export default function RootLayout({
         name: 'Is Skyport free to use?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, Skyport is completely free. No login, no ads, no backend. It runs entirely in your browser using WebGL and Three.js.',
+          text: 'Yes, Skyport is completely free, with no login and no ads. It runs in your browser using WebGL and Three.js.',
         },
       },
     ],
   };
 
   return (
-    <html lang="en" className="dark">
+    // The script below adds an attribute that React does not know about
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: ARRIVAL_SCRIPT }} />
+        {/* The Earth of the start page: needed at once, but only found once the code runs */}
+        <link rel="preload" as="image" href={START_MAPS.day} crossOrigin="anonymous" fetchPriority="high" />
+        <link rel="preload" as="image" href={START_MAPS.masks} crossOrigin="anonymous" fetchPriority="high" />
         <link rel="preconnect" href="https://celestrak.org" />
         <link rel="preconnect" href="https://cdn.star.nesdis.noaa.gov" />
         <link rel="dns-prefetch" href="https://celestrak.org" />
@@ -235,39 +246,39 @@ export default function RootLayout({
         />
         {children}
         <noscript>
+          <style>{'.start-page { display: none }'}</style>
           <div style={{ padding: '2rem', maxWidth: '800px', margin: '0 auto', fontFamily: 'system-ui, sans-serif', color: '#e0e0e0', backgroundColor: '#0a0a0f' }}>
             <h1>Skyport — Real-Time 3D Satellite Tracker</h1>
-            <p>Skyport is a free, browser-based 3D satellite tracker that shows the live position of every broadcasting satellite orbiting Earth. Built with Three.js and real orbital mechanics (SGP4 propagation from CelesTrak TLE data).</p>
+            <p>Skyport is a free, browser-based 3D satellite tracker that shows the live positions of about 17,000 active satellites around the Earth, calculated from real orbital data published by CelesTrak.</p>
             <h2>Satellites We Track</h2>
             <ul>
               <li><strong>ISS (International Space Station)</strong> — NORAD 25544, LEO 408 km, live audio streams</li>
               <li><strong>Hubble Space Telescope</strong> — NORAD 20580, LEO 547 km</li>
               <li><strong>JWST (James Webb Space Telescope)</strong> — L2 Lagrange point, 1.5 million km from Earth</li>
-              <li><strong>Starlink Constellation</strong> — 1,584 satellites, 72 orbital planes, 550 km altitude, inter-satellite laser links</li>
+              <li><strong>Starlink</strong> — every active satellite, with the likely laser links between neighbours</li>
               <li><strong>Tiangong Space Station</strong> — NORAD 48274, LEO 390 km</li>
               <li><strong>GOES-19 &amp; GOES-18</strong> — Geostationary weather satellites, live imagery</li>
-              <li><strong>NOAA-19</strong> — Polar-orbiting weather satellite, LEO 870 km</li>
+              <li><strong>NOAA-19</strong> — Retired polar-orbiting weather satellite, still in orbit at 870 km</li>
               <li><strong>Landsat 9</strong> — Earth observation, LEO 705 km</li>
               <li><strong>AO-91 (RadFxSat)</strong> — Amateur radio CubeSat, LEO 450 km</li>
-              <li><strong>Artemis II (Orion MPCV)</strong> — Cislunar trajectory, JPL Horizons data</li>
+              <li><strong>Artemis II (Orion)</strong> — a replay of its April 2026 flight around the Moon, on the path recorded by NASA</li>
             </ul>
             <h2>Features</h2>
             <ul>
-              <li>Real-time satellite positions using SGP4 orbital propagation</li>
-              <li>10 hand-modelled 3D spacecraft built from Three.js primitives</li>
-              <li>Live Artemis II mission tracking with NASA JPL Horizons data</li>
-              <li>Starlink constellation simulation with Walker Delta phasing and laser links</li>
+              <li>What is above you now, and when the ISS passes next</li>
+              <li>The solar system, with its spacecraft and landing places on the Moon and Mars</li>
+              <li>Launch pads, observatories and antennas on real terrain</li>
               <li>GOES weather satellite imagery</li>
               <li>ISS live audio streams and Deep Space Network status</li>
               <li>Amateur radio transponder frequencies</li>
             </ul>
             <h2>Frequently Asked Questions</h2>
             <h3>What is Skyport?</h3>
-            <p>Skyport is a free, real-time 3D satellite tracker that runs entirely in your browser. It shows live positions of ISS, Hubble, JWST, Starlink, Tiangong, GOES weather satellites, and more using real TLE data from CelesTrak.</p>
+            <p>Skyport is a free, real-time 3D satellite tracker that runs entirely in your browser. It shows the live positions of about 17,000 active satellites from real orbital data published by CelesTrak.</p>
             <h3>How does Skyport track satellites?</h3>
-            <p>Skyport uses SGP4 orbital propagation with Two-Line Element (TLE) data updated hourly from CelesTrak — the same math used by NASA and NORAD.</p>
+            <p>Skyport calculates each position with SGP4, the standard model for this kind of data. The full list of orbits is renewed twice a day.</p>
             <h3>Is Skyport free?</h3>
-            <p>Yes. No login, no ads, no backend. Runs entirely in your browser using WebGL.</p>
+            <p>Yes, with no login and no ads. It runs in your browser using WebGL.</p>
             <p>Please enable JavaScript to use the interactive 3D satellite tracker.</p>
             <p><a href="https://skyport.space" style={{ color: '#00D4FF' }}>Visit Skyport</a></p>
           </div>

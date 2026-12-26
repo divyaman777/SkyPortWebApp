@@ -2,8 +2,10 @@
 
 /** The original neon globe: dark procedural ocean under glowing rims. */
 
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
+import { reportLoaded } from '@/lib/start/start-store';
 
 const WIDTH = 1024;
 const HEIGHT = 512;
@@ -95,6 +97,12 @@ export function HoloEarth() {
     return texture;
   }, []);
   useEffect(() => () => oceanTexture.dispose(), [oceanTexture]);
+
+  const isFirstFrame = useRef(true);
+  useFrame(() => {
+    if (!isFirstFrame.current) reportLoaded('globe'); // the first is drawn after this has run
+    isFirstFrame.current = false;
+  });
 
   return (
     <>

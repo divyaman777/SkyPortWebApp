@@ -3,9 +3,10 @@
 /** The real space sites on the globe: launch pads, telescopes and antennas. Lives inside the rotating Earth group. */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useThree } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { isAtWork, PLACES, SITE_KINDS, type Place } from '@/lib/sites/places';
+import { getWelcomeShare } from '@/lib/start/start-store';
 import { isOverview, useView } from '@/lib/view-store';
 import { latLonToVector3 } from './frame-state';
 import { isBehindEarth, SceneLabel } from './scene-label';
@@ -35,6 +36,7 @@ const VERTEX = /* glsl */ `
   }`;
 /** A diamond with a dark rim, so that nobody takes it for a satellite. */
 const FRAGMENT = /* glsl */ `
+  uniform float uOpacity;
   varying vec3 vTint;
   varying float vFacing;
   void main() {
@@ -43,7 +45,7 @@ const FRAGMENT = /* glsl */ `
     float edge = fwidth(d);
     float shape = 1.0 - smoothstep(0.95 - edge, 0.95, d);
     float fill = 1.0 - smoothstep(0.6 - edge, 0.6, d);
-    gl_FragColor = vec4(mix(vec3(0.0), vTint, fill), shape * mix(0.7, 1.0, fill) * vFacing);
+    gl_FragColor = vec4(mix(vec3(0.0), vTint, fill), shape * mix(0.7, 1.0, fill) * vFacing * uOpacity);
   }`;
 
 const POSITIONS = PLACES.map(({ lat, lon }) => latLonToVector3(lat, lon, MARKER_RADIUS));
@@ -68,9 +70,11 @@ export function SiteMarkers({ picker }: { picker: { current: SitePicker | null }
 
   const geometry = useMemo(markerGeometry, []);
   const material = useMemo(() => new THREE.ShaderMaterial({
-    vertexShader: VERTEX, fragmentShader: FRAGMENT, transparent: true, depthWrite: false, uniforms: { uSize: { value: MARKER_PIXELS } },
+    vertexShader: VERTEX, fragmentShader: FRAGMENT, transparent: true, depthWrite: false,
+    uniforms: { uSize: { value: MARKER_PIXELS }, uOpacity: { value: 0 } },
   }), []);
   useEffect(() => { material.uniforms.uSize.value = MARKER_PIXELS * pixelRatio; }, [material, pixelRatio]);
+  useFrame(() => { material.uniforms.uOpacity.value = 1 - getWelcomeShare(); }); // not on the start page
   useEffect(() => () => {
     geometry.dispose();
     material.dispose();

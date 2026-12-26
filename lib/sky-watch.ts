@@ -11,7 +11,7 @@ import type { Vec3 } from './frames';
 import type { ObserverLocation } from './observer-location';
 import type { Satellite, SatelliteCategory } from './satellite-data';
 import {
-  getStateVector, isVisibleFrom, lookAnglesFrom, MIN_VIEWING_ELEVATION, observerAxes, predictPasses,
+  getStateVector, getTLE, isVisibleFrom, lookAnglesFrom, MIN_VIEWING_ELEVATION, observerAxes, predictPasses,
   type LookAngles, type PassPrediction, type PassSearch,
 } from './satellite-engine';
 import { isStarlink } from './starlink-links';
@@ -136,6 +136,9 @@ export interface NamedPass extends PassPrediction {
 export interface Sighting extends LookAngles {
   name: string;
 }
+
+/** Changes when an orbit that the passes follow from arrives or is replaced; empty while none is known. */
+export const brightOrbits = (): string => BRIGHT_SATELLITES.map(({ noradId }) => getTLE(noradId)?.line1 ?? '').join('');
 
 const brightPasses = (observer: ObserverLocation, search: PassSearch): NamedPass[] =>
   BRIGHT_SATELLITES

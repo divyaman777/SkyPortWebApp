@@ -14,7 +14,7 @@ import { mkdirSync, statSync } from 'fs';
 import { resolve, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import sharp from 'sharp';
-import { extractCloudMask } from '../lib/cloud-mask.mjs';
+import { closeDateLine, DATE_LINE_SHARE, extractCloudMask } from '../lib/cloud-mask.mjs';
 
 const OUT_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public', 'textures');
 const WIDTH = 4096;
@@ -30,6 +30,7 @@ const GIBS_WMS =
 // a June mosaic (lit north) to a December one (lit south).
 const CLOUD_DATE_NORTH = '2025-06-15';
 const CLOUD_DATE_SOUTH = '2025-12-15';
+const CLOUD_LAYER = 'VIIRS_NOAA20_CorrectedReflectance_TrueColor';
 
 async function fetchRgba(layer, format, time) {
   const url = `${GIBS_WMS}&LAYERS=${layer}&FORMAT=image/${format}${time ? `&TIME=${time}` : ''}`;
@@ -39,6 +40,18 @@ async function fetchRgba(layer, format, time) {
   }
   console.log(`  ${layer}${time ? ` ${time}` : ''}`);
   return sharp(Buffer.from(await res.arrayBuffer())).ensureAlpha().raw().toBuffer();
+}
+
+/** The clouds of a day, without the hard edge its mosaic has at the date line. */
+async function fetchClouds(date, ground) {
+  const dayBefore = new Date(Date.parse(date) - 86400000).toISOString().slice(0, 10);
+  const [mask, maskBefore] = (await Promise.all([date, dayBefore].map(day => fetchRgba(CLOUD_LAYER, 'jpeg', day))))
+    .map(photo => extractCloudMask(photo, ground, null).mask);
+  const stripWidth = WIDTH * DATE_LINE_SHARE;
+  const strip = new Uint8Array(stripWidth * HEIGHT);
+  for (let y = 0; y < HEIGHT; y++) strip.set(maskBefore.subarray(y * WIDTH, y * WIDTH + stripWidth), y * stripWidth);
+  closeDateLine(mask, strip, WIDTH, stripWidth);
+  return mask;
 }
 
 /** Black Marble tints moonlit land blue; city lights are the warm excess. */
@@ -68,15 +81,11 @@ async function writeBothSizes(raw, name, options) {
 async function main() {
   mkdirSync(OUT_DIR, { recursive: true });
   console.log('[EARTH] Fetching NASA GIBS imagery...');
-  const [day, night, cloudsNorth, cloudsSouth] = await Promise.all([
+  const [day, night] = await Promise.all([
     fetchRgba('BlueMarble_NextGeneration', 'jpeg', '2004-08-01'),
     fetchRgba('VIIRS_Black_Marble', 'png', '2016-01-01'),
-    fetchRgba('VIIRS_NOAA20_CorrectedReflectance_TrueColor', 'jpeg', CLOUD_DATE_NORTH),
-    fetchRgba('VIIRS_NOAA20_CorrectedReflectance_TrueColor', 'jpeg', CLOUD_DATE_SOUTH),
   ]);
-
-  const north = extractCloudMask(cloudsNorth, day, null).mask;
-  const south = extractCloudMask(cloudsSouth, day, null).mask;
+  const [north, south] = await Promise.all([CLOUD_DATE_NORTH, CLOUD_DATE_SOUTH].map(date => fetchClouds(date, day)));
 
   const dayRgb = Buffer.alloc(WIDTH * HEIGHT * 3);
   const masks = Buffer.alloc(WIDTH * HEIGHT * 3);

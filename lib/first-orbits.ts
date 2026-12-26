@@ -12,7 +12,8 @@ export const PATIENCE_MS = 3000;
  * with orbits that are some hours older, and lends them until the newest arrive.
  */
 export async function loadFirstOrbits(): Promise<void> {
+  const catalogue = loadCatalog(); // needed in any case, so it need not wait
   const newest = initializeTLEs().catch(err => console.error('[SKYPORT] Initialization failed:', err));
   await Promise.race([newest, new Promise(resolve => setTimeout(resolve, PATIENCE_MS))]);
-  await Promise.race([newest, loadCatalog()]);
+  await Promise.race([newest, catalogue]);
 }

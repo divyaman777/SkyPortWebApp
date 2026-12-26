@@ -9,12 +9,16 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { trackSharedLinkOpen } from '@/lib/analytics';
 import { loadCatalog, toSatellite } from '@/lib/catalog';
 import type { Satellite } from '@/lib/satellite-data';
-import { isDefaultView, parseSharedView, toQuery, type SharedView } from '@/lib/share-link';
+import { isDefaultView, nameOf, parseSharedView, toQuery, type SharedView } from '@/lib/share-link';
 import { getClockSnapshot, getSimDate, MAX_OFFSET_MS, seekClock } from '@/lib/sim-clock';
-import { getView, setView, useView } from '@/lib/view-store';
+import { setDestination } from '@/lib/start/start-store';
+import { getView, setView, useView, type CameraMode } from '@/lib/view-store';
 import { getOpenPlace, openPlace, useOpenPlaceKey } from './use-open-place';
 
-const LOADING = 'Finding this satellite…';
+const opening = (view: SharedView): string => {
+  const name = nameOf(view);
+  return name ? `Opening ${name}…` : 'Finding this satellite…';
+};
 const NOT_FOUND = 'The satellite in this link was not found. It may have left orbit, or the link may be incomplete.';
 const LIST_UNAVAILABLE = 'The satellite list did not load, so this link cannot be opened. Check your connection and try again.';
 const TOO_FAR = 'This link is for a time more than 7 days away, too far to predict. Showing the sky as it is now.';
@@ -44,8 +48,18 @@ export function useShareableView(options: ShareableViewOptions) {
   useEffect(() => {
     if (hasStarted.current) return;
     const view = parseSharedView(window.location.search);
-    if (!isLoaded && !view.place) return; // only places can be opened without the satellites
+    if (!isLoaded && !view.place) { // only places can be opened without the satellites
+      setDestination(nameOf(view));
+      if (view.satellite) setNotice(opening(view)); // the globe may be there before them
+      return;
+    }
     hasStarted.current = true;
+    setDestination(nameOf(view));
+    if (hasMovedOn(latest.current.selected) && !view.place) {
+      setNotice(null);
+      setIsLinkOpened(true);
+      return;
+    }
 
     const openLink = async (view: SharedView): Promise<string | null> => {
       if (view.place) {
@@ -70,11 +84,10 @@ export function useShareableView(options: ShareableViewOptions) {
         openSatellite(known);
         return null;
       }
-      setNotice(LOADING);
+      setNotice(opening(view));
       const modeBefore = getView().cameraMode;
       const catalog = await loadCatalog();
-      // Someone who has moved on meanwhile must not be pulled back
-      if (latest.current.selected || getView().cameraMode !== modeBefore) return null;
+      if (hasMovedOn(latest.current.selected, modeBefore)) return null;
       if (!catalog) {
         keepsAddress.current = true;
         return LIST_UNAVAILABLE;
@@ -122,6 +135,10 @@ export function useShareableView(options: ShareableViewOptions) {
   const dismissNotice = useCallback(() => setNotice(null), []);
   return { getLink, notice, dismissNotice };
 }
+
+/** Someone who has opened something else meanwhile must not be pulled back. */
+const hasMovedOn = (selected: Satellite | null, modeBefore: CameraMode = 'globe'): boolean =>
+  selected !== null || getView().cameraMode !== modeBefore || getOpenPlace() !== null;
 
 /** Moves the clock to a shared moment; returns why it could not. */
 function openMoment(time: Date | null): string | null {

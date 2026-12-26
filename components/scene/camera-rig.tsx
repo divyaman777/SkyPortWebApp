@@ -18,6 +18,8 @@ import { getObserver } from '@/lib/observer-location';
 import { observerEci } from '@/lib/satellite-engine';
 import { getFrameDate } from '@/lib/sim-clock';
 import { EARTH_RADIUS, getScaleBlend, MOON_RADIUS } from '@/lib/space-scale';
+import { frameEarth, GLOBE_DISTANCE, GLOBE_FOV, GLOBE_PITCH, startYaw } from '@/lib/start/framing';
+import { ease, getWelcomeShare } from '@/lib/start/start-store';
 import { getView, isOverview, type CameraMode } from '@/lib/view-store';
 import { frameState, toScene } from './frame-state';
 
@@ -49,11 +51,12 @@ const NEARLY_VERTICAL = rad(89.5);
 const VIEWPOINT_MODES: CameraMode[] = ['earth', 'cupola', 'sky'];
 const isViewpoint = (mode: CameraMode) => VIEWPOINT_MODES.includes(mode);
 
-const START_DISTANCE = 10.44;
-const START_SUN_OFFSET = rad(50); // shows both the day side and the terminator
 const EYE_HEIGHT = 0.0004; // ~1.3 km: clear of the terrain texture, horizon at eye level
 const MOON_GROUND_NEAR = 0.02;
 const LOW_ORBIT = EARTH_RADIUS * 1.5;
+
+/** The plain globe view, as the site opens with it. */
+const startAim = (): Aim => ({ yaw: startYaw(), pitch: GLOBE_PITCH, distance: GLOBE_DISTANCE, fov: GLOBE_FOV });
 
 const sunAzimuth = () => Math.atan2(frameState.sunDirection.z, frameState.sunDirection.x);
 
@@ -75,7 +78,7 @@ const closeUpDistance = (size: number) => size * (size > STATION_SIZE ? STATION_
 function defaultAim(mode: CameraMode, focus: CameraFocus | null, focusRadius: number): Aim {
   switch (mode) {
     case 'globe':
-      return { yaw: sunAzimuth() + START_SUN_OFFSET + Math.PI, pitch: rad(-16.7), distance: START_DISTANCE, fov: 45 };
+      return startAim();
     case 'mission':
       // Side-on to the Earth-Moon line; the distance is in units of its length
       return { yaw: Math.atan2(target.z, target.x) + missionSide() * (Math.PI / 2), pitch: rad(-32), distance: 1.45, fov: 45 };
@@ -237,8 +240,6 @@ function computePose(mode: CameraMode, aim: Aim, out: Pose): void {
 // ─── Transitions ─────────────────────────────────────────────
 
 const FLIGHT_SECONDS = 2.4;
-const FLY_IN_SECONDS = 3.6;
-const ease = (t: number) => t * t * t * (t * (6 * t - 15) + 10);
 const fromDirection = new THREE.Vector3();
 const toDirection = new THREE.Vector3();
 const swing = new THREE.Quaternion();
@@ -276,7 +277,7 @@ export function CameraRig({ focus }: { focus: CameraFocus | null }) {
   const { camera, gl } = useThree();
   const aims = useRef(new Map<string, { goal: Aim; current: Aim }>());
   const active = useRef<{ key: string; mode: CameraMode; focus: CameraFocus | null } | null>(null);
-  const flight = useRef<{ from: Pose; elapsed: number; duration: number } | null>(null);
+  const flight = useRef<{ from: Pose; elapsed: number } | null>(null);
   const pose = useRef(newPose());
   const latestFocus = useRef(focus);
   latestFocus.current = focus;
@@ -398,38 +399,44 @@ export function CameraRig({ focus }: { focus: CameraFocus | null }) {
     current.fov += (goal.fov - current.fov) * catchUp;
     current.distance *= Math.pow(goal.distance / Math.max(current.distance, 1e-6), catchUp) || 0;
 
-    computePose(mode, current, pose.current);
+    const screen = { width: window.innerWidth, height: window.innerHeight };
+    const { distance, shiftX, shiftY } = frameEarth(size, screen, getWelcomeShare(), current.distance);
+    computePose(mode, mode === 'globe' ? { ...current, distance } : current, pose.current);
     if (flight.current) {
       flight.current.elapsed += Math.min(delta, 0.05); // a slow frame must not skip the flight
-      const t = flight.current.elapsed / flight.current.duration;
+      const t = flight.current.elapsed / FLIGHT_SECONDS;
       if (t >= 1) flight.current = null;
       else blendPoses(flight.current.from, copyPose(pose.current), t, pose.current);
     }
+    // Moves the picture sideways without turning the camera, so the Earth stays round
+    if (shiftX || shiftY) (camera as THREE.PerspectiveCamera).setViewOffset(size.width, size.height, -shiftX, -shiftY, size.width, size.height);
+    else (camera as THREE.PerspectiveCamera).clearViewOffset();
     applyPose(mode, modeFocus);
   }, -50);
 
   function startMode(key: string, mode: CameraMode, modeFocus: CameraFocus | null, instant: boolean): void {
     const isFirst = active.current === null;
+    if (isFirst) poseLikeStartPicture(mode, modeFocus);
     const from = copyPose(pose.current);
 
     const aim = defaultAim(mode, modeFocus, target.length());
     if (mode === 'globe' && !isFirst) {
       // Leaving a close-up: keep whatever it was over in view
       aim.yaw = Math.atan2(-from.position.z, -from.position.x);
-      aim.distance = aims.current.get(key)?.goal.distance ?? START_DISTANCE;
+      aim.distance = aims.current.get(key)?.goal.distance ?? GLOBE_DISTANCE;
     }
     aims.current.set(key, { goal: { ...aim }, current: { ...aim } });
     active.current = { key, mode, focus: modeFocus };
 
-    if (instant) {
-      flight.current = null;
-    } else if (isFirst) {
-      const far = newPose();
-      computePose('globe', { ...aim, yaw: aim.yaw + 1.1, pitch: rad(-34), distance: 27 }, far);
-      flight.current = { from: far, elapsed: 0, duration: FLY_IN_SECONDS };
-    } else {
-      flight.current = { from, elapsed: 0, duration: FLIGHT_SECONDS };
-    }
+    const isThereAlready = isFirst && mode === 'globe';
+    flight.current = instant || isThereAlready ? null : { from, elapsed: 0 };
+  }
+
+  /** Whatever comes first, it starts from the view that people have been looking at. */
+  function poseLikeStartPicture(mode: CameraMode, modeFocus: CameraFocus | null): void {
+    placeFrame('globe', null);
+    computePose('globe', startAim(), pose.current);
+    placeFrame(mode, modeFocus);
   }
 
   function applyPose(mode: CameraMode, modeFocus: CameraFocus | null): void {

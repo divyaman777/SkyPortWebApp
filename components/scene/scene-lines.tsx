@@ -15,6 +15,7 @@ import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
 import type { Vec3 } from '@/lib/frames';
 import { getScaleBlend } from '@/lib/space-scale';
+import { getWelcomeShare } from '@/lib/start/start-store';
 import { toScene } from './frame-state';
 
 interface LineStyle {
@@ -24,9 +25,11 @@ interface LineStyle {
   dashed?: boolean;
   dashSize?: number;
   gapSize?: number;
+  /** Explains the globe, so it stays away from the start page and fades in as that leaves. */
+  isMark?: boolean;
 }
 
-function useLineMaterial({ color, width, opacity, dashed = false, dashSize = 1, gapSize = 1 }: LineStyle): LineMaterial {
+function useLineMaterial({ color, width, opacity, dashed = false, dashSize = 1, gapSize = 1, isMark = false }: LineStyle): LineMaterial {
   const material = useMemo(() => new LineMaterial({ transparent: true, depthWrite: false }), []);
   useEffect(() => {
     material.color.set(color);
@@ -37,6 +40,9 @@ function useLineMaterial({ color, width, opacity, dashed = false, dashSize = 1, 
     material.gapSize = gapSize;
     material.needsUpdate = true; // dashing is compiled into the shader
   }, [material, color, width, opacity, dashed, dashSize, gapSize]);
+  useFrame(() => {
+    if (isMark) material.opacity = opacity * (1 - getWelcomeShare());
+  });
   useEffect(() => () => material.dispose(), [material]);
   return material;
 }

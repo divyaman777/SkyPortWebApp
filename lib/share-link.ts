@@ -14,7 +14,8 @@
  */
 
 import { getLandingPlace, landingPlaceOf } from './landing/places';
-import { REGISTRY_BY_NORAD } from './satellite-registry';
+import { REGISTRY_BY_NORAD, REGISTRY_MAP } from './satellite-registry';
+import { PLACE_PARAMS, SHARED_VIEW_PARAMS, type PlaceWorld } from './share-params';
 import { getBody } from './solar/bodies';
 import { getDeepSkyObject } from './solar/deep-sky';
 import { getSite } from './sites/places';
@@ -22,7 +23,7 @@ import { CAMERA_MODES, type CameraMode } from './view-store';
 
 /** Somewhere away from the globe. */
 export interface SharedPlace {
-  world: 'solar' | 'site' | 'landing';
+  world: PlaceWorld;
   /** Of a solar system body, a deep sky object, a site, a landing place or what stands on one. */
   id: string;
 }
@@ -39,9 +40,6 @@ export interface SharedView {
   time: Date | null;
 }
 
-/** The parameter that names a place in each world. */
-const PLACE_PARAMS: Record<SharedPlace['world'], string> = { solar: 'world', site: 'site', landing: 'landing' };
-const PARAMS = ['sat', 'view', 'sim', 't', ...Object.values(PLACE_PARAMS)];
 const ARTEMIS = 'artemis-ii';
 
 // ─── Reading ─────────────────────────────────────────────────
@@ -105,6 +103,17 @@ export function parseSharedView(query: string): SharedView {
 export const isDefaultView = (view: SharedView): boolean =>
   !view.place && !view.satellite && !view.cameraMode && view.simulations.length === 0 && !view.time;
 
+/** What a link leads to, if that has a name we know without the catalogue. */
+export function nameOf({ place, satellite }: SharedView): string | null {
+  if (!place) return (satellite && REGISTRY_MAP.get(satellite)?.name) ?? null;
+  const { world, id } = place;
+  switch (world) {
+    case 'solar': return (getBody(id) ?? getDeepSkyObject(id))?.name ?? null;
+    case 'site': return getSite(id)?.name ?? null;
+    case 'landing': return (getLandingPlace(id) ?? getBody(id))?.name ?? null;
+  }
+}
+
 // ─── Writing ─────────────────────────────────────────────────
 
 export interface CurrentView {
@@ -128,7 +137,7 @@ const compactTime = (date: Date): string => date.toISOString().slice(0, 19).repl
  */
 export function toQuery(view: CurrentView, time: Date | null = null, existing = ''): string {
   const params = new URLSearchParams(existing);
-  PARAMS.forEach(name => params.delete(name));
+  SHARED_VIEW_PARAMS.forEach(name => params.delete(name));
   if (view.place) {
     params.set(PLACE_PARAMS[view.place.world], view.place.id);
   } else {

@@ -7,9 +7,7 @@ import * as THREE from 'three';
 import { eciToSceneAxes, moonPosition, sunPosition, type Vec3 } from '@/lib/frames';
 import { advanceScale, getScaleBlend, sceneRadius } from '@/lib/space-scale';
 import { latchFrameDate } from '@/lib/sim-clock';
-
-/** Exaggerated height of the atmosphere and aurora in the whole-globe view. */
-const GLOBE_VIEW_THICKNESS = 2.6;
+import { GLOBE_VIEW_THICKNESS } from './earth-glsl';
 
 export const frameState = {
   /** Sun position, km. */

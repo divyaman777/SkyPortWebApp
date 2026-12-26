@@ -44,8 +44,8 @@ export function BordersAndGrid() {
   if (!isHolo && !isOverview(cameraMode)) return null;
   return (
     <>
-      <MergedLines strokes={BORDERS} color="#40E0D0" width={isHolo ? 1.2 : 0.8} opacity={isHolo ? 0.9 : 0.28} />
-      {isHolo && <MergedLines strokes={GRID} color="#1a3a4a" width={0.5} opacity={0.4} />}
+      <MergedLines strokes={BORDERS} color="#40E0D0" width={isHolo ? 1.2 : 0.8} opacity={isHolo ? 0.9 : 0.28} isMark />
+      {isHolo && <MergedLines strokes={GRID} color="#1a3a4a" width={0.5} opacity={0.4} isMark />}
     </>
   );
 }

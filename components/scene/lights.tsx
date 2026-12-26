@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { isOverview, getView, useView } from '@/lib/view-store';
+import { OVERVIEW_EXPOSURE } from './earth-glsl';
 import { frameState } from './frame-state';
 
 const EARTHSHINE = 1.3;
@@ -18,7 +19,7 @@ const HIGH_ORBIT_EDGE = 8;
 const OVERVIEW_FILL = 1.3;
 
 /** Like a camera's: stop down over the bright day side when close to it. */
-const EXPOSURE = { overview: 0.85, sunlitEarth: 0.46, dark: 1, holo: 1 };
+const EXPOSURE = { overview: OVERVIEW_EXPOSURE, sunlitEarth: 0.46, dark: 1, holo: 1 };
 /** Exposure for someone looking up from the ground, by the sine of the Sun's height. */
 const skyExposure = (sunHeight: number): number => {
   const dusk = THREE.MathUtils.lerp(1, 2.8, THREE.MathUtils.smoothstep(sunHeight, -0.22, 0));

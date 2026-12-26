@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { trackOrbitZoneClick } from '@/lib/analytics';
 import type { Vec3 } from '@/lib/frames';
 import { EARTH_RADIUS_KM, GEO_ALT_KM, GPS_ALT_KM, LEO_MAX_ALT_KM, sceneRadius } from '@/lib/space-scale';
+import { useStart } from '@/lib/start/start-store';
 import { isOverview, useView } from '@/lib/view-store';
 import { SpaceLine } from './scene-lines';
 import { SceneLabel } from './scene-label';
@@ -94,6 +95,7 @@ function ZoneMarker({ zone, ring, hasLabel, isOpen, onToggle }: {
         dashed
         dashSize={0.15}
         gapSize={0.1}
+        isMark
       />
       {hasLabel && <group ref={label}>
         <SceneLabel position={[0, 0.15, 0]}>
@@ -156,6 +158,7 @@ function ZoneCard({ zone, onClose }: { zone: Zone; onClose: () => void }) {
 
 export function OrbitZones() {
   const { cameraMode } = useView();
+  const { isWelcoming } = useStart();
   const [openZone, setOpenZone] = useState<string | null>(null);
   if (!isOverview(cameraMode)) return null;
 
@@ -172,7 +175,7 @@ export function OrbitZones() {
           key={zone.name}
           zone={zone}
           ring={RINGS[i]}
-          hasLabel={cameraMode === 'globe'} // the mission view is too far out to fit them
+          hasLabel={cameraMode === 'globe' && !isWelcoming} // the mission view is too far out to fit them
           isOpen={openZone === zone.name}
           onToggle={() => toggle(zone.name)}
         />
