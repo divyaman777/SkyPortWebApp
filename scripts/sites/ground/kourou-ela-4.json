@@ -1,0 +1,33 @@
+{
+ "base": 12,
+ "far": {
+  "east": 941.5033454448948,
+  "north": -1535.4928629448762,
+  "size": 12070.985725889752,
+  "photo": {
+   "file": "kourou-ela-4-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-10-07"
+  }
+ },
+ "near": [
+  {
+   "east": 45.609873601514664,
+   "north": 20.53264078309985,
+   "size": 1414.5686397527054,
+   "column": 47,
+   "row": 73,
+   "cells": 15,
+   "photo": null
+  },
+  {
+   "east": 1931.7013932717882,
+   "north": -3091.5183666728517,
+   "size": 1414.5686397527054,
+   "column": 67,
+   "row": 40,
+   "cells": 15,
+   "photo": null
+  }
+ ]
+}

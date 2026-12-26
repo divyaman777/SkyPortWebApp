@@ -1,0 +1,33 @@
+{
+ "base": 3,
+ "far": {
+  "east": -236.39342777260524,
+  "north": -743.8950867623198,
+  "size": 12000,
+  "photo": {
+   "file": "sriharikota-flp-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-04-19"
+  }
+ },
+ "near": [
+  {
+   "east": -2.0184277726048094,
+   "north": -40.770086762319806,
+   "size": 1406.25,
+   "column": 59,
+   "row": 64,
+   "cells": 15,
+   "photo": null
+  },
+  {
+   "east": -470.7684277726048,
+   "north": -1447.0200867623198,
+   "size": 1406.25,
+   "column": 54,
+   "row": 49,
+   "cells": 15,
+   "photo": null
+  }
+ ]
+}

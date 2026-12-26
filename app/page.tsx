@@ -1,12 +1,14 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { AboveMeButton } from '@/components/above-me-button';
 import { ArtemisDetail } from '@/components/artemis-detail';
 import { BootScreen } from '@/components/boot-screen';
 import { CupolaFrame } from '@/components/cupola-frame';
 import { EarthGlobe } from '@/components/earth-globe';
 import { FilterPanel } from '@/components/filter-panel';
+import { MeteorCaption } from '@/components/meteor-showers';
 import { MySkyPanel } from '@/components/my-sky-panel';
 import { NavigationBar, SIMULATION_IDS } from '@/components/navigation-bar';
 import { Notice } from '@/components/notice';
@@ -31,6 +33,14 @@ import { getClockSnapshot, getSimDate, resetClockToNow, setClockPaused } from '@
 import { surveySky } from '@/lib/sky-watch';
 import { isStarlink } from '@/lib/starlink-links';
 import { getView, setView, useView } from '@/lib/view-store';
+import { SEARCH_PLACES } from '@/lib/search-places';
+import { getWorld, openWorld, useWorld } from '@/lib/world-store';
+import { useLatest } from '@/hooks/use-latest';
+import { WorldLoading } from '@/components/world-loading';
+
+const SiteView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadSiteView()), { ssr: false, loading: () => <WorldLoading /> });
+const LandingView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadLandingView()), { ssr: false, loading: () => <WorldLoading /> });
+const SolarSystemView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadSolarSystemView()), { ssr: false, loading: () => <WorldLoading /> });
 
 const ALL_CATEGORIES = Object.keys(categoryColors) as SatelliteCategory[];
 const REFRESH_MS = 1000;
@@ -56,6 +66,7 @@ export default function Skyport() {
   const catalog = useCatalog();
   const observer = useObserver();
   const { cameraMode } = useView();
+  const world = useWorld();
 
   const isArtemisActive = activeSimulations.includes('artemis-ii');
   const isStarlinkActive = activeSimulations.includes('starlink');
@@ -64,7 +75,7 @@ export default function Skyport() {
   useEffect(() => {
     let cancelled = false;
     getObserverLocation();
-    import('@/components/earth-scene'); // fetch the 3D code while the boot screen plays
+    import('@/components/worlds'); // fetch the 3D code while the boot screen plays
     initializeTLEs()
       .catch(err => console.error('[SKYPORT] Initialization failed:', err))
       .then(() => {
@@ -105,8 +116,15 @@ export default function Skyport() {
   }, [satellites, catalog]);
 
   // `satellites` is renewed every second, and the survey with it
-  const survey = useMemo(() => (observer && isLoaded ? surveySky(observer, getSimDate(), satellites) : null), [observer, isLoaded, satellites]);
-  const overheadCount = survey && ALL_CATEGORIES.reduce((sum, category) => sum + (filters[category] ? survey.byCategory[category] ?? 0 : 0), 0);
+  const isEarthOpen = world === 'earth';
+  const currentSurvey = useMemo(
+    () => (isEarthOpen && observer && isLoaded ? surveySky(observer, getSimDate(), satellites) : null),
+    [isEarthOpen, observer, isLoaded, satellites],
+  );
+  const survey = useLatest(currentSurvey, isEarthOpen); // satellites rest while another world is open
+  // Opened elsewhere first, only the few hand-modelled satellites were ever checked: that is no count
+  const isCounted = isEarthOpen || !!survey?.isComplete;
+  const overheadCount = survey && isCounted ? ALL_CATEGORIES.reduce((sum, category) => sum + (filters[category] ? survey.byCategory[category] ?? 0 : 0), 0) : null;
 
   const handleSearchChange = (query: string) => {
     setSearchQuery(query);
@@ -124,6 +142,7 @@ export default function Skyport() {
   }, []);
 
   const flyTo = useCallback((satellite: Satellite) => {
+    openWorld('earth');
     setHover(null);
     setShowArtemisDetail(false);
     setSelectedSatellite(refreshed(satellite));
@@ -166,6 +185,7 @@ export default function Skyport() {
   }, []);
 
   const handleSimulationToggle = (id: string) => {
+    openWorld('earth');
     const isActive = activeSimulations.includes(id);
     setActiveSimulations(previous => (isActive ? previous.filter(active => active !== id) : [...previous, id]));
     if (id !== 'artemis-ii') return;
@@ -202,6 +222,7 @@ export default function Skyport() {
 
   const showWhatIsAbove = () => {
     trackAboveMe();
+    openWorld('earth');
     setIsArtemisPlayback(false); // the replay has a date of its own
     resetClockToNow();
     setSelectedSatellite(null);
@@ -216,7 +237,7 @@ export default function Skyport() {
         if (e.key === 'Escape') setShowSupportModal(false);
         return;
       }
-      if (e.target !== document.body) return;
+      if (e.target !== document.body || getWorld() !== 'earth') return;
       if (e.code === 'Space' && !getClockSnapshot().replaying) {
         e.preventDefault();
         setClockPaused(!getClockSnapshot().paused);
@@ -243,10 +264,14 @@ export default function Skyport() {
         searchQuery={searchQuery}
         onSearchChange={handleSearchChange}
         tracked={tracked}
+        places={SEARCH_PLACES}
         onResultSelect={select}
         onFilterToggle={() => {
-          trackFilterPanelToggle(!filterPanelOpen);
-          setFilterPanelOpen(!filterPanelOpen);
+          // Filters belong to the globe, so from anywhere else the button leads back to it
+          const isOpen = world !== 'earth' || !filterPanelOpen;
+          openWorld('earth');
+          trackFilterPanelToggle(isOpen);
+          setFilterPanelOpen(isOpen);
         }}
         onSupportClick={() => setShowSupportModal(true)}
         activeSimulations={activeSimulations}
@@ -254,6 +279,7 @@ export default function Skyport() {
       />
 
       <main
+        inert={!isEarthOpen} // still there for a quick return, but covered: no use to the keyboard or a screen reader
         className={`fixed inset-0 pt-14 pb-10 transition-all duration-300 ${filterPanelOpen ? 'md:pl-72' : ''} ${
           hasPanel ? 'md:pr-[380px] max-md:pb-[calc(45dvh_+_2.5rem)]' : ''
         }`}
@@ -284,6 +310,7 @@ export default function Skyport() {
             </CameraControls>
           )}
           {cameraMode === 'sky' && <MySkyPanel survey={survey} onSatelliteSelect={select} getLink={getLink} />}
+          {cameraMode === 'sky' && <MeteorCaption />}
           {cameraMode === 'globe' && !hasPanel && <AboveMeButton survey={survey} onClick={showWhatIsAbove} />}
           {notice && <Notice text={notice} onDismiss={dismissNotice} />}
           <TimeBar />
@@ -297,24 +324,29 @@ export default function Skyport() {
         onFilterChange={handleFilterChange}
       />
 
-      {isStarlinkSelected
+      {world === 'earth' && (isStarlinkSelected
         ? <StarlinkDetail satellite={selectedSatellite} onClose={deselect} />
-        : <SatelliteDetail satellite={selectedSatellite} onClose={deselect} />}
+        : <SatelliteDetail satellite={selectedSatellite} onClose={deselect} />)}
 
       <ArtemisDetail
-        isOpen={showArtemisDetail}
+        isOpen={showArtemisDetail && world === 'earth'}
         onClose={closeArtemisPanel}
         elapsedHours={simElapsedHours}
         isPlayback={isArtemisPlayback}
         onPlaybackToggle={handlePlaybackToggle}
       />
 
-      {hover && hover.satellite.id !== selectedSatellite?.id && (
+      {world === 'solar' && <SolarSystemView />}
+      {world === 'site' && <SiteView />}
+      {world === 'landing' && <LandingView />}
+
+      {hover && world === 'earth' && hover.satellite.id !== selectedSatellite?.id && (
         <SatelliteTooltip satellite={hover.satellite} x={hover.x} y={hover.y} />
       )}
 
       <StatusBar
         overheadCount={overheadCount}
+        showOverhead={isEarthOpen || overheadCount !== null}
         onOverheadClick={showWhatIsAbove}
         selectedSatellite={selectedSatellite}
         onSupportClick={() => setShowSupportModal(true)}

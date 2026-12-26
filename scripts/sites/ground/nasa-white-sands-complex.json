@@ -1,0 +1,39 @@
+{
+ "base": 1466,
+ "far": {
+  "east": 166.56913554985417,
+  "north": -2332.2056128180006,
+  "size": 13730.683493455363,
+  "photo": {
+   "file": "nasa-white-sands-complex-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2025",
+   "date": "2025-10-29"
+  }
+ },
+ "near": [
+  {
+   "east": 381.11106513509367,
+   "north": -4692.166838255642,
+   "size": 1501.7935070966803,
+   "column": 59,
+   "row": 35,
+   "cells": 14,
+   "photo": {
+    "file": "nasa-white-sands-complex-near-0.webp",
+    "credit": "USGS The National Map"
+   }
+  },
+  {
+   "east": 59.29817075723349,
+   "north": -79.51535217298078,
+   "size": 1501.7935070966803,
+   "column": 56,
+   "row": 78,
+   "cells": 14,
+   "photo": {
+    "file": "nasa-white-sands-complex-near-1.webp",
+    "credit": "USGS The National Map"
+   }
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "base": 768,
+ "far": {
+  "east": -257.6442942473305,
+  "north": -384.4013923674268,
+  "size": 12000,
+  "photo": {
+   "file": "dsn-madrid-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-09-12"
+  }
+ },
+ "near": [
+  {
+   "east": -210.76929424733044,
+   "north": -337.5263923674265,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": {
+    "file": "dsn-madrid-near-0.webp",
+    "credit": "PNOA, © Instituto Geográfico Nacional de España, CC BY 4.0"
+   }
+  }
+ ]
+}

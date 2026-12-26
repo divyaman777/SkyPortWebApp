@@ -5,6 +5,7 @@
 import { useMemo, useSyncExternalStore } from 'react';
 import { X } from 'lucide-react';
 import { LocationPicker } from '@/components/location-picker';
+import { MeteorShowers } from '@/components/meteor-showers';
 import { PassAlerts } from '@/components/pass-alerts';
 import { ShareButton } from '@/components/share-button';
 import { useObserver, type ObserverLocation } from '@/lib/observer-location';
@@ -54,6 +55,7 @@ export function MySkyPanel({ survey, onSatelliteSelect, getLink }: MySkyPanelPro
         <>
           {survey && <AboveYou observer={observer} survey={survey} onSatelliteSelect={onSatelliteSelect} />}
           <Passes observer={observer} />
+          <MeteorShowers observer={observer} />
         </>
       )}
     </section>

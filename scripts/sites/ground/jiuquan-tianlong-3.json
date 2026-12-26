@@ -1,0 +1,33 @@
+{
+ "base": 1120,
+ "far": {
+  "east": -1194.4230436199869,
+  "north": -1750.5997456565412,
+  "size": 12501.199491313082,
+  "photo": {
+   "file": "jiuquan-tianlong-3-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-08-19"
+  }
+ },
+ "near": [
+  {
+   "east": 26.397219203556233,
+   "north": 56.214243322302536,
+   "size": 1464.9843153882518,
+   "column": 69,
+   "row": 75,
+   "cells": 15,
+   "photo": null
+  },
+  {
+   "east": -2317.5776854176465,
+   "north": -3459.748113609501,
+   "size": 1464.9843153882518,
+   "column": 45,
+   "row": 39,
+   "cells": 15,
+   "photo": null
+  }
+ ]
+}

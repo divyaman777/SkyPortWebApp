@@ -1,0 +1,24 @@
+{
+ "base": 2486,
+ "far": {
+  "east": 291.11144173580544,
+  "north": 638.259760540611,
+  "size": 12000,
+  "photo": {
+   "file": "paranal-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-03-08"
+  }
+ },
+ "near": [
+  {
+   "east": 291.1114417358058,
+   "north": 638.2597605406108,
+   "size": 1875,
+   "column": 54,
+   "row": 54,
+   "cells": 20,
+   "photo": null
+  }
+ ]
+}

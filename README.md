@@ -38,6 +38,12 @@ It runs entirely in the browser. No backend, no login, no ads. Just orbital mech
 - **10 hand-modelled 3D spacecraft** — ISS, Hubble, GOES, NOAA, Landsat 9, JWST, Tiangong, AO-91 CubeSat, Orion MPCV, and Starlink v2 Mini — built from primitives in React Three Fiber
 - **Live Artemis II tracking** — Real trajectory data straight from NASA's JPL Horizons system
 - **Starlink constellation simulation** — 1,584 satellites (Shell 1, Walker Delta 53:1584/72/45) with Keplerian propagation, inter-satellite laser links, clickable detail panels with real specs from FCC filings
+- **Solar system** — planets, 20+ moons, dwarf planets, real asteroids and comets, on any day from 1950 to 2080
+- **Every kind of spacecraft beyond Earth** — 125 in space, from Voyager to the orbiters of the Moon and Mars, at their JPL positions wherever those are known, and 150 landers, rovers and probes where they came down
+- **Stand on the Moon and Mars** — 24 landing places on real ground, from photos and heights measured from orbit
+- **Nebulae in 3D** — 28 nebulae, clusters and galaxies to fly around, at their true place in the sky
+- **Space sites** — launch pads, rockets, observatories, radio telescopes and deep-space antennas on real terrain and aerial photos, built to their published sizes
+- **Meteor showers** — what is active above you and when the next good one comes, with simulated meteors from the right direction
 - **Data feeds** — GOES weather imagery, ISS audio streams, amateur radio transponder frequencies, live DSN status
 - **User presence** — See other visitors as tiny dots on the globe (Firebase Realtime Database)
 - **Terminal aesthetic** — Green-on-black, scanlines, VT323 readouts, because everything is better with CRT vibes
@@ -211,11 +217,9 @@ Because `next.config.mjs` has `output: 'export'`, there are no API routes — ev
 - [ ] Launch countdown integration
 - [ ] More missions: Europa Clipper, Psyche, JUICE
 
-## `>` hand-built spacecraft
+## `>` spacecraft models
 
-Every spacecraft in Skyport is **hand-built from Three.js primitives** — no imported GLTF files, no external models. Each one is a composition of spheres, cylinders, boxes, and cones arranged to match the real thing as closely as a real-time 3D scene allows.
-
-All models live in `components/earth-scene.tsx`, `components/simulations/artemis-ii-simulation.tsx` (Orion), and `components/simulations/starlink-simulation.tsx` (Starlink). Open any `*Model()` or `createStarlinkGeometry()` function — each one is under 100 lines of JSX primitives.
+Most models come from NASA; the ones NASA has none of are **built here in code** (`scripts/models/`), from published sizes and photos. All are baked into `public/models/`.
 
 - **ISS** — truss backbone + pressurized modules + 8 solar arrays
 - **Hubble** — cylindrical body + aperture door + twin solar wings
@@ -239,6 +243,14 @@ All models live in `components/earth-scene.tsx`, `components/simulations/artemis
 - **Starlink constellation** — [FCC SAT-MOD-20190830-00087](https://fcc.report/IBFS/SAT-MOD-20190830-00087/1877764.pdf), Walker phasing from [arxiv 2603.25835](https://arxiv.org/abs/2603.25835)
 - **Weather imagery** — NOAA GOES-16/18 public feeds
 - **Deep Space Network** — [eyes.nasa.gov/dsn](https://eyes.nasa.gov/dsn/dsn.html)
+- **Solar system** — positions and facts from [JPL Horizons](https://ssd.jpl.nasa.gov/horizons/), JPL's Small-Body Database and [NAIF](https://naif.jpl.nasa.gov/); maps from USGS Astrogeology, NASA and the Hubble OPAL programme; spacecraft models from [NASA 3D Resources](https://github.com/nasa/NASA-3D-Resources), and simplified ones by [Space Curiosity](https://github.com/JaswanthKS/spacecraft-models) (CC BY 4.0)
+- **Spacecraft facts** — space agencies' own pages and [GCAT](https://planet4589.org/space/gcat/) by Jonathan McDowell (CC BY 4.0); each craft lists its sources in the app
+- **Landing places** — photos and heights by NASA/GSFC/Arizona State University (LROC), NASA/JPL-Caltech/University of Arizona (HiRISE, through [USGS Astrogeology](https://stac.astrogeology.usgs.gov/)), and the LOLA and MOLA instrument teams; Apollo rover by [Alex Maietta](https://github.com/alexmaietta/apollo-lrv-asset) (CC0), Pragyan by [sohamr.sr](https://sketchfab.com/3d-models/pragyan-rover-2a84cfca3dc54359a3bd834fb279e9fd) (CC BY 4.0)
+- **Nebulae and galaxies** — photos by ESO and NSF NOIRLab (CC BY 4.0, cropped, background darkened), credited one by one in the app; placed with ESA's [Gaia](https://www.cosmos.esa.int/gaia) catalogue, whose star distances (with those of Bailer-Jones and others, 2021) also give clusters their depth. Gaia data is free for non-commercial use (CC BY-NC 3.0 IGO)
+- **Space site photos** — contains modified Copernicus Sentinel data; USGS The National Map; PNOA, © Instituto Geográfico Nacional de España (CC BY 4.0); Beeldmateriaal Nederland (CC BY 4.0); © State of New South Wales (Spatial Services, CC BY); Geospatial Information Authority of Japan; Toitū Te Whenua LINZ and Hawke's Bay councils (CC BY 4.0). Colours are matched, and dishes shown as models are painted out
+- **Space site terrain** — [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/) and the Geospatial Information Authority of Japan
+- **Space site positions** — facilities' own pages, © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), the FAA's obstacle file and [Launch Library 2](https://thespacedevs.com/llapi); each site lists its sources in the app
+- **Meteor showers** — [International Meteor Organization](https://www.imo.net/resources/calendar/) and the [IAU Meteor Data Center](https://www.ta3.sk/IAUC22DB/)
 
 ## `>` support the mission
 

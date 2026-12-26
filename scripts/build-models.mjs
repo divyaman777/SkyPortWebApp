@@ -6,7 +6,8 @@
  *   <name>-lite.glb  a few thousand triangles, for the satellites that are
  *                    always on the globe (`onGlobe` in their settings)
  *
- * Sources and orientation are in models/nasa-models.mjs, the ones without a
+ * Sources and orientation are in models/nasa-models.mjs and
+ * models/deep-space-models.mjs, the ones without a
  * NASA model in models/handmade-models.mjs. Surfaces are named after what they
  * are ('foil', 'cells', ...): components/scene/spacecraft-surfaces.ts gives them
  * their look.
@@ -24,6 +25,7 @@ import draco3d from 'draco3dgltf';
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
 import { HANDMADE_MODELS } from './models/handmade-models.mjs';
+import { DEEP_SPACE_MODELS } from './models/deep-space-models.mjs';
 import { NASA_MODELS } from './models/nasa-models.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -33,6 +35,9 @@ const CACHE_DIR = resolve(ROOT, 'node_modules/.cache/nasa-models');
 const DETAIL_TRIANGLES = 90_000;
 const LITE_TRIANGLES = 7_000;
 const TEXTURED = 'textured';
+
+/** Models that others made and published. */
+const PUBLISHED_MODELS = { ...NASA_MODELS, ...DEEP_SPACE_MODELS };
 
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
 
@@ -50,7 +55,24 @@ async function readSource(name, url) {
     mkdirSync(CACHE_DIR, { recursive: true });
     writeFileSync(file, Buffer.from(await response.arrayBuffer()));
   }
-  return io.readBinary(new Uint8Array(readFileSync(file)));
+  return io.readBinary(withoutLinkedTextures(readFileSync(file)));
+}
+
+/** Some files name textures that were never published; such a surface keeps its plain colour. */
+function withoutLinkedTextures(glb) {
+  const [HEADER, CHUNK_HEADER] = [12, 8];
+  const jsonLength = glb.readUInt32LE(HEADER);
+  const json = JSON.parse(glb.toString('utf8', HEADER + CHUNK_HEADER, HEADER + CHUNK_HEADER + jsonLength));
+  if (!json.images?.some(({ uri }) => uri && !uri.startsWith('data:'))) return new Uint8Array(glb);
+  delete json.images;
+  delete json.textures;
+  json.materials?.forEach(material => delete material.pbrMetallicRoughness?.baseColorTexture);
+  const text = JSON.stringify(json);
+  const chunk = Buffer.from(text.padEnd(Math.ceil(Buffer.byteLength(text) / 4) * 4));
+  const out = Buffer.concat([glb.subarray(0, HEADER + CHUNK_HEADER), chunk, glb.subarray(HEADER + CHUNK_HEADER + jsonLength)]);
+  out.writeUInt32LE(out.length, 8);
+  out.writeUInt32LE(chunk.length, HEADER);
+  return new Uint8Array(out);
 }
 
 function transformed(array, m, isDirection) {
@@ -565,23 +587,62 @@ async function litePieces(parts, metres, budget = LITE_TRIANGLES) {
   return simplifyPieces(pieces, budget, metres * 1.5e-4, metres * 0.015);
 }
 
-async function readNasaParts(name, config) {
-  const parts = readParts(await readSource(name, config.source))
+async function readPublishedParts(name, config) {
+  const files = [[name, config.source], ...(config.also ?? []).map((url, k) => [`${name}-${k + 2}`, url])];
+  const parts = (await Promise.all(files.map(async ([file, url]) => readParts(await readSource(file, url))))).flat()
     .filter(part => !config.skip?.test(part.name) && !config.panel?.cells.test(part.material?.getName() ?? ''));
-  return toBodyFrame(parts, config);
+  const placed = toBodyFrame(parts, config);
+  return config.lowerHalf === undefined ? placed : keepPiecesFromBelow(placed, bounds(placed).min[1] + config.lowerHalf);
+}
+
+/** Triangles that share corners belong to one piece: the lowest corner of each triangle's piece. */
+function pieceBottoms({ positions, indices }) {
+  const numbers = new Map();
+  const corners = Array.from(indices, index => {
+    const place = [0, 1, 2].map(k => positions[index * 3 + k].toFixed(4)).join();
+    if (!numbers.has(place)) numbers.set(place, numbers.size);
+    return numbers.get(place);
+  });
+  const parents = Array.from({ length: numbers.size }, (_, k) => k);
+  const pieceOf = corner => {
+    let k = corner;
+    while (parents[k] !== k) k = parents[k] = parents[parents[k]];
+    return k;
+  };
+  for (let i = 0; i < corners.length; i += 3) {
+    parents[pieceOf(corners[i + 1])] = pieceOf(corners[i]);
+    parents[pieceOf(corners[i + 2])] = pieceOf(corners[i]);
+  }
+  const lowest = new Map();
+  corners.forEach((corner, i) => {
+    const piece = pieceOf(corner);
+    lowest.set(piece, Math.min(lowest.get(piece) ?? Infinity, positions[indices[i] * 3 + 1]));
+  });
+  return i => lowest.get(pieceOf(corners[i]));
+}
+
+function keepPiecesFromBelow(parts, height) {
+  return parts.map(part => {
+    const bottomAt = pieceBottoms(part);
+    const kept = [];
+    for (let i = 0; i < part.indices.length; i += 3) {
+      if (bottomAt(i) < height) kept.push(part.indices[i], part.indices[i + 1], part.indices[i + 2]);
+    }
+    return { ...part, indices: Uint32Array.from(kept) };
+  }).filter(({ indices }) => indices.length > 0);
 }
 
 async function buildModel(name) {
-  const isNasa = name in NASA_MODELS;
-  const config = isNasa ? NASA_MODELS[name] : HANDMADE_MODELS[name];
+  const isPublished = name in PUBLISHED_MODELS;
+  const config = isPublished ? PUBLISHED_MODELS[name] : HANDMADE_MODELS[name];
   if (!config) throw new Error(`Unknown model "${name}"`);
   console.log(`  ${name}`);
-  const raw = isNasa ? await readNasaParts(name, config) : config.build();
+  const raw = isPublished ? await readPublishedParts(name, config) : await config.build(CACHE_DIR);
   const { size } = bounds(raw);
   const metres = Math.max(...size);
   const hinges = config.hinges ?? [];
   const dressed = dressParts(raw, config);
-  const { joints, placed } = restOnHinges(isNasa ? splitByHinge(dressed, hinges) : dressed, hinges, config.lit);
+  const { joints, placed } = restOnHinges(isPublished ? splitByHinge(dressed, hinges) : dressed, hinges, config.lit);
   const parts = paintPanels(placed, config);
 
   const save = async (suffix, { pieces, error }, textureSize) => {
@@ -602,6 +663,6 @@ io.registerDependencies({
 mkdirSync(OUT_DIR, { recursive: true });
 
 const requested = process.argv.slice(2);
-for (const name of requested.length ? requested : [...Object.keys(NASA_MODELS), ...Object.keys(HANDMADE_MODELS)]) {
+for (const name of requested.length ? requested : [...Object.keys(PUBLISHED_MODELS), ...Object.keys(HANDMADE_MODELS)]) {
   await buildModel(name);
 }

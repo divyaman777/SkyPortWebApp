@@ -1,0 +1,51 @@
+{
+ "base": 990,
+ "far": {
+  "east": 4307.510020844085,
+  "north": -9937.337527850777,
+  "size": 28874.675055701555,
+  "photo": {
+   "file": "dsn-goldstone-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-10-04"
+  }
+ },
+ "near": [
+  {
+   "east": 8706.386298861118,
+   "north": -19750.215378811852,
+   "size": 1579.0837921086788,
+   "column": 80,
+   "row": 17,
+   "cells": 7,
+   "photo": {
+    "file": "dsn-goldstone-near-0.webp",
+    "credit": "USGS The National Map"
+   }
+  },
+  {
+   "east": 134.21714169972074,
+   "north": -124.45967688970268,
+   "size": 1579.0837921086788,
+   "column": 42,
+   "row": 104,
+   "cells": 7,
+   "photo": {
+    "file": "dsn-goldstone-near-1.webp",
+    "credit": "USGS The National Map"
+   }
+  },
+  {
+   "east": 1487.7175349357312,
+   "north": -9598.962429541774,
+   "size": 1579.0837921086788,
+   "column": 48,
+   "row": 62,
+   "cells": 7,
+   "photo": {
+    "file": "dsn-goldstone-near-2.webp",
+    "credit": "USGS The National Map"
+   }
+  }
+ ]
+}

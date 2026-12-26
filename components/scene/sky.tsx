@@ -86,6 +86,32 @@ function starGeometry(data: Float32Array): THREE.BufferGeometry {
   return pointGeometry(positions, tints, magnitudes);
 }
 
+export const STAR_BRIGHTNESS = 0.85;
+export const MILKY_WAY_BRIGHTNESS = 0.3;
+
+/** The star catalogue, null until it has loaded, and the material for point sources. */
+export function useStars(pixelRatio: number) {
+  const [stars, setStars] = useState<THREE.BufferGeometry | null>(null);
+  const material = useMemo(() => new THREE.ShaderMaterial({
+    vertexShader: POINT_VERTEX,
+    fragmentShader: POINT_FRAGMENT,
+    uniforms: { uPixelRatio: { value: 1 }, uBrightness: { value: STAR_BRIGHTNESS } },
+    blending: THREE.AdditiveBlending,
+    ...BACKDROP,
+  }), []);
+  useEffect(() => { material.uniforms.uPixelRatio.value = pixelRatio; }, [material, pixelRatio]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/data/stars.bin')
+      .then(res => (res.ok ? res.arrayBuffer() : Promise.reject(new Error(`HTTP ${res.status}`))))
+      .then(buffer => { if (!cancelled) setStars(starGeometry(new Float32Array(buffer))); })
+      .catch(err => console.warn('[SKYPORT] Star catalogue unavailable:', err));
+    return () => { cancelled = true; };
+  }, []);
+  return { stars, material };
+}
+
 // ─── Planets ─────────────────────────────────────────────────
 
 const PLANETS = [
@@ -157,7 +183,7 @@ const MILKY_WAY_FRAGMENT = /* glsl */ `
   }
 `;
 
-function MilkyWay({ brightness }: { brightness: { value: number } }) {
+export function MilkyWay({ brightness }: { brightness: { value: number } }) {
   const material = useMemo(() => {
     const map = new THREE.TextureLoader().load('/textures/milkyway-2k.jpg');
     map.colorSpace = THREE.SRGBColorSpace;
@@ -288,33 +314,13 @@ function orientSky(date: Date, out: THREE.Quaternion): void {
 }
 
 const gaze = new THREE.Vector3();
-const STAR_BRIGHTNESS = 0.85;
-const MILKY_WAY_BRIGHTNESS = 0.3;
 const SUN_DAZZLE = 0.85; // share of starlight lost with the Sun in view
 
 export function Sky() {
   const celestial = useRef<THREE.Group>(null);
   const pixelRatio = useThree(state => state.viewport.dpr);
-  const [stars, setStars] = useState<THREE.BufferGeometry | null>(null);
+  const { stars, material } = useStars(pixelRatio);
   const milkyWayBrightness = useMemo(() => ({ value: MILKY_WAY_BRIGHTNESS }), []);
-
-  const material = useMemo(() => new THREE.ShaderMaterial({
-    vertexShader: POINT_VERTEX,
-    fragmentShader: POINT_FRAGMENT,
-    uniforms: { uPixelRatio: { value: 1 }, uBrightness: { value: STAR_BRIGHTNESS } },
-    blending: THREE.AdditiveBlending,
-    ...BACKDROP,
-  }), []);
-  useEffect(() => { material.uniforms.uPixelRatio.value = pixelRatio; }, [material, pixelRatio]);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch('/data/stars.bin')
-      .then(res => (res.ok ? res.arrayBuffer() : Promise.reject(new Error(`HTTP ${res.status}`))))
-      .then(buffer => { if (!cancelled) setStars(starGeometry(new Float32Array(buffer))); })
-      .catch(err => console.warn('[SKYPORT] Star catalogue unavailable:', err));
-    return () => { cancelled = true; };
-  }, []);
 
   useFrame(({ camera }) => {
     if (!celestial.current) return;

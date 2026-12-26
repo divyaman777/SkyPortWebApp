@@ -1,0 +1,27 @@
+{
+ "base": 722,
+ "far": {
+  "east": 0,
+  "north": 0,
+  "size": 12000,
+  "photo": {
+   "file": "esa-cebreros-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-09-02"
+  }
+ },
+ "near": [
+  {
+   "east": 46.875,
+   "north": 46.875,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": {
+    "file": "esa-cebreros-near-0.webp",
+    "credit": "PNOA, © Instituto Geográfico Nacional de España, CC BY 4.0"
+   }
+  }
+ ]
+}

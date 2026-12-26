@@ -1,0 +1,24 @@
+{
+ "base": 1,
+ "far": {
+  "east": -183.0487340643583,
+  "north": 29.689086422256437,
+  "size": 12000,
+  "photo": {
+   "file": "starbase-pad-1-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-01-02"
+  }
+ },
+ "near": [
+  {
+   "east": -136.17373406435854,
+   "north": 76.56408642225688,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": null
+  }
+ ]
+}

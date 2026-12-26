@@ -1,0 +1,27 @@
+{
+ "base": 17,
+ "far": {
+  "east": 83.29463815485187,
+  "north": 4.0030228883741525,
+  "size": 12000,
+  "photo": {
+   "file": "tanegashima-lp-2-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-11-01"
+  }
+ },
+ "near": [
+  {
+   "east": 130.16963815485178,
+   "north": 50.87802288837429,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": {
+    "file": "tanegashima-lp-2-near-0.webp",
+    "credit": "Geospatial Information Authority of Japan"
+   }
+  }
+ ]
+}

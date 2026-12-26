@@ -24,6 +24,8 @@ export interface SpaceLaunch {
   provider?: string;
   pad?: string;
   image?: string | null;
+  /** How exact the time is: "Minute", "Day", "Month", ... */
+  precision?: string;
 }
 
 export interface SpaceEvent {
@@ -42,6 +44,7 @@ interface LL2LaunchResponse {
     name: string;
     status: { abbrev: string; name: string };
     net: string;
+    net_precision?: { name: string } | null;
     launch_service_provider?: { name: string };
     pad?: { name: string; location?: { name: string } };
     image?: { thumbnail_url?: string } | null;
@@ -66,9 +69,22 @@ export async function fetchUpcomingLaunches(): Promise<SpaceLaunch[]> {
     'll2-launches',
     CACHE_TTL,
   );
-  if (!data?.results) return [];
+  return (data?.results ?? []).map(toLaunch);
+}
 
-  return data.results.map(l => ({
+/** The next launch from one pad, by its Launch Library number. One small request per pad and half hour. */
+export async function fetchNextLaunchFrom(padId: number): Promise<SpaceLaunch | null> {
+  const data = await cachedFetch<LL2LaunchResponse>(
+    `${LL2}/launches/upcoming/?limit=1&mode=list&hide_recent_previous=true&pad=${padId}`,
+    `ll2-pad-${padId}`,
+    CACHE_TTL,
+  );
+  const [next] = data?.results ?? [];
+  return next ? toLaunch(next) : null;
+}
+
+function toLaunch(l: LL2LaunchResponse['results'][number]): SpaceLaunch {
+  return {
     id: l.id,
     name: l.name,
     status: l.status?.abbrev ?? '—',
@@ -77,7 +93,8 @@ export async function fetchUpcomingLaunches(): Promise<SpaceLaunch[]> {
     provider: l.launch_service_provider?.name,
     pad: l.pad?.location?.name ?? l.pad?.name,
     image: l.image?.thumbnail_url ?? null,
-  }));
+    precision: l.net_precision?.name,
+  };
 }
 
 export async function fetchUpcomingEvents(): Promise<SpaceEvent[]> {

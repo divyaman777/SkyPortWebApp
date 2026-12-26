@@ -1,0 +1,366 @@
+{
+ "m42": {
+  "aspect": 0.9607,
+  "depth": 0.6,
+  "relief": 0.05,
+  "fade": 0.55,
+  "isDouble": false,
+  "basis": "model",
+  "why": "The gas glows on the curved wall of a dark cloud, 0.8 light-years behind the brightest of the Trapezium stars. Farther out, its brightness tells how deep it lies.",
+  "source": "https://arxiv.org/abs/1906.07779",
+  "isShell": false
+ },
+ "horsehead": {
+  "aspect": 1.0167,
+  "depth": 0.5,
+  "relief": 0.07,
+  "fade": 0.6,
+  "isDouble": false,
+  "basis": "estimate",
+  "why": "The dark pillar stands in front of a curtain of glowing gas. That is certain; how far in front has not been measured.",
+  "source": "https://arxiv.org/abs/1501.02256",
+  "isShell": false
+ },
+ "rosette": {
+  "aspect": 0.8507,
+  "depth": 1,
+  "relief": 0.06,
+  "fade": 0.85,
+  "isDouble": true,
+  "isShell": true,
+  "basis": "model",
+  "why": "A thick, round shell around a hollow that its young stars have blown: 23 light-years from the middle to its inside and 62 to its outside. Another model sees a flatter cloud with a hole through it.",
+  "source": "https://arxiv.org/abs/1501.00922"
+ },
+ "tarantula": {
+  "aspect": 1.0036,
+  "depth": 0.6,
+  "relief": 0.05,
+  "fade": 0.65,
+  "isDouble": false,
+  "isShell": false,
+  "basis": "model",
+  "why": "Its middle is a bowl, open towards us and 130 to 200 light-years deep, with the star cluster R136 inside. The outer threads have no measured depth: they are placed by their brightness.",
+  "source": "https://arxiv.org/abs/1101.3778"
+ },
+ "carina": {
+  "aspect": 1.0736,
+  "depth": 0.6,
+  "relief": 0.07,
+  "fade": 0.65,
+  "isDouble": false,
+  "isShell": false,
+  "basis": "estimate",
+  "why": "The brightest gas is about 33 light-years deep and the dark lanes lie in front of it. The rest is placed by its brightness: no full 3D map exists.",
+  "source": "https://arxiv.org/abs/1604.01208"
+ },
+ "m8": {
+  "aspect": 0.67,
+  "depth": 0.55,
+  "relief": 0.06,
+  "fade": 0.6,
+  "isDouble": false,
+  "isShell": false,
+  "basis": "estimate",
+  "why": "A hollow in the near side of a dark cloud. Its main star stands at least 3.5 to 5 light-years in front of the gas; the rest is placed by its brightness.",
+  "source": "https://arxiv.org/abs/1705.08194"
+ },
+ "m20": {
+  "aspect": 1.6451,
+  "depth": 1.1,
+  "relief": 0.08,
+  "fade": 0.75,
+  "isDouble": true,
+  "isShell": true,
+  "basis": "estimate",
+  "why": "A ball of gas around one hot star, with the dark lanes in a cloud before it. It is taken to be as deep as it is wide, because its edge looks round.",
+  "source": "https://arxiv.org/abs/1612.09458"
+ },
+ "m16": {
+  "aspect": 1,
+  "depth": 0.6,
+  "relief": 0.07,
+  "fade": 0.65,
+  "isDouble": false,
+  "isShell": false,
+  "basis": "estimate",
+  "why": "Young stars have opened a hollow in a long cloud. Gas speeds show that three of the four Pillars of Creation are nearer to us than the stars and one is behind; how far has not been measured.",
+  "source": "https://arxiv.org/abs/1504.03323"
+ },
+ "m17": {
+  "aspect": 0.9343,
+  "depth": 0.6,
+  "relief": 0.07,
+  "fade": 0.6,
+  "isDouble": false,
+  "isShell": false,
+  "basis": "estimate",
+  "why": "A hollow in the side of a dark cloud: the bright bars are its walls, and the cloud curves round in front. The distances between them have not been measured.",
+  "source": "https://arxiv.org/abs/astro-ph/0611808"
+ },
+ "m1": {
+  "aspect": 1.0057,
+  "depth": 1,
+  "relief": 0.07,
+  "fade": 0.9,
+  "isDouble": true,
+  "isShell": true,
+  "basis": "model",
+  "why": "A cage of threads around a hollow. Its size and tilt fit a 3D map made from the speeds of 400,000 points in it. Which single thread is in front and which behind is drawn by chance.",
+  "source": "https://arxiv.org/abs/2101.02709"
+ },
+ "veil": {
+  "aspect": 1.005,
+  "depth": 1.1,
+  "relief": 0.035,
+  "fade": 0.95,
+  "isDouble": true,
+  "isShell": true,
+  "basis": "model",
+  "why": "A thin shell, about 120 light-years wide and nearly empty inside. Its depth is taken to be its width. Which threads are on the near side and which on the far side is drawn by chance.",
+  "source": "https://arxiv.org/abs/2109.05368"
+ },
+ "m57": {
+  "aspect": 0.9645,
+  "depth": 0.8,
+  "relief": 0.03,
+  "fade": 0.8,
+  "isDouble": false,
+  "isShell": true,
+  "shells": [
+   {
+    "centre": [
+     -0.070139385767362,
+     -0.01430747657971313,
+     0
+    ],
+    "axes": [
+     0.4160756501182033,
+     0.28368794326241137,
+     0.557919621749409
+    ],
+    "turn": 329.173,
+    "tilt": 6.5
+   }
+  ],
+  "basis": "model",
+  "why": "Not a flat ring but a barrel that we see from its end: 1.3 times as long as the ring is wide in the model shown here. A newer model makes it shorter.",
+  "source": "https://arxiv.org/abs/1301.6636"
+ },
+ "m27": {
+  "aspect": 0.84,
+  "depth": 0.6,
+  "relief": 0.06,
+  "fade": 0.8,
+  "isDouble": true,
+  "isShell": true,
+  "basis": "estimate",
+  "why": "A stubby barrel seen from the side. Its depth has not been published: it is taken to be as deep as its short side is wide.",
+  "source": "https://arxiv.org/abs/astro-ph/0501569"
+ },
+ "helix": {
+  "aspect": 0.9257,
+  "depth": 0.8,
+  "relief": 0.03,
+  "fade": 0.85,
+  "isDouble": true,
+  "basis": "model",
+  "why": "Two thick rings at different tilts, 23° and 53°, that we see almost along their axis. Another model explains the same gas speeds with two lobes and a ring at their waist.",
+  "source": "https://arxiv.org/abs/astro-ph/0407556",
+  "isShell": false
+ },
+ "m31": {
+  "aspect": 0.315,
+  "depth": 1.5,
+  "relief": 0.012,
+  "fade": 0.85,
+  "isDouble": true,
+  "disc": {
+   "lean": 77,
+   "long": 2.18,
+   "nearSide": -1
+  },
+  "basis": "measured",
+  "why": "A flat disc, tilted 77° away from facing us, with its north-western side nearer. Its two small companions are shown at the same distance as its middle.",
+  "source": "https://arxiv.org/abs/1106.3564",
+  "isShell": false
+ },
+ "m33": {
+  "aspect": 1.4894,
+  "depth": 1.4299416321930787,
+  "relief": 0.012,
+  "fade": 0.85,
+  "isDouble": false,
+  "disc": {
+   "lean": 52,
+   "long": 112.53,
+   "nearSide": -1
+  },
+  "basis": "measured",
+  "why": "A thin disc, tilted 52°. That its north-western side is nearer follows from its spin and the way its arms trail. Its thickness is taken from similar galaxies.",
+  "source": "https://arxiv.org/abs/1706.04248",
+  "isShell": false
+ },
+ "m51": {
+  "aspect": 1.0558,
+  "depth": 0.5540262258351568,
+  "relief": 0.012,
+  "fade": 0.85,
+  "isDouble": true,
+  "disc": {
+   "lean": 22,
+   "long": 262.62,
+   "nearSide": -1
+  },
+  "basis": "measured",
+  "why": "A disc seen almost from above, tilted 22°. Its companion lies behind it: gas of the big galaxy dims its light. That it is about 16,000 light-years behind comes from a computer model.",
+  "source": "https://arxiv.org/abs/1401.3759",
+  "isShell": false
+ },
+ "m81": {
+  "aspect": 0.674,
+  "depth": 1.2,
+  "relief": 0.012,
+  "fade": 0.85,
+  "isDouble": true,
+  "disc": {
+   "lean": 59,
+   "long": 509.72,
+   "nearSide": -1
+  },
+  "basis": "measured",
+  "why": "Two galaxies, at the same distance as far as can be measured. M81 is a disc tilted 59°; M82 is one tilted 77°. Their thickness has not been measured.",
+  "source": "https://arxiv.org/abs/0810.2100",
+  "isShell": false
+ },
+ "m101": {
+  "aspect": 1.0079,
+  "depth": 0.4749196962329063,
+  "relief": 0.012,
+  "fade": 0.85,
+  "isDouble": false,
+  "disc": {
+   "lean": 18,
+   "long": 218.65,
+   "nearSide": -1
+  },
+  "basis": "measured",
+  "why": "A wide disc seen almost from above, tilted only 18°. That its north-western side is nearer follows from its spin and the way its arms trail. Its thickness is assumed.",
+  "source": "https://arxiv.org/abs/0810.2125",
+  "isShell": false
+ },
+ "m83": {
+  "aspect": 1,
+  "depth": 0.5952286853085361,
+  "relief": 0.012,
+  "fade": 0.85,
+  "isDouble": false,
+  "disc": {
+   "lean": 24,
+   "long": 316,
+   "nearSide": 1
+  },
+  "basis": "measured",
+  "why": "A disc tilted 24°. Farther out than this photo reaches it bends up to 46°. That its north-western side is nearer follows from its spin and the way its arms trail. Its thickness is assumed.",
+  "source": "https://arxiv.org/abs/0910.0266",
+  "isShell": false
+ },
+ "m104": {
+  "aspect": 0.8643,
+  "depth": 0.7,
+  "relief": 0.004,
+  "fade": 0.55,
+  "isDouble": false,
+  "isShell": false,
+  "disc": {
+   "lean": 84.3,
+   "long": 180.03,
+   "nearSide": 1
+  },
+  "basis": "measured",
+  "why": "A disc seen almost edge-on, tilted 84°, inside a huge round cloud of stars. The dark line is the near half of a ring of dust, about 50,000 light-years across. The round part is taken to be as deep as it is wide.",
+  "source": "https://arxiv.org/abs/1101.2900"
+ },
+ "cen-a": {
+  "aspect": 0.9779,
+  "depth": 1,
+  "relief": 0.004,
+  "fade": 0.9,
+  "isDouble": false,
+  "isShell": false,
+  "basis": "measured",
+  "why": "A great ball of stars with a thin, bent disc of dust inside it, measured as rings of different tilts. We see that disc almost edge-on, which makes the dark band. The ball is taken to be as deep as it is wide.",
+  "source": "https://arxiv.org/abs/0912.0632"
+ },
+ "lmc": {
+  "aspect": 1.1173,
+  "depth": 0.8,
+  "relief": 0.03,
+  "fade": 0.85,
+  "isDouble": false,
+  "disc": {
+   "lean": 25.3,
+   "long": 229.89,
+   "nearSide": -1
+  },
+  "basis": "measured",
+  "why": "A thick disc of stars, tilted 25°, with its north-eastern side nearer to us. Its outer edge, beyond this photo, is bent.",
+  "source": "https://arxiv.org/abs/2410.05374",
+  "isShell": false
+ },
+ "smc": {
+  "aspect": 0.885,
+  "depth": 1.5,
+  "relief": 0.05,
+  "fade": 0.85,
+  "isDouble": false,
+  "isShell": false,
+  "basis": "measured",
+  "why": "Not a disc but an egg of old stars that points almost straight at us: about 1.4 times as deep as it is wide. Its young stars reach even farther, through 80,000 to 100,000 light-years. The star balls 47 Tucanae and NGC 362 in the photo belong to our own galaxy, so they stay behind on the way there.",
+  "source": "https://arxiv.org/abs/1707.04500"
+ },
+ "m45": {
+  "aspect": 0.73,
+  "depth": 0.5,
+  "relief": 0.05,
+  "fade": 0.8,
+  "isDouble": false,
+  "basis": "measured",
+  "why": "Each star stands at its own distance, as measured by ESA’s Gaia. The brightest ones dazzle Gaia, so they stand in the middle. On which side of them the blue dust lies is not known: it is drawn around them.",
+  "source": "https://gea.esac.esa.int/archive/",
+  "isShell": false
+ },
+ "m13": {
+  "aspect": 1,
+  "depth": 1,
+  "relief": 0,
+  "fade": 0.9,
+  "isDouble": false,
+  "isShell": false,
+  "basis": "model",
+  "why": "A ball of stars as deep as it is wide. Half of its light comes from the inner 11 light-years. How deep each single star stands is drawn by chance, following how the stars crowd towards the middle.",
+  "source": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/"
+ },
+ "omega-cen": {
+  "aspect": 0.94,
+  "depth": 1,
+  "relief": 0,
+  "fade": 0.9,
+  "isDouble": false,
+  "isShell": false,
+  "basis": "model",
+  "why": "A ball of stars that its spin has flattened to 78% of its width. How deep each single star stands is drawn by chance, following how the stars crowd towards the middle.",
+  "source": "https://arxiv.org/abs/astro-ph/0509228"
+ },
+ "47-tuc": {
+  "aspect": 1,
+  "depth": 1,
+  "relief": 0,
+  "fade": 0.9,
+  "isDouble": false,
+  "isShell": false,
+  "basis": "model",
+  "why": "A ball of stars with a very dense middle. Half of its light comes from the inner 13 light-years. How deep each single star stands is drawn by chance, following how the stars crowd towards the middle.",
+  "source": "https://people.smp.uq.edu.au/HolgerBaumgardt/globular/"
+ }
+}

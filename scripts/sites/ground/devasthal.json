@@ -1,0 +1,24 @@
+{
+ "base": 2409,
+ "far": {
+  "east": 45.06400642836439,
+  "north": 29.46669626175829,
+  "size": 12000,
+  "photo": {
+   "file": "devasthal-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-10-27"
+  }
+ },
+ "near": [
+  {
+   "east": 91.93900642836434,
+   "north": 76.34169626175844,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": null
+  }
+ ]
+}

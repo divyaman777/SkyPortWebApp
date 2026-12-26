@@ -1,0 +1,24 @@
+{
+ "base": 2571,
+ "far": {
+  "east": 757.9095185379122,
+  "north": 365.27583856715364,
+  "size": 12000,
+  "photo": {
+   "file": "cerro-pachon-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2025",
+   "date": "2025-12-03"
+  }
+ },
+ "near": [
+  {
+   "east": 757.9095185379119,
+   "north": 365.2758385671532,
+   "size": 2062.5,
+   "column": 53,
+   "row": 53,
+   "cells": 22,
+   "photo": null
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "base": 362,
+ "far": {
+  "east": 386.9724129851521,
+  "north": -220.4998441026095,
+  "size": 12000,
+  "photo": {
+   "file": "noaa-fairbanks-gilmore-creek-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-07-28"
+  }
+ },
+ "near": [
+  {
+   "east": 433.847412985152,
+   "north": -173.62484410260913,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": {
+    "file": "noaa-fairbanks-gilmore-creek-near-0.webp",
+    "credit": "USGS The National Map"
+   }
+  }
+ ]
+}

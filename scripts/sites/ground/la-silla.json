@@ -1,0 +1,24 @@
+{
+ "base": 2362,
+ "far": {
+  "east": -99.91706490541829,
+  "north": 113.97495723940189,
+  "size": 12000,
+  "photo": {
+   "file": "la-silla-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-02-06"
+  }
+ },
+ "near": [
+  {
+   "east": -53.042064905418556,
+   "north": 160.8499572394021,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": null
+  }
+ ]
+}

@@ -5,7 +5,7 @@ import type { EarthSceneProps } from './earth-scene';
 
 // Three.js cannot be server-rendered
 const EarthScene = dynamic(
-  () => import('./earth-scene').then(mod => ({ default: mod.EarthScene })),
+  () => import('./worlds').then(mod => ({ default: mod.EarthScene })),
   {
     ssr: false,
     loading: () => (

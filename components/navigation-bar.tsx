@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { SlidersHorizontal, Coffee, Settings2, ChevronUp, ChevronDown, Check } from 'lucide-react';
-import { SearchBox } from '@/components/search-box';
+import { SearchBox, type SearchPlace } from '@/components/search-box';
 import type { Satellite } from '@/lib/satellite-data';
 
 interface SimulationOption {
@@ -37,6 +37,8 @@ interface NavigationBarProps {
   onSearchChange: (query: string) => void;
   /** The hand-modelled satellites and the Moon, listed first in search results. */
   tracked: Satellite[];
+  /** Worlds and sites on Earth. */
+  places: SearchPlace[];
   onResultSelect: (satellite: Satellite) => void;
   onFilterToggle: () => void;
   onSupportClick: () => void;
@@ -44,7 +46,7 @@ interface NavigationBarProps {
   onSimulationToggle?: (id: string) => void;
 }
 
-export function NavigationBar({ searchQuery, onSearchChange, tracked, onResultSelect, onFilterToggle, onSupportClick, activeSimulations = [], onSimulationToggle }: NavigationBarProps) {
+export function NavigationBar({ searchQuery, onSearchChange, tracked, places, onResultSelect, onFilterToggle, onSupportClick, activeSimulations = [], onSimulationToggle }: NavigationBarProps) {
   const [cursorVisible, setCursorVisible] = useState(true);
   const [simDropdownOpen, setSimDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -92,6 +94,7 @@ export function NavigationBar({ searchQuery, onSearchChange, tracked, onResultSe
             query={searchQuery}
             onQueryChange={onSearchChange}
             tracked={tracked}
+            places={places}
             onSelect={onResultSelect}
             isCursorVisible={cursorVisible}
           />

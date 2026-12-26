@@ -1,0 +1,1205 @@
+{
+ "mercury": {
+  "equatorialRadiusKm": 2440.53,
+  "radiusKm": 2439.4,
+  "massKg": 3.3010299999999994e+23,
+  "density": 5.4289,
+  "spinDays": 58.6462,
+  "yearDays": 87.969257175,
+  "albedo": 0.106,
+  "gravity": 3.7,
+  "escapeKmS": 4.25,
+  "source": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+  "radiiKm": [
+   2440.53,
+   2440.53,
+   2438.26
+  ],
+  "poleRaDec": [
+   281.0103,
+   61.4155
+  ],
+  "spinDeg": [
+   329.5988,
+   6.1385108
+  ]
+ },
+ "venus": {
+  "equatorialRadiusKm": 6051.8,
+  "radiusKm": 6051.8,
+  "massKg": 4.867309999999999e+24,
+  "density": 5.243,
+  "spinDays": -243.018,
+  "yearDays": 224.700799215,
+  "albedo": 0.65,
+  "gravity": 8.87,
+  "escapeKmS": 10.36,
+  "source": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+  "radiiKm": [
+   6051.8,
+   6051.8,
+   6051.8
+  ],
+  "poleRaDec": [
+   272.76,
+   67.16
+  ],
+  "spinDeg": [
+   160.2,
+   -1.4813688
+  ]
+ },
+ "earth": {
+  "equatorialRadiusKm": 6378.1366,
+  "radiusKm": 6371.0084,
+  "massKg": 5.97217e+24,
+  "density": 5.5134,
+  "spinDays": 0.99726968,
+  "yearDays": 365.25635535,
+  "albedo": 0.367,
+  "gravity": 9.8,
+  "escapeKmS": 11.19,
+  "source": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+  "radiiKm": [
+   6378.1366,
+   6378.1366,
+   6356.7519
+  ],
+  "poleRaDec": [
+   0,
+   90
+  ],
+  "spinDeg": [
+   190.147,
+   360.9856235
+  ]
+ },
+ "mars": {
+  "equatorialRadiusKm": 3396.19,
+  "radiusKm": 3389.5,
+  "massKg": 6.41691e+23,
+  "density": 3.934,
+  "spinDays": 1.02595676,
+  "yearDays": 686.9795859000001,
+  "albedo": 0.15,
+  "gravity": 3.71,
+  "escapeKmS": 5.03,
+  "source": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+  "radiiKm": [
+   3396.19,
+   3396.19,
+   3376.2
+  ],
+  "poleRaDec": [
+   317.269202,
+   54.432516
+  ],
+  "spinDeg": [
+   176.049863,
+   350.891982443297
+  ]
+ },
+ "jupiter": {
+  "equatorialRadiusKm": 71492,
+  "radiusKm": 69911,
+  "massKg": 1.898125e+27,
+  "density": 1.3262,
+  "spinDays": 0.41354,
+  "yearDays": 4332.82012875,
+  "albedo": 0.52,
+  "gravity": 24.79,
+  "escapeKmS": 60.2,
+  "source": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+  "radiiKm": [
+   71492,
+   71492,
+   66854
+  ],
+  "poleRaDec": [
+   268.056595,
+   64.495303
+  ],
+  "spinDeg": [
+   284.95,
+   870.536
+  ]
+ },
+ "saturn": {
+  "equatorialRadiusKm": 60268,
+  "radiusKm": 58232,
+  "massKg": 5.68317e+26,
+  "density": 0.6871,
+  "spinDays": 0.44401,
+  "yearDays": 10755.6986445,
+  "albedo": 0.47,
+  "gravity": 10.44,
+  "escapeKmS": 36.09,
+  "source": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+  "radiiKm": [
+   60268,
+   60268,
+   54364
+  ],
+  "poleRaDec": [
+   40.589,
+   83.537
+  ],
+  "spinDeg": [
+   38.9,
+   810.7939024
+  ]
+ },
+ "uranus": {
+  "equatorialRadiusKm": 25559,
+  "radiusKm": 25362,
+  "massKg": 8.68099e+25,
+  "density": 1.27,
+  "spinDays": -0.71833,
+  "yearDays": 30687.1530015,
+  "albedo": 0.51,
+  "gravity": 8.87,
+  "escapeKmS": 21.38,
+  "source": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+  "radiiKm": [
+   25559,
+   25559,
+   24973
+  ],
+  "poleRaDec": [
+   257.311,
+   -15.175
+  ],
+  "spinDeg": [
+   203.81,
+   -501.1600928
+  ]
+ },
+ "neptune": {
+  "equatorialRadiusKm": 24764,
+  "radiusKm": 24622,
+  "massKg": 1.024092e+26,
+  "density": 1.638,
+  "spinDays": 0.67125,
+  "yearDays": 60190.029630000005,
+  "albedo": 0.41,
+  "gravity": 11.15,
+  "escapeKmS": 23.56,
+  "source": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+  "radiiKm": [
+   24764,
+   24764,
+   24341
+  ],
+  "poleRaDec": [
+   299.36,
+   43.46
+  ],
+  "spinDeg": [
+   249.978,
+   541.1397757
+  ]
+ },
+ "ceres": {
+  "equatorialRadiusKm": 482.1,
+  "radiusKm": 469.7,
+  "massKg": 938416000000000000000,
+  "density": 2.162,
+  "spinDays": 0.37809042,
+  "yearDays": 1683.8025,
+  "albedo": 0.09,
+  "gravity": 0.27,
+  "escapeKmS": 0.51,
+  "source": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+  "radiiKm": [
+   487.3,
+   487.3,
+   446
+  ],
+  "poleRaDec": [
+   291.418,
+   66.764
+  ],
+  "spinDeg": [
+   170.65,
+   952.1532
+  ]
+ },
+ "pluto": {
+  "equatorialRadiusKm": 1188.3,
+  "radiusKm": 1188.3,
+  "massKg": 1.30246e+22,
+  "density": 1.853,
+  "spinDays": -6.3872,
+  "yearDays": 90553.0174125,
+  "albedo": 0.3,
+  "gravity": 0.62,
+  "escapeKmS": 1.21,
+  "source": "https://ssd.jpl.nasa.gov/planets/phys_par.html",
+  "radiiKm": [
+   1188.3,
+   1188.3,
+   1188.3
+  ],
+  "poleRaDec": [
+   132.993,
+   -6.163
+  ],
+  "spinDeg": [
+   302.695,
+   56.3625225
+  ]
+ },
+ "eris": {
+  "equatorialRadiusKm": 1200,
+  "radiusKm": 1200,
+  "massKg": 1.66e+22,
+  "density": 2.3,
+  "spinDays": 1.079,
+  "yearDays": 203648.78999999998,
+  "albedo": 0.84,
+  "gravity": 0.77,
+  "escapeKmS": 1.36,
+  "source": "https://ssd.jpl.nasa.gov/planets/phys_par.html"
+ },
+ "makemake": {
+  "equatorialRadiusKm": 717,
+  "radiusKm": 714,
+  "massKg": 3.1e+21,
+  "density": 2.1,
+  "spinDays": 0.937,
+  "yearDays": 112328.985,
+  "albedo": 0.81,
+  "gravity": 0.4,
+  "escapeKmS": 0.76,
+  "source": "https://ssd.jpl.nasa.gov/planets/phys_par.html"
+ },
+ "haumea": {
+  "equatorialRadiusKm": 870,
+  "radiusKm": 715,
+  "massKg": 4.006e+21,
+  "density": 2.6,
+  "spinDays": 0.1631,
+  "yearDays": 104026.8525,
+  "albedo": 0.72,
+  "gravity": 0.35,
+  "escapeKmS": 0.78,
+  "source": "https://ssd.jpl.nasa.gov/planets/phys_par.html"
+ },
+ "moon": {
+  "radiusKm": 1737.4,
+  "massKg": 7.346e+22,
+  "density": 3.344,
+  "gravity": 1.62,
+  "distanceKm": 384400,
+  "yearDays": 27.322,
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   1737.4,
+   1737.4,
+   1737.4
+  ],
+  "poleRaDec": [
+   269.9949,
+   66.5392
+  ],
+  "spinDeg": [
+   38.3213,
+   13.17635815
+  ]
+ },
+ "phobos": {
+  "radiusKm": 11.08,
+  "massKg": 10620000000000000,
+  "density": 1.872,
+  "gravity": 0.00577,
+  "distanceKm": 9375,
+  "yearDays": 0.3187,
+  "discovered": "1877",
+  "discoverer": "A. Hall",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   13,
+   11.4,
+   9.1
+  ],
+  "poleRaDec": [
+   317.67071657,
+   52.88627266
+  ],
+  "spinDeg": [
+   35.1877444,
+   1128.84475928
+  ]
+ },
+ "deimos": {
+  "radiusKm": 6.2,
+  "massKg": 1441000000000000,
+  "density": 1.471,
+  "gravity": 0.0025,
+  "distanceKm": 23457,
+  "yearDays": 1.2625,
+  "discovered": "1877",
+  "discoverer": "A. Hall",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   7.8,
+   6,
+   5.1
+  ],
+  "poleRaDec": [
+   316.65705808,
+   53.50992033
+  ],
+  "spinDeg": [
+   79.39932954,
+   285.16188899
+  ]
+ },
+ "io": {
+  "radiusKm": 1821.49,
+  "massKg": 8.93e+22,
+  "density": 3.5276,
+  "gravity": 1.8,
+  "distanceKm": 421800,
+  "yearDays": 1.762732,
+  "discovered": "1610",
+  "discoverer": "Galileo",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   1829.4,
+   1819.4,
+   1815.7
+  ],
+  "poleRaDec": [
+   268.05,
+   64.5
+  ],
+  "spinDeg": [
+   200.39,
+   203.4889538
+  ]
+ },
+ "europa": {
+  "radiusKm": 1560.8,
+  "massKg": 4.799e+22,
+  "density": 3.013,
+  "gravity": 1.31,
+  "distanceKm": 671100,
+  "yearDays": 3.525463,
+  "discovered": "1610",
+  "discoverer": "Galileo",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   1562.6,
+   1560.3,
+   1559.5
+  ],
+  "poleRaDec": [
+   268.08,
+   64.51
+  ],
+  "spinDeg": [
+   36.022,
+   101.3747235
+  ]
+ },
+ "ganymede": {
+  "radiusKm": 2631.2,
+  "massKg": 1.481e+23,
+  "density": 1.9416,
+  "gravity": 1.43,
+  "distanceKm": 1070400,
+  "yearDays": 7.155588,
+  "discovered": "1610",
+  "discoverer": "Galileo",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   2631.2,
+   2631.2,
+   2631.2
+  ],
+  "poleRaDec": [
+   268.2,
+   64.57
+  ],
+  "spinDeg": [
+   44.064,
+   50.3176081
+  ]
+ },
+ "callisto": {
+  "radiusKm": 2410.3,
+  "massKg": 1.076e+23,
+  "density": 1.834,
+  "gravity": 1.24,
+  "distanceKm": 1882700,
+  "yearDays": 16.69044,
+  "discovered": "1610",
+  "discoverer": "Galileo",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   2410.3,
+   2410.3,
+   2410.3
+  ],
+  "poleRaDec": [
+   268.72,
+   64.83
+  ],
+  "spinDeg": [
+   259.51,
+   21.5710715
+  ]
+ },
+ "mimas": {
+  "radiusKm": 198.2,
+  "massKg": 37510000000000000000,
+  "density": 1.1501,
+  "gravity": 0.0637,
+  "distanceKm": 186000,
+  "yearDays": 0.942422,
+  "discovered": "1789",
+  "discoverer": "W. Herschel",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   207.8,
+   196.7,
+   190.6
+  ],
+  "poleRaDec": [
+   40.66,
+   83.52
+  ],
+  "spinDeg": [
+   333.46,
+   381.994555
+  ]
+ },
+ "enceladus": {
+  "radiusKm": 252.1,
+  "massKg": 108000000000000000000,
+  "density": 1.6097,
+  "gravity": 0.113,
+  "distanceKm": 238400,
+  "yearDays": 1.370218,
+  "discovered": "1789",
+  "discoverer": "W. Herschel",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   256.6,
+   251.4,
+   248.3
+  ],
+  "poleRaDec": [
+   40.66,
+   83.52
+  ],
+  "spinDeg": [
+   6.32,
+   262.7318996
+  ]
+ },
+ "tethys": {
+  "radiusKm": 531.1,
+  "massKg": 617500000000000000000,
+  "density": 0.984,
+  "gravity": 0.146,
+  "distanceKm": 295000,
+  "yearDays": 1.887802,
+  "discovered": "1684",
+  "discoverer": "G.D. Cassini",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   538.4,
+   528.3,
+   526.3
+  ],
+  "poleRaDec": [
+   40.66,
+   83.52
+  ],
+  "spinDeg": [
+   8.95,
+   190.6979085
+  ]
+ },
+ "dione": {
+  "radiusKm": 561.4,
+  "massKg": 1.095e+21,
+  "density": 1.4781,
+  "gravity": 0.232,
+  "distanceKm": 377700,
+  "yearDays": 2.736916,
+  "discovered": "1684",
+  "discoverer": "G.D. Cassini",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   563.4,
+   561.3,
+   559.6
+  ],
+  "poleRaDec": [
+   40.66,
+   83.52
+  ],
+  "spinDeg": [
+   357.6,
+   131.5349316
+  ]
+ },
+ "rhea": {
+  "radiusKm": 763.5,
+  "massKg": 2.306e+21,
+  "density": 1.2372,
+  "gravity": 0.264,
+  "distanceKm": 527200,
+  "yearDays": 4.517503,
+  "discovered": "1672",
+  "discoverer": "G.D. Cassini",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   765,
+   763.1,
+   762.4
+  ],
+  "poleRaDec": [
+   40.38,
+   83.55
+  ],
+  "spinDeg": [
+   235.16,
+   79.6900478
+  ]
+ },
+ "titan": {
+  "radiusKm": 2574.76,
+  "massKg": 1.345e+23,
+  "density": 1.8814,
+  "gravity": 1.35,
+  "distanceKm": 1221900,
+  "yearDays": 15.945448,
+  "discovered": "1655",
+  "discoverer": "C. Huygens",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   2575.15,
+   2574.78,
+   2574.47
+  ],
+  "poleRaDec": [
+   39.4827,
+   83.4279
+  ],
+  "spinDeg": [
+   186.5855,
+   22.5769768
+  ]
+ },
+ "iapetus": {
+  "radiusKm": 734.3,
+  "massKg": 1.806e+21,
+  "density": 1.0887,
+  "gravity": 0.224,
+  "distanceKm": 3561700,
+  "yearDays": 79.331002,
+  "discovered": "1671",
+  "discoverer": "G.D. Cassini",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   745.7,
+   745.7,
+   712.1
+  ],
+  "poleRaDec": [
+   318.16,
+   75.03
+  ],
+  "spinDeg": [
+   355.2,
+   4.5379572
+  ]
+ },
+ "miranda": {
+  "radiusKm": 235.8,
+  "massKg": 64430000000000000000,
+  "density": 1.178,
+  "gravity": 0.0773,
+  "distanceKm": 129846,
+  "yearDays": 1.413479,
+  "discovered": "1948",
+  "discoverer": "G. Kuiper",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   240.4,
+   234.2,
+   232.9
+  ],
+  "poleRaDec": [
+   257.43,
+   -15.08
+  ],
+  "spinDeg": [
+   30.7,
+   -254.6906892
+  ]
+ },
+ "ariel": {
+  "radiusKm": 578.9,
+  "massKg": 1.251e+21,
+  "density": 1.539,
+  "gravity": 0.249,
+  "distanceKm": 190929,
+  "yearDays": 2.520379,
+  "discovered": "1851",
+  "discoverer": "W. Lassell",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   581.1,
+   577.9,
+   577.7
+  ],
+  "poleRaDec": [
+   257.43,
+   -15.1
+  ],
+  "spinDeg": [
+   156.22,
+   -142.8356681
+  ]
+ },
+ "umbriel": {
+  "radiusKm": 584.7,
+  "massKg": 1.275e+21,
+  "density": 1.523,
+  "gravity": 0.249,
+  "distanceKm": 265986,
+  "yearDays": 4.144177,
+  "discovered": "1851",
+  "discoverer": "W. Lassell",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   584.7,
+   584.7,
+   584.7
+  ],
+  "poleRaDec": [
+   257.43,
+   -15.1
+  ],
+  "spinDeg": [
+   108.05,
+   -86.8688923
+  ]
+ },
+ "titania": {
+  "radiusKm": 788.9,
+  "massKg": 3.4e+21,
+  "density": 1.653,
+  "gravity": 0.365,
+  "distanceKm": 436298,
+  "yearDays": 8.705869,
+  "discovered": "1787",
+  "discoverer": "W. Herschel",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   788.9,
+   788.9,
+   788.9
+  ],
+  "poleRaDec": [
+   257.43,
+   -15.1
+  ],
+  "spinDeg": [
+   77.74,
+   -41.3514316
+  ]
+ },
+ "oberon": {
+  "radiusKm": 761.4,
+  "massKg": 3.076e+21,
+  "density": 1.664,
+  "gravity": 0.354,
+  "distanceKm": 583511,
+  "yearDays": 13.463237,
+  "discovered": "1787",
+  "discoverer": "W. Herschel",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   761.4,
+   761.4,
+   761.4
+  ],
+  "poleRaDec": [
+   257.43,
+   -15.1
+  ],
+  "spinDeg": [
+   6.77,
+   -26.7394932
+  ]
+ },
+ "triton": {
+  "radiusKm": 1352.6,
+  "massKg": 2.14e+22,
+  "density": 2.0649,
+  "gravity": 0.781,
+  "distanceKm": 354800,
+  "yearDays": 5.8792,
+  "discovered": "1846",
+  "discoverer": "W. Lassell",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   1352.6,
+   1352.6,
+   1352.6
+  ],
+  "poleRaDec": [
+   299.36,
+   41.17
+  ],
+  "spinDeg": [
+   296.53,
+   -61.2572637
+  ]
+ },
+ "charon": {
+  "radiusKm": 606,
+  "massKg": 1.59e+21,
+  "density": 1.853,
+  "gravity": 0.289,
+  "distanceKm": 19600,
+  "yearDays": 6.387222,
+  "discovered": "1978",
+  "discoverer": "J.W. Christy",
+  "source": "https://ssd.jpl.nasa.gov/sats/phys_par/",
+  "radiiKm": [
+   606,
+   606,
+   606
+  ],
+  "poleRaDec": [
+   132.993,
+   -6.163
+  ],
+  "spinDeg": [
+   122.695,
+   56.3625225
+  ]
+ },
+ "sedna": {
+  "fullName": "90377 Sedna (2003 VB12)",
+  "kind": "TransNeptunian Object",
+  "spinDays": 0.42804166666666665,
+  "yearDays": 4630000,
+  "eccentricity": 0.86,
+  "perihelionAu": 76.2,
+  "aphelionAu": 1010,
+  "discovered": "2003-Nov-14",
+  "discoverer": "Brown, M. E., Trujillo, C. A., Rabinowitz, D.",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=90377"
+ },
+ "quaoar": {
+  "fullName": "50000 Quaoar (2002 LM60)",
+  "kind": "TransNeptunian Object",
+  "spinDays": 0.36833333333333335,
+  "yearDays": 104000,
+  "eccentricity": 0.0352,
+  "perihelionAu": 41.6,
+  "aphelionAu": 44.7,
+  "discovered": "2002-Jun-04",
+  "discoverer": "Trujillo, C. A., Brown, M. E.",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=50000"
+ },
+ "gonggong": {
+  "fullName": "225088 Gonggong (2007 OR10)",
+  "kind": "TransNeptunian Object",
+  "spinDays": 0.9333333333333332,
+  "yearDays": 200000,
+  "eccentricity": 0.504,
+  "perihelionAu": 33.1,
+  "aphelionAu": 101,
+  "discovered": "2007-Jul-17",
+  "discoverer": "Schwamb, M. E., Brown, M. E., Rabinowitz, D.",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=225088"
+ },
+ "vesta": {
+  "fullName": "4 Vesta (A807 FA)",
+  "kind": "Main-belt Asteroid",
+  "radiusKm": 261.385,
+  "albedo": 0.4228,
+  "spinDays": 0.2225886513416667,
+  "extentKm": "569.24 x 554.48 x 452.66",
+  "yearDays": 1330,
+  "eccentricity": 0.0902,
+  "perihelionAu": 2.15,
+  "aphelionAu": 2.57,
+  "discovered": "1807-Mar-29",
+  "discoverer": "Olbers, H. W.",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=4",
+  "radiiKm": [
+   289,
+   280,
+   229
+  ],
+  "poleRaDec": [
+   309.031,
+   42.235
+  ],
+  "spinDeg": [
+   285.39,
+   1617.3329428
+  ]
+ },
+ "pallas": {
+  "fullName": "2 Pallas (A802 FA)",
+  "kind": "Main-belt Asteroid",
+  "radiusKm": 256.5,
+  "albedo": 0.155,
+  "spinDays": 0.3255508916666667,
+  "extentKm": "568x532x448",
+  "yearDays": 1680,
+  "eccentricity": 0.231,
+  "perihelionAu": 2.13,
+  "aphelionAu": 3.41,
+  "discovered": "1802-Mar-28",
+  "discoverer": "Olbers, H. W.",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2"
+ },
+ "hygiea": {
+  "fullName": "10 Hygiea (A849 GA)",
+  "kind": "Main-belt Asteroid",
+  "radiusKm": 203.56,
+  "albedo": 0.0717,
+  "spinDays": 0.5761666666666666,
+  "yearDays": 2040,
+  "eccentricity": 0.107,
+  "perihelionAu": 2.81,
+  "aphelionAu": 3.49,
+  "discovered": "1849-Apr-12",
+  "discoverer": "De Gasparis, A.",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=10"
+ },
+ "psyche-asteroid": {
+  "fullName": "16 Psyche (A852 FA)",
+  "kind": "Main-belt Asteroid",
+  "radiusKm": 111,
+  "albedo": 0.1203,
+  "spinDays": 0.1748333333333333,
+  "extentKm": "278 x 238 x 171",
+  "yearDays": 1830,
+  "eccentricity": 0.135,
+  "perihelionAu": 2.53,
+  "aphelionAu": 3.32,
+  "discovered": "1852-Mar-17",
+  "discoverer": "De Gasparis, A.",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=16"
+ },
+ "eros": {
+  "fullName": "433 Eros (A898 PA)",
+  "kind": "Amor",
+  "radiusKm": 8.42,
+  "albedo": 0.25,
+  "spinDays": 0.21958333333333332,
+  "extentKm": "34.4x11.2x11.2",
+  "yearDays": 643,
+  "eccentricity": 0.223,
+  "perihelionAu": 1.13,
+  "aphelionAu": 1.78,
+  "discovered": "1898-Aug-13",
+  "discoverer": "Witt, G.",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=433",
+  "radiiKm": [
+   17,
+   5.5,
+   5.5
+  ],
+  "poleRaDec": [
+   11.35,
+   17.22
+  ],
+  "spinDeg": [
+   326.07,
+   1639.38864745
+  ]
+ },
+ "bennu": {
+  "fullName": "101955 Bennu (1999 RQ36)",
+  "kind": "Apollo",
+  "radiusKm": 0.24222,
+  "albedo": 0.044,
+  "spinDays": 0.17900254166666665,
+  "extentKm": "0.5047 x 0.4918 x 0.4567",
+  "yearDays": 437,
+  "eccentricity": 0.204,
+  "perihelionAu": 0.897,
+  "aphelionAu": 1.36,
+  "discovered": "1999-Sep-11",
+  "discoverer": "LINEAR",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=101955"
+ },
+ "ryugu": {
+  "fullName": "162173 Ryugu (1999 JU3)",
+  "kind": "Apollo",
+  "radiusKm": 0.448,
+  "albedo": 0.045,
+  "spinDays": 0.31802583333333334,
+  "extentKm": "1.004x0.876",
+  "yearDays": 475,
+  "eccentricity": 0.191,
+  "perihelionAu": 0.963,
+  "aphelionAu": 1.42,
+  "discovered": "1999-May-10",
+  "discoverer": "LINEAR",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=162173"
+ },
+ "itokawa": {
+  "fullName": "25143 Itokawa (1998 SF36)",
+  "kind": "Apollo",
+  "radiusKm": 0.165,
+  "spinDays": 0.5055,
+  "extentKm": "0.535x0.294x0.209",
+  "yearDays": 556,
+  "eccentricity": 0.28,
+  "perihelionAu": 0.953,
+  "aphelionAu": 1.7,
+  "discovered": "1998-Sep-26",
+  "discoverer": "LINEAR",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=25143",
+  "radiiKm": [
+   0.268,
+   0.147,
+   0.104
+  ],
+  "poleRaDec": [
+   90.53,
+   -66.3
+  ],
+  "spinDeg": [
+   0,
+   712.143
+  ]
+ },
+ "didymos": {
+  "fullName": "65803 Didymos (1996 GT)",
+  "kind": "Apollo",
+  "radiusKm": 0.39,
+  "spinDays": 0.0941375,
+  "extentKm": "0.797 x 0.783 x 0.761",
+  "yearDays": 769,
+  "eccentricity": 0.383,
+  "perihelionAu": 1.01,
+  "aphelionAu": 2.27,
+  "discovered": "1996-Apr-11",
+  "discoverer": "Spacewatch",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=65803"
+ },
+ "apophis": {
+  "fullName": "99942 Apophis (2004 MN4)",
+  "kind": "Aten",
+  "radiusKm": 0.17,
+  "albedo": 0.35,
+  "spinDays": 1.2733333333333332,
+  "yearDays": 324,
+  "eccentricity": 0.191,
+  "perihelionAu": 0.746,
+  "aphelionAu": 1.1,
+  "discovered": "2004-Jun-19",
+  "discoverer": "Tholen, D. J.",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=99942"
+ },
+ "arrokoth": {
+  "fullName": "486958 Arrokoth (2014 MU69)",
+  "kind": "TransNeptunian Object",
+  "spinDays": 0.66325,
+  "yearDays": 107000,
+  "eccentricity": 0.0356,
+  "perihelionAu": 42.5,
+  "aphelionAu": 45.6,
+  "discovered": "2014-Jun-26",
+  "discoverer": "Hubble Space Telescope",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=486958"
+ },
+ "oumuamua": {
+  "fullName": "'Oumuamua (A/2017 U1)",
+  "kind": "Hyperbolic Asteroid",
+  "spinDays": 0.3307083333333333,
+  "eccentricity": 1.2,
+  "perihelionAu": 0.256,
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1I"
+ },
+ "halley": {
+  "fullName": "1P/Halley",
+  "kind": "Halley-type Comet*",
+  "radiusKm": 5.5,
+  "albedo": 0.04,
+  "extentKm": "14.9x8.2",
+  "radiiKm": [
+   7.45,
+   4.1,
+   4.1
+  ],
+  "yearDays": 27700,
+  "eccentricity": 0.968,
+  "perihelionAu": 0.575,
+  "aphelionAu": 35.3,
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=1P"
+ },
+ "encke": {
+  "fullName": "2P/Encke",
+  "kind": "Encke-type Comet",
+  "radiusKm": 2.4,
+  "albedo": 0.046,
+  "spinDays": 0.46179166666666666,
+  "yearDays": 1210,
+  "eccentricity": 0.847,
+  "perihelionAu": 0.339,
+  "aphelionAu": 4.1,
+  "discovered": "1786-Jan-17",
+  "discoverer": "Mechain, Pierre F. A.",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2P"
+ },
+ "churyumov-gerasimenko": {
+  "fullName": "67P/Churyumov-Gerasimenko",
+  "kind": "Jupiter-family Comet",
+  "radiusKm": 1.7,
+  "spinDays": 0.5317204166666667,
+  "yearDays": 2350,
+  "eccentricity": 0.641,
+  "perihelionAu": 1.24,
+  "aphelionAu": 5.68,
+  "discovered": "1969-Oct-22",
+  "discoverer": "Churyumov, Klim Ivanovic",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=67P",
+  "radiiKm": [
+   2.4,
+   1.55,
+   1.2
+  ],
+  "poleRaDec": [
+   69.54,
+   64.11
+  ],
+  "spinDeg": [
+   114.69,
+   696.543884683
+  ]
+ },
+ "pons-brooks": {
+  "fullName": "12P/Pons-Brooks",
+  "kind": "Halley-type Comet*",
+  "yearDays": 26000,
+  "eccentricity": 0.955,
+  "perihelionAu": 0.781,
+  "aphelionAu": 33.6,
+  "discovered": "1812-Jul-21",
+  "discoverer": "Pons, Jean Louis",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=12P"
+ },
+ "swift-tuttle": {
+  "fullName": "109P/Swift-Tuttle",
+  "kind": "Halley-type Comet*",
+  "radiusKm": 13,
+  "yearDays": 48700,
+  "eccentricity": 0.963,
+  "perihelionAu": 0.96,
+  "aphelionAu": 51.2,
+  "discovered": "1862-Jul-16",
+  "discoverer": "Swift, Lewis",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=109P"
+ },
+ "tempel-tuttle": {
+  "fullName": "55P/Tempel-Tuttle",
+  "kind": "Halley-type Comet*",
+  "radiusKm": 1.8,
+  "albedo": 0.06,
+  "yearDays": 12100,
+  "eccentricity": 0.906,
+  "perihelionAu": 0.976,
+  "aphelionAu": 19.7,
+  "discovered": "1866-Jan-06",
+  "discoverer": "Tuttle, Horace",
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=55P"
+ },
+ "hale-bopp": {
+  "fullName": "C/1995 O1 (Hale-Bopp)",
+  "kind": "Comet",
+  "radiusKm": 30,
+  "albedo": 0.04,
+  "yearDays": 863000,
+  "eccentricity": 0.995,
+  "perihelionAu": 0.891,
+  "aphelionAu": 354,
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=C%2F1995%20O1"
+ },
+ "neowise": {
+  "fullName": "C/2020 F3 (NEOWISE)",
+  "kind": "Comet",
+  "yearDays": 2480000,
+  "eccentricity": 0.999,
+  "perihelionAu": 0.295,
+  "aphelionAu": 717,
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=C%2F2020%20F3"
+ },
+ "tsuchinshan-atlas": {
+  "fullName": "C/2023 A3 (Tsuchinshan-ATLAS)",
+  "kind": "Hyperbolic Comet",
+  "eccentricity": 1,
+  "perihelionAu": 0.391,
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=C%2F2023%20A3"
+ },
+ "borisov": {
+  "fullName": "C/2019 Q4 (Borisov)",
+  "kind": "Hyperbolic Comet",
+  "eccentricity": 3.36,
+  "perihelionAu": 2.01,
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2I"
+ },
+ "atlas-interstellar": {
+  "fullName": "C/2025 N1 (ATLAS)",
+  "kind": "Hyperbolic Comet",
+  "eccentricity": 6.12,
+  "perihelionAu": 1.35,
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3I"
+ },
+ "c2026-o1": {
+  "fullName": "C/2026 O1 (PANSTARRS)",
+  "kind": "Hyperbolic Comet",
+  "eccentricity": 1,
+  "perihelionAu": 1.5,
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=C%2F2026%20O1"
+ },
+ "c2026-c1": {
+  "fullName": "C/2026 C1 (Tsuchinshan)",
+  "kind": "Comet",
+  "yearDays": 514000000,
+  "eccentricity": 1,
+  "perihelionAu": 1.15,
+  "aphelionAu": 25100,
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=C%2F2026%20C1"
+ },
+ "c2025-y1": {
+  "fullName": "C/2025 Y1 (ATLAS)",
+  "kind": "Comet",
+  "yearDays": 162000000,
+  "eccentricity": 1,
+  "perihelionAu": 2.6,
+  "aphelionAu": 11600,
+  "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=C%2F2025%20Y1"
+ },
+ "sun": {
+  "radiiKm": [
+   695700,
+   695700,
+   695700
+  ],
+  "poleRaDec": [
+   286.13,
+   63.87
+  ],
+  "spinDeg": [
+   84.176,
+   14.1844
+  ]
+ }
+}

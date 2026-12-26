@@ -1,0 +1,24 @@
+{
+ "base": 488,
+ "far": {
+  "east": -208.13364481913396,
+  "north": 55.76433273696111,
+  "size": 12000,
+  "photo": {
+   "file": "ksat-svalsat-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-07-29"
+  }
+ },
+ "near": [
+  {
+   "east": -161.25864481913413,
+   "north": 102.63933273696148,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": null
+  }
+ ]
+}

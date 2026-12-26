@@ -28,6 +28,10 @@ export interface ViewState {
   earthStyle: EarthStyle;
   trueScale: boolean;
   showCatalog: boolean;
+  /** Launch pads, telescopes and antennas on the globe. */
+  showSites: boolean;
+  /** Simulated meteors in the "My Sky" view. */
+  showMeteors: boolean;
   qualityPreference: Quality | 'auto';
   /** The quality in use: the preference, or what 'auto' settled on. */
   quality: Quality;
@@ -37,13 +41,15 @@ export interface ViewState {
 }
 
 const STORAGE_KEY = 'skyport_view';
-const PERSISTED = ['earthStyle', 'trueScale', 'showCatalog', 'qualityPreference'] as const;
+const PERSISTED = ['earthStyle', 'trueScale', 'showCatalog', 'showSites', 'showMeteors', 'qualityPreference'] as const;
 
 const DEFAULTS: ViewState = {
   cameraMode: 'globe',
   earthStyle: 'real',
   trueScale: false,
   showCatalog: true,
+  showSites: true,
+  showMeteors: true,
   qualityPreference: 'auto',
   quality: 'high',
   reducedMotion: false,

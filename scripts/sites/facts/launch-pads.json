@@ -1,0 +1,5439 @@
+[
+ {
+  "id": "ksc-lc-39a",
+  "name": "Launch Complex 39A",
+  "kind": "launch-pad",
+  "operator": "SpaceX (leased from NASA)",
+  "country": "United States",
+  "place": "Kennedy Space Center, Florida",
+  "lat": 28.608319,
+  "lon": -80.604122,
+  "elevationM": 17,
+  "status": "operating (Falcon Heavy only in 2026); a separate Starship pad beside it is built and in testing, not yet flown",
+  "since": "1967",
+  "summary": "The pad that sent the first people to the Moon, and the starting point of most Space Shuttle flights. SpaceX rents it from NASA for Falcon rockets and has added a second pad for Starship inside the same fence.",
+  "hardware": [
+   {
+    "name": "Fixed Service Structure with crew arm",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 106.7
+    },
+    "look": "Dark tower clad in black panels, with a white-and-grey covered walkway (the crew arm) near the top.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39A",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/falcon_heavy_image_20220129192819.jpeg"
+    ]
+   },
+   {
+    "name": "Starship tower",
+    "type": "launch and catch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Very tall dark lattice tower with two large catching arms, standing apart from the Falcon pad.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39A",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Axiom-3_Launch_%28KSC-20240118-PH-CMS01_0022%29_Cropped.jpg/960px-Axiom-3_Launch_%28KSC-20240118-PH-CMS01_0022%29_Cropped.jpg"
+    ]
+   },
+   {
+    "name": "Water tower",
+    "type": "water tank",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "White tower with a ball-shaped tank on thin legs.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/fh_liftoff_from_image_20240626200232.jpeg"
+    ]
+   },
+   {
+    "name": "Hangar",
+    "type": "integration building",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": null,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39A"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Saturn V, Apollo 4, 9 November 1967",
+    "source": "https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39A"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Falcon Heavy, NROL-97, 2 October 2026",
+    "source": "https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39A"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "222",
+    "source": "https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39A"
+   },
+   {
+    "label": "New landing zones",
+    "value": "SpaceX is allowed to build two Falcon landing zones here; Falcon Heavy flights are limited to five a year",
+    "source": "https://www.faa.gov/space/stakeholder_engagement/SpaceX_Falcon_Program/20261210-Falcon-39A-Mitigated-FONSI-ROD.pdf"
+   },
+   {
+    "label": "One of its rockets",
+    "value": "Falcon Heavy, 70 m tall",
+    "source": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   87,
+   203
+  ],
+  "rockets": [
+   "falcon-heavy",
+   "falcon-9"
+  ],
+  "history": [
+   "saturn-v",
+   "space-shuttle"
+  ],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/87/",
+   "https://www.openstreetmap.org/way/568771622"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39A"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "Fixed Service Structure heightM: height before SpaceX changed the tower; Starship tower height: not found",
+   "look of Hangar: no photo checked"
+  ]
+ },
+ {
+  "id": "ksc-lc-39b",
+  "name": "Launch Complex 39B",
+  "kind": "launch-pad",
+  "operator": "NASA",
+  "country": "United States",
+  "place": "Kennedy Space Center, Florida",
+  "lat": 28.627039,
+  "lon": -80.620851,
+  "elevationM": 8,
+  "status": "operating",
+  "since": "1969",
+  "summary": "NASA's own pad for its Moon rocket, the Space Launch System. Artemis II left from here on 1 April 2026 with four astronauts who flew around the Moon.",
+  "hardware": [
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 3,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 182.9
+    },
+    "look": "Grey steel lattice towers standing in a triangle around the pad, each with a white mast on top, joined by wires high above the rocket.",
+    "sources": [
+     "https://www.nasa.gov/wp-content/uploads/2018/06/launchpad39b_factsheet_013018_508.pdf",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Artemis_II_Preflight_%28amf-nhq202601180003%29.jpg/960px-Artemis_II_Preflight_%28amf-nhq202601180003%29.jpg"
+    ]
+   },
+   {
+    "name": "Mobile Launcher 1",
+    "type": "launch tower and platform",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 121.9,
+     "baseLengthM": 50.3,
+     "baseWidthM": 41.1,
+     "baseHeightM": 7.6,
+     "deckAboveGroundM": 14.3,
+     "towerHeightM": 105.2,
+     "towerSideM": 12.2,
+     "flameHoleWidthM": 10.4,
+     "flameHoleLengthM": 19.5,
+     "floorSpacingM": 6.1
+    },
+    "look": "Grey open steel tower on a wide flat base. Several arms reach across to the rocket. It is carried to the pad with the rocket already on it.",
+    "sources": [
+     "https://www.nasa.gov/wp-content/uploads/2021/04/final_-_mobile_launcher_1_fact_sheet.pdf",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Artemis_II_Preflight_%28amf-nhq202601180003%29.jpg/960px-Artemis_II_Preflight_%28amf-nhq202601180003%29.jpg"
+    ]
+   },
+   {
+    "name": "Flame trench",
+    "type": "flame trench",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "lengthM": 174.0,
+     "widthM": 17.7,
+     "heightM": 12.8
+    },
+    "look": "Long concrete channel under the pad, lined with brick, with a steel deflector below the rocket.",
+    "sources": [
+     "https://www.nasa.gov/wp-content/uploads/2018/06/launchpad39b_factsheet_013018_508.pdf"
+    ]
+   },
+   {
+    "name": "Water tower",
+    "type": "water tank",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tall white tower with a ball-shaped tank on top.",
+    "sources": [
+     "https://www.nasa.gov/wp-content/uploads/2018/06/launchpad39b_factsheet_013018_508.pdf",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/space_launch_sy_image_20260405204639.jpg"
+    ],
+    "volumeM3": 1514
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Saturn V, Apollo 10, 18 May 1969",
+    "source": "https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39B"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Space Launch System, Artemis II, 1 April 2026",
+    "source": "https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39B"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "61",
+    "source": "https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39B"
+   },
+   {
+    "label": "Water poured at launch",
+    "value": "Up to 1.1 million gallons a minute (about 4.2 million litres)",
+    "source": "https://www.nasa.gov/wp-content/uploads/2018/06/launchpad39b_factsheet_013018_508.pdf"
+   },
+   {
+    "label": "Artemis II",
+    "value": "Four astronauts left for a trip around the Moon on 1 April 2026",
+    "source": "https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39B"
+   }
+  ],
+  "launchLibraryPadIds": [
+   4
+  ],
+  "rockets": [
+   "sls-block-1"
+  ],
+  "history": [
+   "saturn-v",
+   "space-shuttle"
+  ],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/4/",
+   "https://www.openstreetmap.org/way/37428236"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kennedy_Space_Center_Launch_Complex_39B"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "flame trench length: the same NASA sheet gives 571 ft and, in another line, 450 ft for the older trench"
+  ]
+ },
+ {
+  "id": "ccsfs-slc-40",
+  "name": "Space Launch Complex 40",
+  "kind": "launch-pad",
+  "operator": "SpaceX (leased from the US Space Force)",
+  "country": "United States",
+  "place": "Cape Canaveral Space Force Station, Florida",
+  "lat": 28.561864,
+  "lon": -80.577209,
+  "elevationM": 5,
+  "status": "operating",
+  "since": "1965",
+  "summary": "SpaceX's busiest Florida pad, launching Falcon 9 about once a week. Since 2024 it has a tower for boarding crews, and since February 2026 boosters can land inside the same complex.",
+  "hardware": [
+   {
+    "name": "Crew tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 91.4
+    },
+    "look": "Slim dark lattice tower with a covered walkway to the rocket near the top.",
+    "sources": [
+     "https://www.faa.gov/media/92781",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/f9_liftoff_from_image_20240621050513.jpeg"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 4,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tall steel lattice towers around the pad.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/f9_liftoff_from_image_20240621050513.jpeg",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/CYGNUS_NG-24_Launches_from_Cape_Canaveral_Space_Force_Station_%289617819%29.jpg/960px-CYGNUS_NG-24_Launches_from_Cape_Canaveral_Space_Force_Station_%289617819%29.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Titan IIIC, 18 June 1965",
+    "source": "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_40"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Falcon 9, Amazon Leo satellites, 19 December 2026",
+    "source": "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_40"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "406",
+    "source": "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_40"
+   },
+   {
+    "label": "Landing zone",
+    "value": "Boosters first landed inside the complex, on LZ-40, on 13 February 2026",
+    "source": "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_40"
+   },
+   {
+    "label": "Rocket",
+    "value": "Falcon 9 Block 5, 70 m tall",
+    "source": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   80
+  ],
+  "rockets": [
+   "falcon-9"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/80/",
+   "https://www.openstreetmap.org/way/321303471"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_40"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "crew tower height: \"approximately 300 feet\" in the FAA document; number of lightning towers: counted in photos, height not found"
+  ]
+ },
+ {
+  "id": "ccsfs-slc-41",
+  "name": "Space Launch Complex 41",
+  "kind": "launch-pad",
+  "operator": "United Launch Alliance (leased from the US Space Force)",
+  "country": "United States",
+  "place": "Cape Canaveral Space Force Station, Florida",
+  "lat": 28.583435,
+  "lon": -80.582887,
+  "elevationM": 3,
+  "status": "operating (Vulcan is grounded after its failure on 15 November 2026)",
+  "since": "1965",
+  "summary": "The Florida home of Atlas V and its successor Vulcan. Rockets are stacked upright in a tall building and rolled to the pad on a moving platform.",
+  "hardware": [
+   {
+    "name": "Vertical Integration Facility",
+    "type": "assembly building",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 87.2,
+     "widthM": 22.9,
+     "lengthM": 22.9
+    },
+    "look": "Tall, narrow building in which the rocket is stacked upright.",
+    "sources": [
+     "https://www.ulalaunch.com/docs/default-source/rockets/2023_vulcan_user_guide.pdf"
+    ]
+   },
+   {
+    "name": "Moving launch platform with mast",
+    "type": "mobile launcher",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Low steel platform on rails with a tall grey mast marked ULA. It carries the upright rocket to the pad.",
+    "sources": [
+     "https://www.ulalaunch.com/docs/default-source/rockets/2023_vulcan_user_guide.pdf",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/vulcan_vc4s_v-0_image_20250812014341.jpeg"
+    ]
+   },
+   {
+    "name": "Crew access tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Grey steel lattice tower beside the pad, added for Boeing's Starliner.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_41",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/NASA%E2%80%99s_Boeing_Crew_Flight_Test_SLC-41_%28NHQ202405050002%29.jpg/960px-NASA%E2%80%99s_Boeing_Crew_Flight_Test_SLC-41_%28NHQ202405050002%29.jpg"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 4,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tall lattice towers around the pad, joined by wires above the rocket.",
+    "sources": [
+     "https://www.ulalaunch.com/docs/default-source/rockets/2023_vulcan_user_guide.pdf",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/NASA%E2%80%99s_Boeing_Crew_Flight_Test_SLC-41_%28NHQ202405050002%29.jpg/960px-NASA%E2%80%99s_Boeing_Crew_Flight_Test_SLC-41_%28NHQ202405050002%29.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Titan IIIC, 21 December 1965",
+    "source": "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_41"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Vulcan, Amazon Leo satellites, 15 November 2026 (failed)",
+    "source": "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_41"
+   },
+   {
+    "label": "Vulcan grounded",
+    "value": "The rocket failed on 15 November 2026 with 40 Amazon Leo satellites on board",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/29/"
+   },
+   {
+    "label": "Assembly building",
+    "value": "87.2 m tall; rockets are stacked upright inside",
+    "source": "https://www.ulalaunch.com/docs/default-source/rockets/2023_vulcan_user_guide.pdf"
+   },
+   {
+    "label": "One of its rockets",
+    "value": "Atlas V (551), 59.7 m tall",
+    "source": "https://www.ulalaunch.com/docs/default-source/rockets/251015_atlas_cutawayposter.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   29
+  ],
+  "rockets": [
+   "atlas-v",
+   "vulcan"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/29/",
+   "https://www.openstreetmap.org/way/569046762"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_41"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "crew tower and lightning tower heights: not found; number of lightning towers: counted in photos"
+  ]
+ },
+ {
+  "id": "ccsfs-lc-36",
+  "name": "Launch Complex 36",
+  "kind": "launch-pad",
+  "operator": "Blue Origin (leased through Space Florida)",
+  "country": "United States",
+  "place": "Cape Canaveral Space Force Station, Florida",
+  "lat": 28.47182,
+  "lon": -80.538137,
+  "elevationM": 3,
+  "status": "being repaired after a New Glenn rocket exploded on the pad on 28 May 2026; return to flight targeted for late January 2027",
+  "since": "1962",
+  "summary": "Blue Origin's pad for the New Glenn rocket, on the site that launched NASA's Surveyor Moon landers. A rocket exploded here in a test in May 2026, and most of the rebuilding was finished in December.",
+  "hardware": [
+   {
+    "name": "Vehicle Access Tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tall dark steel lattice tower beside the rocket. Damaged in the May 2026 explosion and repaired.",
+    "sources": [
+     "https://www.neoteo.com/en/blue-origins-new-glenn-pad-rebuild-shifts-the-rocket-to-a-crane-lift-plan",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/new_glenn_on_lc_image_20240313170026.jpeg",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/New_Glenn_-_BlueBird_7_Launch_%289628275%29.jpg/960px-New_Glenn_-_BlueBird_7_Launch_%289628275%29.jpg"
+    ]
+   },
+   {
+    "name": "Lightning tower",
+    "type": "lightning tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Slim steel lattice tower with a mast on top.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/new_glenn_on_lc_image_20240313170026.jpeg"
+    ]
+   },
+   {
+    "name": "Water tower",
+    "type": "water tank",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Large tank on straight legs with cross braces.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/new_glenn_on_lc_image_20240313170026.jpeg",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/New_Glenn_-_BlueBird_7_Launch_%289628275%29.jpg/960px-New_Glenn_-_BlueBird_7_Launch_%289628275%29.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Atlas-Centaur, 18 May 1962 (old pad 36A)",
+    "source": "https://en.wikipedia.org/wiki/Cape_Canaveral_Launch_Complex_36"
+   },
+   {
+    "label": "Latest launch",
+    "value": "New Glenn, BlueBird 7, 19 April 2026 (failed)",
+    "source": "https://en.wikipedia.org/wiki/Cape_Canaveral_Launch_Complex_36"
+   },
+   {
+    "label": "Explosion",
+    "value": "A New Glenn blew up on the pad during a test on 28 May 2026",
+    "source": "https://en.wikipedia.org/wiki/Cape_Canaveral_Launch_Complex_36"
+   },
+   {
+    "label": "How rockets will be raised now",
+    "value": "By crane, because the machine that lifted them was destroyed",
+    "source": "https://www.neoteo.com/en/blue-origins-new-glenn-pad-rebuild-shifts-the-rocket-to-a-crane-lift-plan"
+   },
+   {
+    "label": "Second pad planned",
+    "value": "LC-36B, with a launch tower about 213 m (700 ft) tall",
+    "source": "https://www.space.com/space-exploration/launches-spacecraft/blue-origin-adding-second-pad-to-cape-canaveral-launch-complex-amid-rocket-explosion-repairs"
+   }
+  ],
+  "launchLibraryPadIds": [
+   121
+  ],
+  "rockets": [
+   "new-glenn"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://www.openstreetmap.org/way/739433279",
+   "https://en.wikipedia.org/wiki/Cape_Canaveral_Launch_Complex_36"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cape_Canaveral_Launch_Complex_36"
+  ],
+  "unverified": [
+   "lat/lon: OpenStreetMap launch pad outline; Launch Library still gives the position of the old Atlas pad 36A, about 420 m west",
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "look: photos from before the May 2026 explosion; tower heights: a 430 ft figure was seen only in a news summary and is left out"
+  ]
+ },
+ {
+  "id": "ccsfs-slc-37",
+  "name": "Space Launch Complex 37",
+  "kind": "launch-pad",
+  "operator": "SpaceX (leased from the US Space Force)",
+  "country": "United States",
+  "place": "Cape Canaveral Space Force Station, Florida",
+  "lat": 28.5317,
+  "lon": -80.56495,
+  "elevationM": 4,
+  "status": "under reconstruction for Starship; no rocket flies from it now",
+  "since": "1964",
+  "summary": "Once a Saturn I pad and then the home of Delta IV, whose last flight left here on 9 April 2024. SpaceX has cleared the old towers and is building Starship pads.",
+  "hardware": [],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Saturn I, SA-5, 29 January 1964",
+    "source": "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_37"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Delta IV Heavy, NROL-70, 9 April 2024",
+    "source": "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_37"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "43",
+    "source": "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_37"
+   },
+   {
+    "label": "Old towers demolished",
+    "value": "12 June 2025",
+    "source": "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_37"
+   },
+   {
+    "label": "Plan",
+    "value": "Two Starship pads, with up to 76 launches a year",
+    "source": "https://www.faa.gov/space/stakeholder_engagement/spacex_starship_ccsfs"
+   }
+  ],
+  "launchLibraryPadIds": [
+   38
+  ],
+  "rockets": [],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/38/",
+   "https://www.openstreetmap.org/way/338552167"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Cape_Canaveral_Space_Launch_Complex_37"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "hardware: nothing listed, the Starship towers are still being built"
+  ]
+ },
+ {
+  "id": "vsfb-slc-4e",
+  "name": "Space Launch Complex 4 East",
+  "kind": "launch-pad",
+  "operator": "SpaceX (leased from the US Space Force)",
+  "country": "United States",
+  "place": "Vandenberg Space Force Base, California",
+  "lat": 34.632034,
+  "lon": -120.610635,
+  "elevationM": 150,
+  "status": "operating",
+  "since": "1964",
+  "summary": "SpaceX's West Coast pad. Falcon 9 rockets fly south over the ocean from here into orbits that pass over the poles.",
+  "hardware": [
+   {
+    "name": "Transporter-erector",
+    "type": "strongback",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Dark steel lattice arm that raises the rocket and leans back just before launch. There is no fixed tower at this pad.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20231223073520.jpeg",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/KSC-20250308-PH-SPX02_0009.jpg/960px-KSC-20250308-PH-SPX02_0009.jpg"
+    ]
+   },
+   {
+    "name": "Landing Zone 4",
+    "type": "landing pad",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": null,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_4"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Atlas-Agena D, 14 August 1964",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_4"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Falcon 9, USSF-491, 17 December 2026 (a Starlink launch was listed for 23 December)",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_4"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "317",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_4"
+   },
+   {
+    "label": "Boosters land next door",
+    "value": "Landing Zone 4 has been used since 7 October 2018",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_4"
+   },
+   {
+    "label": "Rocket",
+    "value": "Falcon 9 Block 5, 70 m tall",
+    "source": "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   16
+  ],
+  "rockets": [
+   "falcon-9"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/16/",
+   "https://www.openstreetmap.org/way/563078622"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_4"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "strongback and landing pad sizes: not found; \"no fixed tower\" is from photos",
+   "look of Landing Zone 4: no photo checked"
+  ]
+ },
+ {
+  "id": "vsfb-slc-3e",
+  "name": "Space Launch Complex 3 East",
+  "kind": "launch-pad",
+  "operator": "United Launch Alliance (leased from the US Space Force)",
+  "country": "United States",
+  "place": "Vandenberg Space Force Base, California",
+  "lat": 34.640112,
+  "lon": -120.589504,
+  "elevationM": 145,
+  "status": "converted from Atlas V to Vulcan; no Vulcan has flown from it yet",
+  "since": "1961",
+  "summary": "ULA's West Coast pad. The last Atlas V left in November 2022 and the pad has been changed over to the larger Vulcan rocket.",
+  "hardware": [
+   {
+    "name": "Mobile Service Tower",
+    "type": "service tower on rails",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 72.8
+    },
+    "look": "Tall white-grey building on rails that covers the rocket and rolls back before launch.",
+    "sources": [
+     "https://www.ulalaunch.com/docs/default-source/rockets/2023_vulcan_user_guide.pdf",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/slc-3e_vandenbe_image_20240311083011.jpeg"
+    ]
+   },
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Open steel lattice tower with swing arms to the rocket.",
+    "sources": [
+     "https://www.ulalaunch.com/docs/default-source/rockets/2023_vulcan_user_guide.pdf",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/slc-3e_vandenbe_image_20240311083011.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Atlas-Agena, 12 July 1961",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_3"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Atlas V, JPSS-2 weather satellite, 10 November 2022",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_3"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "48",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_3"
+   },
+   {
+    "label": "Rolling service tower",
+    "value": "72.8 m tall",
+    "source": "https://www.ulalaunch.com/docs/default-source/rockets/2023_vulcan_user_guide.pdf"
+   },
+   {
+    "label": "Rocket",
+    "value": "Vulcan Centaur, 61.6 m tall",
+    "source": "https://www.ulalaunch.com/docs/default-source/rockets/vulcancentaur.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   24
+  ],
+  "rockets": [
+   "vulcan"
+  ],
+  "history": [
+   "atlas-v"
+  ],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/24/",
+   "https://www.openstreetmap.org/way/563078621"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_3"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "umbilical tower height: not found; look: from an Atlas V photo before the change to Vulcan"
+  ]
+ },
+ {
+  "id": "vsfb-slc-2w",
+  "name": "Space Launch Complex 2 West",
+  "kind": "launch-pad",
+  "operator": "Firefly Aerospace (leased from the US Space Force)",
+  "country": "United States",
+  "place": "Vandenberg Space Force Base, California",
+  "lat": 34.755625,
+  "lon": -120.622375,
+  "elevationM": 55,
+  "status": "operating",
+  "since": "1959",
+  "summary": "Firefly Aerospace's pad for its small Alpha rocket. Delta rockets flew from here for decades before.",
+  "hardware": [
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Slim green lattice tower beside the rocket.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/delta_ii_7920-1_image_20240922115616.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Thor missile, 17 September 1959",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_2"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Firefly Alpha, 12 March 2026",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_2"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "106",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_2"
+   },
+   {
+    "label": "Rocket",
+    "value": "Firefly Alpha, 29.48 m tall",
+    "source": "https://fireflyspace.com/wp-content/uploads/2026/09/Alpha-PUG-5.3-1.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   39
+  ],
+  "rockets": [
+   "firefly-alpha"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/39/",
+   "https://www.openstreetmap.org/way/563049371"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_2"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "hardware: photo shows the Delta II years; what stands there now for Firefly Alpha was not confirmed, and no sizes were found"
+  ]
+ },
+ {
+  "id": "vsfb-slc-6",
+  "name": "Space Launch Complex 6",
+  "kind": "launch-pad",
+  "operator": "SpaceX (leased from the US Space Force)",
+  "country": "United States",
+  "place": "Vandenberg Space Force Base, California",
+  "lat": 34.581397,
+  "lon": -120.625527,
+  "elevationM": 131,
+  "status": "inactive; old towers demolished on 16 June 2026, being rebuilt for Falcon rockets",
+  "since": "1995",
+  "summary": "Built for the Space Shuttle, which never flew from it, and later used by Delta IV. SpaceX demolished its giant old towers in June 2026 and is rebuilding it for Falcon 9 and Falcon Heavy.",
+  "hardware": [],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Athena I, 15 August 1995",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_6"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Delta IV Heavy, NROL-91, 24 September 2022",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_6"
+   },
+   {
+    "label": "Old towers demolished",
+    "value": "16 June 2026",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_6"
+   },
+   {
+    "label": "Plan",
+    "value": "A flat-lying assembly hall, a rocket lifter and two booster landing pads; first Falcon flights from 2027",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_6"
+   }
+  ],
+  "launchLibraryPadIds": [
+   11
+  ],
+  "rockets": [],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/11/",
+   "https://www.openstreetmap.org/way/321360631"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_6"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "hardware: the old towers are gone and the new ones are not built yet"
+  ]
+ },
+ {
+  "id": "vsfb-slc-8",
+  "name": "Space Launch Complex 8",
+  "kind": "launch-pad",
+  "operator": "Northrop Grumman for the US Space Force",
+  "country": "United States",
+  "place": "Vandenberg Space Force Base, California",
+  "lat": 34.576343,
+  "lon": -120.632411,
+  "elevationM": 116,
+  "status": "operating (rare launches)",
+  "since": "2000",
+  "summary": "A small pad for Minotaur rockets, which reuse motors from retired missiles. Its latest launch was a US Space Force mission in April 2026.",
+  "hardware": [
+   {
+    "name": "Mobile gantry",
+    "type": "service tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 26.8
+    },
+    "look": "Boxy grey steel shelter that rolls away before launch.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_8",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/minotaur_launch_image_20240311080131.jpeg"
+    ]
+   },
+   {
+    "name": "Umbilical mast",
+    "type": "mast",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Slim lattice mast that tips away from the rocket at lift-off.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/minotaur_launch_image_20240311080131.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Minotaur I, JAWSat, 27 January 2000",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_8"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Minotaur IV, STP-S29A, 7 April 2026",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_8"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "11",
+    "source": "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_8"
+   },
+   {
+    "label": "Rocket",
+    "value": "Minotaur IV, 23.88 m tall",
+    "source": "https://sky-brokers.com/wp-content/uploads/2025/06/Northrop-Grumman-Minotaur-IV-V-VI-User-Guide.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   8
+  ],
+  "rockets": [
+   "minotaur-iv"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/8/",
+   "https://www.openstreetmap.org/way/1288147933"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Vandenberg_Space_Launch_Complex_8"
+  ],
+  "unverified": [
+   "operator: exact lease holder not confirmed",
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "gantry height: figure from about 2005"
+  ]
+ },
+ {
+  "id": "starbase-pad-1",
+  "name": "Starbase Pad 1",
+  "kind": "launch-pad",
+  "operator": "SpaceX",
+  "country": "United States",
+  "place": "Starbase (Boca Chica), Texas",
+  "lat": 25.9962,
+  "lon": -97.154423,
+  "elevationM": 1,
+  "status": "out of service; being rebuilt with a flame trench for the current Starship version",
+  "since": "2023",
+  "summary": "The pad of the first eleven Starship test flights, where a falling booster was first caught in mid-air by the launch tower in October 2024. It has been taken apart and is being rebuilt.",
+  "hardware": [
+   {
+    "name": "Launch and catch tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 146.3,
+     "lightningRodM": 3.0
+    },
+    "look": "Dark square lattice tower with two huge arms that stack the rocket and catch the returning booster.",
+    "sources": [
+     "https://www.faa.gov/sites/faa.gov/files/2022-06/PEA_for_SpaceX_Starship_Super_Heavy_at_Boca_Chica_FINAL.pdf",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Starship_Booster_Return_on_Final_Approach_%2854063904149%29.jpg/960px-Starship_Booster_Return_on_Final_Approach_%2854063904149%29.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Starship flight 1, 20 April 2023",
+    "source": "https://en.wikipedia.org/wiki/SpaceX_Starbase"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Starship flight 11, 13 October 2025",
+    "source": "https://en.wikipedia.org/wiki/SpaceX_Starbase"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "11",
+    "source": "https://en.wikipedia.org/wiki/SpaceX_Starbase"
+   },
+   {
+    "label": "First booster catch",
+    "value": "13 October 2024",
+    "source": "https://en.wikipedia.org/wiki/SpaceX_Starbase"
+   }
+  ],
+  "launchLibraryPadIds": [
+   188
+  ],
+  "rockets": [],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/188/"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/SpaceX_Starbase"
+  ],
+  "unverified": [
+   "lat/lon: only Launch Library gives this position",
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "tower height: from the 2022 plan (\"approximately 480 feet\"), not an as-built figure; the pad under it is being rebuilt"
+  ]
+ },
+ {
+  "id": "starbase-pad-2",
+  "name": "Starbase Pad 2",
+  "kind": "launch-pad",
+  "operator": "SpaceX",
+  "country": "United States",
+  "place": "Starbase (Boca Chica), Texas",
+  "lat": 25.996734,
+  "lon": -97.158086,
+  "elevationM": 1,
+  "status": "operating",
+  "since": "2026",
+  "summary": "The world's only pad flying Starship today, the largest rocket ever launched. It opened in May 2026 with the first flight of the current Starship version.",
+  "hardware": [
+   {
+    "name": "Launch and catch tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 146.3,
+     "lightningRodM": 3.0
+    },
+    "look": "Dark square lattice tower with two huge arms that stack the rocket and catch the returning booster.",
+    "sources": [
+     "https://www.faa.gov/sites/faa.gov/files/2022-06/PEA_for_SpaceX_Starship_Super_Heavy_at_Boca_Chica_FINAL.pdf",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Starship_Booster_Return_on_Final_Approach_%2854063904149%29.jpg/960px-Starship_Booster_Return_on_Final_Approach_%2854063904149%29.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Starship flight 12, 22 May 2026",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/235/"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Starship flight 16, 21 December 2026",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/235/"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "5",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/235/"
+   },
+   {
+    "label": "Rocket",
+    "value": "Starship Version 3, 124.4 m tall",
+    "source": "https://en.wikipedia.org/wiki/SpaceX_Starship"
+   }
+  ],
+  "launchLibraryPadIds": [
+   235
+  ],
+  "rockets": [
+   "starship-v3"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/235/",
+   "https://www.openstreetmap.org/relation/20300851"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/SpaceX_Starbase",
+   "https://lldev.thespacedevs.com/2.3.0/pads/235/"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "tower height: from the 2022 plan for both towers; Pad 2 was built later and may differ; look: from a photo of the Pad 1 tower",
+   "launch mount: size not found"
+  ]
+ },
+ {
+  "id": "mars-lp-0a",
+  "name": "Pad 0A, Mid-Atlantic Regional Spaceport",
+  "kind": "launch-pad",
+  "operator": "Virginia Spaceport Authority",
+  "country": "United States",
+  "place": "Wallops Island, Virginia",
+  "lat": 37.833855,
+  "lon": -75.487688,
+  "elevationM": 1,
+  "status": "offline, being changed for new rockets (Antares 330, Firefly Alpha and Eclipse)",
+  "since": "1995",
+  "summary": "The pad that sent Cygnus cargo ships to the space station on Antares rockets until August 2023. It is being refitted for new rockets.",
+  "hardware": [
+   {
+    "name": "Water tower",
+    "type": "water tank",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 93.6
+    },
+    "look": "White tower with a ball-shaped tank on thin legs, the tallest thing on this stretch of beach.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/pad_0a_image_20240310195659.jpeg",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Mid-Atlantic_Regional_Spaceport_-_aerial_photo.jpg/960px-Mid-Atlantic_Regional_Spaceport_-_aerial_photo.jpg"
+    ]
+   },
+   {
+    "name": "Lightning masts",
+    "type": "lightning mast",
+    "count": 4,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Thin tall poles around the pad.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/pad_0a_image_20240310195659.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Conestoga, 23 October 1995 (failed)",
+    "source": "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Antares 230+, Cygnus NG-19 cargo ship, 2 August 2023",
+    "source": "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "19",
+    "source": "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+   },
+   {
+    "label": "Waiting for",
+    "value": "Antares 330, Firefly Alpha and Eclipse; none has flown from here yet",
+    "source": "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+   }
+  ],
+  "launchLibraryPadIds": [
+   76
+  ],
+  "rockets": [],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/76/",
+   "https://www.openstreetmap.org/way/534337478"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "lightning masts: count and look from a photo, height not found"
+  ]
+ },
+ {
+  "id": "mars-lp-0b",
+  "name": "Pad 0B, Mid-Atlantic Regional Spaceport",
+  "kind": "launch-pad",
+  "operator": "Virginia Spaceport Authority",
+  "country": "United States",
+  "place": "Wallops Island, Virginia",
+  "lat": 37.831133,
+  "lon": -75.491365,
+  "elevationM": 1,
+  "status": "available; last launch in June 2021",
+  "since": "2006",
+  "summary": "A small pad for solid-fuel Minotaur rockets. In 2013 it launched NASA's LADEE spacecraft to the Moon.",
+  "hardware": [
+   {
+    "name": "Movable service tower",
+    "type": "service tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Open grey steel tower that stands around the rocket and moves away on a round concrete pad.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/pad-0b_image_20240310200126.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Minotaur I, 16 December 2006",
+    "source": "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Minotaur I, NROL-111, 15 June 2021",
+    "source": "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "9",
+    "source": "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+   },
+   {
+    "label": "To the Moon",
+    "value": "NASA's LADEE left from here in 2013, the only flight beyond Earth orbit from Wallops",
+    "source": "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+   },
+   {
+    "label": "Rocket",
+    "value": "Minotaur IV, 23.88 m tall",
+    "source": "https://sky-brokers.com/wp-content/uploads/2025/06/Northrop-Grumman-Minotaur-IV-V-VI-User-Guide.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   56
+  ],
+  "rockets": [
+   "minotaur-iv"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/56/",
+   "https://www.openstreetmap.org/way/1315425294"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "service tower height: not found"
+  ]
+ },
+ {
+  "id": "rocket-lab-lc-2",
+  "name": "Rocket Lab Launch Complex 2",
+  "kind": "launch-pad",
+  "operator": "Rocket Lab",
+  "country": "United States",
+  "place": "Wallops Island, Virginia",
+  "lat": 37.833246,
+  "lon": -75.488213,
+  "elevationM": 1,
+  "status": "operating",
+  "since": "2023",
+  "summary": "Rocket Lab's American pad for the small Electron rocket, next to Pad 0A. It also launches HASTE, a version of Electron for high-speed test flights that do not reach orbit.",
+  "hardware": [
+   {
+    "name": "Launch mount and strongback",
+    "type": "launch mount",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Small raised steel mount with red railings and a dark arm that lifts the rocket.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/electron25202_image_20230824185319.jpeg"
+    ]
+   },
+   {
+    "name": "Lightning masts",
+    "type": "lightning mast",
+    "count": 2,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Thin tall poles beside the pad.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/electron25202_image_20230824185319.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Electron, 24 January 2023",
+    "source": "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+   },
+   {
+    "label": "Latest launch",
+    "value": "HASTE test rocket, 16 December 2026",
+    "source": "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "14",
+    "source": "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+   },
+   {
+    "label": "Rocket",
+    "value": "Electron, 18 m tall",
+    "source": "https://rocketlabusa.com/assets/Electron-Payload-User-Guide-7.0-v6.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   79
+  ],
+  "rockets": [
+   "electron"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/79/",
+   "https://www.openstreetmap.org/way/1085579235"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found; mast count from a photo"
+  ]
+ },
+ {
+  "id": "rocket-lab-lc-3",
+  "name": "Rocket Lab Launch Complex 3",
+  "kind": "launch-pad",
+  "operator": "Rocket Lab",
+  "country": "United States",
+  "place": "Wallops Island, Virginia",
+  "lat": 37.83215,
+  "lon": -75.490098,
+  "elevationM": 1,
+  "status": "built, waiting for the first Neutron rocket; no launches yet",
+  "since": "no launch yet",
+  "summary": "The pad for Neutron, Rocket Lab's medium-size reusable rocket. Neutron has not flown yet.",
+  "hardware": [],
+  "facts": [
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "0",
+    "source": "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+   },
+   {
+    "label": "Waiting for",
+    "value": "Neutron, which has not flown yet",
+    "source": "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+   },
+   {
+    "label": "First launch expected",
+    "value": "2027",
+    "source": "https://en.wikipedia.org/wiki/Rocket_Lab_Neutron"
+   },
+   {
+    "label": "What Neutron should carry",
+    "value": "13,000 kg to low Earth orbit with the booster recovered",
+    "source": "https://en.wikipedia.org/wiki/Rocket_Lab_Neutron"
+   }
+  ],
+  "launchLibraryPadIds": [
+   234
+  ],
+  "rockets": [],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/234/",
+   "https://www.openstreetmap.org/way/1315425292"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mid-Atlantic_Regional_Spaceport"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "hardware: no sourced sizes or photos checked"
+  ]
+ },
+ {
+  "id": "baikonur-31-6",
+  "name": "Baikonur Site 31/6",
+  "kind": "launch-pad",
+  "operator": "Roscosmos",
+  "country": "Kazakhstan (leased by Russia)",
+  "place": "Baikonur Cosmodrome, Kyzylorda Region",
+  "lat": 45.996048,
+  "lon": 63.564216,
+  "elevationM": 109,
+  "status": "operating (repaired after damage on 27 November 2025, flying again since 22 March 2026)",
+  "since": "1961",
+  "summary": "Russia's only pad for launching people and cargo to the International Space Station. A service platform fell into the flame pit during a crew launch in November 2025 and was replaced within four months.",
+  "hardware": [
+   {
+    "name": "Soyuz launch system",
+    "type": "launch mount and service arms",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Dark green steel arms that fold up around the rocket like petals, hanging it over a deep concrete flame pit. Two of the arms carry the work platforms.",
+    "sources": [
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Soyuz_MS-16_rollout_to_the_launch_pad_%2810%29.jpg/960px-Soyuz_MS-16_rollout_to_the_launch_pad_%2810%29.jpg"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 2,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Red-and-white lattice towers.",
+    "sources": [
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Soyuz_MS-16_rollout_to_the_launch_pad_%2810%29.jpg/960px-Soyuz_MS-16_rollout_to_the_launch_pad_%2810%29.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "R-7A missile, 14 January 1961",
+    "source": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_31"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Soyuz-2.1b, Progress MS-36, 24 November 2026",
+    "source": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_31"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "449",
+    "source": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_31"
+   },
+   {
+    "label": "Damage and repair",
+    "value": "A service platform fell into the flame pit on 27 November 2025; the pad flew again on 22 March 2026",
+    "source": "https://spacepolicyonline.com/news/russia-completes-repairs-to-site-31-next-cargo-launch-on-march-22/"
+   },
+   {
+    "label": "Rocket",
+    "value": "Soyuz-2 (2.1a and 2.1b), 46.3 m tall",
+    "source": "https://sky-brokers.com/wp-content/uploads/2025/04/Soyuz-Users-Manual-2018.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   20
+  ],
+  "rockets": [
+   "soyuz-2"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/20/",
+   "https://www.openstreetmap.org/way/392622243"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_31"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found; at least two lightning towers are visible in the photo"
+  ]
+ },
+ {
+  "id": "baikonur-1-5",
+  "name": "Baikonur Site 1/5 (Gagarin's Start)",
+  "kind": "launch-pad",
+  "operator": "Roscosmos",
+  "country": "Kazakhstan (leased by Russia)",
+  "place": "Baikonur Cosmodrome, Kyzylorda Region",
+  "lat": 45.92241,
+  "lon": 63.341172,
+  "elevationM": 107,
+  "status": "retired; last launch 25 September 2019",
+  "since": "1957",
+  "summary": "The birthplace of spaceflight: Sputnik in 1957 and Yuri Gagarin in 1961 both left from this pad. It is no longer used for launches.",
+  "hardware": [
+   {
+    "name": "Soyuz launch system",
+    "type": "launch mount and service arms",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Dark green steel arms that fold up around the rocket, over a deep concrete flame pit.",
+    "sources": [
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Soyuz_TMA-3_launch.jpg/960px-Soyuz_TMA-3_launch.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "R-7 missile, 15 May 1957",
+    "source": "https://en.wikipedia.org/wiki/Gagarin%27s_Start"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Soyuz-FG, Soyuz MS-15 with three people, 25 September 2019",
+    "source": "https://en.wikipedia.org/wiki/Gagarin%27s_Start"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "520",
+    "source": "https://en.wikipedia.org/wiki/Gagarin%27s_Start"
+   },
+   {
+    "label": "Famous firsts",
+    "value": "Sputnik 1 (4 October 1957) and Yuri Gagarin, the first person in space",
+    "source": "https://en.wikipedia.org/wiki/Gagarin%27s_Start"
+   }
+  ],
+  "launchLibraryPadIds": [
+   32
+  ],
+  "rockets": [],
+  "history": [],
+  "coordinateSources": [
+   "https://www.openstreetmap.org/way/169400814",
+   "https://en.wikipedia.org/wiki/Gagarin%27s_Start"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gagarin%27s_Start"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found"
+  ]
+ },
+ {
+  "id": "baikonur-81-24",
+  "name": "Baikonur Site 81/24",
+  "kind": "launch-pad",
+  "operator": "Roscosmos",
+  "country": "Kazakhstan (leased by Russia)",
+  "place": "Baikonur Cosmodrome, Kyzylorda Region",
+  "lat": 46.070829,
+  "lon": 62.98471,
+  "elevationM": 100,
+  "status": "operating (rare launches)",
+  "since": "1967",
+  "summary": "The pad for the heavy Proton-M rocket. Its latest launch, in February 2026, carried a Russian weather satellite.",
+  "hardware": [
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 2,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tall red-and-white lattice towers beside an open concrete pad.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/proton-m_image_20201205235758.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Proton-K, 22 November 1967",
+    "source": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_81"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Proton-M, Elektro-L No. 5 weather satellite, 12 February 2026",
+    "source": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_81"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "92",
+    "source": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_81"
+   },
+   {
+    "label": "Twin pads",
+    "value": "The two pads of Site 81 are about 600 m apart",
+    "source": "https://www.russianspaceweb.com/baikonur_proton_81.html"
+   },
+   {
+    "label": "Rocket",
+    "value": "Proton-M, 58.2 m tall",
+    "source": "https://www.ilslaunch.com/wp-content/uploads/pdf/PMPG%20Section%20A.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   7
+  ],
+  "rockets": [
+   "proton-m"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/7/",
+   "https://www.openstreetmap.org/node/12191888876"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_81"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "lightning towers: at least two seen in a photo that does not say which Proton pad it shows; no sizes found"
+  ]
+ },
+ {
+  "id": "baikonur-200-39",
+  "name": "Baikonur Site 200/39",
+  "kind": "launch-pad",
+  "operator": "Roscosmos",
+  "country": "Kazakhstan (leased by Russia)",
+  "place": "Baikonur Cosmodrome, Kyzylorda Region",
+  "lat": 46.0398,
+  "lon": 63.031905,
+  "elevationM": 108,
+  "status": "no launch since 12 March 2023",
+  "since": "1980",
+  "summary": "A second pad for Proton rockets. It has stood idle since March 2023.",
+  "hardware": [
+   {
+    "name": "Service tower",
+    "type": "service tower on rails",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tall grey steel tower that rolls away before launch.",
+    "sources": [
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/ExoMars_2016_Launch.jpg/960px-ExoMars_2016_Launch.jpg"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 2,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tall red-and-white lattice towers.",
+    "sources": [
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/ExoMars_2016_Launch.jpg/960px-ExoMars_2016_Launch.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Proton-K, 20 February 1980",
+    "source": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_200"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Proton-M, 12 March 2023",
+    "source": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_200"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "170",
+    "source": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_200"
+   },
+   {
+    "label": "Rocket",
+    "value": "Proton-M, 58.2 m tall",
+    "source": "https://www.ilslaunch.com/wp-content/uploads/pdf/PMPG%20Section%20A.pdf"
+   },
+   {
+    "label": "Site",
+    "value": "One of four pads built for Proton at Baikonur; its twin 200/40 was last used in 1991",
+    "source": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_200"
+   }
+  ],
+  "launchLibraryPadIds": [
+   15
+  ],
+  "rockets": [
+   "proton-m"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/15/",
+   "https://www.openstreetmap.org/node/687062703"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_200"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found; counts from one photo"
+  ]
+ },
+ {
+  "id": "baikonur-45-1",
+  "name": "Baikonur Site 45/1 (Baiterek)",
+  "kind": "launch-pad",
+  "operator": "Roscosmos and Kazakhstan",
+  "country": "Kazakhstan (leased by Russia)",
+  "place": "Baikonur Cosmodrome, Kyzylorda Region",
+  "lat": 45.943492,
+  "lon": 63.653014,
+  "elevationM": 110,
+  "status": "operating; rebuilt for Soyuz-5",
+  "since": "1985",
+  "summary": "The former Zenit rocket pad, rebuilt for the new Soyuz-5. That rocket made its first test flight from here on 30 April 2026.",
+  "hardware": [
+   {
+    "name": "Rocket lifter",
+    "type": "transporter-erector",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "White steel frame that carries the rocket flat, raises it and stays beside it on a green steel deck over a wide flame trench.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/soyuz-5_at_baik_image_20260501030446.png",
+     "https://upload.wikimedia.org/wikipedia/commons/1/18/%D0%A1%D0%BE%D1%8E%D0%B7_-_5.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Zenit-2, 13 April 1985",
+    "source": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_45"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Soyuz-5 test flight, 30 April 2026",
+    "source": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_45"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "47",
+    "source": "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_45"
+   },
+   {
+    "label": "Rocket",
+    "value": "Soyuz-5, 65.26 m tall",
+    "source": "https://en.wikipedia.org/wiki/Soyuz-5_(rocket)"
+   }
+  ],
+  "launchLibraryPadIds": [
+   2
+  ],
+  "rockets": [
+   "soyuz-5"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/2/",
+   "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_45"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Baikonur_Cosmodrome_Site_45"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found"
+  ]
+ },
+ {
+  "id": "plesetsk-43-3",
+  "name": "Plesetsk Site 43/3",
+  "kind": "launch-pad",
+  "operator": "Russian Aerospace Forces",
+  "country": "Russia",
+  "place": "Plesetsk Cosmodrome, Arkhangelsk Region",
+  "lat": 62.9273,
+  "lon": 40.45,
+  "elevationM": 91,
+  "status": "operating",
+  "since": "1965",
+  "summary": "One of two neighbouring Soyuz pads in Russia's northern forests, used mostly for military and navigation satellites. Its latest launch carried a Glonass satellite in November 2026.",
+  "hardware": [
+   {
+    "name": "Soyuz launch system",
+    "type": "launch mount and service arms",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Dark steel arms with stacked work platforms that fold away from the rocket, on a concrete deck above a flame pit.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/soyuz25202.1b_image_20230807181912.jpg"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 2,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Red-and-white lattice towers.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/soyuz25202.1b_image_20230807181912.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "R-7A missile, 21 December 1965",
+    "source": "https://en.wikipedia.org/wiki/Plesetsk_Cosmodrome_Site_43"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Soyuz-2.1b, Glonass-K1 satellite, 7 November 2026",
+    "source": "https://en.wikipedia.org/wiki/Plesetsk_Cosmodrome_Site_43"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "229",
+    "source": "https://en.wikipedia.org/wiki/Plesetsk_Cosmodrome_Site_43"
+   },
+   {
+    "label": "Rocket",
+    "value": "Soyuz-2 (2.1a and 2.1b), 46.3 m tall",
+    "source": "https://sky-brokers.com/wp-content/uploads/2025/04/Soyuz-Users-Manual-2018.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   36
+  ],
+  "rockets": [
+   "soyuz-2"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/36/",
+   "https://en.wikipedia.org/wiki/Plesetsk_Cosmodrome_Site_43"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Plesetsk_Cosmodrome_Site_43"
+  ],
+  "unverified": [
+   "lat/lon: Launch Library only; Wikipedia gives one position for the whole site",
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found; at least two lightning towers are visible in the photo",
+   "lon: Launch Library gives only 40.45, so it may be off by some hundred metres"
+  ]
+ },
+ {
+  "id": "plesetsk-43-4",
+  "name": "Plesetsk Site 43/4",
+  "kind": "launch-pad",
+  "operator": "Russian Aerospace Forces",
+  "country": "Russia",
+  "place": "Plesetsk Cosmodrome, Arkhangelsk Region",
+  "lat": 62.92883,
+  "lon": 40.457098,
+  "elevationM": 85,
+  "status": "operating",
+  "since": "1967",
+  "summary": "The busier of the two Soyuz pads at Plesetsk. In 2026 it also launched satellites for Rassvet, a Russian internet network.",
+  "hardware": [
+   {
+    "name": "Soyuz launch system",
+    "type": "launch mount and service arms",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Dark steel arms with stacked work platforms that fold away from the rocket, on a concrete deck above a flame pit.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/soyuz25202.1b_image_20231221133123.png"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 2,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Red-and-white lattice towers.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/soyuz25202.1b_image_20231221133123.png"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "R-7A missile, 25 July 1967",
+    "source": "https://en.wikipedia.org/wiki/Plesetsk_Cosmodrome_Site_43"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Soyuz-2.1b, 16 Rassvet satellites, 3 December 2026",
+    "source": "https://en.wikipedia.org/wiki/Plesetsk_Cosmodrome_Site_43"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "333",
+    "source": "https://en.wikipedia.org/wiki/Plesetsk_Cosmodrome_Site_43"
+   },
+   {
+    "label": "Rocket",
+    "value": "Soyuz-2 (2.1a and 2.1b), 46.3 m tall",
+    "source": "https://sky-brokers.com/wp-content/uploads/2025/04/Soyuz-Users-Manual-2018.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   85
+  ],
+  "rockets": [
+   "soyuz-2"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/85/",
+   "https://en.wikipedia.org/wiki/Plesetsk_Cosmodrome_Site_43"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Plesetsk_Cosmodrome_Site_43"
+  ],
+  "unverified": [
+   "lat/lon: Launch Library only; Wikipedia gives one position for the whole site",
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found; at least two lightning towers are visible in the photo"
+  ]
+ },
+ {
+  "id": "plesetsk-35-1",
+  "name": "Plesetsk Site 35/1",
+  "kind": "launch-pad",
+  "operator": "Russian Aerospace Forces",
+  "country": "Russia",
+  "place": "Plesetsk Cosmodrome, Arkhangelsk Region",
+  "lat": 62.927319,
+  "lon": 40.574897,
+  "elevationM": 93,
+  "status": "operating",
+  "since": "2014",
+  "summary": "The first pad for Russia's Angara rockets. Both the small Angara 1.2 and the heavy Angara A5 fly from it.",
+  "hardware": [
+   {
+    "name": "Service tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Blue steel tower with movable arms, fixed next to the rocket.",
+    "sources": [
+     "https://www.russianspaceweb.com/plesetsk_angara.html",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/The_second_test_launch_of_Angara-A5_from_the_Plesetsk_cosmodrome.jpg/960px-The_second_test_launch_of_Angara-A5_from_the_Plesetsk_cosmodrome.jpg"
+    ]
+   },
+   {
+    "name": "Lightning tower",
+    "type": "lightning tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Red-and-white lattice tower.",
+    "sources": [
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/The_second_test_launch_of_Angara-A5_from_the_Plesetsk_cosmodrome.jpg/960px-The_second_test_launch_of_Angara-A5_from_the_Plesetsk_cosmodrome.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Angara 1.2PP, 9 July 2014",
+    "source": "https://en.wikipedia.org/wiki/Plesetsk_Cosmodrome_Site_35"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Angara 1.2, 11 December 2026",
+    "source": "https://en.wikipedia.org/wiki/Plesetsk_Cosmodrome_Site_35"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "13",
+    "source": "https://en.wikipedia.org/wiki/Plesetsk_Cosmodrome_Site_35"
+   },
+   {
+    "label": "Below ground",
+    "value": "The structure reaches 27 m down, with one flame trench",
+    "source": "https://www.russianspaceweb.com/plesetsk_angara.html"
+   },
+   {
+    "label": "One of its rockets",
+    "value": "Angara 1.2, 42.2 m tall",
+    "source": "https://en.wikipedia.org/wiki/Angara_1.2"
+   }
+  ],
+  "launchLibraryPadIds": [
+   42
+  ],
+  "rockets": [
+   "angara-1-2",
+   "angara-a5"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/42/",
+   "https://en.wikipedia.org/wiki/Plesetsk_Cosmodrome_Site_35"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Plesetsk_Cosmodrome_Site_35"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "tower height: not found; only one lightning tower is in the photo"
+  ]
+ },
+ {
+  "id": "vostochny-1s",
+  "name": "Vostochny Site 1S",
+  "kind": "launch-pad",
+  "operator": "Roscosmos",
+  "country": "Russia",
+  "place": "Vostochny Cosmodrome, Amur Region",
+  "lat": 51.884379,
+  "lon": 128.334778,
+  "elevationM": 274,
+  "status": "operating",
+  "since": "2016",
+  "summary": "The Soyuz pad of Russia's newest cosmodrome, in the far east of the country. Its Moon lander Luna 25 left from here in August 2023.",
+  "hardware": [
+   {
+    "name": "Movable service tower",
+    "type": "service tower on rails",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 52,
+     "railLengthM": 140
+    },
+    "look": "Large closed tower with a rounded roof in blue, white and orange-brown panels. It rolls over the rocket and back.",
+    "sources": [
+     "https://www.russianspaceweb.com/vostochny_soyuz.html",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/soyuz25202.1b_image_20240229134932.jpg",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/%D0%A1%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%B4%D1%80%D0%BE%D0%BC%D0%B0_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4_%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%BC_%D0%BF%D1%83%D1%81%D0%BA%D0%BE%D0%BC.jpg/960px-%D0%A1%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%B4%D1%80%D0%BE%D0%BC%D0%B0_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4_%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%BC_%D0%BF%D1%83%D1%81%D0%BA%D0%BE%D0%BC.jpg",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/soyuz_2.1b_image_20230802085331.jpg"
+    ],
+    "massT": 1600
+   },
+   {
+    "name": "Soyuz launch system",
+    "type": "launch mount and service arms",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "openingM": 15
+    },
+    "look": "Four light blue steel arms hold the rocket over a round opening above a single flame trench.",
+    "sources": [
+     "https://www.russianspaceweb.com/vostochny_soyuz.html",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/soyuz_2.1b_image_20230802085331.jpg"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 2,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 150
+    },
+    "look": "Red-and-white lattice towers.",
+    "sources": [
+     "https://www.russianspaceweb.com/vostochny_soyuz.html",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/%D0%A1%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%B4%D1%80%D0%BE%D0%BC%D0%B0_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4_%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%BC_%D0%BF%D1%83%D1%81%D0%BA%D0%BE%D0%BC.jpg/960px-%D0%A1%D1%82%D0%B0%D1%80%D1%82%D0%BE%D0%B2%D1%8B%D0%B9_%D0%BA%D0%BE%D0%BC%D0%BF%D0%BB%D0%B5%D0%BA%D1%81_%D0%BA%D0%BE%D1%81%D0%BC%D0%BE%D0%B4%D1%80%D0%BE%D0%BC%D0%B0_%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_%D0%BF%D0%B5%D1%80%D0%B5%D0%B4_%D0%BF%D0%B5%D1%80%D0%B2%D1%8B%D0%BC_%D0%BF%D1%83%D1%81%D0%BA%D0%BE%D0%BC.jpg"
+    ]
+   },
+   {
+    "name": "Smaller lightning towers",
+    "type": "lightning tower",
+    "count": 8,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 50
+    },
+    "look": null,
+    "sources": [
+     "https://www.russianspaceweb.com/vostochny_soyuz.html"
+    ]
+   },
+   {
+    "name": "Smallest lightning towers",
+    "type": "lightning tower",
+    "count": 3,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 18
+    },
+    "look": null,
+    "sources": [
+     "https://www.russianspaceweb.com/vostochny_soyuz.html"
+    ]
+   },
+   {
+    "name": "Floodlight towers",
+    "type": "light tower",
+    "count": 4,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 45,
+     "baseM": 6
+    },
+    "look": null,
+    "sources": [
+     "https://www.russianspaceweb.com/vostochny_soyuz.html"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Latest launch",
+    "value": "Soyuz-2.1b, 14 November 2026",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/83/"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "21",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/83/"
+   },
+   {
+    "label": "Rolling tower",
+    "value": "1,600 tonnes, moves on 140 m of rails",
+    "source": "https://www.russianspaceweb.com/vostochny_soyuz.html"
+   },
+   {
+    "label": "First launch",
+    "value": "Soyuz-2.1a, 28 April 2016",
+    "source": "https://en.wikipedia.org/wiki/Vostochny_Cosmodrome"
+   },
+   {
+    "label": "Rocket",
+    "value": "Soyuz-2 (2.1a and 2.1b), 46.3 m tall",
+    "source": "https://sky-brokers.com/wp-content/uploads/2025/04/Soyuz-Users-Manual-2018.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   83
+  ],
+  "rockets": [
+   "soyuz-2"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/83/",
+   "https://www.openstreetmap.org/way/545157552"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Vostochny_Cosmodrome",
+   "https://lldev.thespacedevs.com/2.3.0/pads/83/",
+   "https://www.russianspaceweb.com/vostochny_soyuz.html"
+  ],
+  "unverified": [
+   "look of Smaller lightning towers, Smallest lightning towers, Floodlight towers: no photo checked"
+  ]
+ },
+ {
+  "id": "vostochny-1a",
+  "name": "Vostochny Site 1A",
+  "kind": "launch-pad",
+  "operator": "Roscosmos",
+  "country": "Russia",
+  "place": "Vostochny Cosmodrome, Amur Region",
+  "lat": 51.8694,
+  "lon": 128.3572,
+  "elevationM": 272,
+  "status": "operating",
+  "since": "2024",
+  "summary": "The Angara pad at Vostochny. The heavy Angara A5 first flew from here on 11 April 2024.",
+  "hardware": [
+   {
+    "name": "Service and umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Two dark steel towers with orange and blue work platforms and long arms on both sides of the rocket.",
+    "sources": [
+     "https://www.russianspaceweb.com/vostochny_angara.html",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/angara_a5_lifto_image_20240411095331.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Angara A5, 11 April 2024",
+    "source": "https://www.russianspaceweb.com/vostochny_angara.html"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "1",
+    "source": "https://www.russianspaceweb.com/vostochny_angara.html"
+   },
+   {
+    "label": "Rocket",
+    "value": "Angara A5, 55.4 m tall",
+    "source": "https://en.wikipedia.org/wiki/Angara_A5"
+   },
+   {
+    "label": "Building started",
+    "value": "2018; the work was delayed by faults in the structure",
+    "source": "https://en.wikipedia.org/wiki/Vostochny_Cosmodrome"
+   }
+  ],
+  "launchLibraryPadIds": [
+   108
+  ],
+  "rockets": [
+   "angara-a5"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://en.wikipedia.org/wiki/Vostochny_Cosmodrome"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Vostochny_Cosmodrome",
+   "https://www.russianspaceweb.com/vostochny_angara.html"
+  ],
+  "unverified": [
+   "lat/lon: Wikipedia only, rounded to one second of arc (about 30 m); Launch Library repeats the position of Site 1S",
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "tower height: not found"
+  ]
+ },
+ {
+  "id": "kourou-ela-4",
+  "name": "ELA-4 (Ariane 6)",
+  "kind": "launch-pad",
+  "operator": "Arianespace, CNES and ESA",
+  "country": "French Guiana (France)",
+  "place": "Guiana Space Centre, Kourou",
+  "lat": 5.26456,
+  "lon": -52.791948,
+  "elevationM": 8,
+  "status": "operating",
+  "since": "2024",
+  "summary": "Europe's pad for Ariane 6, close to the equator, where Earth's spin gives rockets a helpful push. A rolling building shelters the rocket until a few hours before launch.",
+  "hardware": [
+   {
+    "name": "Mobile gantry",
+    "type": "service tower on rails",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 90
+    },
+    "look": "Huge light grey, boxy building on rails that encloses the rocket and rolls away before launch.",
+    "sources": [
+     "https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Ariane_6_overview",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/ela-4_image_20240310184036.jpg"
+    ],
+    "massT": 8200
+   },
+   {
+    "name": "Launch pad and flame trenches",
+    "type": "launch pad",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "depthM": 28.5,
+     "widthM": 200
+    },
+    "look": "Concrete pit with sloping exhaust channels that rise out of the ground on both sides.",
+    "sources": [
+     "https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Ariane_6_overview",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/ela-4_image_20240310184036.jpg"
+    ]
+   },
+   {
+    "name": "Lightning masts",
+    "type": "lightning tower",
+    "count": 4,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tall grey lattice towers around the pad.",
+    "sources": [
+     "https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Ariane_6_overview",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Ariane_6_ESA-CC.jpg/960px-Ariane_6_ESA-CC.jpg"
+    ]
+   },
+   {
+    "name": "Assembly building",
+    "type": "integration building",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "lengthM": 112,
+     "widthM": 41,
+     "heightM": 20
+    },
+    "look": null,
+    "sources": [
+     "https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Ariane_6_overview"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Ariane 62, 9 July 2024",
+    "source": "https://en.wikipedia.org/wiki/ELA-4"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Ariane 64, Amazon Leo satellites, 24 November 2026",
+    "source": "https://en.wikipedia.org/wiki/ELA-4"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "10",
+    "source": "https://en.wikipedia.org/wiki/ELA-4"
+   },
+   {
+    "label": "Launch table",
+    "value": "700 tonnes of steel",
+    "source": "https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Ariane_6_overview"
+   },
+   {
+    "label": "Rocket",
+    "value": "Ariane 6 (62 and 64), 62 m tall",
+    "source": "https://ariane.group/app/uploads/sites/4/2024/10/Mua-6_Issue-2_Revision-0_March-2021.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   67
+  ],
+  "rockets": [
+   "ariane-6"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://www.openstreetmap.org/way/513173245",
+   "https://en.wikipedia.org/wiki/ELA-4"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/ELA-4"
+  ],
+  "unverified": [
+   "lat/lon: Launch Library is about 1 km off; OpenStreetMap and Wikipedia agree on this position",
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "lightning mast height: not found",
+   "look of Assembly building: no photo checked"
+  ]
+ },
+ {
+  "id": "kourou-elv",
+  "name": "ELV / ZLV (Vega-C)",
+  "kind": "launch-pad",
+  "operator": "Avio, CNES and ESA",
+  "country": "French Guiana (France)",
+  "place": "Guiana Space Centre, Kourou",
+  "lat": 5.236942,
+  "lon": -52.774942,
+  "elevationM": 8,
+  "status": "operating",
+  "since": "1971",
+  "summary": "The pad for Europe's small Vega-C rocket. It was first built for the Europa rocket and then served the first Ariane flights.",
+  "hardware": [
+   {
+    "name": "Mobile gantry",
+    "type": "service tower on rails",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 50
+    },
+    "look": "Tall white tower with an overhanging roof and Vega logos. It rolls back before launch.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Ensemble_de_Lancement_Vega",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/ensemble_de_lan_image_20240310185520.jpeg"
+    ]
+   },
+   {
+    "name": "Lightning masts",
+    "type": "lightning tower",
+    "count": 4,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Slim lattice towers around the pad.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Ensemble_de_Lancement_Vega",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/ensemble_de_lan_image_20240310185520.jpeg"
+    ]
+   },
+   {
+    "name": "Water tower",
+    "type": "water tank",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Grey ball-shaped tank on a single thick column.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/ensemble_de_lan_image_20240310185520.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Europa II, 5 November 1971 (failed)",
+    "source": "https://en.wikipedia.org/wiki/Ensemble_de_Lancement_Vega"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Vega-C, Sentinel-3C and FLEX, 15 September 2026",
+    "source": "https://en.wikipedia.org/wiki/Ensemble_de_Lancement_Vega"
+   },
+   {
+    "label": "Older than Vega",
+    "value": "The flame trench was built for the first Ariane rockets",
+    "source": "https://en.wikipedia.org/wiki/Ensemble_de_Lancement_Vega"
+   },
+   {
+    "label": "Rocket",
+    "value": "Vega-C, 34.8 m tall",
+    "source": "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   34
+  ],
+  "rockets": [
+   "vega-c"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/34/",
+   "https://www.openstreetmap.org/way/882395114"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ensemble_de_Lancement_Vega"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "lightning mast and water tower heights: not found"
+  ]
+ },
+ {
+  "id": "sriharikota-flp",
+  "name": "First Launch Pad, Sriharikota",
+  "kind": "launch-pad",
+  "operator": "ISRO",
+  "country": "India",
+  "place": "Satish Dhawan Space Centre, Sriharikota, Andhra Pradesh",
+  "lat": 13.733235,
+  "lon": 80.234827,
+  "elevationM": 7,
+  "status": "operating",
+  "since": "1993",
+  "summary": "India's pad for the PSLV and other small rockets, where a rolling tower surrounds the rocket while it is put together. The private Vikram-I rocket made its first flight from here in July 2026.",
+  "hardware": [
+   {
+    "name": "Mobile Service Tower",
+    "type": "service tower on rails",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 76.5
+    },
+    "look": "Tall blue closed tower that surrounds the rocket and rolls back before launch.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Satish_Dhawan_Space_Centre",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/first_launch_pa_image_20240311093432.jpeg"
+    ],
+    "massT": 3450
+   },
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Slim green steel tower beside the rocket.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/first_launch_pa_image_20240311093432.jpeg"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 2,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Steel lattice towers.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/first_launch_pa_image_20240311093432.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Latest launch",
+    "value": "Vikram-I, 18 July 2026",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/50/"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "64",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/50/"
+   },
+   {
+    "label": "New assembly hall",
+    "value": "The PSLV Integration Facility opened on 27 February 2024",
+    "source": "https://en.wikipedia.org/wiki/Satish_Dhawan_Space_Centre"
+   },
+   {
+    "label": "One of its rockets",
+    "value": "PSLV (XL configuration), 44.5 m tall",
+    "source": "https://www.isro.gov.in/media_isro/pdf/PSLVC61/PSLV_C61_EOS_09_Brochure.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   50
+  ],
+  "rockets": [
+   "pslv",
+   "sslv",
+   "vikram-1"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/50/",
+   "https://www.openstreetmap.org/node/1124088669"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Satish_Dhawan_Space_Centre",
+   "https://lldev.thespacedevs.com/2.3.0/pads/50/"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "umbilical and lightning tower heights: not found; at least two lightning towers are visible in the photo"
+  ]
+ },
+ {
+  "id": "sriharikota-slp",
+  "name": "Second Launch Pad, Sriharikota",
+  "kind": "launch-pad",
+  "operator": "ISRO",
+  "country": "India",
+  "place": "Satish Dhawan Space Centre, Sriharikota, Andhra Pradesh",
+  "lat": 13.719855,
+  "lon": 80.23045,
+  "elevationM": 7,
+  "status": "operating",
+  "since": "2005",
+  "summary": "India's pad for its largest rockets. The Moon mission Chandrayaan-3 left from here in July 2023.",
+  "hardware": [
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Dark steel tower with a yellow crane on top and long orange swinging platforms.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/second_launch_p_image_20240311093204.jpeg",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/gslv2520mk2520ii_image_20190825171642.jpg"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 4,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tall red-and-white lattice towers.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/second_launch_p_image_20240311093204.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Latest launch",
+    "value": "GSLV Mk II, NVS-03 navigation satellite, 30 October 2026",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/82/"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "34",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/82/"
+   },
+   {
+    "label": "Third pad planned",
+    "value": "A new pad for bigger rockets is approved and expected by March 2029",
+    "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2241772"
+   },
+   {
+    "label": "Moon launch",
+    "value": "Chandrayaan-3 left from here on 14 July 2023",
+    "source": "https://en.wikipedia.org/wiki/Satish_Dhawan_Space_Centre"
+   },
+   {
+    "label": "One of its rockets",
+    "value": "LVM3 (GSLV Mk III), 43.5 m tall",
+    "source": "https://www.isro.gov.in/media_isro/pdf/LVM3M6/LVM3M6_Brochure_201225.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   82
+  ],
+  "rockets": [
+   "lvm3",
+   "gslv-mk2",
+   "pslv"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/82/",
+   "https://www.openstreetmap.org/node/319896249"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Satish_Dhawan_Space_Centre",
+   "https://lldev.thespacedevs.com/2.3.0/pads/82/"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "tower heights: not found; lightning towers counted in photos"
+  ]
+ },
+ {
+  "id": "kulasekarapattinam",
+  "name": "SSLV Launch Complex, Kulasekarapattinam",
+  "kind": "launch-pad",
+  "operator": "ISRO",
+  "country": "India",
+  "place": "Kulasekarapattinam, Tamil Nadu",
+  "lat": 8.358889,
+  "lon": 78.01824,
+  "elevationM": 42,
+  "status": "under construction; no launches yet",
+  "since": "no launch yet",
+  "summary": "India's second spaceport, being built near the southern tip of the country for the small SSLV rocket. From here rockets can fly straight south over open sea.",
+  "hardware": [],
+  "facts": [
+   {
+    "label": "Planned opening",
+    "value": "In the 2026-27 financial year, according to the Indian government in March 2026",
+    "source": "https://pib.gov.in/PressReleasePage.aspx?PRID=2241772"
+   },
+   {
+    "label": "First launch expected",
+    "value": "March or April 2027, according to the head of ISRO in October 2026",
+    "source": "https://en.wikipedia.org/wiki/Kulasekarapattinam_Spaceport"
+   },
+   {
+    "label": "Building started",
+    "value": "5 March 2025",
+    "source": "https://en.wikipedia.org/wiki/Kulasekarapattinam_Spaceport"
+   },
+   {
+    "label": "Planned pace",
+    "value": "20 to 25 launches a year",
+    "source": "https://en.wikipedia.org/wiki/Kulasekarapattinam_Spaceport"
+   }
+  ],
+  "launchLibraryPadIds": [
+   258
+  ],
+  "rockets": [],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/258/",
+   "https://en.wikipedia.org/wiki/Kulasekarapattinam_Spaceport"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Satish_Dhawan_Space_Centre",
+   "https://en.wikipedia.org/wiki/Kulasekarapattinam_Spaceport"
+  ],
+  "unverified": [
+   "lat/lon: Launch Library only",
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "hardware: still being built",
+   "lat/lon: Wikipedia gives a point about 380 m away (8.36123, 78.01572) and the pad is still being built, so which is right is not settled"
+  ]
+ },
+ {
+  "id": "jiuquan-91",
+  "name": "Jiuquan Launch Area 91 (crewed launches)",
+  "kind": "launch-pad",
+  "operator": "China Manned Space Agency / PLA Aerospace Force",
+  "country": "China",
+  "place": "Jiuquan Satellite Launch Center, Gobi Desert, Inner Mongolia",
+  "lat": 40.958051,
+  "lon": 100.290936,
+  "elevationM": 1073,
+  "status": "operating",
+  "since": "1999",
+  "summary": "The pad from which every Chinese astronaut has left Earth, on the Long March 2F. Shenzhou 24 launched from here on 25 November 2026.",
+  "hardware": [
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Blue steel tower with rotating platforms that open before launch.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long2520march_image_20231231163528.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Long March 2F, Shenzhou 1, 19 November 1999",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Long March 2F/G, Shenzhou 24, 25 November 2026",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "30",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Rocket",
+    "value": "Long March 2F/G, 58.34 m tall",
+    "source": "https://en.wikipedia.org/wiki/Long_March_2F"
+   }
+  ],
+  "launchLibraryPadIds": [
+   37
+  ],
+  "rockets": [
+   "long-march-2f"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/37/",
+   "https://www.openstreetmap.org/way/146694812"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "tower height: not found"
+  ]
+ },
+ {
+  "id": "jiuquan-94",
+  "name": "Jiuquan Launch Area 94",
+  "kind": "launch-pad",
+  "operator": "China Aerospace Science and Technology Corporation",
+  "country": "China",
+  "place": "Jiuquan Satellite Launch Center, Gobi Desert, Inner Mongolia",
+  "lat": 40.960732,
+  "lon": 100.298183,
+  "elevationM": 1073,
+  "status": "operating",
+  "since": "2003",
+  "summary": "The busy satellite pad at China's oldest launch site, used by the Long March 2 and 4 families.",
+  "hardware": [
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tower with a white back wall carrying red characters, blue work platforms and a green crane on top.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long2520march_image_20230907133532.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Long March 2D, 3 November 2003",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Long March 4B, Yaogan satellites, 9 December 2026",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "140",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "One of its rockets",
+    "value": "Long March 2C, 42 m tall",
+    "source": "https://cgwic.com/Launchservice/LM2C.html"
+   }
+  ],
+  "launchLibraryPadIds": [
+   22
+  ],
+  "rockets": [
+   "long-march-2c",
+   "long-march-2d",
+   "long-march-4b",
+   "long-march-4c"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/22/",
+   "https://www.openstreetmap.org/node/10277406960"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "tower height: not found"
+  ]
+ },
+ {
+  "id": "jiuquan-95a",
+  "name": "Jiuquan Launch Area 95A",
+  "kind": "launch-pad",
+  "operator": "Commercial operators",
+  "country": "China",
+  "place": "Jiuquan Satellite Launch Center, Gobi Desert, Inner Mongolia",
+  "lat": 40.969121,
+  "lon": 100.343348,
+  "elevationM": 1067,
+  "status": "operating",
+  "since": "2013",
+  "summary": "A flat pad for small solid-fuel rockets that arrive on a truck or trailer. Kuaizhou and Ceres rockets fly from here.",
+  "hardware": [
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 2,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Thin steel lattice towers beside a flat concrete pad. There is no launch tower.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/ceres-1252025_image_20230703100031.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Kuaizhou-1, 25 September 2013",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Kuaizhou-1A, 21 December 2026",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "72",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "One of its rockets",
+    "value": "Kuaizhou-1A, 19.4 m tall",
+    "source": "https://en.wikipedia.org/wiki/Kuaizhou"
+   }
+  ],
+  "launchLibraryPadIds": [
+   21
+  ],
+  "rockets": [
+   "kuaizhou-1a",
+   "kuaizhou-11",
+   "ceres-2",
+   "ceres-1",
+   "long-march-11",
+   "hyperbola-1"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/21/",
+   "https://www.openstreetmap.org/node/10277406958"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "lightning towers: at least this many visible in the photo, heights not found",
+   "rockets: Long March 11 and Hyperbola-1 are listed for LS-95, which has two pads; which pad each used last was not checked"
+  ]
+ },
+ {
+  "id": "jiuquan-96a",
+  "name": "Jiuquan Launch Area 96A",
+  "kind": "launch-pad",
+  "operator": "LandSpace",
+  "country": "China",
+  "place": "Jiuquan Satellite Launch Center, Gobi Desert, Inner Mongolia",
+  "lat": 40.915061,
+  "lon": 100.245596,
+  "elevationM": 1089,
+  "status": "operating",
+  "since": "2022",
+  "summary": "LandSpace's first pad. In July 2023 Zhuque-2 left from here and became the first methane-fuelled rocket to reach orbit.",
+  "hardware": [
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 2,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Steel lattice towers around a round pad.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/zhuque-225202_image_20230802052650.jpeg"
+    ]
+   },
+   {
+    "name": "Rocket lifter",
+    "type": "transporter-erector",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Dark blue steel arm that raises the rocket and falls back at launch.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/zhuque-225202_image_20230802052650.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Zhuque-2, 14 December 2022 (failed)",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Zhuque-2E, 10 satellites, 14 October 2026",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "10",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "World first",
+    "value": "Zhuque-2 became the first methane-fuelled rocket to reach orbit, on 12 July 2023",
+    "source": "https://en.wikipedia.org/wiki/Zhuque-2"
+   },
+   {
+    "label": "Rocket",
+    "value": "Zhuque-2E (Block 2), 55 m tall",
+    "source": "https://www.landspace.com/product.html"
+   }
+  ],
+  "launchLibraryPadIds": [
+   9
+  ],
+  "rockets": [
+   "zhuque-2e"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/9/",
+   "https://www.openstreetmap.org/way/1119167679"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center",
+   "https://en.wikipedia.org/wiki/Zhuque-2"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "lightning towers: at least this many visible in the photo, heights not found"
+  ]
+ },
+ {
+  "id": "jiuquan-96b",
+  "name": "Jiuquan Launch Area 96B",
+  "kind": "launch-pad",
+  "operator": "LandSpace",
+  "country": "China",
+  "place": "Jiuquan Satellite Launch Center, Gobi Desert, Inner Mongolia",
+  "lat": 40.920295,
+  "lon": 100.25101,
+  "elevationM": 1085,
+  "status": "operating",
+  "since": "2025",
+  "summary": "LandSpace's pad for Zhuque-3, a reusable rocket built from stainless steel. On its second flight, in August 2026, the booster landed successfully.",
+  "hardware": [
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tall dark blue closed tower with red arms and a red crane on top.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/zq-3_flight_1_l_image_20251203064230.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Zhuque-3, 3 December 2025",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Zhuque-3, 18 August 2026",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "2",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Rocket",
+    "value": "Zhuque-3, 66.1 m tall",
+    "source": "https://www.landspace.com/news-detail.html?itemid=84"
+   }
+  ],
+  "launchLibraryPadIds": [
+   243
+  ],
+  "rockets": [
+   "zhuque-3"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/243/",
+   "https://www.openstreetmap.org/way/1450617274"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center",
+   "https://en.wikipedia.org/wiki/Zhuque-3"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "tower height: not found"
+  ]
+ },
+ {
+  "id": "jiuquan-130",
+  "name": "Jiuquan Launch Area 130",
+  "kind": "launch-pad",
+  "operator": "CAS Space",
+  "country": "China",
+  "place": "Jiuquan Satellite Launch Center, Gobi Desert, Inner Mongolia",
+  "lat": 40.8182,
+  "lon": 100.22514,
+  "elevationM": 1092,
+  "status": "operating",
+  "since": "2022",
+  "summary": "The pad of CAS Space, a company from the Chinese Academy of Sciences, for its solid-fuel Kinetica-1 rocket.",
+  "hardware": [
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 2,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Slim steel lattice towers.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/kinetica25201_image_20230727064618.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Kinetica-1, 27 July 2022",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Kinetica-1, 9 satellites, 20 September 2026",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "16",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Rocket",
+    "value": "Kinetica-1 (Lijian-1), 30 m tall",
+    "source": "https://en.wikipedia.org/wiki/Kinetica-1"
+   }
+  ],
+  "launchLibraryPadIds": [
+   151
+  ],
+  "rockets": [
+   "kinetica-1"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/151/",
+   "https://www.openstreetmap.org/way/1450617276"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center",
+   "https://en.wikipedia.org/wiki/Kinetica-1"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "lightning towers: at least this many visible in the photo, heights not found"
+  ]
+ },
+ {
+  "id": "jiuquan-140",
+  "name": "Jiuquan Launch Area 140",
+  "kind": "launch-pad",
+  "operator": "CAS Space",
+  "country": "China",
+  "place": "Jiuquan Satellite Launch Center, Gobi Desert, Inner Mongolia",
+  "lat": 40.81748,
+  "lon": 100.21939,
+  "elevationM": 1096,
+  "status": "operating",
+  "since": "2026",
+  "summary": "CAS Space's newer pad, for the larger liquid-fuel Kinetica-2 rocket, which first flew on 30 March 2026.",
+  "hardware": [
+   {
+    "name": "Rocket lifter",
+    "type": "transporter-erector",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Steel lattice arm that raises the rocket and leans back at launch.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/kinetica_2_firs_image_20260330153456.jpg"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 2,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Slim steel lattice towers.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/kinetica_2_firs_image_20260330153456.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Kinetica-2, 30 March 2026",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Kinetica-2, 3 November 2026",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "2",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Rocket",
+    "value": "Kinetica-2 (Lijian-2), 53 m tall",
+    "source": "https://en.wikipedia.org/wiki/Kinetica-2"
+   }
+  ],
+  "launchLibraryPadIds": [
+   244
+  ],
+  "rockets": [
+   "kinetica-2"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/244/",
+   "https://www.openstreetmap.org/way/1450617275"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center",
+   "https://en.wikipedia.org/wiki/Kinetica-2"
+  ],
+  "unverified": [
+   "lat/lon: Launch Library point; OpenStreetMap outlines the whole complex, centred about 160 m north",
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found; at least two lightning towers in the photo"
+  ]
+ },
+ {
+  "id": "jiuquan-tianlong-3",
+  "name": "Jiuquan Tianlong-3 pad",
+  "kind": "launch-pad",
+  "operator": "Space Pioneer",
+  "country": "China",
+  "place": "Jiuquan Satellite Launch Center, Gobi Desert, Inner Mongolia",
+  "lat": 40.807449,
+  "lon": 100.135597,
+  "elevationM": 1121,
+  "status": "operating",
+  "since": "2026",
+  "summary": "Space Pioneer's pad for its large Tianlong-3 rocket. The first flight, on 3 April 2026, failed.",
+  "hardware": [],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Tianlong-3, 3 April 2026 (failed)",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/245/"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "1",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/245/"
+   },
+   {
+    "label": "Rocket",
+    "value": "Tianlong-3, 72 m tall",
+    "source": "http://www.spacepioneer.cc/en/tianlong/TL3"
+   },
+   {
+    "label": "Weight at lift-off",
+    "value": "Tianlong-3: about 600 tonnes",
+    "source": "http://www.spacepioneer.cc/en/tianlong/TL3"
+   }
+  ],
+  "launchLibraryPadIds": [
+   245
+  ],
+  "rockets": [
+   "tianlong-3"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/245/",
+   "https://www.openstreetmap.org/way/1593273937"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center",
+   "https://en.wikipedia.org/wiki/Tianlong-3",
+   "https://lldev.thespacedevs.com/2.3.0/pads/245/"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "hardware: no photo or size checked"
+  ]
+ },
+ {
+  "id": "jiuquan-pallas-1",
+  "name": "Jiuquan Pallas-1 pad",
+  "kind": "launch-pad",
+  "operator": "Galactic Energy",
+  "country": "China",
+  "place": "Jiuquan Satellite Launch Center, Gobi Desert, Inner Mongolia",
+  "lat": 40.775962,
+  "lon": 100.107214,
+  "elevationM": 1116,
+  "status": "operating",
+  "since": "2026",
+  "summary": "Galactic Energy's pad for its Pallas-1 rocket, which reached orbit on its first flight on 1 September 2026.",
+  "hardware": [
+   {
+    "name": "Rocket lifter",
+    "type": "transporter-erector",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Light steel lattice arm that leans back at launch.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/pallas-1_y1_image_20260901030251.jpg"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 2,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "White steel lattice towers.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/pallas-1_y1_image_20260901030251.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Pallas-1, 1 September 2026",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/246/"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "1",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/246/"
+   },
+   {
+    "label": "Rocket",
+    "value": "Pallas-1, 52 m tall",
+    "source": "https://www.galactic-energy.cn/index.php/En/List/cid/15"
+   },
+   {
+    "label": "Weight at lift-off",
+    "value": "Pallas-1: about 283 tonnes",
+    "source": "https://www.galactic-energy.cn/index.php/En/List/cid/15"
+   }
+  ],
+  "launchLibraryPadIds": [
+   246
+  ],
+  "rockets": [
+   "pallas-1"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/246/",
+   "https://www.openstreetmap.org/way/1593273974"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center",
+   "https://en.wikipedia.org/wiki/Pallas-1",
+   "https://lldev.thespacedevs.com/2.3.0/pads/246/"
+  ],
+  "unverified": [
+   "lat/lon: Launch Library point; OpenStreetMap outlines the whole complex, centred about 280 m north-west",
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found; at least two lightning towers in the photo"
+  ]
+ },
+ {
+  "id": "jiuquan-lm-12",
+  "name": "Jiuquan Long March 12 series pad",
+  "kind": "launch-pad",
+  "operator": "China Aerospace Science and Technology Corporation",
+  "country": "China",
+  "place": "Jiuquan Satellite Launch Center, Gobi Desert, Inner Mongolia",
+  "lat": 40.891596,
+  "lon": 100.217289,
+  "elevationM": 1103,
+  "status": "operating",
+  "since": "2025",
+  "summary": "A new pad for the reusable versions of Long March 12. Long March 12A flew first in December 2025 and Long March 12B in June 2026.",
+  "hardware": [
+   {
+    "name": "Rocket lifter",
+    "type": "transporter-erector",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Dark steel lattice arm that leans back at launch.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long_march_12b__image_20260601133855.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Long March 12A, 23 December 2025",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Long March 12B, 1 June 2026",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "2",
+    "source": "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+   },
+   {
+    "label": "One of its rockets",
+    "value": "Long March 12A, 69 m tall",
+    "source": "https://en.wikipedia.org/wiki/Long_March_12A"
+   }
+  ],
+  "launchLibraryPadIds": [
+   247
+  ],
+  "rockets": [
+   "long-march-12a",
+   "long-march-12b"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/247/"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jiuquan_Satellite_Launch_Center"
+  ],
+  "unverified": [
+   "lat/lon: Launch Library only",
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found"
+  ]
+ },
+ {
+  "id": "xichang-lc-2",
+  "name": "Xichang Launch Complex 2",
+  "kind": "launch-pad",
+  "operator": "China Aerospace Science and Technology Corporation",
+  "country": "China",
+  "place": "Xichang Satellite Launch Center, Sichuan",
+  "lat": 28.245504,
+  "lon": 102.026768,
+  "elevationM": 1826,
+  "status": "operating",
+  "since": "1990",
+  "summary": "A pad in a mountain valley in south-west China for the Long March 3B, which carries communication and navigation satellites to high orbits.",
+  "hardware": [
+   {
+    "name": "Service tower",
+    "type": "service tower on rails",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 90.6
+    },
+    "look": "Tall blue-and-white steel tower with a red crane on top.",
+    "sources": [
+     "https://www.globalsecurity.org/space/library/report/1999/lm3bchapter7.pdf",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long2520march_image_20230728061656.jpeg"
+    ]
+   },
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Blue steel tower with swing arms.",
+    "sources": [
+     "https://www.globalsecurity.org/space/library/report/1999/lm3bchapter7.pdf",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long2520march_image_20230728061656.jpeg"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 3,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tall slim lattice towers among green hills.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long2520march_image_20230728061656.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Long March 2E, July 1990",
+    "source": "https://en.wikipedia.org/wiki/Xichang_Satellite_Launch_Center"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Long March 3B/E, Tianlian 2-06, 23 July 2026",
+    "source": "https://en.wikipedia.org/wiki/Xichang_Satellite_Launch_Center"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "131",
+    "source": "https://en.wikipedia.org/wiki/Xichang_Satellite_Launch_Center"
+   },
+   {
+    "label": "Height above the sea",
+    "value": "1,826 m",
+    "source": "https://www.globalsecurity.org/space/library/report/1999/lm3bchapter7.pdf"
+   },
+   {
+    "label": "Rocket",
+    "value": "Long March 3B/E, 56.326 m tall",
+    "source": "https://cgwic.com/Launchservice/LM3B.html"
+   }
+  ],
+  "launchLibraryPadIds": [
+   45
+  ],
+  "rockets": [
+   "long-march-3b-e"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/45/",
+   "https://en.wikipedia.org/wiki/Xichang_Satellite_Launch_Center"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Xichang_Satellite_Launch_Center",
+   "https://www.globalsecurity.org/space/library/report/1999/lm3bchapter7.pdf"
+  ],
+  "unverified": [
+   "service tower height: from a 1999 manual; lightning towers: at least three seen, heights not found"
+  ]
+ },
+ {
+  "id": "xichang-lc-3",
+  "name": "Xichang Launch Complex 3",
+  "kind": "launch-pad",
+  "operator": "China Aerospace Science and Technology Corporation",
+  "country": "China",
+  "place": "Xichang Satellite Launch Center, Sichuan",
+  "lat": 28.247128,
+  "lon": 102.029108,
+  "elevationM": 1863,
+  "status": "operating",
+  "since": "1984",
+  "summary": "Xichang's first pad, now used mostly for the smaller Long March 2C and 2D. China's first Moon probe, Chang'e 1, left from here in 2007.",
+  "hardware": [
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Blue and white tower with a red crane on top, set against steep green hills.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/cz-2d_liftoff__image_20240428050501.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Long March 3, 29 January 1984",
+    "source": "https://en.wikipedia.org/wiki/Xichang_Satellite_Launch_Center"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Long March 2C, 24 December 2026",
+    "source": "https://en.wikipedia.org/wiki/Xichang_Satellite_Launch_Center"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "106",
+    "source": "https://en.wikipedia.org/wiki/Xichang_Satellite_Launch_Center"
+   },
+   {
+    "label": "To the Moon",
+    "value": "Chang'e 1, China's first Moon probe, left from Xichang on 24 October 2007",
+    "source": "https://en.wikipedia.org/wiki/Xichang_Satellite_Launch_Center"
+   },
+   {
+    "label": "One of its rockets",
+    "value": "Long March 2C, 42 m tall",
+    "source": "https://cgwic.com/Launchservice/LM2C.html"
+   }
+  ],
+  "launchLibraryPadIds": [
+   66
+  ],
+  "rockets": [
+   "long-march-2c",
+   "long-march-2d",
+   "long-march-3b-e"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/66/",
+   "https://www.openstreetmap.org/way/219156706"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Xichang_Satellite_Launch_Center"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "tower height: not found"
+  ]
+ },
+ {
+  "id": "taiyuan-lc-9",
+  "name": "Taiyuan Launch Complex 9",
+  "kind": "launch-pad",
+  "operator": "China Aerospace Science and Technology Corporation",
+  "country": "China",
+  "place": "Taiyuan Satellite Launch Center, Kelan, Shanxi",
+  "lat": 38.863168,
+  "lon": 111.589617,
+  "elevationM": 1459,
+  "status": "operating",
+  "since": "2008",
+  "summary": "A pad in the hills of northern China for satellites that circle over the poles, used by the Long March 2 and 4 families.",
+  "hardware": [
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tower with a white back wall carrying red characters, blue work platforms and a red crane on top.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/cz-4b_liftoff__image_20240719064703.jpeg"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 3,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tall slim lattice towers.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/cz-4b_liftoff__image_20240719064703.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Long March 4B, 24 October 2008",
+    "source": "https://en.wikipedia.org/wiki/Taiyuan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Long March 4B, Gaofen 7-02, 11 December 2026",
+    "source": "https://en.wikipedia.org/wiki/Taiyuan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "87",
+    "source": "https://en.wikipedia.org/wiki/Taiyuan_Satellite_Launch_Center"
+   },
+   {
+    "label": "One of its rockets",
+    "value": "Long March 2C, 42 m tall",
+    "source": "https://cgwic.com/Launchservice/LM2C.html"
+   }
+  ],
+  "launchLibraryPadIds": [
+   25
+  ],
+  "rockets": [
+   "long-march-2c",
+   "long-march-2d",
+   "long-march-4b",
+   "long-march-4c"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/25/",
+   "https://www.openstreetmap.org/way/852004055"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Taiyuan_Satellite_Launch_Center"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "tower heights: not found; lightning towers: at least three visible in the photo"
+  ]
+ },
+ {
+  "id": "taiyuan-lc-9a",
+  "name": "Taiyuan Launch Complex 9A",
+  "kind": "launch-pad",
+  "operator": "China Aerospace Science and Technology Corporation",
+  "country": "China",
+  "place": "Taiyuan Satellite Launch Center, Kelan, Shanxi",
+  "lat": 38.858538,
+  "lon": 111.584936,
+  "elevationM": 1493,
+  "status": "operating",
+  "since": "2022",
+  "summary": "The pad of the Long March 6A, the first Chinese rocket to combine liquid-fuel stages with solid-fuel boosters.",
+  "hardware": [
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tower with a white back wall carrying red characters, blue work platforms and a red crane on top.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/cz-6c_liftoff__image_20240507065634.jpg"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 3,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tall slim lattice towers.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/cz-6c_liftoff__image_20240507065634.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Long March 6A, 29 March 2022",
+    "source": "https://en.wikipedia.org/wiki/Taiyuan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Long March 6A, 18 December 2026",
+    "source": "https://en.wikipedia.org/wiki/Taiyuan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "32",
+    "source": "https://en.wikipedia.org/wiki/Taiyuan_Satellite_Launch_Center"
+   },
+   {
+    "label": "A first for China",
+    "value": "Long March 6A is the first Chinese rocket with solid-fuel boosters",
+    "source": "https://en.wikipedia.org/wiki/Long_March_6A"
+   },
+   {
+    "label": "One of its rockets",
+    "value": "Long March 6A, 50 m tall",
+    "source": "https://en.wikipedia.org/wiki/Long_March_6A"
+   }
+  ],
+  "launchLibraryPadIds": [
+   200
+  ],
+  "rockets": [
+   "long-march-6a",
+   "long-march-6c"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://www.openstreetmap.org/way/1027553278",
+   "https://en.wikipedia.org/wiki/Taiyuan_Satellite_Launch_Center"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Taiyuan_Satellite_Launch_Center"
+  ],
+  "unverified": [
+   "lat/lon: Launch Library is about 410 m west; OpenStreetMap and Wikipedia agree on this position",
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "tower heights: not found; lightning towers: at least three visible in the photo"
+  ]
+ },
+ {
+  "id": "taiyuan-lc-16",
+  "name": "Taiyuan Launch Complex 16",
+  "kind": "launch-pad",
+  "operator": "China Aerospace Science and Technology Corporation",
+  "country": "China",
+  "place": "Taiyuan Satellite Launch Center, Kelan, Shanxi",
+  "lat": 38.868222,
+  "lon": 111.58024,
+  "elevationM": 1484,
+  "status": "operating",
+  "since": "2015",
+  "summary": "A pad for the small Long March 6. A second launch point beside it began launching the Long March 6C in November 2026.",
+  "hardware": [
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Grey steel tower with thin red arms to the rocket.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/cz-6c_on_the_la_image_20240507065151.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Long March 6, 19 September 2015",
+    "source": "https://en.wikipedia.org/wiki/Taiyuan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Long March 6C, 4 satellites, 29 November 2026 (second launch point)",
+    "source": "https://en.wikipedia.org/wiki/Taiyuan_Satellite_Launch_Center"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "17 on both launch points",
+    "source": "https://en.wikipedia.org/wiki/Taiyuan_Satellite_Launch_Center"
+   },
+   {
+    "label": "One of its rockets",
+    "value": "Long March 6, 29 m tall",
+    "source": "https://en.wikipedia.org/wiki/Long_March_6"
+   }
+  ],
+  "launchLibraryPadIds": [
+   113,
+   260
+  ],
+  "rockets": [
+   "long-march-6",
+   "long-march-6c"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/113/",
+   "https://en.wikipedia.org/wiki/Taiyuan_Satellite_Launch_Center"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Taiyuan_Satellite_Launch_Center"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "tower height: not found; look: tower of the new Long March 6C launch point"
+  ]
+ },
+ {
+  "id": "wenchang-101",
+  "name": "Wenchang Launch Complex 101",
+  "kind": "launch-pad",
+  "operator": "China Aerospace Science and Technology Corporation",
+  "country": "China",
+  "place": "Wenchang, Hainan",
+  "lat": 19.614352,
+  "lon": 110.951161,
+  "elevationM": 6,
+  "status": "operating",
+  "since": "2016",
+  "summary": "The pad of the Long March 5, China's most powerful rocket in service. Its space station modules and Moon sample missions left from here.",
+  "hardware": [
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 91.7
+    },
+    "look": "Tall steel tower with blue closed sides and platforms that open like doors.",
+    "sources": [
+     "https://www.ourchinastory.com/cn/12946/%E4%B8%AD%E5%9B%BD%E7%A7%91%E6%8A%80%E6%88%90%E6%9E%9C%20%E6%96%87%E6%98%8C%E5%8F%91%E5%B0%84%E5%9C%BA%E4%BA%AE%E7%82%B9%E5%A4%9A",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long2520march_image_20231216085127.jpeg",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long_march_5_tj_image_20260612043435.jpg"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 4,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 120
+    },
+    "look": "Tall grey lattice towers, two on each side.",
+    "sources": [
+     "https://www.ourchinastory.com/cn/12946/%E4%B8%AD%E5%9B%BD%E7%A7%91%E6%8A%80%E6%88%90%E6%9E%9C%20%E6%96%87%E6%98%8C%E5%8F%91%E5%B0%84%E5%9C%BA%E4%BA%AE%E7%82%B9%E5%A4%9A",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long2520march_image_20231216085127.jpeg"
+    ]
+   },
+   {
+    "name": "Vertical assembly building",
+    "type": "assembly building",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 99.4
+    },
+    "look": null,
+    "sources": [
+     "https://www.ourchinastory.com/cn/12946/%E4%B8%AD%E5%9B%BD%E7%A7%91%E6%8A%80%E6%88%90%E6%9E%9C%20%E6%96%87%E6%98%8C%E5%8F%91%E5%B0%84%E5%9C%BA%E4%BA%AE%E7%82%B9%E5%A4%9A"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Long March 5, 3 November 2016",
+    "source": "https://en.wikipedia.org/wiki/Wenchang_Space_Launch_Site"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Long March 5, 11 June 2026",
+    "source": "https://en.wikipedia.org/wiki/Wenchang_Space_Launch_Site"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "18",
+    "source": "https://en.wikipedia.org/wiki/Wenchang_Space_Launch_Site"
+   },
+   {
+    "label": "Ride to the pad",
+    "value": "The rocket travels 2.8 km standing up on a 2,000-tonne platform",
+    "source": "https://www.ourchinastory.com/cn/12946/%E4%B8%AD%E5%9B%BD%E7%A7%91%E6%8A%80%E6%88%90%E6%9E%9C%20%E6%96%87%E6%98%8C%E5%8F%91%E5%B0%84%E5%9C%BA%E4%BA%AE%E7%82%B9%E5%A4%9A"
+   },
+   {
+    "label": "Rocket",
+    "value": "Long March 5 (and 5B), 57 m tall",
+    "source": "https://en.wikipedia.org/wiki/Long_March_5"
+   }
+  ],
+  "launchLibraryPadIds": [
+   175
+  ],
+  "rockets": [
+   "long-march-5"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/175/",
+   "https://www.openstreetmap.org/way/316967068"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Wenchang_Space_Launch_Site"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "source of the sizes: a Chinese news feature, not an official data sheet",
+   "look of Vertical assembly building: no photo checked"
+  ]
+ },
+ {
+  "id": "wenchang-201",
+  "name": "Wenchang Launch Complex 201",
+  "kind": "launch-pad",
+  "operator": "China Aerospace Science and Technology Corporation",
+  "country": "China",
+  "place": "Wenchang, Hainan",
+  "lat": 19.618528,
+  "lon": 110.955471,
+  "elevationM": 6,
+  "status": "operating",
+  "since": "2016",
+  "summary": "The pad for the Long March 7, which carries cargo to the Chinese space station, and the Long March 7A.",
+  "hardware": [
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 85.8
+    },
+    "look": "Tall dark steel tower with orange platforms that open like doors.",
+    "sources": [
+     "https://www.ourchinastory.com/cn/12946/%E4%B8%AD%E5%9B%BD%E7%A7%91%E6%8A%80%E6%88%90%E6%9E%9C%20%E6%96%87%E6%98%8C%E5%8F%91%E5%B0%84%E5%9C%BA%E4%BA%AE%E7%82%B9%E5%A4%9A",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/cz-8_liftoff_2_image_20240320175819.jpeg"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 4,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 120
+    },
+    "look": "Tall grey lattice towers, two on each side.",
+    "sources": [
+     "https://www.ourchinastory.com/cn/12946/%E4%B8%AD%E5%9B%BD%E7%A7%91%E6%8A%80%E6%88%90%E6%9E%9C%20%E6%96%87%E6%98%8C%E5%8F%91%E5%B0%84%E5%9C%BA%E4%BA%AE%E7%82%B9%E5%A4%9A",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/cz-8_liftoff_2_image_20240320175819.jpeg"
+    ]
+   },
+   {
+    "name": "Vertical assembly building",
+    "type": "assembly building",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 99.4
+    },
+    "look": null,
+    "sources": [
+     "https://www.ourchinastory.com/cn/12946/%E4%B8%AD%E5%9B%BD%E7%A7%91%E6%8A%80%E6%88%90%E6%9E%9C%20%E6%96%87%E6%98%8C%E5%8F%91%E5%B0%84%E5%9C%BA%E4%BA%AE%E7%82%B9%E5%A4%9A"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Long March 7, 25 June 2016",
+    "source": "https://en.wikipedia.org/wiki/Wenchang_Space_Launch_Site"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Long March 7A, ChinaSat 4B, 10 August 2026 (failed)",
+    "source": "https://en.wikipedia.org/wiki/Wenchang_Space_Launch_Site"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "33",
+    "source": "https://en.wikipedia.org/wiki/Wenchang_Space_Launch_Site"
+   },
+   {
+    "label": "Ride to the pad",
+    "value": "The rocket travels 2.8 km standing up on a 2,000-tonne platform",
+    "source": "https://www.ourchinastory.com/cn/12946/%E4%B8%AD%E5%9B%BD%E7%A7%91%E6%8A%80%E6%88%90%E6%9E%9C%20%E6%96%87%E6%98%8C%E5%8F%91%E5%B0%84%E5%9C%BA%E4%BA%AE%E7%82%B9%E5%A4%9A"
+   },
+   {
+    "label": "One of its rockets",
+    "value": "Long March 7, 53.1 m tall",
+    "source": "https://en.wikipedia.org/wiki/Long_March_7"
+   }
+  ],
+  "launchLibraryPadIds": [
+   176
+  ],
+  "rockets": [
+   "long-march-7",
+   "long-march-7a"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/176/",
+   "https://www.openstreetmap.org/way/316948715"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Wenchang_Space_Launch_Site"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "source of the sizes: a Chinese news feature, not an official data sheet",
+   "look of Vertical assembly building: no photo checked"
+  ]
+ },
+ {
+  "id": "wenchang-301",
+  "name": "Wenchang Launch Complex 301",
+  "kind": "launch-pad",
+  "operator": "China Manned Space Agency",
+  "country": "China",
+  "place": "Wenchang, Hainan",
+  "lat": 19.610019,
+  "lon": 110.944443,
+  "elevationM": 12,
+  "status": "in use for test flights; no orbital launch yet",
+  "since": "2026",
+  "summary": "The pad being prepared for China's crewed Moon rocket, Long March 10. A test flight on 11 February 2026 tried out the escape system of the new Mengzhou spacecraft.",
+  "hardware": [
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 120
+    },
+    "look": "White open steel tower without rotating platforms.",
+    "sources": [
+     "https://www.news.cn/tech/20260215/fda7cd6b39d34e4f845351dbc9c72c6a/c.html"
+    ]
+   },
+   {
+    "name": "Flame trench",
+    "type": "flame trench",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "depthM": 30
+    },
+    "look": null,
+    "sources": [
+     "https://www.news.cn/tech/20260215/fda7cd6b39d34e4f845351dbc9c72c6a/c.html"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Test flight of the Long March 10A booster with the Mengzhou escape system, 11 February 2026 (not to orbit)",
+    "source": "https://en.wikipedia.org/wiki/Wenchang_Space_Launch_Site"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "1 test flight",
+    "source": "https://en.wikipedia.org/wiki/Wenchang_Space_Launch_Site"
+   },
+   {
+    "label": "Water poured at launch",
+    "value": "About 1,000 tonnes in 15 seconds",
+    "source": "https://www.news.cn/tech/20260215/fda7cd6b39d34e4f845351dbc9c72c6a/c.html"
+   },
+   {
+    "label": "Rocket it waits for",
+    "value": "Long March 10, up to 92.5 m tall",
+    "source": "https://www.news.cn/tech/20260215/fda7cd6b39d34e4f845351dbc9c72c6a/c.html"
+   }
+  ],
+  "launchLibraryPadIds": [
+   241
+  ],
+  "rockets": [],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/241/"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Wenchang_Space_Launch_Site"
+  ],
+  "unverified": [
+   "lat/lon: Launch Library only",
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "tower height: \"about 120 m\"; trench: \"nearly 30 m\"; look: from the news text",
+   "look of Flame trench: no photo checked"
+  ]
+ },
+ {
+  "id": "wenchang-commercial-1",
+  "name": "Hainan Commercial Launch Pad 1",
+  "kind": "launch-pad",
+  "operator": "Hainan International Commercial Aerospace Launch Co. (HICAL)",
+  "country": "China",
+  "place": "Wenchang, Hainan",
+  "lat": 19.59673,
+  "lon": 110.930784,
+  "elevationM": 12,
+  "status": "operating",
+  "since": "2025",
+  "summary": "One of China's first launch pads built for commercial flights, used by the Long March 8 and 8A to launch internet satellites.",
+  "hardware": [
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 83
+    },
+    "look": "Dark steel tower with a red crane on top.",
+    "sources": [
+     "https://www.news.cn/tech/20250312/cec2de96f4c24e6a8ce5b799f43655b3/c.html",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/cz-8a_launch_2_image_20251206093107.jpeg"
+    ]
+   },
+   {
+    "name": "Flame cone",
+    "type": "flame deflector",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 3.9
+    },
+    "look": "Cone above the ground that spreads the flames, used in place of a trench.",
+    "sources": [
+     "https://www.news.cn/tech/20250312/cec2de96f4c24e6a8ce5b799f43655b3/c.html"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 4,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tall slim lattice towers.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/cz-8a_launch_2_image_20251206093107.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Latest launch",
+    "value": "Long March 8A, SatNet satellites, 21 December 2026",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/218/"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "17",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/218/"
+   },
+   {
+    "label": "One of its rockets",
+    "value": "Long March 8, 50.34 m tall",
+    "source": "https://en.wikipedia.org/wiki/Long_March_8"
+   },
+   {
+    "label": "Weight at lift-off",
+    "value": "Long March 8A: about 371 tonnes",
+    "source": "https://en.wikipedia.org/wiki/Long_March_8"
+   }
+  ],
+  "launchLibraryPadIds": [
+   218
+  ],
+  "rockets": [
+   "long-march-8",
+   "long-march-8a"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/218/",
+   "https://www.openstreetmap.org/way/1444792587"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Wenchang_Space_Launch_Site",
+   "https://lldev.thespacedevs.com/2.3.0/pads/218/"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "lightning towers: four visible in the photo, height not found"
+  ]
+ },
+ {
+  "id": "wenchang-commercial-2",
+  "name": "Hainan Commercial Launch Pad 2",
+  "kind": "launch-pad",
+  "operator": "Hainan International Commercial Aerospace Launch Co. (HICAL)",
+  "country": "China",
+  "place": "Wenchang, Hainan",
+  "lat": 19.597182,
+  "lon": 110.93674,
+  "elevationM": 14,
+  "status": "operating",
+  "since": "2024",
+  "summary": "A commercial pad designed to take many different rockets. It opened on 30 November 2024 with the first Long March 12.",
+  "hardware": [
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Blue and white steel tower above an orange launch platform.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/cz-12_on_its_la_image_20241128132937.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Long March 12, 30 November 2024",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/219/"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Long March 12, SatNet satellites, 14 December 2026",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/219/"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "12",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/219/"
+   },
+   {
+    "label": "Fits many rockets",
+    "value": "Built for rockets from 3.35 to 5 m wide that are put together lying down",
+    "source": "https://www.thepaper.cn/newsDetail_forward_34718654"
+   },
+   {
+    "label": "One of its rockets",
+    "value": "Long March 12, 62 m tall",
+    "source": "https://en.wikipedia.org/wiki/Long_March_12"
+   }
+  ],
+  "launchLibraryPadIds": [
+   219
+  ],
+  "rockets": [
+   "long-march-12",
+   "long-march-10b"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/219/",
+   "https://www.openstreetmap.org/way/1444792588"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Wenchang_Space_Launch_Site",
+   "https://lldev.thespacedevs.com/2.3.0/pads/219/"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "tower height: not found"
+  ]
+ },
+ {
+  "id": "tanegashima-lp-2",
+  "name": "Yoshinobu Launch Pad 2",
+  "kind": "launch-pad",
+  "operator": "JAXA and Mitsubishi Heavy Industries",
+  "country": "Japan",
+  "place": "Tanegashima Space Center, Kagoshima",
+  "lat": 30.400975,
+  "lon": 130.975644,
+  "elevationM": 17,
+  "status": "operating",
+  "since": "2009",
+  "summary": "Japan's pad for its H3 rocket, on a southern island coast. The MMX mission to the moons of Mars left from here in October 2026.",
+  "hardware": [
+   {
+    "name": "Vehicle Assembly Building",
+    "type": "assembly building",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 81,
+     "widthM": 64,
+     "depthM": 34.5
+    },
+    "look": "Large white building in which rockets are stacked upright.",
+    "sources": [
+     "https://www.jaxa.jp/about/centers/tnsc/pdf/centers_map02.pdf",
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Global_Precipitation_Measurement_%28GPM%29_Mission_%2812812960063%29.jpg/960px-Global_Precipitation_Measurement_%28GPM%29_Mission_%2812812960063%29.jpg"
+    ]
+   },
+   {
+    "name": "Launch masts",
+    "type": "launch mast",
+    "count": 2,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Two red-and-white lattice masts, one on each side of the rocket.",
+    "sources": [
+     "https://www.jaxa.jp/about/centers/tnsc/pdf/centers_map02.pdf",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/h3-22_liftoff__image_20251028183835.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "H-IIB, HTV-1 cargo ship, 10 September 2009",
+    "source": "https://en.wikipedia.org/wiki/Yoshinobu_Launch_Complex"
+   },
+   {
+    "label": "Latest launch",
+    "value": "H3, MMX mission to the moons of Mars, 19 October 2026",
+    "source": "https://en.wikipedia.org/wiki/Yoshinobu_Launch_Complex"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "19",
+    "source": "https://en.wikipedia.org/wiki/Yoshinobu_Launch_Complex"
+   },
+   {
+    "label": "Ride to the pad",
+    "value": "About 500 m in 30 minutes, standing up on a moving platform",
+    "source": "https://www.jaxa.jp/about/centers/tnsc/pdf/centers_map02.pdf"
+   },
+   {
+    "label": "Rocket",
+    "value": "H3 (H3-22 and H3-24), 57 m tall",
+    "source": "https://fanfun.jaxa.jp/countdown/h3f9/files/h3f9_presskit_20260730.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   209
+  ],
+  "rockets": [
+   "h3"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/209/",
+   "https://www.openstreetmap.org/way/874894691"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Yoshinobu_Launch_Complex"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "mast height: not found"
+  ]
+ },
+ {
+  "id": "tanegashima-lp-1",
+  "name": "Yoshinobu Launch Pad 1",
+  "kind": "launch-pad",
+  "operator": "JAXA and Mitsubishi Heavy Industries",
+  "country": "Japan",
+  "place": "Tanegashima Space Center, Kagoshima",
+  "lat": 30.401047,
+  "lon": 130.977381,
+  "elevationM": 16,
+  "status": "idle since the H-IIA rocket retired in June 2025",
+  "since": "1994",
+  "summary": "The pad of the H-II and H-IIA rockets on a southern island coast. H-IIA made its last flight from here in June 2025.",
+  "hardware": [
+   {
+    "name": "Launch masts",
+    "type": "launch mast",
+    "count": 2,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Red-and-white lattice masts on a rocky cliff by the sea.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/h-iia25202022_image_20240101101918.jpeg"
+    ]
+   },
+   {
+    "name": "Vehicle Assembly Building (shared)",
+    "type": "assembly building",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 81,
+     "widthM": 64,
+     "depthM": 34.5
+    },
+    "look": null,
+    "sources": [
+     "https://www.jaxa.jp/about/centers/tnsc/pdf/centers_map02.pdf"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "H-II, 3 February 1994",
+    "source": "https://en.wikipedia.org/wiki/Yoshinobu_Launch_Complex"
+   },
+   {
+    "label": "Latest launch",
+    "value": "H-IIA, GOSAT-GW, 28 June 2025",
+    "source": "https://en.wikipedia.org/wiki/Yoshinobu_Launch_Complex"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "57",
+    "source": "https://en.wikipedia.org/wiki/Yoshinobu_Launch_Complex"
+   },
+   {
+    "label": "Rockets flown",
+    "value": "H-II and H-IIA; H3 may use it in future",
+    "source": "https://en.wikipedia.org/wiki/Yoshinobu_Launch_Complex"
+   }
+  ],
+  "launchLibraryPadIds": [
+   41
+  ],
+  "rockets": [],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/41/",
+   "https://www.openstreetmap.org/way/874894692"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Yoshinobu_Launch_Complex"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "mast height: not found",
+   "look of Vehicle Assembly Building (shared): no photo checked"
+  ]
+ },
+ {
+  "id": "uchinoura-mu",
+  "name": "Mu Center, Uchinoura",
+  "kind": "launch-pad",
+  "operator": "JAXA",
+  "country": "Japan",
+  "place": "Uchinoura Space Center, Kimotsuki, Kagoshima",
+  "lat": 31.250966,
+  "lon": 131.082337,
+  "elevationM": 202,
+  "status": "waiting for the Epsilon S rocket; last orbital launch in October 2022",
+  "since": "1966",
+  "summary": "A hillside launch site for Japan's solid-fuel rockets, overlooking the Pacific. It is waiting for the first flight of the new Epsilon S.",
+  "hardware": [
+   {
+    "name": "Assembly tower",
+    "type": "service tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Tall closed tower with red steel frame and pale panels on a wooded hillside.",
+    "sources": [
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Epsilon_rocket_F2.jpg/960px-Epsilon_rocket_F2.jpg"
+    ]
+   },
+   {
+    "name": "Launcher",
+    "type": "launch mount",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Red-orange arm with white bands standing beside the rocket.",
+    "sources": [
+     "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Epsilon_rocket_F2.jpg/960px-Epsilon_rocket_F2.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Last user",
+    "value": "Epsilon, retired after a failed launch in October 2022",
+    "source": "https://en.wikipedia.org/wiki/Epsilon_(rocket)"
+   },
+   {
+    "label": "Japan's first satellite",
+    "value": "Ohsumi was launched from this space centre, from another pad",
+    "source": "https://en.wikipedia.org/wiki/Uchinoura_Space_Center"
+   },
+   {
+    "label": "Space centre renamed",
+    "value": "It was called Kagoshima Space Center until 2003",
+    "source": "https://en.wikipedia.org/wiki/Uchinoura_Space_Center"
+   },
+   {
+    "label": "Latest orbital launch",
+    "value": "Epsilon, 12 October 2022 (failed)",
+    "source": "https://en.wikipedia.org/wiki/Epsilon_(rocket)"
+   }
+  ],
+  "launchLibraryPadIds": [
+   47
+  ],
+  "rockets": [],
+  "history": [
+   "epsilon"
+  ],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/47/",
+   "https://www.openstreetmap.org/node/14325201739"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Uchinoura_Space_Center"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found",
+   "since: year of the first Mu launches, not cross-checked"
+  ]
+ },
+ {
+  "id": "spaceport-kii",
+  "name": "Spaceport Kii",
+  "kind": "launch-pad",
+  "operator": "Space One",
+  "country": "Japan",
+  "place": "Kushimoto, Wakayama",
+  "lat": 33.544229,
+  "lon": 135.889493,
+  "elevationM": 32,
+  "status": "operating",
+  "since": "2024",
+  "summary": "Japan's first private launch site. All three flights of its small KAIROS rocket have failed so far.",
+  "hardware": [],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "KAIROS, 13 March 2024 (failed)",
+    "source": "https://en.wikipedia.org/wiki/Spaceport_Kii"
+   },
+   {
+    "label": "Latest launch",
+    "value": "KAIROS flight 3, 5 March 2026 (failed)",
+    "source": "https://en.wikipedia.org/wiki/Spaceport_Kii"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "3",
+    "source": "https://en.wikipedia.org/wiki/Spaceport_Kii"
+   },
+   {
+    "label": "Rocket",
+    "value": "KAIROS, 18 m tall",
+    "source": "https://en.wikipedia.org/wiki/Space_One_KAIROS"
+   }
+  ],
+  "launchLibraryPadIds": [
+   220
+  ],
+  "rockets": [
+   "kairos"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/220/",
+   "https://www.openstreetmap.org/node/13239183458"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Spaceport_Kii"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "hardware: no sourced sizes or photos checked"
+  ]
+ },
+ {
+  "id": "naro-lc-2",
+  "name": "Naro Launch Complex 2",
+  "kind": "launch-pad",
+  "operator": "Korea Aerospace Research Institute",
+  "country": "South Korea",
+  "place": "Naro Space Center, Goheung, South Jeolla",
+  "lat": 34.431769,
+  "lon": 127.534385,
+  "elevationM": 112,
+  "status": "operating",
+  "since": "2021",
+  "summary": "South Korea's pad for Nuri, the country's first home-built orbital rocket. The fifth Nuri launched from here on 7 October 2026.",
+  "hardware": [
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 48
+    },
+    "look": "Bright green steel tower with several arms.",
+    "sources": [
+     "https://www.topstarnews.net/news/articleView.html?idxno=10882918",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/nuri_on_the_lau_image_20240307163812.jpeg"
+    ],
+    "floors": 12
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 3,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Orange-and-white poles around the pad.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/nuri_liftoff_2_image_20240820080542.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Latest launch",
+    "value": "Nuri, NeonSat-2 to 6, 7 October 2026",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/192/"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "6",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/192/"
+   },
+   {
+    "label": "Rocket",
+    "value": "Nuri (KSLV-II), 47.2 m tall",
+    "source": "https://en.wikipedia.org/wiki/Nuri_(rocket)"
+   },
+   {
+    "label": "Weight at lift-off",
+    "value": "Nuri (KSLV-II): about 200 tonnes",
+    "source": "https://en.wikipedia.org/wiki/Nuri_(rocket)"
+   }
+  ],
+  "launchLibraryPadIds": [
+   192
+  ],
+  "rockets": [
+   "nuri"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://www.openstreetmap.org/way/1003887485",
+   "https://en.wikipedia.org/wiki/Naro_Space_Center"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Naro_Space_Center",
+   "https://lldev.thespacedevs.com/2.3.0/pads/192/"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "lightning towers: at least three visible in the photo, heights not found"
+  ]
+ },
+ {
+  "id": "mahia-lc-1a",
+  "name": "Rocket Lab Launch Complex 1, Pad A",
+  "kind": "launch-pad",
+  "operator": "Rocket Lab",
+  "country": "New Zealand",
+  "place": "Mahia Peninsula, Hawke's Bay",
+  "lat": -39.261574,
+  "lon": 177.865159,
+  "elevationM": 97,
+  "status": "operating",
+  "since": "2017",
+  "summary": "Rocket Lab's own launch site at the tip of a remote New Zealand peninsula, opened in September 2016. Most Electron rockets fly from here.",
+  "hardware": [
+   {
+    "name": "Launch platform and strongback",
+    "type": "launch mount",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Small steel launch mount with a dark arm that lifts the rocket and falls back at launch.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Rocket_Lab_Launch_Complex_1",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/electron25202_image_20201120015105.jpg"
+    ],
+    "massT": 50
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Electron, 25 May 2017",
+    "source": "https://en.wikipedia.org/wiki/Rocket_Lab_Launch_Complex_1"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Electron, 14 December 2026",
+    "source": "https://en.wikipedia.org/wiki/Rocket_Lab_Launch_Complex_1"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "47",
+    "source": "https://en.wikipedia.org/wiki/Rocket_Lab_Launch_Complex_1"
+   },
+   {
+    "label": "Opened",
+    "value": "26 September 2016",
+    "source": "https://en.wikipedia.org/wiki/Rocket_Lab_Launch_Complex_1"
+   },
+   {
+    "label": "Rocket",
+    "value": "Electron, 18 m tall",
+    "source": "https://rocketlabusa.com/assets/Electron-Payload-User-Guide-7.0-v6.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   65
+  ],
+  "rockets": [
+   "electron"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://www.openstreetmap.org/way/495949063",
+   "https://en.wikipedia.org/wiki/Rocket_Lab_Launch_Complex_1"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Rocket_Lab_Launch_Complex_1"
+  ],
+  "unverified": [
+   "lat/lon: Launch Library is about 150 m off; OpenStreetMap and Wikipedia agree on this position",
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found"
+  ]
+ },
+ {
+  "id": "mahia-lc-1b",
+  "name": "Rocket Lab Launch Complex 1, Pad B",
+  "kind": "launch-pad",
+  "operator": "Rocket Lab",
+  "country": "New Zealand",
+  "place": "Mahia Peninsula, Hawke's Bay",
+  "lat": -39.260509,
+  "lon": 177.865207,
+  "elevationM": 92,
+  "status": "operating",
+  "since": "2022",
+  "summary": "The second Electron pad at Mahia, about 120 metres from the first. Two pads let Rocket Lab prepare two rockets at once.",
+  "hardware": [
+   {
+    "name": "Launch platform and strongback",
+    "type": "launch mount",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Small steel launch mount with a dark arm that lifts the rocket and falls back at launch.",
+    "sources": [
+     "https://en.wikipedia.org/wiki/Rocket_Lab_Launch_Complex_1",
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/electron25202_image_20231125062347.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Electron, 28 February 2022",
+    "source": "https://en.wikipedia.org/wiki/Rocket_Lab_Launch_Complex_1"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Electron, 23 December 2026",
+    "source": "https://en.wikipedia.org/wiki/Rocket_Lab_Launch_Complex_1"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "43",
+    "source": "https://en.wikipedia.org/wiki/Rocket_Lab_Launch_Complex_1"
+   },
+   {
+    "label": "Rocket",
+    "value": "Electron, 18 m tall",
+    "source": "https://rocketlabusa.com/assets/Electron-Payload-User-Guide-7.0-v6.pdf"
+   }
+  ],
+  "launchLibraryPadIds": [
+   185
+  ],
+  "rockets": [
+   "electron"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://www.openstreetmap.org/way/911692675",
+   "https://en.wikipedia.org/wiki/Rocket_Lab_Launch_Complex_1"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Rocket_Lab_Launch_Complex_1"
+  ],
+  "unverified": [
+   "lat/lon: Launch Library is about 270 m off; OpenStreetMap and Wikipedia agree on this position",
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found"
+  ]
+ },
+ {
+  "id": "palmachim",
+  "name": "Palmachim Launch Site",
+  "kind": "launch-pad",
+  "operator": "Israeli Ministry of Defense and Israel Aerospace Industries",
+  "country": "Israel",
+  "place": "Palmachim Airbase, Central District",
+  "lat": 31.884444,
+  "lon": 34.680278,
+  "elevationM": 10,
+  "status": "operating (rare launches)",
+  "since": "1988",
+  "summary": "Israel launches its Ofek observation satellites from this coastal airbase. Rockets fly west over the Mediterranean, against Earth's spin, to avoid neighbouring countries.",
+  "hardware": [
+   {
+    "name": "Launch mount and mast",
+    "type": "launch mount",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Low mount with a pale support mast close beside the rocket.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/shavit-2_liftof_image_20240918164729.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Shavit, 19 September 1988",
+    "source": "https://en.wikipedia.org/wiki/Shavit_2"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Shavit, 2 September 2025",
+    "source": "https://en.wikipedia.org/wiki/Shavit_2"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "13",
+    "source": "https://en.wikipedia.org/wiki/Shavit_2"
+   },
+   {
+    "label": "Rocket",
+    "value": "Shavit-2, 26.4 m tall",
+    "source": "https://en.wikipedia.org/wiki/Shavit"
+   }
+  ],
+  "launchLibraryPadIds": [
+   75
+  ],
+  "rockets": [
+   "shavit-2"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/75/",
+   "https://en.wikipedia.org/wiki/Palmachim_Airbase"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Palmachim_Airbase",
+   "https://en.wikipedia.org/wiki/Shavit_2"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found"
+  ]
+ },
+ {
+  "id": "semnan-ikslc",
+  "name": "Imam Khomeini Space Launch Terminal",
+  "kind": "launch-pad",
+  "operator": "Iranian Space Agency",
+  "country": "Iran",
+  "place": "Semnan Space Center, Semnan Province",
+  "lat": 35.236735,
+  "lon": 53.950328,
+  "elevationM": 967,
+  "status": "operating (rare launches)",
+  "since": "2016",
+  "summary": "Iran's main launch pad for the Simorgh rocket, in the desert south-east of Semnan.",
+  "hardware": [
+   {
+    "name": "Service tower",
+    "type": "service tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Square red-brown and white tower that stands back from the rocket at launch.",
+    "sources": [
+     "https://upload.wikimedia.org/wikipedia/commons/6/61/%D8%B3%DB%8C%D9%85%D8%B1%D8%BA_-_%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD_%D9%BE%D8%A7%DB%8C%DA%AF%D8%A7%D9%87_%D9%85%D9%84%DB%8C_%D9%81%D8%B6%D8%A7%DB%8C%DB%8C_%D8%A7%D9%85%D8%A7%D9%85_%D8%AE%D9%85%DB%8C%D9%86%DB%8C%28%D8%B1%D9%87%29_%284%29.jpg"
+    ]
+   },
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 4,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Slim lattice towers.",
+    "sources": [
+     "https://upload.wikimedia.org/wikipedia/commons/6/61/%D8%B3%DB%8C%D9%85%D8%B1%D8%BA_-_%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD_%D9%BE%D8%A7%DB%8C%DA%AF%D8%A7%D9%87_%D9%85%D9%84%DB%8C_%D9%81%D8%B6%D8%A7%DB%8C%DB%8C_%D8%A7%D9%85%D8%A7%D9%85_%D8%AE%D9%85%DB%8C%D9%86%DB%8C%28%D8%B1%D9%87%29_%284%29.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "7",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/88/"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Simorgh, 6 December 2024",
+    "source": "https://en.wikipedia.org/wiki/Simorgh_(rocket)"
+   },
+   {
+    "label": "Rocket",
+    "value": "Simorgh, 25.9 m tall",
+    "source": "https://en.wikipedia.org/wiki/Simorgh_(rocket)"
+   },
+   {
+    "label": "First Simorgh launch",
+    "value": "19 April 2016 (a test that was not meant to reach orbit)",
+    "source": "https://en.wikipedia.org/wiki/Simorgh_(rocket)"
+   }
+  ],
+  "launchLibraryPadIds": [
+   88
+  ],
+  "rockets": [
+   "simorgh"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/88/",
+   "https://www.openstreetmap.org/way/798348425"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Semnan_Space_Center",
+   "https://lldev.thespacedevs.com/2.3.0/pads/88/"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found; counts from one photo"
+  ]
+ },
+ {
+  "id": "shahrud",
+  "name": "Shahrud launch pad",
+  "kind": "launch-pad",
+  "operator": "Islamic Revolutionary Guard Corps Aerospace Force",
+  "country": "Iran",
+  "place": "Shahrud, Semnan Province",
+  "lat": 36.200866,
+  "lon": 55.333813,
+  "elevationM": 1502,
+  "status": "operating (rare launches)",
+  "since": "2020",
+  "summary": "A military site where Iran launches the Qased and Qaem 100 rockets with small satellites.",
+  "hardware": [
+   {
+    "name": "Service tower",
+    "type": "service tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "heightM": 23
+    },
+    "look": null,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Shahroud_Space_Center"
+    ]
+   },
+   {
+    "name": "Concrete pad",
+    "type": "launch pad",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "lengthM": 200,
+     "widthM": 140
+    },
+    "look": null,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Shahroud_Space_Center"
+    ]
+   },
+   {
+    "name": "Exhaust deflector",
+    "type": "flame deflector",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "lengthM": 125
+    },
+    "look": null,
+    "sources": [
+     "https://en.wikipedia.org/wiki/Shahroud_Space_Center"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "6",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/115/"
+   },
+   {
+    "label": "First orbital launch",
+    "value": "Qased with the Noor 1 satellite, 22 April 2020",
+    "source": "https://en.wikipedia.org/wiki/Shahroud_Space_Center"
+   },
+   {
+    "label": "Latest Qased launch",
+    "value": "20 July 2025",
+    "source": "https://en.wikipedia.org/wiki/Qased_(rocket)"
+   },
+   {
+    "label": "Latest Qaem 100 launch",
+    "value": "14 September 2024",
+    "source": "https://en.wikipedia.org/wiki/Qaem_100"
+   },
+   {
+    "label": "One of its rockets",
+    "value": "Qased, 18.6 m tall",
+    "source": "https://en.wikipedia.org/wiki/Qased_(rocket)"
+   }
+  ],
+  "launchLibraryPadIds": [
+   115
+  ],
+  "rockets": [
+   "qaem-100",
+   "qased"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/115/",
+   "https://www.openstreetmap.org/way/1331088609"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Qaem_100",
+   "https://en.wikipedia.org/wiki/Qased_(rocket)",
+   "https://lldev.thespacedevs.com/2.3.0/pads/115/",
+   "https://en.wikipedia.org/wiki/Shahroud_Space_Center"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "hardware sizes: from Wikipedia only; look: no photo checked"
+  ]
+ },
+ {
+  "id": "sohae-lp-2",
+  "name": "Sohae coastal pad",
+  "kind": "launch-pad",
+  "operator": "National Aerospace Technology Administration",
+  "country": "North Korea",
+  "place": "Cholsan County, North Pyongan",
+  "lat": 39.652665,
+  "lon": 124.736321,
+  "elevationM": 11,
+  "status": "last orbital launch attempt in May 2024",
+  "since": "2023",
+  "summary": "North Korea's newer pad, by the sea, first used in May 2023. One of its four launch attempts so far put a satellite in orbit.",
+  "hardware": [
+   {
+    "name": "Light towers",
+    "type": "light tower",
+    "count": 2,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Lattice towers with floodlights beside a flat pad.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/chollima-1_lift_image_20240919165247.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Chollima-1, 30 May 2023 (failed)",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/208/"
+   },
+   {
+    "label": "Latest launch",
+    "value": "New rocket type, 27 May 2024 (failed)",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/208/"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "4",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/208/"
+   },
+   {
+    "label": "First success",
+    "value": "Malligyong-1 satellite, 21 November 2023",
+    "source": "https://en.wikipedia.org/wiki/Chollima-1"
+   }
+  ],
+  "launchLibraryPadIds": [
+   208
+  ],
+  "rockets": [
+   "chollima-1"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/208/",
+   "https://www.openstreetmap.org/way/1186179771"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Sohae_Satellite_Launching_Station",
+   "https://lldev.thespacedevs.com/2.3.0/pads/208/"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found"
+  ]
+ },
+ {
+  "id": "andoya-pad-a",
+  "name": "Andøya Spaceport Pad A",
+  "kind": "launch-pad",
+  "operator": "Andøya Space, used by Isar Aerospace",
+  "country": "Norway",
+  "place": "Nordmela, Andøya",
+  "lat": 69.108385,
+  "lon": 15.58937,
+  "elevationM": null,
+  "status": "operating",
+  "since": "2025",
+  "summary": "Norway's launch site above the Arctic Circle, where Isar Aerospace flies its Spectrum rocket. In September 2026 it hosted the first successful orbital launch from Northern Europe.",
+  "hardware": [
+   {
+    "name": "Launch mount and rocket lifter",
+    "type": "launch mount",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Grey steel launch mount and lifting arm on a rocky shore below snowy hills.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/spectrum_on_the_image_20250321072643.jpeg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Spectrum, 30 March 2025 (failed)",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/51/"
+   },
+   {
+    "label": "Latest launch",
+    "value": "Spectrum, 5 September 2026 (reached orbit)",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/51/"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "2",
+    "source": "https://lldev.thespacedevs.com/2.3.0/pads/51/"
+   },
+   {
+    "label": "Rocket",
+    "value": "Spectrum, 28 m tall",
+    "source": "https://isaraerospace.com/spectrum"
+   }
+  ],
+  "launchLibraryPadIds": [
+   51
+  ],
+  "rockets": [
+   "spectrum"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/51/",
+   "https://www.openstreetmap.org/way/1372369263"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/And%C3%B8ya_Space",
+   "https://lldev.thespacedevs.com/2.3.0/pads/51/"
+  ],
+  "unverified": [
+   "elevationM: not found (coastal site, terrain model gives 0)",
+   "sizes: not found"
+  ]
+ },
+ {
+  "id": "bowen",
+  "name": "Bowen Orbital Spaceport",
+  "kind": "launch-pad",
+  "operator": "Gilmour Space Technologies",
+  "country": "Australia",
+  "place": "Abbot Point, near Bowen, Queensland",
+  "lat": -19.958336,
+  "lon": 148.113621,
+  "elevationM": 6,
+  "status": "operating; one launch so far, which failed in July 2025",
+  "since": "2025",
+  "summary": "Australia's first private orbital launch site. Gilmour Space's Eris rocket flew for about 14 seconds on its first try.",
+  "hardware": [
+   {
+    "name": "Umbilical tower",
+    "type": "launch tower",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Open steel tower beside the rocket.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/eris_on_the_lau_image_20250227073032.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "Eris, 30 July 2025 (failed)",
+    "source": "https://en.wikipedia.org/wiki/Gilmour_Space_Technologies"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "1",
+    "source": "https://en.wikipedia.org/wiki/Gilmour_Space_Technologies"
+   },
+   {
+    "label": "Rocket",
+    "value": "Eris (Block 1), 25 m tall",
+    "source": "https://www.gspace.com/launch"
+   },
+   {
+    "label": "Length of the first flight",
+    "value": "About 14 seconds",
+    "source": "https://en.wikipedia.org/wiki/Gilmour_Space_Technologies"
+   }
+  ],
+  "launchLibraryPadIds": [
+   238
+  ],
+  "rockets": [
+   "eris"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/238/",
+   "https://www.openstreetmap.org/node/11696320039"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gilmour_Space_Technologies"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "tower height: not found"
+  ]
+ },
+ {
+  "id": "alcantara-innospace",
+  "name": "Alcântara, Innospace pad",
+  "kind": "launch-pad",
+  "operator": "Brazilian Air Force, used by Innospace",
+  "country": "Brazil",
+  "place": "Alcântara, Maranhão",
+  "lat": -2.31698,
+  "lon": -44.36873,
+  "elevationM": 42,
+  "status": "operating; its only orbital attempt failed in December 2025",
+  "since": "2023",
+  "summary": "A launch site just two degrees south of the equator. South Korea's Innospace flies its small HANBIT rockets from here.",
+  "hardware": [
+   {
+    "name": "Lightning towers",
+    "type": "lightning tower",
+    "count": 3,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "Orange-and-white poles around a small launch mount.",
+    "sources": [
+     "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/hanbit-nano_spa_image_20251224011159.jpg"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "First launch",
+    "value": "HANBIT-TLV, 19 March 2023 (not an orbital flight)",
+    "source": "https://en.wikipedia.org/wiki/Alc%C3%A2ntara_Space_Center"
+   },
+   {
+    "label": "Latest launch",
+    "value": "HANBIT-Nano, 22 December 2025 (failed)",
+    "source": "https://en.wikipedia.org/wiki/Alc%C3%A2ntara_Space_Center"
+   },
+   {
+    "label": "Launches so far (Dec 2026)",
+    "value": "2",
+    "source": "https://en.wikipedia.org/wiki/Alc%C3%A2ntara_Space_Center"
+   },
+   {
+    "label": "Rocket",
+    "value": "HANBIT-Nano, 21.8 m tall",
+    "source": "https://en.wikipedia.org/wiki/Innospace_HANBIT-NANO"
+   }
+  ],
+  "launchLibraryPadIds": [
+   240
+  ],
+  "rockets": [
+   "hanbit-nano"
+  ],
+  "history": [],
+  "coordinateSources": [
+   "https://lldev.thespacedevs.com/2.3.0/pads/240/",
+   "https://en.wikipedia.org/wiki/Alc%C3%A2ntara_Space_Center"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Alc%C3%A2ntara_Space_Center"
+  ],
+  "unverified": [
+   "elevationM: from a 90 m terrain model (Copernicus DEM), not a surveyed pad height",
+   "sizes: not found; at least three poles visible in the photo"
+  ]
+ }
+]

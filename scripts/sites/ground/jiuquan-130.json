@@ -1,0 +1,24 @@
+{
+ "base": 1096,
+ "far": {
+  "east": -241.93424621857307,
+  "north": -40.03022888374153,
+  "size": 12000,
+  "photo": {
+   "file": "jiuquan-130-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-08-19"
+  }
+ },
+ "near": [
+  {
+   "east": -195.0592462185732,
+   "north": 6.844771116258926,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": null
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "base": 2322,
+ "far": {
+  "east": 701.3797505729539,
+  "north": 168.46054655394306,
+  "size": 12000,
+  "photo": {
+   "file": "roque-de-los-muchachos-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-02-16"
+  }
+ },
+ "near": [
+  {
+   "east": 748.2547505729535,
+   "north": 215.33554655394346,
+   "size": 1968.75,
+   "column": 54,
+   "row": 54,
+   "cells": 21,
+   "photo": {
+    "file": "roque-de-los-muchachos-near-0.webp",
+    "credit": "PNOA, © Instituto Geográfico Nacional de España, CC BY 4.0"
+   }
+  }
+ ]
+}

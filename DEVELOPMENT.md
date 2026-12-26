@@ -25,11 +25,30 @@ npm run build-textures # NASA GIBS → public/textures/earth-*.jpg
 npm run build-sky      # star catalogue and Milky Way → public/data/stars.bin, public/textures/milkyway-2k.jpg
 npm run build-models   # spacecraft, mostly NASA's → public/models/*.glb; one: -- hubble (the ISS alone takes minutes)
 npm run build-cities   # places to choose from in My Sky, GeoNames → public/data/cities.json
+
+# Solar system view
+npm run build-tracks      # paths of spacecraft, comets and asteroids, JPL Horizons → public/data/solar/tracks.json; one: -- juno
+npm run build-orbiters    # orbits around the Moon and Mars, Horizons → public/data/solar/orbiters.json
+npm run build-spacecraft  # everything else about spacecraft, from scripts/solar/*-facts.json; run it after the two above
+npm run build-moons       # orbits of the major moons, fitted to Horizons → public/data/solar/moons.json
+npm run build-asteroids   # the asteroid belt, JPL → public/data/solar/asteroids.*
+npm run build-body-facts  # sizes, masses, spin axes, JPL and NAIF → lib/solar/facts.json
+npm run build-solar-maps -- <download-dir>   # maps of the worlds, 900 MB of sources → public/textures/solar/
+npm run measure-deep-sky -- <download-dir>   # where a nebula photo lies, from its stars → scripts/deep-sky/measured.json
+npm run build-deep-sky -- <download-dir>     # nebulae and galaxies → public/textures/deep-sky/, lib/solar/deep-sky.json
+npm run build-deep-sky-3d -- <download-dir> <gaia-dir> [ids]   # their shapes and stars → public/textures/deep-sky/, public/data/deep-sky/, lib/solar/clouds.json
+
+# Landing places on the Moon and Mars
+npm run build-landing-ground -- <download-dir> [ids]   # photos and heights from orbit; up to 1 GB of sources per place
+
+# Space sites
+npm run build-site-ground -- <download-dir> [ids]   # ground photos and heights → public/textures/sites/, public/data/sites/*.heights
+npm run build-sites       # everything else about the sites, from scripts/sites/ → public/data/sites/, lib/sites/places.json
 ```
 
 `npm run lint` does not work: eslint is neither a dependency nor configured. `next.config.mjs` sets `typescript.ignoreBuildErrors: true`, so **a passing build does not mean the types are clean**.
 
-The tests cover positions, eclipses, clock, scale, the Artemis trajectory (all checked against JPL Horizons values in `tests/fixtures/`), the catalogue and its conversion, what is overhead, city search and shared links. Nothing tests the UI or rendering; check those in a browser.
+The tests cover positions, eclipses, clock, scale, the Artemis trajectory (all checked against JPL Horizons values in `tests/fixtures/`), the catalogue and its conversion, what is overhead, city search, shared links, the solar system (against Horizons), nebula positions, spacecraft and landing places (orbits against Horizons, the Sun against the labels of photos), meteor showers and the space sites (rocket sizes against published ones). Nothing tests the UI or rendering; check those in a browser.
 
 Never hand-edit the baked files; rerun the scripts. None of them runs as part of `npm run build`. The JWST file ends on 2029-01-01; after that the app falls back to the L2 point until it is refetched.
 
@@ -75,6 +94,45 @@ All app state lives in `app/page.tsx` via `useState` (no state library): satelli
 
 - `components/my-sky-panel.tsx` shows what is above the user, from `lib/sky-watch.ts`. Only the ISS, Tiangong and Hubble are ever announced as visible: the others are not reliably bright enough. "Visible" means sunlit, over 10° up, with the Sun well down for the observer; the time and direction given are where it first appears, not where it rises.
 - `lib/share-link.ts` turns a view into a query string and back (`?sat=iss&view=cupola`, `?sat=101512`, `?sim=artemis-ii`, `?t=20261226T143000Z`), and `hooks/use-shareable-view.ts` opens links and keeps the address bar in step. Links come from strangers: anything unknown in one is ignored, and a user's location is never put in one. The hook writes the address with `History.prototype.replaceState` because GA4 counts a page view for each call to the patched `history.replaceState`.
+
+### Four worlds
+
+`lib/world-store.ts` says which one is open: `earth`, `solar`, `site` or `landing`. The other three cover the Earth view and are loaded on first use, through `components/worlds.ts` so that they share one copy of Three.js. The Earth view stays mounted for a quick return, with its frame loop stopped and `inert`. Each world has its own `<Canvas>`, store and address (`?world=saturn`, `?site=ksc-lc-39b`, `?landing=curiosity`).
+
+### Solar system (`components/solar/`, `lib/solar/`)
+
+- The camera is always at the origin and one unit is its distance to what is in focus; positions stay in km as doubles until `toScene()` in `solar-frame.ts`. Never put a body at its absolute position: 32-bit floats would make it jump.
+- Its clock (`lib/solar/solar-clock.ts`) is separate from the Earth view's and reaches from 1950 to 2080. `positionOf()` in `ephemeris.ts` returns `null` outside the time a track covers; handle that.
+- Planets come from astronomy-engine, moons from fitted orbits, everything else from recorded tracks. Close flybys are stored relative to the planet.
+- Bodies without a free official model or a measured size are only named dots. Say in `picture` what is simplified about the others.
+- How worlds are turned: `orientation.ts`. For the Sun, planets, Pluto and the Moon use only its `axesOf()`, never `poleRaDec` from `facts.json`: those numbers lack the periodic terms (Mars would be 1.6° off, and the Moon rocks by up to 8°).
+- Spacecraft: `craft-facts.json` and `landed-facts.json` hold every fact with its source. Orbits around the Moon and Mars are slowly changing ellipses, good to about 2°. `untracked` says why a craft has no place on the map; never give it one. A mission that is over is shown on its `seenOn` day (`hooks/use-past-mission.ts`).
+- **Recorded paths end.** Horizons only predicts working craft a few weeks to months ahead (some end in January 2027). Rerun `build-tracks`, `build-orbiters` and `build-spacecraft` then; until that, a craft in orbit is shown at its world without its exact place.
+- Nebulae and galaxies sit where `measure-deep-sky` found them by matching their stars with ESA's Gaia catalogue. Do not use the positions printed on the photo pages; about a third are off by several arcminutes or more.
+
+### Nebulae and galaxies in 3D (`components/solar/deep-sky-3d/`)
+
+- The photo is split into stars and gas. The gas is laid out in depth by `scripts/deep-sky/clouds.mjs`, which names a paper for every shape and says what is measured, modelled or estimated; the panel shows that. Seen from Earth the result must equal the photo.
+- Stars stand at their Gaia distances where those are good enough, otherwise by the shape of the cluster.
+
+### Landing places (`components/landing/`, `lib/landing/`)
+
+- Same axes as the space sites. Three nested squares of real photos and heights: LROC and LOLA on the Moon, HiRISE and MOLA on Mars. The photos already contain sunlight, so the Sun stands where it stood when they were taken, and the ground is not lit again.
+- `seenAt` in `scripts/landing/sites.mjs` moves a craft by some metres to where the photo shows it with its shadow.
+- Mars photos are grey; `air.ts` colours ground and sky with values measured by the camera of Mars Pathfinder.
+- `lib/landing/landed-models.ts`: a craft without a true or published model is only marked. Our own models carry a `note` that says so.
+
+### Space sites (`components/sites/`, `lib/sites/`)
+
+- `scripts/sites/facts/*.json` holds every fact with its source. Hardware gets a 3D model only if its size is published; otherwise it is a name on the photo. Keep it that way.
+- Scene axes at a site: x = east, y = up, z = south, metres. Angles called azimuth run clockwise from north.
+- A rocket on a pad is there for size and is labelled "not live".
+- Worldwide heights come from radar, which also recorded launch towers and big dishes as hills (`STRUCTURES_IN_RADAR` removes them). Japan has its own bare-ground survey. Dishes that stand as models are painted out of the aerial photos (`clean-ground.mjs`).
+- These facts age: launch counts, next launches of a pad's rockets, what has been demolished. Status texts carry their date where it matters.
+
+### Meteors (`lib/meteor-showers.ts`, `components/scene/meteors.tsx`)
+
+`lib/meteor-showers.json` is Tables 5 and 6 of the International Meteor Organization's calendar for 2027, with parent bodies from the IAU Meteor Data Center. Peaks are found from the Sun's longitude, so the table works for other years too. The meteors drawn in My Sky are random, with true directions and speeds, and far too many: the caption that says so must stay.
 
 ### Spacecraft models
 

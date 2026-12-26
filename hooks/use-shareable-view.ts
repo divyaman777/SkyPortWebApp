@@ -12,6 +12,7 @@ import type { Satellite } from '@/lib/satellite-data';
 import { isDefaultView, parseSharedView, toQuery, type SharedView } from '@/lib/share-link';
 import { getClockSnapshot, getSimDate, MAX_OFFSET_MS, seekClock } from '@/lib/sim-clock';
 import { getView, setView, useView } from '@/lib/view-store';
+import { getOpenPlace, openPlace, useOpenPlaceKey } from './use-open-place';
 
 const LOADING = 'Finding this satellite…';
 const NOT_FOUND = 'The satellite in this link was not found. It may have left orbit, or the link may be incomplete.';
@@ -30,6 +31,7 @@ interface ShareableViewOptions {
 
 export function useShareableView(options: ShareableViewOptions) {
   const { cameraMode } = useView();
+  const placeKey = useOpenPlaceKey();
   const latest = useRef(options);
   latest.current = options;
   const hasStarted = useRef(false);
@@ -40,10 +42,16 @@ export function useShareableView(options: ShareableViewOptions) {
   // ── The link → the app, once ──
   const isLoaded = options.tracked.length > 0;
   useEffect(() => {
-    if (!isLoaded || hasStarted.current) return;
+    if (hasStarted.current) return;
+    const view = parseSharedView(window.location.search);
+    if (!isLoaded && !view.place) return; // only places can be opened without the satellites
     hasStarted.current = true;
 
     const openLink = async (view: SharedView): Promise<string | null> => {
+      if (view.place) {
+        openPlace(view.place, view.time);
+        return null;
+      }
       const { openSimulation, knownSimulations } = latest.current;
       view.simulations.filter(id => knownSimulations.includes(id)).forEach(openSimulation);
       const timeProblem = openMoment(view.time);
@@ -77,8 +85,7 @@ export function useShareableView(options: ShareableViewOptions) {
       return null;
     };
 
-    const view = parseSharedView(window.location.search);
-    if (!isDefaultView(view)) trackSharedLinkOpen(view.satellite ?? view.cameraMode ?? 'moment');
+    if (!isDefaultView(view)) trackSharedLinkOpen(view.place?.id ?? view.satellite ?? view.cameraMode ?? 'moment');
     openLink(view)
       .then(setNotice)
       .finally(() => setIsLinkOpened(true));
@@ -87,7 +94,7 @@ export function useShareableView(options: ShareableViewOptions) {
   // ── The app → the address ──
   const currentQuery = useCallback((time: Date | null, existing?: string) => {
     const { selected, simulations } = latest.current;
-    return toQuery({ satellite: selected, cameraMode: getView().cameraMode, simulations }, time, existing);
+    return toQuery({ place: getOpenPlace(), satellite: selected, cameraMode: getView().cameraMode, simulations }, time, existing);
   }, []);
 
   const { selected, simulations } = options;
@@ -103,7 +110,7 @@ export function useShareableView(options: ShareableViewOptions) {
     // Straight from the prototype: Google Analytics wraps history.replaceState,
     // and would count every satellite someone looks at as another page view
     History.prototype.replaceState.call(window.history, window.history.state, '', pathname + query + hash);
-  }, [isLinkOpened, selected?.id, cameraMode, simulations, currentQuery]);
+  }, [isLinkOpened, placeKey, selected?.id, cameraMode, simulations, currentQuery]);
 
   /** A link to what is on screen, with the moment if the clock is not simply on now. */
   const getLink = useCallback(() => {

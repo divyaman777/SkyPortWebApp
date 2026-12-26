@@ -1,0 +1,2517 @@
+[
+ {
+  "id": "dsn-goldstone",
+  "name": "Goldstone Deep Space Communications Complex",
+  "kind": "deep-space-antenna",
+  "operator": "NASA / Jet Propulsion Laboratory",
+  "country": "United States",
+  "place": "Fort Irwin, near Barstow, California",
+  "lat": 35.425901,
+  "lon": -116.889538,
+  "elevationM": 999,
+  "status": "operating (the 70 m dish DSS-14 is offline until about October 2028)",
+  "since": "1966 (DSS-14, its oldest dish still in service)",
+  "summary": "Goldstone is the California site of NASA's Deep Space Network, the three-station system that commands and listens to spacecraft across the solar system. Its 70 m \"Mars\" dish was the first of NASA's giant antennas and doubles as a planetary radar for tracking asteroids.",
+  "hardware": [
+   {
+    "name": "DSS-14",
+    "type": "70 m Cassegrain dish, azimuth-elevation mount on a hydrostatic oil bearing; known as the \"Mars\" antenna; out of service",
+    "count": 1,
+    "lat": 35.425901,
+    "lon": -116.889538,
+    "dims": {
+     "dishDiameterM": 70.0,
+     "overallHeightM": 73.0,
+     "subreflectorDiameterM": 7.7,
+     "feedConeAssemblyHeightM": 13.4,
+     "quadripodLegDepthM": 2.438,
+     "quadripodLegWidthInnerM": 0.279,
+     "quadripodLegWidthOuterM": 0.508,
+     "pedestalDiameterM": 25.3,
+     "pedestalHeightTotalM": 13.72,
+     "pedestalHeightAboveGroundM": 10.37,
+     "pedestalWallThicknessM": 1.07,
+     "alidadeHeightM": 23.47,
+     "alidadeBaseDiameterM": 23.37,
+     "elevationWheelDiameterM": 25.3,
+     "elevationBearingSpacingM": 17.07,
+     "azimuthRunnerMeanDiameterM": 23.37,
+     "azimuthRunnerWidthM": 1.12,
+     "hydrostaticPadLengthM": 1.524,
+     "hydrostaticPadWidthM": 1.016,
+     "hydrostaticPadThicknessM": 0.508
+    },
+    "look": "White dish with an open lattice of steel trusses behind it. The outer reflector panels are perforated, so the rim looks slightly see-through. Four slim lattice legs (quadripod), set in an X that is longer one way than the other, hold a large convex subreflector. Three tapered feed cones (the tricone) stand at the centre of the dish. The dish tips on two apexes of a heavy white A-frame alidade with a big curved elevation gear between the frames. The alidade and its box-shaped machinery rooms turn on three pads on top of a two-storey round white concrete pedestal.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/antennas-of-the-dsn",
+     "https://www.cdscc.nasa.gov/Pages/Antennas/dss43.html",
+     "https://ipnpr.jpl.nasa.gov/progress_report/42-86/86D.PDF",
+     "https://ntrs.nasa.gov/api/citations/19890018532/downloads/19890018532.pdf",
+     "https://ntrs.nasa.gov/api/citations/19740022460/downloads/19740022460.pdf",
+     "https://images.nasa.gov/details/PIA26150"
+    ]
+   },
+   {
+    "name": "DSS-23",
+    "type": "34 m beam-waveguide dish, azimuth-elevation wheel-and-track mount; newest dish at Goldstone, in service since August 2026",
+    "count": 1,
+    "lat": 35.339558,
+    "lon": -116.872142,
+    "dims": {
+     "dishDiameterM": 34.0,
+     "overallHeightM": 35.0,
+     "alidadeHeightM": 20.0,
+     "beamWaveguideMirrorDiameterM": 2.4
+    },
+    "look": "White solid-panel dish on an open white steel wheel-and-track alidade (square plan with V-braced sides and stairs) that rolls on four wheels around a circular track on the ground. Four lattice legs hold a convex subreflector. There is no feed cone: a round opening at the dish centre leads into a fat white vertical tube inside the alidade that carries the signal to a room below ground.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://www.nasa.gov/technology/space-comms/deep-space-network/new-next-gen-dish-adds-muscle-to-nasas-deep-space-network/",
+     "https://images.nasa.gov/details/PIA26455",
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/104/104Q.pdf",
+     "https://www.nasa.gov/technology/space-comms/deep-space-network/nasas-new-deep-space-network-antenna-has-its-crowning-moment"
+    ]
+   },
+   {
+    "name": "DSS-24",
+    "type": "34 m beam-waveguide dish, azimuth-elevation wheel-and-track mount; one of three built 1992 to 1996 in Apollo Valley",
+    "count": 1,
+    "lat": 35.339893,
+    "lon": -116.874794,
+    "dims": {
+     "dishDiameterM": 34.0,
+     "overallHeightM": 35.0,
+     "alidadeHeightM": 20.0,
+     "beamWaveguideMirrorDiameterM": 2.4
+    },
+    "look": "White solid-panel dish on an open white steel wheel-and-track alidade (square plan with V-braced sides and stairs) that rolls on four wheels around a circular track on the ground. Four lattice legs hold a convex subreflector. There is no feed cone: a round opening at the dish centre leads into a fat white vertical tube inside the alidade that carries the signal to a room below ground.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://pds.nasa.gov/data/pds4/context-pds4/telescope/goldstone.dss24_34m_1.2.xml",
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/104/104Q.pdf",
+     "https://www.nasa.gov/technology/space-comms/deep-space-network/nasas-new-deep-space-network-antenna-has-its-crowning-moment"
+    ]
+   },
+   {
+    "name": "DSS-25",
+    "type": "34 m beam-waveguide dish, azimuth-elevation wheel-and-track mount; one of three built 1992 to 1996 in Apollo Valley",
+    "count": 1,
+    "lat": 35.337612,
+    "lon": -116.875363,
+    "dims": {
+     "dishDiameterM": 34.0,
+     "overallHeightM": 35.0,
+     "alidadeHeightM": 20.0,
+     "beamWaveguideMirrorDiameterM": 2.4
+    },
+    "look": "White solid-panel dish on an open white steel wheel-and-track alidade (square plan with V-braced sides and stairs) that rolls on four wheels around a circular track on the ground. Four lattice legs hold a convex subreflector. There is no feed cone: a round opening at the dish centre leads into a fat white vertical tube inside the alidade that carries the signal to a room below ground.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://pds.nasa.gov/data/pds4/context-pds4/telescope/goldstone.dss25_34m_1.2.xml",
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/104/104Q.pdf",
+     "https://www.nasa.gov/technology/space-comms/deep-space-network/nasas-new-deep-space-network-antenna-has-its-crowning-moment"
+    ]
+   },
+   {
+    "name": "DSS-26",
+    "type": "34 m beam-waveguide dish, azimuth-elevation wheel-and-track mount; one of three built 1992 to 1996 in Apollo Valley",
+    "count": 1,
+    "lat": 35.335689,
+    "lon": -116.873016,
+    "dims": {
+     "dishDiameterM": 34.0,
+     "overallHeightM": 35.0,
+     "alidadeHeightM": 20.0,
+     "beamWaveguideMirrorDiameterM": 2.4
+    },
+    "look": "White solid-panel dish on an open white steel wheel-and-track alidade (square plan with V-braced sides and stairs) that rolls on four wheels around a circular track on the ground. Four lattice legs hold a convex subreflector. There is no feed cone: a round opening at the dish centre leads into a fat white vertical tube inside the alidade that carries the signal to a room below ground.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://pds.nasa.gov/data/pds4/context-pds4/telescope/goldstone.dss26_34m_1.2.xml",
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/104/104Q.pdf",
+     "https://www.nasa.gov/technology/space-comms/deep-space-network/nasas-new-deep-space-network-antenna-has-its-crowning-moment"
+    ]
+   },
+   {
+    "name": "DSS-13",
+    "type": "34 m beam-waveguide research and development dish (\"Venus\" site), not used for routine tracking",
+    "count": 1,
+    "lat": 35.247164,
+    "lon": -116.794459,
+    "dims": {
+     "dishDiameterM": 34.0,
+     "subreflectorDiameterM": 3.43
+    },
+    "look": "White dish on a steel azimuth-elevation wheel-and-track mount. Three thin legs (a tripod), not four, hold the subreflector. A beam-waveguide tube runs down to an underground pedestal room.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://ntrs.nasa.gov/api/citations/19940031043/downloads/19940031043.pdf",
+     "https://pds.nasa.gov/data/pds4/context-pds4/telescope/goldstone.dss13_34m_1.2.xml",
+     "https://rapweb.jpl.nasa.gov/Planning/DSN_Assets_and_Capabilities-OLD.2026.08.pdf"
+    ]
+   },
+   {
+    "name": "DSS-15",
+    "type": "34 m high-efficiency (HEF) dish; decommissioned in May 2018 but still standing",
+    "count": 1,
+    "lat": 35.421853,
+    "lon": -116.887195,
+    "dims": {
+     "dishDiameterM": 34.0,
+     "reflectorDepthM": 6.545,
+     "focalLengthM": 11.81,
+     "subreflectorVertexAboveDishVertexM": 10.33,
+     "feedPhaseCentreAboveDishVertexM": 4.915
+    },
+    "look": "White solid-panel dish on an open steel wheel-and-track alidade that rolls on a ground-level circular track. Unlike the beam-waveguide dishes it has a tall slender feed cone standing at the dish centre. Four legs hold the subreflector, and a large elevation wheel with counterweight sits behind the dish.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://ntrs.nasa.gov/api/citations/19900016913/downloads/19900016913.pdf",
+     "https://ipnpr.jpl.nasa.gov/progress_report/42-92/92D.PDF",
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/103/103F.pdf",
+     "https://pds.nasa.gov/data/pds4/context-pds4/telescope/goldstone.dss15_34m_1.2.xml"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Dishes in the live DSN feed",
+    "value": "5: DSS-14, 23, 24, 25 and 26",
+    "source": "https://eyes.nasa.gov/dsn/data/dsn.xml"
+   },
+   {
+    "label": "Why DSS-14 is offline",
+    "value": "It turned past its rotation limit on 16 September 2025 while tracking Juno, damaging cables and flooding the base. Repairs and planned upgrades run to about October 2028",
+    "source": "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/nasa-concludes-antenna-mishap-investigation-releases-report/"
+   },
+   {
+    "label": "Weight of a 70 m dish antenna",
+    "value": "nearly 2.7 million kg (2,970 US tons)",
+    "source": "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/antennas-of-the-dsn"
+   },
+   {
+    "label": "How it turns",
+    "value": "The moving structure floats on three pads over a film of oil about as thick as a sheet of paper",
+    "source": "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/antennas-of-the-dsn"
+   },
+   {
+    "label": "Dish size history",
+    "value": "Opened in 1966 at 64 m across and enlarged to 70 m in 1988",
+    "source": "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/antennas-of-the-dsn"
+   },
+   {
+    "label": "Newest antenna",
+    "value": "DSS-23, marked with a ribbon cutting on 25 August 2026; its reflector frame weighs 133 tons",
+    "source": "https://www.nasa.gov/technology/space-comms/deep-space-network/new-next-gen-dish-adds-muscle-to-nasas-deep-space-network/"
+   },
+   {
+    "label": "First job",
+    "value": "The first task of DSS-14 was tracking Mariner 4 after its Mars flyby, which gave it the name \"Mars antenna\"",
+    "source": "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/antennas-of-the-dsn"
+   }
+  ],
+  "coordinateSources": [
+   "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+   "https://pds.nasa.gov/data/pds4/context-pds4/telescope/goldstone.dss14_70m_1.2.xml"
+  ],
+  "sources": [
+   "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+   "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/antennas-of-the-dsn",
+   "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/nasa-concludes-antenna-mishap-investigation-releases-report/",
+   "https://www.nasa.gov/technology/space-comms/deep-space-network/new-next-gen-dish-adds-muscle-to-nasas-deep-space-network/",
+   "https://www.nasa.gov/technology/space-comms/deep-space-network/nasas-new-deep-space-network-antenna-has-its-crowning-moment",
+   "https://eyes.nasa.gov/dsn/data/dsn.xml",
+   "https://rapweb.jpl.nasa.gov/Planning/DSN_Assets_and_Capabilities-OLD.2026.08.pdf",
+   "https://ntrs.nasa.gov/api/citations/19740022460/downloads/19740022460.pdf",
+   "https://ipnpr.jpl.nasa.gov/progress_report/42-86/86D.PDF",
+   "https://ntrs.nasa.gov/api/citations/19890018532/downloads/19890018532.pdf",
+   "https://ntrs.nasa.gov/api/citations/19900016913/downloads/19900016913.pdf",
+   "https://ntrs.nasa.gov/api/citations/19940031043/downloads/19940031043.pdf"
+  ],
+  "unverified": [
+   "hardware.dims (34 m beam-waveguide subreflector diameter): 3.43 m is published only for the research dish DSS-13, not confirmed for the operational dishes, so it is given only there",
+   "hardware.dims (34 m focal length and azimuth-track diameter): no primary source found for the beam-waveguide dishes",
+   "hardware.dims (70 m pedestal, alidade, bearing sizes): from the 1974 JPL project report on the Goldstone antenna when it was a 64 m dish. The mount was kept when the dish was enlarged. Canberra and Madrid were built to the same design with possible small differences",
+   "hardware.dims (70 m focal length): omitted. The 64 m paraboloid had 27.109 m; the enlarged dish has a specially shaped surface",
+   "since: NASA pages give 1966 for DSS-14; the PDS record says 1964. 1966 is used (NASA page and JPL project report)",
+   "elevationM: ground height from the USGS elevation service at DSS-14"
+  ]
+ },
+ {
+  "id": "dsn-madrid",
+  "name": "Madrid Deep Space Communications Complex",
+  "kind": "deep-space-antenna",
+  "operator": "INTA for NASA / Jet Propulsion Laboratory",
+  "country": "Spain",
+  "place": "Robledo de Chavela, Community of Madrid",
+  "lat": 40.43121,
+  "lon": -4.248009,
+  "elevationM": 777,
+  "status": "operating",
+  "since": "1974 (DSS-63)",
+  "summary": "Madrid is the European station of NASA's Deep Space Network, about a third of the way around the globe from Goldstone and Canberra so that one site always faces a distant spacecraft. It has six dishes in service, more than any other site in the network.",
+  "hardware": [
+   {
+    "name": "DSS-63",
+    "type": "70 m Cassegrain dish, azimuth-elevation mount on a hydrostatic oil bearing; in service since 1974, first as a 64 m dish",
+    "count": 1,
+    "lat": 40.43121,
+    "lon": -4.248009,
+    "dims": {
+     "dishDiameterM": 70.0,
+     "overallHeightM": 73.0,
+     "subreflectorDiameterM": 7.7,
+     "feedConeAssemblyHeightM": 13.4,
+     "quadripodLegDepthM": 2.438,
+     "quadripodLegWidthInnerM": 0.279,
+     "quadripodLegWidthOuterM": 0.508,
+     "pedestalDiameterM": 25.3,
+     "pedestalHeightTotalM": 13.72,
+     "pedestalHeightAboveGroundM": 10.37,
+     "pedestalWallThicknessM": 1.07,
+     "alidadeHeightM": 23.47,
+     "alidadeBaseDiameterM": 23.37,
+     "elevationWheelDiameterM": 25.3,
+     "elevationBearingSpacingM": 17.07,
+     "azimuthRunnerMeanDiameterM": 23.37,
+     "azimuthRunnerWidthM": 1.12,
+     "hydrostaticPadLengthM": 1.524,
+     "hydrostaticPadWidthM": 1.016,
+     "hydrostaticPadThicknessM": 0.508
+    },
+    "look": "White dish with an open lattice of steel trusses behind it. The outer reflector panels are perforated, so the rim looks slightly see-through. Four slim lattice legs (quadripod), set in an X that is longer one way than the other, hold a large convex subreflector. Three tapered feed cones (the tricone) stand at the centre of the dish. The dish tips on two apexes of a heavy white A-frame alidade with a big curved elevation gear between the frames. The alidade and its box-shaped machinery rooms turn on three pads on top of a two-storey round white concrete pedestal.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/antennas-of-the-dsn",
+     "https://www.cdscc.nasa.gov/Pages/Antennas/dss43.html",
+     "https://ipnpr.jpl.nasa.gov/progress_report/42-86/86D.PDF",
+     "https://ntrs.nasa.gov/api/citations/19890018532/downloads/19890018532.pdf",
+     "https://ntrs.nasa.gov/api/citations/19740022460/downloads/19740022460.pdf",
+     "https://images.nasa.gov/details/PIA23797"
+    ]
+   },
+   {
+    "name": "DSS-65",
+    "type": "34 m high-efficiency (HEF) dish, the last of its type in service; moved to its present position in 2005",
+    "count": 1,
+    "lat": 40.427206,
+    "lon": -4.250699,
+    "dims": {
+     "dishDiameterM": 34.0,
+     "reflectorDepthM": 6.545,
+     "focalLengthM": 11.81,
+     "subreflectorVertexAboveDishVertexM": 10.33,
+     "feedPhaseCentreAboveDishVertexM": 4.915
+    },
+    "look": "White solid-panel dish on an open steel wheel-and-track alidade that rolls on a ground-level circular track. Unlike the beam-waveguide dishes it has a tall slender feed cone standing at the dish centre. Four legs hold the subreflector, and a large elevation wheel with counterweight sits behind the dish.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://ntrs.nasa.gov/api/citations/19900016913/downloads/19900016913.pdf",
+     "https://ipnpr.jpl.nasa.gov/progress_report/42-92/92D.PDF",
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/103/103F.pdf",
+     "https://pds.nasa.gov/data/pds4/context-pds4/telescope/madrid.dss65_34m_1.2.xml"
+    ]
+   },
+   {
+    "name": "DSS-53",
+    "type": "34 m beam-waveguide dish, azimuth-elevation wheel-and-track mount; in service since 2022",
+    "count": 1,
+    "lat": 40.427084,
+    "lon": -4.253404,
+    "dims": {
+     "dishDiameterM": 34.0,
+     "overallHeightM": 35.0,
+     "alidadeHeightM": 20.0,
+     "beamWaveguideMirrorDiameterM": 2.4
+    },
+    "look": "White solid-panel dish on an open white steel wheel-and-track alidade (square plan with V-braced sides and stairs) that rolls on four wheels around a circular track on the ground. Four lattice legs hold a convex subreflector. There is no feed cone: a round opening at the dish centre leads into a fat white vertical tube inside the alidade that carries the signal to a room below ground.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://www.nasa.gov/technology/space-comms/deep-space-network/nasas-new-deep-space-network-antenna-has-its-crowning-moment",
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/104/104Q.pdf",
+     "https://www.nasa.gov/technology/space-comms/deep-space-network/nasas-new-deep-space-network-antenna-has-its-crowning-moment"
+    ]
+   },
+   {
+    "name": "DSS-54",
+    "type": "34 m beam-waveguide dish, azimuth-elevation wheel-and-track mount; in service since 1997",
+    "count": 1,
+    "lat": 40.425622,
+    "lon": -4.254097,
+    "dims": {
+     "dishDiameterM": 34.0,
+     "overallHeightM": 35.0,
+     "alidadeHeightM": 20.0,
+     "beamWaveguideMirrorDiameterM": 2.4
+    },
+    "look": "White solid-panel dish on an open white steel wheel-and-track alidade (square plan with V-braced sides and stairs) that rolls on four wheels around a circular track on the ground. Four lattice legs hold a convex subreflector. There is no feed cone: a round opening at the dish centre leads into a fat white vertical tube inside the alidade that carries the signal to a room below ground.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://pds.nasa.gov/data/pds4/context-pds4/telescope/madrid.dss54_34m_1.2.xml",
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/104/104Q.pdf",
+     "https://www.nasa.gov/technology/space-comms/deep-space-network/nasas-new-deep-space-network-antenna-has-its-crowning-moment"
+    ]
+   },
+   {
+    "name": "DSS-55",
+    "type": "34 m beam-waveguide dish, azimuth-elevation wheel-and-track mount; in service since 2003",
+    "count": 1,
+    "lat": 40.424296,
+    "lon": -4.252633,
+    "dims": {
+     "dishDiameterM": 34.0,
+     "overallHeightM": 35.0,
+     "alidadeHeightM": 20.0,
+     "beamWaveguideMirrorDiameterM": 2.4
+    },
+    "look": "White solid-panel dish on an open white steel wheel-and-track alidade (square plan with V-braced sides and stairs) that rolls on four wheels around a circular track on the ground. Four lattice legs hold a convex subreflector. There is no feed cone: a round opening at the dish centre leads into a fat white vertical tube inside the alidade that carries the signal to a room below ground.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://pds.nasa.gov/data/pds4/context-pds4/telescope/madrid.dss55_34m_1.2.xml",
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/104/104Q.pdf",
+     "https://www.nasa.gov/technology/space-comms/deep-space-network/nasas-new-deep-space-network-antenna-has-its-crowning-moment"
+    ]
+   },
+   {
+    "name": "DSS-56",
+    "type": "34 m beam-waveguide dish, azimuth-elevation wheel-and-track mount; in service since early 2021",
+    "count": 1,
+    "lat": 40.425965,
+    "lon": -4.252061,
+    "dims": {
+     "dishDiameterM": 34.0,
+     "overallHeightM": 35.0,
+     "alidadeHeightM": 20.0,
+     "beamWaveguideMirrorDiameterM": 2.4
+    },
+    "look": "White solid-panel dish on an open white steel wheel-and-track alidade (square plan with V-braced sides and stairs) that rolls on four wheels around a circular track on the ground. Four lattice legs hold a convex subreflector. There is no feed cone: a round opening at the dish centre leads into a fat white vertical tube inside the alidade that carries the signal to a room below ground.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://images.nasa.gov/details/PIA24163",
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/104/104Q.pdf",
+     "https://www.nasa.gov/technology/space-comms/deep-space-network/nasas-new-deep-space-network-antenna-has-its-crowning-moment"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Dishes in the live DSN feed",
+    "value": "6: DSS-53, 54, 55, 56, 63 and 65",
+    "source": "https://eyes.nasa.gov/dsn/data/dsn.xml"
+   },
+   {
+    "label": "Newest antenna",
+    "value": "DSS-53, added in 2022",
+    "source": "https://www.nasa.gov/technology/space-comms/deep-space-network/nasas-new-deep-space-network-antenna-has-its-crowning-moment"
+   },
+   {
+    "label": "First all-in-one dish",
+    "value": "DSS-56 (2021) was the first to use the network's full range of frequencies",
+    "source": "https://images.nasa.gov/details/PIA24163"
+   },
+   {
+    "label": "Dish size history",
+    "value": "DSS-63 opened in 1974 at 64 m across and was enlarged to 70 m in the 1980s for Voyager 2",
+    "source": "https://pds.nasa.gov/data/pds4/context-pds4/telescope/madrid.dss63_70m_1.2.xml"
+   },
+   {
+    "label": "Last of its kind",
+    "value": "DSS-65 is the only 34 m high-efficiency dish still operating; the twins in California and Australia are retired",
+    "source": "https://deepspace.jpl.nasa.gov/dsndocs/810-005/103/103F.pdf"
+   },
+   {
+    "label": "Weight of a 70 m dish antenna",
+    "value": "nearly 2.7 million kg (2,970 US tons)",
+    "source": "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/antennas-of-the-dsn"
+   }
+  ],
+  "coordinateSources": [
+   "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+   "https://pds.nasa.gov/data/pds4/context-pds4/telescope/madrid.dss63_70m_1.2.xml"
+  ],
+  "sources": [
+   "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+   "https://eyes.nasa.gov/dsn/data/dsn.xml",
+   "https://rapweb.jpl.nasa.gov/Planning/DSN_Assets_and_Capabilities-OLD.2026.08.pdf",
+   "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/antennas-of-the-dsn",
+   "https://deepspace.jpl.nasa.gov/dsndocs/810-005/103/103F.pdf",
+   "https://deepspace.jpl.nasa.gov/dsndocs/810-005/104/104Q.pdf",
+   "https://www.nasa.gov/technology/space-comms/deep-space-network/nasas-new-deep-space-network-antenna-has-its-crowning-moment",
+   "https://ntrs.nasa.gov/api/citations/19740022460/downloads/19740022460.pdf",
+   "https://ipnpr.jpl.nasa.gov/progress_report/42-86/86D.PDF",
+   "https://ntrs.nasa.gov/api/citations/19890018532/downloads/19890018532.pdf"
+  ],
+  "unverified": [
+   "hardware.dims (34 m beam-waveguide subreflector diameter): 3.43 m is published only for the research dish DSS-13, not confirmed for the operational dishes, so it is given only there",
+   "hardware.dims (34 m focal length and azimuth-track diameter): no primary source found for the beam-waveguide dishes",
+   "hardware.dims (70 m pedestal, alidade, bearing sizes): from the 1974 JPL project report on the Goldstone antenna when it was a 64 m dish. The mount was kept when the dish was enlarged. Canberra and Madrid were built to the same design with possible small differences",
+   "hardware.dims (70 m focal length): omitted. The 64 m paraboloid had 27.109 m; the enlarged dish has a specially shaped surface",
+   "elevationM: ground height estimated from the published antenna reference height (810.7 m above sea level at the axis) less the mount height; SRTM terrain next to the dish reads 777 to 789 m",
+   "overallHeightM of DSS-63: 73 m is published for its twin DSS-43"
+  ]
+ },
+ {
+  "id": "dsn-canberra",
+  "name": "Canberra Deep Space Communication Complex",
+  "kind": "deep-space-antenna",
+  "operator": "CSIRO for NASA / Jet Propulsion Laboratory",
+  "country": "Australia",
+  "place": "Tidbinbilla, Australian Capital Territory",
+  "lat": -35.402424,
+  "lon": 148.981267,
+  "elevationM": 636,
+  "status": "operating",
+  "since": "1964 (first dish on the site, DSS-42, retired in 2000)",
+  "summary": "Canberra is the southern station of NASA's Deep Space Network. Its 70 m dish, DSS-43, is the only antenna that can send commands to Voyager 2, and it is the largest steerable dish in the Southern Hemisphere.",
+  "hardware": [
+   {
+    "name": "DSS-43",
+    "type": "70 m Cassegrain dish, azimuth-elevation mount on a hydrostatic oil bearing; the only dish that can command Voyager 2",
+    "count": 1,
+    "lat": -35.402424,
+    "lon": 148.981267,
+    "dims": {
+     "dishDiameterM": 70.0,
+     "overallHeightM": 73.0,
+     "subreflectorDiameterM": 7.7,
+     "feedConeAssemblyHeightM": 13.4,
+     "quadripodLegDepthM": 2.438,
+     "quadripodLegWidthInnerM": 0.279,
+     "quadripodLegWidthOuterM": 0.508,
+     "pedestalDiameterM": 25.3,
+     "pedestalHeightTotalM": 13.72,
+     "pedestalHeightAboveGroundM": 10.37,
+     "pedestalWallThicknessM": 1.07,
+     "alidadeHeightM": 23.47,
+     "alidadeBaseDiameterM": 23.37,
+     "elevationWheelDiameterM": 25.3,
+     "elevationBearingSpacingM": 17.07,
+     "azimuthRunnerMeanDiameterM": 23.37,
+     "azimuthRunnerWidthM": 1.12,
+     "hydrostaticPadLengthM": 1.524,
+     "hydrostaticPadWidthM": 1.016,
+     "hydrostaticPadThicknessM": 0.508
+    },
+    "look": "White dish with an open lattice of steel trusses behind it. The outer reflector panels are perforated, so the rim looks slightly see-through. Four slim lattice legs (quadripod), set in an X that is longer one way than the other, hold a large convex subreflector. Three tapered feed cones (the tricone) stand at the centre of the dish. The dish tips on two apexes of a heavy white A-frame alidade with a big curved elevation gear between the frames. The alidade and its box-shaped machinery rooms turn on three pads on top of a two-storey round white concrete pedestal.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/antennas-of-the-dsn",
+     "https://www.cdscc.nasa.gov/Pages/Antennas/dss43.html",
+     "https://ipnpr.jpl.nasa.gov/progress_report/42-86/86D.PDF",
+     "https://ntrs.nasa.gov/api/citations/19890018532/downloads/19890018532.pdf",
+     "https://ntrs.nasa.gov/api/citations/19740022460/downloads/19740022460.pdf",
+     "https://images.nasa.gov/details/PIA23797"
+    ]
+   },
+   {
+    "name": "DSS-34",
+    "type": "34 m beam-waveguide dish, azimuth-elevation wheel-and-track mount; in service since 1997",
+    "count": 1,
+    "lat": -35.398479,
+    "lon": 148.981964,
+    "dims": {
+     "dishDiameterM": 34.0,
+     "overallHeightM": 35.0,
+     "alidadeHeightM": 20.0,
+     "beamWaveguideMirrorDiameterM": 2.4
+    },
+    "look": "White solid-panel dish on an open white steel wheel-and-track alidade (square plan with V-braced sides and stairs) that rolls on four wheels around a circular track on the ground. Four lattice legs hold a convex subreflector. There is no feed cone: a round opening at the dish centre leads into a fat white vertical tube inside the alidade that carries the signal to a room below ground.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://www.cdscc.nasa.gov/Pages/Antennas/dss34.html",
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/104/104Q.pdf",
+     "https://www.nasa.gov/technology/space-comms/deep-space-network/nasas-new-deep-space-network-antenna-has-its-crowning-moment"
+    ]
+   },
+   {
+    "name": "DSS-35",
+    "type": "34 m beam-waveguide dish, azimuth-elevation wheel-and-track mount; in service since October 2014",
+    "count": 1,
+    "lat": -35.395796,
+    "lon": 148.981456,
+    "dims": {
+     "dishDiameterM": 34.0,
+     "overallHeightM": 35.0,
+     "alidadeHeightM": 20.0,
+     "beamWaveguideMirrorDiameterM": 2.4
+    },
+    "look": "White solid-panel dish on an open white steel wheel-and-track alidade (square plan with V-braced sides and stairs) that rolls on four wheels around a circular track on the ground. Four lattice legs hold a convex subreflector. There is no feed cone: a round opening at the dish centre leads into a fat white vertical tube inside the alidade that carries the signal to a room below ground.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://www.cdscc.nasa.gov/Pages/Antennas/dss35.html",
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/104/104Q.pdf",
+     "https://www.nasa.gov/technology/space-comms/deep-space-network/nasas-new-deep-space-network-antenna-has-its-crowning-moment"
+    ]
+   },
+   {
+    "name": "DSS-36",
+    "type": "34 m beam-waveguide dish, azimuth-elevation wheel-and-track mount; in service since October 2016",
+    "count": 1,
+    "lat": -35.395102,
+    "lon": 148.978544,
+    "dims": {
+     "dishDiameterM": 34.0,
+     "overallHeightM": 35.0,
+     "alidadeHeightM": 20.0,
+     "beamWaveguideMirrorDiameterM": 2.4
+    },
+    "look": "White solid-panel dish on an open white steel wheel-and-track alidade (square plan with V-braced sides and stairs) that rolls on four wheels around a circular track on the ground. Four lattice legs hold a convex subreflector. There is no feed cone: a round opening at the dish centre leads into a fat white vertical tube inside the alidade that carries the signal to a room below ground.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://www.cdscc.nasa.gov/Pages/Antennas/dss36.html",
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/104/104Q.pdf",
+     "https://www.nasa.gov/technology/space-comms/deep-space-network/nasas-new-deep-space-network-antenna-has-its-crowning-moment"
+    ]
+   },
+   {
+    "name": "DSS-45",
+    "type": "34 m high-efficiency (HEF) dish; decommissioned in 2016 but listed as still on site",
+    "count": 1,
+    "lat": -35.398458,
+    "lon": 148.977686,
+    "dims": {
+     "dishDiameterM": 34.0,
+     "reflectorDepthM": 6.545,
+     "focalLengthM": 11.81,
+     "subreflectorVertexAboveDishVertexM": 10.33,
+     "feedPhaseCentreAboveDishVertexM": 4.915
+    },
+    "look": "White solid-panel dish on an open steel wheel-and-track alidade that rolls on a ground-level circular track. Unlike the beam-waveguide dishes it has a tall slender feed cone standing at the dish centre. Four legs hold the subreflector, and a large elevation wheel with counterweight sits behind the dish.",
+    "sources": [
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+     "https://ntrs.nasa.gov/api/citations/19900016913/downloads/19900016913.pdf",
+     "https://ipnpr.jpl.nasa.gov/progress_report/42-92/92D.PDF",
+     "https://deepspace.jpl.nasa.gov/dsndocs/810-005/103/103F.pdf",
+     "https://pds.nasa.gov/data/pds4/context-pds4/telescope/canberra.dss45_34m_1.2.xml"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Dishes in the live DSN feed",
+    "value": "4: DSS-34, 35, 36 and 43",
+    "source": "https://eyes.nasa.gov/dsn/data/dsn.xml"
+   },
+   {
+    "label": "Voyager 2",
+    "value": "DSS-43 is the only dish in the world that can send it commands",
+    "source": "https://www.nasa.gov/missions/voyager-program/nasa-contacts-voyager-2-using-upgraded-deep-space-network-dish/"
+   },
+   {
+    "label": "Height of the 70 m dish",
+    "value": "73 m",
+    "source": "https://www.cdscc.nasa.gov/Pages/Antennas/dss43.html"
+   },
+   {
+    "label": "Weight of DSS-43",
+    "value": "more than 3,000 tonnes, turning on a film of oil about 0.17 mm thick",
+    "source": "https://www.cdscc.nasa.gov/Pages/Antennas/dss43.html"
+   },
+   {
+    "label": "Reflector surface of DSS-43",
+    "value": "1,272 aluminium panels covering 4,180 square metres",
+    "source": "https://www.cdscc.nasa.gov/Pages/Antennas/dss43.html"
+   },
+   {
+    "label": "Pointing accuracy of DSS-43",
+    "value": "within 0.005 degrees",
+    "source": "https://www.cdscc.nasa.gov/Pages/Antennas/dss43.html"
+   },
+   {
+    "label": "Dish size history",
+    "value": "Built 1969 to 1973 at 64 m across, enlarged to 70 m in 1987 for Voyager 2 at Neptune",
+    "source": "https://www.cdscc.nasa.gov/Pages/Antennas/dss43.html"
+   },
+   {
+    "label": "Next antenna",
+    "value": "DSS-33, a sixth new-generation 34 m dish, is expected in 2029",
+    "source": "https://www.nasa.gov/technology/space-comms/deep-space-network/new-next-gen-dish-adds-muscle-to-nasas-deep-space-network/"
+   }
+  ],
+  "coordinateSources": [
+   "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+   "https://pds.nasa.gov/data/pds4/context-pds4/telescope/canberra.dss43_70m_1.2.xml"
+  ],
+  "sources": [
+   "https://deepspace.jpl.nasa.gov/dsndocs/810-005/301/301P.pdf",
+   "https://www.cdscc.nasa.gov/Pages/Antennas/dss43.html",
+   "https://www.cdscc.nasa.gov/Pages/Antennas/dss34.html",
+   "https://www.cdscc.nasa.gov/Pages/Antennas/dss35.html",
+   "https://www.cdscc.nasa.gov/Pages/Antennas/dss36.html",
+   "https://eyes.nasa.gov/dsn/data/dsn.xml",
+   "https://rapweb.jpl.nasa.gov/Planning/DSN_Assets_and_Capabilities-OLD.2026.08.pdf",
+   "https://www.nasa.gov/directorates/somd/space-communications-navigation-program/antennas-of-the-dsn",
+   "https://www.nasa.gov/technology/space-comms/deep-space-network/new-next-gen-dish-adds-muscle-to-nasas-deep-space-network/",
+   "https://ntrs.nasa.gov/api/citations/19740022460/downloads/19740022460.pdf",
+   "https://ipnpr.jpl.nasa.gov/progress_report/42-86/86D.PDF",
+   "https://ntrs.nasa.gov/api/citations/19890018532/downloads/19890018532.pdf"
+  ],
+  "unverified": [
+   "hardware.dims (34 m beam-waveguide subreflector diameter): 3.43 m is published only for the research dish DSS-13, not confirmed for the operational dishes, so it is given only there",
+   "hardware.dims (34 m focal length and azimuth-track diameter): no primary source found for the beam-waveguide dishes",
+   "hardware.dims (70 m pedestal, alidade, bearing sizes): from the 1974 JPL project report on the Goldstone antenna when it was a 64 m dish. The mount was kept when the dish was enlarged. Canberra and Madrid were built to the same design with possible small differences",
+   "hardware.dims (70 m focal length): omitted. The 64 m paraboloid had 27.109 m; the enlarged dish has a specially shaped surface",
+   "elevationM: ground height estimated from the published antenna reference height (669.6 m above sea level at the axis) less the mount height; SRTM terrain next to the dish reads 634 to 639 m",
+   "hardware DSS-33: not included as hardware because it is not built; module 301 gives only an estimated position"
+  ]
+ },
+ {
+  "id": "esa-new-norcia",
+  "name": "New Norcia Station (DSA 1 and NNO-3)",
+  "kind": "deep-space-antenna",
+  "operator": "European Space Agency; run on site by CSIRO",
+  "country": "Australia",
+  "place": "8 km south of New Norcia, Western Australia",
+  "lat": -31.048225,
+  "lon": 116.191468,
+  "elevationM": 270,
+  "status": "operating",
+  "since": "2003 (completed 2002)",
+  "summary": "New Norcia was ESA's first deep space station and is the first with two 35 m dishes. It talks to European missions such as Mars Express, BepiColombo and Juice when they are above Australian skies.",
+  "hardware": [
+   {
+    "name": "NNO-1 (DSA 1)",
+    "type": "35 m beam-waveguide deep space dish, azimuth-elevation turning-head mount",
+    "count": 1,
+    "lat": -31.048225,
+    "lon": 116.191468,
+    "dims": {
+     "dishDiameterM": 35.0
+    },
+    "look": "White solid-panel dish with an open white lattice of trusses behind it. Four straight legs meet at a small subreflector. The dish sits on a large, boxy, white-clad rotating head (Cebreros carries the ESA logo on it) that turns on a narrower round bearing at the top of a fixed white tower that widens towards the ground. There are no wheels or track on the ground.",
+    "sources": [
+     "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/New_Norcia_-_DSA_1",
+     "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/spk/estrack_v07.bsp",
+     "https://www.esa.int/ESA_Multimedia/Images/2015/03/New_Norcia_station"
+    ]
+   },
+   {
+    "name": "NNO-3",
+    "type": "35 m beam-waveguide deep space dish with cryogenically cooled feeds, ESA's fourth deep space antenna",
+    "count": 1,
+    "lat": -31.047148,
+    "lon": 116.192427,
+    "dims": {
+     "dishDiameterM": 35.0
+    },
+    "look": "White solid-panel dish with an open white lattice of trusses behind it. Four straight legs meet at a small subreflector. The dish sits on a large, boxy, white-clad rotating head (Cebreros carries the ESA logo on it) that turns on a narrower round bearing at the top of a fixed white tower that widens towards the ground. There are no wheels or track on the ground.",
+    "sources": [
+     "https://www.esa.int/Newsroom/Press_Releases/ESA_inaugurates_deep_space_antenna_in_Australia",
+     "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Uplifting_news!_ESA_crowns_new_deep_space_antenna_in_Australia",
+     "https://www.esa.int/Enabling_Support/Operations/ESA_to_build_second_deep_space_dish_in_Australia",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   },
+   {
+    "name": "NNO-2",
+    "type": "4.5 m launch-tracking and acquisition dish",
+    "count": 1,
+    "lat": -31.048895,
+    "lon": 116.188812,
+    "dims": {
+     "dishDiameterM": 4.5
+    },
+    "look": "Small white dish on its own pad west of the 35 m dishes.",
+    "sources": [
+     "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/New_Norcia_-_DSA_1",
+     "https://www.esa.int/About_Us/ESOC/New_antenna_ready_for_business",
+     "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/spk/estrack_v07.bsp"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Entered service",
+    "value": "March 2003, as ESA's first deep space station",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/New_Norcia_-_DSA_1"
+   },
+   {
+    "label": "Moving weight of NNO-1",
+    "value": "580 tonnes",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/New_Norcia_-_DSA_1"
+   },
+   {
+    "label": "Turning speed of NNO-1",
+    "value": "1 degree per second on both axes",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/New_Norcia_-_DSA_1"
+   },
+   {
+    "label": "Second big dish",
+    "value": "NNO-3 was inaugurated in October 2025 and planned to enter service in 2026",
+    "source": "https://www.esa.int/Newsroom/Press_Releases/ESA_inaugurates_deep_space_antenna_in_Australia"
+   },
+   {
+    "label": "Reflector of NNO-3",
+    "value": "122 tonnes, lifted onto its tower on 19 September 2024 with a 750-tonne crane",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Uplifting_news!_ESA_crowns_new_deep_space_antenna_in_Australia"
+   },
+   {
+    "label": "Receiver temperature of NNO-3",
+    "value": "parts are cooled to about -263 degrees C",
+    "source": "https://www.esa.int/Newsroom/Press_Releases/ESA_inaugurates_deep_space_antenna_in_Australia"
+   },
+   {
+    "label": "Cost of NNO-3",
+    "value": "about 62.3 million euros including station upgrades",
+    "source": "https://www.esa.int/Newsroom/Press_Releases/ESA_inaugurates_deep_space_antenna_in_Australia"
+   }
+  ],
+  "coordinateSources": [
+   "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/spk/estrack_v07.bsp",
+   "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/fk/estrack_v07.tf",
+   "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+   "https://www.wikidata.org/wiki/Q4302461"
+  ],
+  "sources": [
+   "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/New_Norcia_-_DSA_1",
+   "https://www.esa.int/Newsroom/Press_Releases/ESA_inaugurates_deep_space_antenna_in_Australia",
+   "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Uplifting_news!_ESA_crowns_new_deep_space_antenna_in_Australia",
+   "https://www.esa.int/Enabling_Support/Operations/ESA_to_build_second_deep_space_dish_in_Australia",
+   "https://www.esa.int/About_Us/ESOC/New_antenna_ready_for_business"
+  ],
+  "unverified": [
+   "hardware.dims (subreflector, tower and head sizes): ESA does not publish these figures on the pages checked",
+   "elevationM: ground height from SRTM and ASTER terrain data near the dish, good to about 10 m; ESA's own kernel gives heights above the WGS84 ellipsoid instead",
+   "hardware.dims (overall height of NNO-1 and NNO-3): ESA gives 40 m for its other two 35 m stations but no figure for these two was found on ESA pages",
+   "NNO-3 service date: the Australian Space Agency reports nominal operations from 1 April 2026, but its page refused to open, so this rests on a search extract",
+   "NNO-3 coordinates: measured from satellite imagery. ESA's kernel point (-31.046913, 116.192574) falls about 30 m north of the dish"
+  ]
+ },
+ {
+  "id": "esa-cebreros",
+  "name": "Cebreros Station (DSA 2)",
+  "kind": "deep-space-antenna",
+  "operator": "European Space Agency",
+  "country": "Spain",
+  "place": "12 km east of Cebreros, Avila, Castile and Leon",
+  "lat": 40.45269,
+  "lon": -4.36755,
+  "elevationM": 720,
+  "status": "operating",
+  "since": "2005",
+  "summary": "Cebreros is ESA's second deep space station, 77 km west of Madrid on the site of a former NASA tracking station. Its 35 m dish supports missions including Mars Express, BepiColombo, Solar Orbiter, Juice and Euclid.",
+  "hardware": [
+   {
+    "name": "DSA 2",
+    "type": "35 m Cassegrain beam-waveguide dish, azimuth-elevation turning-head mount",
+    "count": 1,
+    "lat": 40.45269,
+    "lon": -4.36755,
+    "dims": {
+     "dishDiameterM": 35.0,
+     "overallHeightM": 40.0
+    },
+    "look": "White solid-panel dish with an open white lattice of trusses behind it. Four straight legs meet at a small subreflector. The dish sits on a large, boxy, white-clad rotating head (Cebreros carries the ESA logo on it) that turns on a narrower round bearing at the top of a fixed white tower that widens towards the ground. There are no wheels or track on the ground.",
+    "sources": [
+     "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Cebreros_-_DSA_2",
+     "https://esa.int/Enabling_Support/Operations/European_teamwork_technology_behind_Cebreros_success",
+     "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/spk/estrack_v07.bsp"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Dish diameter",
+    "value": "35 m",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Cebreros_-_DSA_2"
+   },
+   {
+    "label": "Height",
+    "value": "40 m",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Cebreros_-_DSA_2"
+   },
+   {
+    "label": "Weight",
+    "value": "about 620 tonnes",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Cebreros_-_DSA_2"
+   },
+   {
+    "label": "Turning speed",
+    "value": "1 degree per second on both axes",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Cebreros_-_DSA_2"
+   },
+   {
+    "label": "First signal",
+    "value": "Received from Venus Express on 10 November 2005",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Cebreros_-_DSA_2"
+   },
+   {
+    "label": "Mirror that splits the signal",
+    "value": "A dichroic plate 1.2 by 1.1 m with several thousand holes drilled to 10 micrometres",
+    "source": "https://esa.int/Enabling_Support/Operations/European_teamwork_technology_behind_Cebreros_success"
+   }
+  ],
+  "coordinateSources": [
+   "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/spk/estrack_v07.bsp",
+   "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/fk/estrack_v07.tf",
+   "https://www.wikidata.org/wiki/Q2889659",
+   "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  ],
+  "sources": [
+   "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Cebreros_-_DSA_2",
+   "https://esa.int/Enabling_Support/Operations/European_teamwork_technology_behind_Cebreros_success"
+  ],
+  "unverified": [
+   "hardware.dims (subreflector, tower and head sizes): ESA does not publish these figures on the pages checked",
+   "elevationM: ground height from SRTM and ASTER terrain data near the dish, good to about 10 m; ESA's own kernel gives heights above the WGS84 ellipsoid instead"
+  ]
+ },
+ {
+  "id": "esa-malargue",
+  "name": "Malargüe Station (DSA 3)",
+  "kind": "deep-space-antenna",
+  "operator": "European Space Agency",
+  "country": "Argentina",
+  "place": "30 km south of Malargüe, Mendoza",
+  "lat": -35.776008,
+  "lon": -69.398193,
+  "elevationM": 1525,
+  "status": "operating",
+  "since": "2012 (full service in early 2013)",
+  "summary": "Malargüe is ESA's deep space station in the Americas, placed so that together with Spain and Australia it gives round-the-clock coverage of distant missions. Argentina receives 10 percent of the antenna time for its own science.",
+  "hardware": [
+   {
+    "name": "DSA 3",
+    "type": "35 m Cassegrain beam-waveguide dish, azimuth-elevation turning-head mount",
+    "count": 1,
+    "lat": -35.776008,
+    "lon": -69.398193,
+    "dims": {
+     "dishDiameterM": 35.0,
+     "overallHeightM": 40.0
+    },
+    "look": "White solid-panel dish with an open white lattice of trusses behind it. Four straight legs meet at a small subreflector. The dish sits on a large, boxy, white-clad rotating head (Cebreros carries the ESA logo on it) that turns on a narrower round bearing at the top of a fixed white tower that widens towards the ground. There are no wheels or track on the ground.",
+    "sources": [
+     "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Malarguee_-_DSA_3",
+     "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/spk/estrack_v07.bsp"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Dish diameter",
+    "value": "35 m",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Malarguee_-_DSA_3"
+   },
+   {
+    "label": "Height",
+    "value": "40 m",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Malarguee_-_DSA_3"
+   },
+   {
+    "label": "Moving weight",
+    "value": "610 tonnes",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Malarguee_-_DSA_3"
+   },
+   {
+    "label": "Turning speed",
+    "value": "up to 1 degree per second",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Malarguee_-_DSA_3"
+   },
+   {
+    "label": "First test signals",
+    "value": "From Mars Express, 193 million km away, on 14 June 2012",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Malarguee_-_DSA_3"
+   },
+   {
+    "label": "Agreement with Argentina",
+    "value": "Signed 16 November 2009 for 50 years; Argentina gets 10 percent of antenna time",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Malarguee_-_DSA_3"
+   }
+  ],
+  "coordinateSources": [
+   "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/spk/estrack_v07.bsp",
+   "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/fk/estrack_v07.tf",
+   "https://www.wikidata.org/wiki/Q6741341",
+   "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  ],
+  "sources": [
+   "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Malarguee_-_DSA_3"
+  ],
+  "unverified": [
+   "hardware.dims (subreflector, tower and head sizes): ESA does not publish these figures on the pages checked",
+   "elevationM: ground height from SRTM and ASTER terrain data near the dish, good to about 10 m; ESA's own kernel gives heights above the WGS84 ellipsoid instead"
+  ]
+ },
+ {
+  "id": "isro-idsn-byalalu",
+  "name": "Indian Deep Space Network, Byalalu",
+  "kind": "deep-space-antenna",
+  "operator": "ISRO / ISTRAC",
+  "country": "India",
+  "place": "Byalalu, near Bengaluru, Karnataka",
+  "lat": 12.902953,
+  "lon": 77.369004,
+  "elevationM": 822,
+  "status": "operating",
+  "since": "2008",
+  "summary": "Byalalu is India's own deep space station, built so that ISRO could run missions to the Moon and Mars from home soil. Its 32 m dish has supported Chandrayaan missions, the Mars Orbiter Mission and Aditya-L1.",
+  "hardware": [
+   {
+    "name": "IDSN-32",
+    "type": "32 m beam-waveguide Cassegrain dish, azimuth-elevation wheel-and-track mount",
+    "count": 1,
+    "lat": 12.902953,
+    "lon": 77.369004,
+    "dims": {
+     "dishDiameterM": 32.0,
+     "subreflectorDiameterM": 3.32
+    },
+    "look": "White solid-panel dish with four legs holding the subreflector. It rolls on a circular track in the middle of a round paved apron, with a control building beside it.",
+    "sources": [
+     "https://iafastro.directory/iac/archive/browse/IAC-07/B2/2/7714/",
+     "https://iafastro.directory/iac/archive/browse/IAC-08/B2/3/1908/",
+     "https://www.isro.gov.in/missionsupport.html",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   },
+   {
+    "name": "IDSN-18",
+    "type": "18 m S-band and X-band dish",
+    "count": 1,
+    "lat": 12.900558,
+    "lon": 77.368843,
+    "dims": {
+     "dishDiameterM": 18.0
+    },
+    "look": "White dish standing on a round paved apron south of the 32 m dish, with a curved building beside it.",
+    "sources": [
+     "https://iafastro.directory/iac/archive/browse/GLEX-2025/13/IP/93786/",
+     "https://www.isro.gov.in/missionsupport.html",
+     "https://en.wikipedia.org/wiki/Indian_Deep_Space_Network",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   },
+   {
+    "name": "Second 18 m antenna",
+    "type": "18 m S-band and X-band dish",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "dishDiameterM": 18.0
+    },
+    "look": "Not identified in imagery of the campus.",
+    "sources": [
+     "https://iafastro.directory/iac/archive/browse/GLEX-2025/13/IP/93786/"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Main dish",
+    "value": "32 m across, built to a surface accuracy of 0.3 mm RMS",
+    "source": "https://iafastro.directory/iac/archive/browse/IAC-07/B2/2/7714/"
+   },
+   {
+    "label": "Subreflector",
+    "value": "3.32 m across",
+    "source": "https://iafastro.directory/iac/archive/browse/IAC-07/B2/2/7714/"
+   },
+   {
+    "label": "Signal path",
+    "value": "7 mirrors guide the signal from the dish to equipment in the building below",
+    "source": "https://iafastro.directory/iac/archive/browse/IAC-07/B2/2/7714/"
+   },
+   {
+    "label": "Uplink power",
+    "value": "20 kW water-cooled S-band transmitter",
+    "source": "https://iafastro.directory/iac/archive/browse/IAC-07/B2/2/7714/"
+   },
+   {
+    "label": "Network size",
+    "value": "One 32 m and two 18 m deep space antennas",
+    "source": "https://iafastro.directory/iac/archive/browse/GLEX-2025/13/IP/93786/"
+   },
+   {
+    "label": "Opened",
+    "value": "17 October 2008, days before the Chandrayaan-1 launch",
+    "source": "https://en.wikipedia.org/wiki/Indian_Deep_Space_Network"
+   }
+  ],
+  "coordinateSources": [
+   "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+   "https://www.wikidata.org/wiki/Q6020227",
+   "https://www.openstreetmap.org/way/253430887"
+  ],
+  "sources": [
+   "https://iafastro.directory/iac/archive/browse/IAC-07/B2/2/7714/",
+   "https://iafastro.directory/iac/archive/browse/IAC-08/B2/3/1908/",
+   "https://iafastro.directory/iac/archive/browse/GLEX-2025/13/IP/93786/",
+   "https://www.isro.gov.in/missionsupport.html",
+   "https://en.wikipedia.org/wiki/Indian_Deep_Space_Network"
+  ],
+  "unverified": [
+   "coordinates of the dish: measured from satellite imagery (Esri World Imagery), good to about 15 m, because published points disagree: Wikidata (12.901631, 77.368619) is about 150 m from the 32 m dish and ESA's SPICE kernel (12.899139, 77.368233) about 430 m",
+   "second 18 m antenna: position not found; which of the two 18 m dishes is the one seen on the campus is not confirmed",
+   "hardware.dims (height, weight, track diameter): no primary source found",
+   "elevationM: ground height from SRTM and ASTER terrain data near the dish, good to about 10 m"
+  ]
+ },
+ {
+  "id": "jaxa-usuda",
+  "name": "Usuda Deep Space Center",
+  "kind": "deep-space-antenna",
+  "operator": "JAXA",
+  "country": "Japan",
+  "place": "Saku, Nagano Prefecture",
+  "lat": 36.132404,
+  "lon": 138.362774,
+  "elevationM": 1456,
+  "status": "operating",
+  "since": "1984",
+  "summary": "Usuda was Japan's only deep space dish for more than 30 years and guided Hayabusa and other probes. The 64 m antenna is past its design life, and the newer Misasa dish 1.3 km away now shares the work.",
+  "hardware": [
+   {
+    "name": "Usuda 64 m antenna",
+    "type": "64 m Cassegrain dish, azimuth-elevation wheel-and-track mount with beam waveguide",
+    "count": 1,
+    "lat": 36.132404,
+    "lon": 138.362774,
+    "dims": {
+     "dishDiameterM": 64.0,
+     "overallHeightM": 70.0,
+     "reflectorAxisAboveWeatherStationM": 34.0
+    },
+    "look": "White dish on a splayed white steel frame of thick tubular legs that rolls on a ground-level circular track. Three lattice legs hold the subreflector. The back of the dish is a smooth cone of ribs and the site is a grassy clearing in forested mountains.",
+    "sources": [
+     "https://www.isas.jaxa.jp/en/about/facilities/usuda.html",
+     "https://www.mitsubishielectric.co.jp/society/space/control/usuda.html",
+     "https://fanfun.jaxa.jp/visit/tsukuba/webtsuku2020/files/GREAT%E5%B1%95%E3%82%BF%E3%83%9A%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC.pdf",
+     "https://ddor.nav.isas.jaxa.jp/station_coordinates"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Dish diameter",
+    "value": "64 m",
+    "source": "https://www.isas.jaxa.jp/en/about/facilities/usuda.html"
+   },
+   {
+    "label": "Weight",
+    "value": "1,980 tonnes",
+    "source": "https://www.isas.jaxa.jp/en/about/facilities/usuda.html"
+   },
+   {
+    "label": "Height",
+    "value": "70 m",
+    "source": "https://fanfun.jaxa.jp/visit/tsukuba/webtsuku2020/files/GREAT%E5%B1%95%E3%82%BF%E3%83%9A%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC.pdf"
+   },
+   {
+    "label": "In operation since",
+    "value": "October 1984",
+    "source": "https://www.isas.jaxa.jp/en/about/facilities/usuda.html"
+   },
+   {
+    "label": "First job",
+    "value": "Contact with the Sakigake and Suisei probes that met Halley's Comet in 1986",
+    "source": "https://www.mitsubishielectric.co.jp/society/space/control/usuda.html"
+   },
+   {
+    "label": "DSN station number",
+    "value": "DSS-48",
+    "source": "https://ddor.nav.isas.jaxa.jp/station_coordinates"
+   }
+  ],
+  "coordinateSources": [
+   "https://ddor.nav.isas.jaxa.jp/station_coordinates",
+   "https://www.wikidata.org/wiki/Q7902244",
+   "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  ],
+  "sources": [
+   "https://www.isas.jaxa.jp/en/about/facilities/usuda.html",
+   "https://www.mitsubishielectric.co.jp/society/space/control/usuda.html",
+   "https://track.sfo.jaxa.jp/en/facilities/usuda.html",
+   "https://fanfun.jaxa.jp/visit/tsukuba/webtsuku2020/files/GREAT%E5%B1%95%E3%82%BF%E3%83%9A%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC.pdf",
+   "https://ddor.nav.isas.jaxa.jp/station_coordinates"
+  ],
+  "unverified": [
+   "status: no announcement of retirement was found; JAXA's coordinate page (updated January 2026) treats the dish as active, and an older JAXA page only promised operation until at least fiscal 2023",
+   "weight: JAXA pages give 1,980, about 2,000 and 1,900 tonnes; 1,980 is the figure JAXA and the builder both use",
+   "hardware.dims (subreflector diameter): not found",
+   "overallHeightM: from a JAXA comparison drawing, to the tip of the lightning rod with the dish pointing up"
+  ]
+ },
+ {
+  "id": "jaxa-misasa",
+  "name": "Misasa Deep Space Station",
+  "kind": "deep-space-antenna",
+  "operator": "JAXA",
+  "country": "Japan",
+  "place": "Saku, Nagano Prefecture",
+  "lat": 36.140985,
+  "lon": 138.352129,
+  "elevationM": 1583,
+  "status": "operating",
+  "since": "2021",
+  "summary": "Misasa is Japan's newest deep space station, built to take over from the ageing 64 m dish at nearby Usuda. It added Ka-band reception, which lets probes such as Hayabusa2 send data home faster.",
+  "hardware": [
+   {
+    "name": "Misasa 54 m antenna",
+    "type": "54 m ring-focus Cassegrain dish with beam waveguide, azimuth-elevation wheel-and-track mount",
+    "count": 1,
+    "lat": 36.140985,
+    "lon": 138.352129,
+    "dims": {
+     "dishDiameterM": 54.0,
+     "overallHeightM": 69.0,
+     "subreflectorDiameterM": 5.0,
+     "elevationAxisAboveWeatherStationM": 30.5,
+     "centralPanelLengthM": 3.0,
+     "centralPanelWidthM": 1.4,
+     "panelThicknessM": 0.03
+    },
+    "look": "White dish whose back is closed in by pale grey sunshade panels, so it looks like a smooth ribbed cone with a white scalloped rim. Three lattice legs hold the subreflector. The dish tips on a white frame of thick tubular legs with a large curved elevation gear, and the frame turns on a low round white concrete base. A two-storey equipment room sits inside the frame.",
+    "sources": [
+     "https://www.isas.jaxa.jp/home/great/english/profile1001en.html",
+     "https://www.isas.jaxa.jp/home/great/english/profile1001018en.html",
+     "https://fanfun.jaxa.jp/visit/tsukuba/webtsuku2020/files/GREAT%E5%B1%95%E3%82%BF%E3%83%9A%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC.pdf",
+     "https://www.giho.mitsubishielectric.co.jp/giho/pdf/2024/2407108.pdf",
+     "https://ddor.nav.isas.jaxa.jp/station_coordinates"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Dish diameter",
+    "value": "54 m",
+    "source": "https://www.isas.jaxa.jp/home/great/english/profile1001en.html"
+   },
+   {
+    "label": "Height",
+    "value": "69 m",
+    "source": "https://fanfun.jaxa.jp/visit/tsukuba/webtsuku2020/files/GREAT%E5%B1%95%E3%82%BF%E3%83%9A%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC.pdf"
+   },
+   {
+    "label": "Weight",
+    "value": "about 2,240 tonnes, heavier than the larger dish at Usuda",
+    "source": "https://www.isas.jaxa.jp/home/great/english/profile1001en.html"
+   },
+   {
+    "label": "Reflector",
+    "value": "680 aluminium panels, 240 tonnes, as big as nine tennis courts",
+    "source": "https://fanfun.jaxa.jp/visit/tsukuba/webtsuku2020/files/GREAT%E5%B1%95%E3%82%BF%E3%83%9A%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC.pdf"
+   },
+   {
+    "label": "Surface accuracy",
+    "value": "about 0.23 mm RMS, thinner than a credit card",
+    "source": "https://www.isas.jaxa.jp/home/great/english/trivia.html"
+   },
+   {
+    "label": "Full operation",
+    "value": "April 2021",
+    "source": "https://track.sfo.jaxa.jp/en/facilities/usuda.html"
+   },
+   {
+    "label": "Turning speed",
+    "value": "1 degree per second on both axes",
+    "source": "https://www.isas.jaxa.jp/home/great/english/profile1001018en.html"
+   },
+   {
+    "label": "DSN station number",
+    "value": "DSS-30",
+    "source": "https://ddor.nav.isas.jaxa.jp/station_coordinates"
+   }
+  ],
+  "coordinateSources": [
+   "https://ddor.nav.isas.jaxa.jp/station_coordinates",
+   "https://www.openstreetmap.org/way/928864518",
+   "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  ],
+  "sources": [
+   "https://www.isas.jaxa.jp/home/great/english/profile1001en.html",
+   "https://www.isas.jaxa.jp/home/great/english/profile1001018en.html",
+   "https://fanfun.jaxa.jp/visit/tsukuba/webtsuku2020/files/GREAT%E5%B1%95%E3%82%BF%E3%83%9A%E3%82%B9%E3%83%88%E3%83%AA%E3%83%BC.pdf",
+   "https://www.giho.mitsubishielectric.co.jp/giho/pdf/2024/2407108.pdf",
+   "https://track.sfo.jaxa.jp/en/facilities/usuda.html",
+   "https://ddor.nav.isas.jaxa.jp/station_coordinates",
+   "https://www.isas.jaxa.jp/home/great/english/trivia.html"
+  ],
+  "unverified": [
+   "weight: JAXA gives about 2,240 tonnes on its station page and 2,200 tonnes on exhibition panels",
+   "overallHeightM: from a JAXA comparison drawing, to the tip of the lightning rod with the dish pointing up"
+  ]
+ },
+ {
+  "id": "cn-jiamusi",
+  "name": "Jiamusi Deep Space Station",
+  "kind": "deep-space-antenna",
+  "operator": "China Xi'an Satellite Control Center",
+  "country": "China",
+  "place": "Huanan County, Jiamusi, Heilongjiang",
+  "lat": 46.493675,
+  "lon": 130.771075,
+  "elevationM": 245,
+  "status": "operating",
+  "since": "2012",
+  "summary": "Jiamusi has the largest dish in China's deep space network, a 66 m antenna in the forests of the far north-east. It commands and listens to Chinese Moon and Mars missions and is also used to study pulsars.",
+  "hardware": [
+   {
+    "name": "Jiamusi 66 m antenna",
+    "type": "66 m fully steerable dish, azimuth-elevation wheel-and-track mount",
+    "count": 1,
+    "lat": 46.493675,
+    "lon": 130.771075,
+    "dims": {
+     "dishDiameterM": 66.0
+    },
+    "look": "White dish with an exposed ribbed back. Four legs hold the subreflector. The dish stands on a white frame of thick crossed tubular legs on a ground-level circular track, in a lawn with four pale concrete pads around it. Low red-roofed buildings stand nearby.",
+    "sources": [
+     "https://arxiv.org/abs/1601.02889",
+     "https://tech.sina.com.cn/d/s/2018-10-16/doc-ihmhafir9133533.shtml",
+     "https://sichuan.scol.com.cn/ggxw/202102/58053333.html",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Dish diameter",
+    "value": "66 m",
+    "source": "https://arxiv.org/abs/1601.02889"
+   },
+   {
+    "label": "Completed",
+    "value": "May 2012",
+    "source": "https://sichuan.scol.com.cn/ggxw/202102/58053333.html"
+   },
+   {
+    "label": "Transmitter power",
+    "value": "10 kW continuous",
+    "source": "https://finance.sina.cn/2020-07-23/detail-iivhuipn4696184.d.html?vt=4"
+   },
+   {
+    "label": "Design reach",
+    "value": "400 million km",
+    "source": "https://sichuan.scol.com.cn/ggxw/202102/58053333.html"
+   },
+   {
+    "label": "Mars mission",
+    "value": "Main station when Tianwen-1 entered Mars orbit in February 2021",
+    "source": "https://sichuan.scol.com.cn/ggxw/202102/58053333.html"
+   },
+   {
+    "label": "Practice run",
+    "value": "Rehearsed before the Mars launch by catching signals from ESA's Mars Express",
+    "source": "https://sichuan.scol.com.cn/ggxw/202102/58053333.html"
+   }
+  ],
+  "coordinateSources": [
+   "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+   "https://www.openstreetmap.org/node/10687069574",
+   "https://www.openstreetmap.org/way/907675354"
+  ],
+  "sources": [
+   "https://arxiv.org/abs/1601.02889",
+   "https://tech.sina.com.cn/d/s/2018-10-16/doc-ihmhafir9133533.shtml",
+   "https://sichuan.scol.com.cn/ggxw/202102/58053333.html",
+   "https://finance.sina.cn/2020-07-23/detail-iivhuipn4696184.d.html?vt=4"
+  ],
+  "unverified": [
+   "coordinates of the dish: measured from satellite imagery (Esri World Imagery), good to about 15 m, because OpenStreetMap points mark the buildings, 90 to 115 m away",
+   "dishDiameterM: some web pages say 64 m; the station's own scientists and the builder say 66 m",
+   "hardware.dims (height, weight, subreflector): widely repeated figures had no source that could be opened",
+   "Recent satellite imagery shows a second large round foundation at about 46.49793, 130.76722; no official statement about it was found",
+   "elevationM: ground height from SRTM and ASTER terrain data near the dish, good to about 10 m"
+  ]
+ },
+ {
+  "id": "cn-kashgar",
+  "name": "Kashgar (Kashi) Deep Space Station",
+  "kind": "deep-space-antenna",
+  "operator": "China Xi'an Satellite Control Center",
+  "country": "China",
+  "place": "Yarkant County, Kashgar Prefecture, Xinjiang",
+  "lat": 38.42282,
+  "lon": 76.70396,
+  "elevationM": 1415,
+  "status": "operating",
+  "since": "2020 (four-dish array; the first dish is older)",
+  "summary": "Kashgar is China's western deep space station and its first antenna array. Four 35 m dishes work alone or together, and combined they collect as much signal as a single 66 m dish.",
+  "hardware": [
+   {
+    "name": "Array dish, north-west",
+    "type": "35 m beam-waveguide dish, added 2020",
+    "count": 1,
+    "lat": 38.42282,
+    "lon": 76.70396,
+    "dims": {
+     "dishDiameterM": 35.0
+    },
+    "look": "White dish with an open truss back and a small subreflector on legs, on a compact rotating head rather than a wheeled track. Dish and mount look the same on all four.",
+    "sources": [
+     "https://globaltimes.cn/galleries/3714.html",
+     "https://finance.sina.cn/2020-07-23/detail-iivhuipn4696184.d.html?vt=4",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   },
+   {
+    "name": "Array dish, south-west",
+    "type": "35 m beam-waveguide dish, added 2020",
+    "count": 1,
+    "lat": 38.420992,
+    "lon": 76.70278,
+    "dims": {
+     "dishDiameterM": 35.0
+    },
+    "look": "White dish with an open truss back and a small subreflector on legs, on a compact rotating head rather than a wheeled track. Dish and mount look the same on all four.",
+    "sources": [
+     "https://globaltimes.cn/galleries/3714.html",
+     "https://finance.sina.cn/2020-07-23/detail-iivhuipn4696184.d.html?vt=4",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   },
+   {
+    "name": "Array dish, south",
+    "type": "35 m beam-waveguide dish, added 2020",
+    "count": 1,
+    "lat": 38.421013,
+    "lon": 76.705194,
+    "dims": {
+     "dishDiameterM": 35.0
+    },
+    "look": "White dish with an open truss back and a small subreflector on legs, on a compact rotating head rather than a wheeled track. Dish and mount look the same on all four.",
+    "sources": [
+     "https://globaltimes.cn/galleries/3714.html",
+     "https://finance.sina.cn/2020-07-23/detail-iivhuipn4696184.d.html?vt=4",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   },
+   {
+    "name": "Original dish, east",
+    "type": "35 m dish, the first on the site",
+    "count": 1,
+    "lat": 38.421143,
+    "lon": 76.714646,
+    "dims": {
+     "dishDiameterM": 35.0
+    },
+    "look": "White dish with an open truss back and a small subreflector on legs, on a compact rotating head rather than a wheeled track. Dish and mount look the same on all four.",
+    "sources": [
+     "https://globaltimes.cn/galleries/3714.html",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Array size",
+    "value": "Four dishes of 35 m each",
+    "source": "https://globaltimes.cn/galleries/3714.html"
+   },
+   {
+    "label": "Combined power",
+    "value": "Receives as well as a single 66 m dish",
+    "source": "https://globaltimes.cn/galleries/3714.html"
+   },
+   {
+    "label": "Array completed",
+    "value": "November 2020, after nearly two years of work",
+    "source": "https://globaltimes.cn/galleries/3714.html"
+   },
+   {
+    "label": "New dishes in 2020",
+    "value": "Three, added to one already there",
+    "source": "https://globaltimes.cn/galleries/3714.html"
+   },
+   {
+    "label": "First missions for the array",
+    "value": "Tianwen-1 to Mars and Chang'e-4 on the Moon",
+    "source": "https://globaltimes.cn/galleries/3714.html"
+   }
+  ],
+  "coordinateSources": [
+   "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+   "https://www.openstreetmap.org/way/851703074"
+  ],
+  "sources": [
+   "https://globaltimes.cn/galleries/3714.html",
+   "https://finance.sina.cn/2020-07-23/detail-iivhuipn4696184.d.html?vt=4"
+  ],
+  "unverified": [
+   "coordinates of the dish: measured from satellite imagery (Esri World Imagery), good to about 15 m, because no published position for each dish was found; OpenStreetMap outlines the whole site",
+   "which dish is the original: inferred from its older, separate position by the main buildings",
+   "since: opening year of the first dish not confirmed from an official page",
+   "hardware.dims (height, weight, subreflector): not found",
+   "elevationM: ground height from SRTM and ASTER terrain data near the dish, good to about 10 m"
+  ]
+ },
+ {
+  "id": "cn-neuquen",
+  "name": "Espacio Lejano Station (CLTC-CONAE-Neuquén)",
+  "kind": "deep-space-antenna",
+  "operator": "China Satellite Launch and Tracking Control General (CLTC)",
+  "country": "Argentina",
+  "place": "Quintuco, near Bajada del Agrio, Neuquén",
+  "lat": -38.191417,
+  "lon": -70.149697,
+  "elevationM": 810,
+  "status": "operating",
+  "since": "2018",
+  "summary": "This is China's only deep space station outside its own territory, and it covers the sky when the Moon and planets are below the horizon in China. It was built to support Chinese lunar missions, and Argentina may use 10 percent of the antenna time.",
+  "hardware": [
+   {
+    "name": "Neuquén 35 m antenna",
+    "type": "35 m dish, azimuth-elevation turning-head mount",
+    "count": 1,
+    "lat": -38.191417,
+    "lon": -70.149697,
+    "dims": {
+     "dishDiameterM": 35.0
+    },
+    "look": "Pale dish with an open lattice of tubes behind it, joined by a faceted ring to a tall boxy rotating head with stairs and platforms on its sides. The site is bare steppe with a few blue-roofed buildings.",
+    "sources": [
+     "https://www.argentina.gob.ar/noticias/visita-la-estacion-de-espacio-profundo-cltc-conae-neuquen",
+     "https://www.argentina.gob.ar/node/375905",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Dish diameter",
+    "value": "35 m",
+    "source": "https://www.argentina.gob.ar/noticias/visita-la-estacion-de-espacio-profundo-cltc-conae-neuquen"
+   },
+   {
+    "label": "In operation since",
+    "value": "April 2018",
+    "source": "https://www.argentina.gob.ar/noticias/visita-la-estacion-de-espacio-profundo-cltc-conae-neuquen"
+   },
+   {
+    "label": "Moon mission supported",
+    "value": "Chang'e-4, the first landing on the far side of the Moon",
+    "source": "https://www.argentina.gob.ar/noticias/visita-la-estacion-de-espacio-profundo-cltc-conae-neuquen"
+   },
+   {
+    "label": "Argentine share",
+    "value": "10 percent of antenna time",
+    "source": "https://www.argentina.gob.ar/node/375905"
+   },
+   {
+    "label": "Site area",
+    "value": "200 hectares",
+    "source": "https://chequeado.com/el-explicador/que-se-sabe-sobre-la-base-espacial-china-ubicada-en-neuquen/"
+   }
+  ],
+  "coordinateSources": [
+   "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+   "https://www.wikidata.org/wiki/Q20014921",
+   "https://www.openstreetmap.org/way/369223051"
+  ],
+  "sources": [
+   "https://www.argentina.gob.ar/noticias/visita-la-estacion-de-espacio-profundo-cltc-conae-neuquen",
+   "https://www.argentina.gob.ar/node/375905",
+   "https://www.anbariloche.com.ar/noticias/2026/09/20/117640-la-radiografia-tecnica-definitiva-de-la-estacion-espacial-china-en-neuquen",
+   "https://chequeado.com/el-explicador/que-se-sabe-sobre-la-base-espacial-china-ubicada-en-neuquen/"
+  ],
+  "unverified": [
+   "weight: a September 2026 news article says about 110 tonnes for the dish structure; no official figure was found, so it is left out",
+   "hardware.dims (height, subreflector): not found",
+   "elevationM: ground height from SRTM and ASTER terrain data near the dish, good to about 10 m"
+  ]
+ },
+ {
+  "id": "ksat-svalsat",
+  "name": "Svalbard Satellite Station (SvalSat)",
+  "kind": "ground-station",
+  "operator": "Kongsberg Satellite Services (KSAT)",
+  "country": "Norway (Svalbard)",
+  "place": "Plataberget plateau, near Longyearbyen, Spitsbergen",
+  "lat": 78.229772,
+  "lon": 15.407862,
+  "elevationM": 445,
+  "status": "operating",
+  "since": "1997",
+  "summary": "SvalSat is the largest ground station for polar-orbiting satellites, spread across an Arctic plateau. It sits so far north that it can contact these satellites on every one of their roughly 14 daily orbits.",
+  "hardware": [
+   {
+    "name": "SG3",
+    "type": "13 m S-band and X-band tracking dish in a radome",
+    "count": 1,
+    "lat": 78.229772,
+    "lon": 15.407862,
+    "dims": {
+     "dishDiameterM": 13.0
+    },
+    "look": "Hidden inside a large white ball-shaped cover (radome) made of flat panels, on a short round base on bare stony ground.",
+    "sources": [
+     "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf",
+     "https://www.openstreetmap.org/way/523006449"
+    ]
+   },
+   {
+    "name": "SG1",
+    "type": "11.3 m S-band and X-band tracking dish in a radome",
+    "count": 1,
+    "lat": 78.230775,
+    "lon": 15.38951,
+    "dims": {
+     "dishDiameterM": 11.3
+    },
+    "look": "Hidden inside a large white ball-shaped cover (radome) made of flat panels, on a short round base on bare stony ground.",
+    "sources": [
+     "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf",
+     "https://www.openstreetmap.org/way/523006453"
+    ]
+   },
+   {
+    "name": "SG2",
+    "type": "11.3 m S-band and X-band tracking dish in a radome",
+    "count": 1,
+    "lat": 78.230252,
+    "lon": 15.397911,
+    "dims": {
+     "dishDiameterM": 11.3
+    },
+    "look": "Hidden inside a large white ball-shaped cover (radome) made of flat panels, on a short round base on bare stony ground.",
+    "sources": [
+     "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf",
+     "https://www.openstreetmap.org/way/523006451"
+    ]
+   },
+   {
+    "name": "Whole antenna field, including the three above",
+    "type": "more than 160 antennas; KSAT's usual sizes run from 3.7 to 13 m",
+    "count": 160,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "smallestUsualDishDiameterM": 3.7,
+     "largestUsualDishDiameterM": 13.0
+    },
+    "look": "White ball-shaped covers of many sizes, spaced along gravel tracks on a flat brown plateau that is snow-covered in winter. The large ones stand well apart; the small ones sit in regular rows.",
+    "sources": [
+     "https://www.esa.int/ESA_Multimedia/Images/2024/08/KSAT_ground_station_in_Svalbard",
+     "https://www.arctictoday.com/new-ksat-ceos-mission-to-keep-the-pioneering-spirit-going/",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Antennas",
+    "value": "Over 160 (August 2024)",
+    "source": "https://www.esa.int/ESA_Multimedia/Images/2024/08/KSAT_ground_station_in_Svalbard"
+   },
+   {
+    "label": "Contacts",
+    "value": "Sees polar-orbiting satellites on all 14 of their daily passes",
+    "source": "https://www.esa.int/ESA_Multimedia/Images/2024/08/KSAT_ground_station_in_Svalbard"
+   },
+   {
+    "label": "Established",
+    "value": "1997",
+    "source": "https://www.esa.int/ESA_Multimedia/Images/2024/08/KSAT_ground_station_in_Svalbard"
+   },
+   {
+    "label": "100th antenna",
+    "value": "An 11 m dish for three radio bands, installed by 2021 to serve NASA's NISAR and PACE missions",
+    "source": "https://www.kongsberg.com/news/news-archive/2021/ksat-has-installed-antenna-number-100-at-svalbard-ground-station/"
+   },
+   {
+    "label": "Latitude",
+    "value": "78 degrees north",
+    "source": "https://www.esa.int/ESA_Multimedia/Images/2024/08/KSAT_ground_station_in_Svalbard"
+   },
+   {
+    "label": "Last official inspection",
+    "value": "23 October 2025, by the Norwegian communications authority",
+    "source": "https://nkom.no/english/satellite/satellite-communication/_/attachment/download/c2048f39-f262-4d6f-a97d-fb98ee6d2af3:79c85274c239e78c28228e89a179054d75f6a57e/TILSYN%20MED%20SATELLITTJORDSTASJONER%20P%C3%85%20SVALBARD%20OG%20I%20ANTARKTIS%202.%20halv%C3%A5r%202025.pdf"
+   }
+  ],
+  "coordinateSources": [
+   "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf",
+   "https://www.openstreetmap.org/way/523006449",
+   "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  ],
+  "sources": [
+   "https://www.esa.int/ESA_Multimedia/Images/2024/08/KSAT_ground_station_in_Svalbard",
+   "https://www.kongsberg.com/news/news-archive/2021/ksat-has-installed-antenna-number-100-at-svalbard-ground-station/",
+   "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf",
+   "https://www.arctictoday.com/new-ksat-ceos-mission-to-keep-the-pioneering-spirit-going/",
+   "https://nkom.no/english/satellite/satellite-communication/_/attachment/download/c2048f39-f262-4d6f-a97d-fb98ee6d2af3:79c85274c239e78c28228e89a179054d75f6a57e/TILSYN%20MED%20SATELLITTJORDSTASJONER%20P%C3%85%20SVALBARD%20OG%20I%20ANTARKTIS%202.%20halv%C3%A5r%202025.pdf"
+  ],
+  "unverified": [
+   "antenna count: \"over 160\" is from August 2024; no 2026 figure for this site was found",
+   "size range: KSAT's usual range for its whole network, not a list for this site",
+   "hardware.dims (radome diameters): not published on the pages checked",
+   "elevationM: ground height from ASTER terrain data at the antennas, good to about 15 m"
+  ]
+ },
+ {
+  "id": "esa-kiruna",
+  "name": "Kiruna Station",
+  "kind": "ground-station",
+  "operator": "European Space Agency",
+  "country": "Sweden",
+  "place": "Salmijärvi, 38 km east of Kiruna, Lapland",
+  "lat": 67.857128,
+  "lon": 20.964325,
+  "elevationM": 362,
+  "status": "operating",
+  "since": "1990",
+  "summary": "Kiruna is ESA's northern ground station, mainly used for satellites that watch the Earth. Its Arctic position lets it see a polar-orbiting satellite on 10 to 12 of its 14 daily orbits.",
+  "hardware": [
+   {
+    "name": "KIR-1",
+    "type": "15 m S-band and X-band tracking dish",
+    "count": 1,
+    "lat": 67.857128,
+    "lon": 20.964325,
+    "dims": {
+     "dishDiameterM": 15.0
+    },
+    "look": "Pale grey-white solid dish on a white angular mount, in a clearing in low pine and birch forest, often deep in snow. No radome.",
+    "sources": [
+     "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Kiruna_station",
+     "https://www.esa.int/ESA_Multimedia/Images/2006/04/The_large_15-m_tracking_antenna_in_Kiruna",
+     "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/spk/estrack_v07.bsp"
+    ]
+   },
+   {
+    "name": "KIR-2",
+    "type": "13 m S-band and X-band tracking dish",
+    "count": 1,
+    "lat": 67.858428,
+    "lon": 20.96688,
+    "dims": {
+     "dishDiameterM": 13.0
+    },
+    "look": "White solid dish on a pedestal in its own forest clearing north-east of KIR-1. No radome.",
+    "sources": [
+     "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Kiruna_station",
+     "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/ESA_s_polar_station_marks_three_decades_satellite_tracking",
+     "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/spk/estrack_v07.bsp"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Dishes",
+    "value": "Two: 15 m and 13 m",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Kiruna_station"
+   },
+   {
+    "label": "Opened",
+    "value": "September 1990, by the King of Sweden",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/ESA_s_polar_station_marks_three_decades_satellite_tracking"
+   },
+   {
+    "label": "Second dish",
+    "value": "13 m, added for the Envisat mission of 2002",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/ESA_s_polar_station_marks_three_decades_satellite_tracking"
+   },
+   {
+    "label": "Satellites supported",
+    "value": "18 (ESA page, year not stated)",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Kiruna_station"
+   },
+   {
+    "label": "Contact time",
+    "value": "More than 700 hours in a typical month",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/ESA_s_polar_station_marks_three_decades_satellite_tracking"
+   },
+   {
+    "label": "Control",
+    "value": "Run remotely from ESA's control centre in Darmstadt, Germany",
+    "source": "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Kiruna_station"
+   }
+  ],
+  "coordinateSources": [
+   "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Kiruna_station",
+   "https://spiftp.esac.esa.int/data/SPICE/JUICE/kernels/spk/estrack_v07.bsp",
+   "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  ],
+  "sources": [
+   "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/Kiruna_station",
+   "https://www.esa.int/Enabling_Support/Operations/ESA_Ground_Stations/ESA_s_polar_station_marks_three_decades_satellite_tracking",
+   "https://www.esa.int/ESA_Multimedia/Images/2006/04/The_large_15-m_tracking_antenna_in_Kiruna"
+  ],
+  "unverified": [
+   "hardware.dims (heights): not published on the pages checked",
+   "elevationM: ground height from EU-DEM terrain data at the antennas, good to about 10 m; ESA gives 402.2 m and 385.8 m above the WGS84 ellipsoid instead"
+  ]
+ },
+ {
+  "id": "nasa-white-sands-complex",
+  "name": "White Sands Complex",
+  "kind": "ground-station",
+  "operator": "NASA",
+  "country": "United States",
+  "place": "near Las Cruces, New Mexico",
+  "lat": 32.542968,
+  "lon": -106.61213,
+  "elevationM": 1463,
+  "status": "operating",
+  "since": "1981 (first terminal established)",
+  "summary": "White Sands is the ground end of NASA's Tracking and Data Relay Satellites, which keep the Space Station and Hubble in touch with Earth. Two near-identical terminals about 5 km apart back each other up.",
+  "hardware": [
+   {
+    "name": "Second TDRSS Ground Terminal, north dish",
+    "type": "19 m S-band and Ku-band dish pointed at a relay satellite",
+    "count": 1,
+    "lat": 32.543266,
+    "lon": -106.612136,
+    "dims": {
+     "dishDiameterM": 19.0
+    },
+    "look": "White dish on a round base. Three identical dishes stand in a north-south row on a paved strip beside a large flat-roofed white building in open desert.",
+    "sources": [
+     "https://everyspec.com/NASA/NASA-GSFC/GSFC-Code-Series/450-SNUG_REV-10_50333/",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   },
+   {
+    "name": "Second TDRSS Ground Terminal, middle dish",
+    "type": "19 m S-band and Ku-band dish pointed at a relay satellite",
+    "count": 1,
+    "lat": 32.542968,
+    "lon": -106.61213,
+    "dims": {
+     "dishDiameterM": 19.0
+    },
+    "look": "As the north dish.",
+    "sources": [
+     "https://everyspec.com/NASA/NASA-GSFC/GSFC-Code-Series/450-SNUG_REV-10_50333/",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   },
+   {
+    "name": "Second TDRSS Ground Terminal, south dish",
+    "type": "19 m S-band and Ku-band dish pointed at a relay satellite",
+    "count": 1,
+    "lat": 32.542647,
+    "lon": -106.612077,
+    "dims": {
+     "dishDiameterM": 19.0
+    },
+    "look": "As the north dish.",
+    "sources": [
+     "https://everyspec.com/NASA/NASA-GSFC/GSFC-Code-Series/450-SNUG_REV-10_50333/",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   },
+   {
+    "name": "White Sands Ground Terminal main dishes",
+    "type": "18.3 m Ku-band dishes pointed at relay satellites",
+    "count": 2,
+    "lat": 32.500722,
+    "lon": -106.60857,
+    "dims": {
+     "dishDiameterM": 18.3
+    },
+    "look": "White dishes in a tight north-south row behind a tan flat-roofed building.",
+    "sources": [
+     "https://everyspec.com/NASA/NASA-GSFC/GSFC-Code-Series/450-SNUG_REV-10_50333/",
+     "https://www.openstreetmap.org/node/7798533843",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   },
+   {
+    "name": "WS1",
+    "type": "18.3 m S-band and Ka-band tracking dish that follows the Lunar Reconnaissance Orbiter",
+    "count": 1,
+    "lat": 32.54072,
+    "lon": -106.612125,
+    "dims": {
+     "dishDiameterM": 18.3
+    },
+    "look": "White dish with a grey ribbed back on a tall, smooth white cylindrical pedestal that widens under the dish.",
+    "sources": [
+     "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf",
+     "https://www.openstreetmap.org/node/13871858590"
+    ]
+   },
+   {
+    "name": "End-to-end test antennas",
+    "type": "4.5 m dishes that imitate a spacecraft to test the relay link",
+    "count": 5,
+    "lat": null,
+    "lon": null,
+    "dims": {
+     "dishDiameterM": 4.5
+    },
+    "look": "Small white dishes near the main rows.",
+    "sources": [
+     "https://everyspec.com/NASA/NASA-GSFC/GSFC-Code-Series/450-SNUG_REV-10_50333/"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Main dishes",
+    "value": "Three of 19 m at one terminal and two of 18.3 m at the other",
+    "source": "https://everyspec.com/NASA/NASA-GSFC/GSFC-Code-Series/450-SNUG_REV-10_50333/"
+   },
+   {
+    "label": "First terminal established",
+    "value": "August 1981",
+    "source": "https://www.nasa.gov/directorates/heo/scan/images/history/August1981.html"
+   },
+   {
+    "label": "Second terminal operational",
+    "value": "April 1994, three miles from the first",
+    "source": "https://www.nasa.gov/?p=408083"
+   },
+   {
+    "label": "Relay satellites in service",
+    "value": "Six (NASA guide of February 2023)",
+    "source": "https://explorers.larc.nasa.gov/APSMEX25/SMEX/pdf_files/Prog05c_NSN_UsersGuide.pdf"
+   },
+   {
+    "label": "Antennas in the upgrade programme",
+    "value": "13: six main, four test and three backup",
+    "source": "https://www.nasa.gov/general/significant-progress-made-to-upgrades-that-boost-nasas-space-communications-capabilities"
+   },
+   {
+    "label": "Moon link",
+    "value": "The 18.3 m WS1 dish is the main station for the Lunar Reconnaissance Orbiter",
+    "source": "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf"
+   },
+   {
+    "label": "Future",
+    "value": "Since 2024 the relay system takes no new missions, as NASA moves to commercial providers",
+    "source": "https://www.nasa.gov/communicating-with-missions/history-of-the-networks"
+   }
+  ],
+  "coordinateSources": [
+   "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer",
+   "https://www.openstreetmap.org/node/13871858589",
+   "https://www.openstreetmap.org/node/7798533843",
+   "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf"
+  ],
+  "sources": [
+   "https://everyspec.com/NASA/NASA-GSFC/GSFC-Code-Series/450-SNUG_REV-10_50333/",
+   "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf",
+   "https://explorers.larc.nasa.gov/APSMEX25/SMEX/pdf_files/Prog05c_NSN_UsersGuide.pdf",
+   "https://www.nasa.gov/general/significant-progress-made-to-upgrades-that-boost-nasas-space-communications-capabilities",
+   "https://www.nasa.gov/directorates/heo/scan/images/history/August1981.html",
+   "https://www.nasa.gov/?p=408083",
+   "https://www.nasa.gov/communicating-with-missions/history-of-the-networks"
+  ],
+  "unverified": [
+   "dish sizes and counts: from the 2012 Space Network Users' Guide, the newest edition found; Wikipedia gives 19 m for all",
+   "White Sands Ground Terminal: imagery shows three large dishes in the row, while NASA's guide lists two in service, so the point given is the middle of the row",
+   "WS1 position: the table in NASA's 2019 guide (32.5047, -106.6108) is wrong and falls among office buildings about 4 km south; the guide's own text and imagery agree on the point used",
+   "a new Moon-mission antenna was being built here according to a NASA profile, but no completion report was found",
+   "elevationM: ground height from USGS terrain data at the antennas, good to about 3 m"
+  ]
+ },
+ {
+  "id": "noaa-fairbanks-gilmore-creek",
+  "name": "Fairbanks Command and Data Acquisition Station (Gilmore Creek)",
+  "kind": "ground-station",
+  "operator": "NOAA",
+  "country": "United States",
+  "place": "Gilmore Creek, north of Fairbanks, Alaska",
+  "lat": 64.976716,
+  "lon": -147.517555,
+  "elevationM": 294,
+  "status": "operating",
+  "since": "1962",
+  "summary": "Fairbanks is NOAA's main station for downloading data from and commanding its polar-orbiting weather satellites. It has served weather satellites since the first TIROS series in the 1960s.",
+  "hardware": [
+   {
+    "name": "26 m antenna",
+    "type": "26 m receive-only dish (VHF, L and S bands)",
+    "count": 1,
+    "lat": 64.976716,
+    "lon": -147.517555,
+    "dims": {
+     "dishDiameterM": 26.0
+    },
+    "look": "White dish on a tall open white steel lattice tower with splayed legs, with large curved gears that tip the dish. It stands in the valley beside the station buildings.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/fairbanks-command-and-data-acquisition-station-fcdas"
+    ]
+   },
+   {
+    "name": "21 m antenna",
+    "type": "21 m L-band and S-band dish",
+    "count": 1,
+    "lat": 64.97275,
+    "lon": -147.5011,
+    "dims": {
+     "dishDiameterM": 21.0
+    },
+    "look": "White dish with a lattice-ribbed rim and lattice subreflector legs, on a white round tower with a railed platform. It stands at the top end of the hillside row.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/fairbanks-command-and-data-acquisition-station-fcdas"
+    ]
+   },
+   {
+    "name": "13 m antenna 1/A",
+    "type": "13 m tracking dish (L, S and X bands)",
+    "count": 1,
+    "lat": 64.973564,
+    "lon": -147.512159,
+    "dims": {
+     "dishDiameterM": 13.0
+    },
+    "look": "White dish with a lattice back, three straight legs holding the feed, and a slim white cylindrical pedestal that widens to a cone at the base.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/fairbanks-command-and-data-acquisition-station-fcdas",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   },
+   {
+    "name": "13 m antenna 2/B",
+    "type": "13 m tracking dish (L, S and X bands)",
+    "count": 1,
+    "lat": 64.973355,
+    "lon": -147.50835,
+    "dims": {
+     "dishDiameterM": 13.0
+    },
+    "look": "Same design as 1/A.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/fairbanks-command-and-data-acquisition-station-fcdas",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   },
+   {
+    "name": "13 m antenna 3/C",
+    "type": "13 m tracking dish (L, S and X bands)",
+    "count": 1,
+    "lat": 64.973021,
+    "lon": -147.504285,
+    "dims": {
+     "dishDiameterM": 13.0
+    },
+    "look": "Same design as 1/A.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/fairbanks-command-and-data-acquisition-station-fcdas",
+     "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+    ]
+   },
+   {
+    "name": "5 m Malibu antenna",
+    "type": "5 m S-band and X-band tracking dish",
+    "count": 1,
+    "lat": 64.973287,
+    "lon": -147.516926,
+    "dims": {
+     "dishDiameterM": 5.0
+    },
+    "look": "Small solid white dish on a stout white cylinder with steps and railings.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/fairbanks-command-and-data-acquisition-station-fcdas"
+    ]
+   },
+   {
+    "name": "5 m LEO-T antenna",
+    "type": "5 m S-band and X-band tracking dish",
+    "count": 1,
+    "lat": 64.9736,
+    "lon": -147.516064,
+    "dims": {
+     "dishDiameterM": 5.0
+    },
+    "look": "Small white antenna on the hillside row.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/fairbanks-command-and-data-acquisition-station-fcdas"
+    ]
+   },
+   {
+    "name": "4.06 m Ka-band antenna",
+    "type": "4.06 m Ka-band receive dish",
+    "count": 1,
+    "lat": 64.973111,
+    "lon": -147.506056,
+    "dims": {
+     "dishDiameterM": 4.06
+    },
+    "look": "Small white antenna between 13 m dishes 2/B and 3/C.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/fairbanks-command-and-data-acquisition-station-fcdas"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Antennas in active use",
+    "value": "Nine",
+    "source": "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/fairbanks-command-and-data-acquisition-station-fcdas"
+   },
+   {
+    "label": "Capture success rate",
+    "value": "99.99 percent in 2022",
+    "source": "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/fairbanks-command-and-data-acquisition-station-fcdas"
+   },
+   {
+    "label": "Satellites supported",
+    "value": "17, across 10 missions (2022)",
+    "source": "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/fairbanks-command-and-data-acquisition-station-fcdas"
+   },
+   {
+    "label": "Site size",
+    "value": "7,200 acres (29 square kilometres)",
+    "source": "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/fairbanks-command-and-data-acquisition-station-fcdas"
+   },
+   {
+    "label": "In use since",
+    "value": "1962",
+    "source": "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/fairbanks-command-and-data-acquisition-station-fcdas"
+   },
+   {
+    "label": "Deep space job",
+    "value": "Supports the DSCOVR solar-wind satellite",
+    "source": "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/fairbanks-command-and-data-acquisition-station-fcdas"
+   }
+  ],
+  "coordinateSources": [
+   "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/fairbanks-command-and-data-acquisition-station-fcdas",
+   "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  ],
+  "sources": [
+   "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/fairbanks-command-and-data-acquisition-station-fcdas"
+  ],
+  "unverified": [
+   "13 m antenna coordinates: NOAA's table puts all three about 115 m east and 50 m north of the dishes, probably an older map datum, so positions were measured from satellite imagery instead",
+   "26 m antenna longitude: NOAA's table prints 12 degrees where it must mean 212 degrees east",
+   "number in use: nine is NOAA's undated figure and its table lists ten at the site, including two for search and rescue",
+   "recent news: nothing from 2025 or 2026 about changes at the station was found",
+   "hardware.dims (heights): NOAA does not publish them on this page",
+   "elevationM: ground height from USGS terrain data at the antennas, good to about 3 m, at the 26 m dish; the hillside row is 50 to 150 m higher"
+  ]
+ },
+ {
+  "id": "nasa-wallops-ground-station",
+  "name": "Wallops Ground Station",
+  "kind": "ground-station",
+  "operator": "NASA",
+  "country": "United States",
+  "place": "Wallops Flight Facility, Wallops Island, Virginia",
+  "lat": 37.9249,
+  "lon": -75.4765,
+  "elevationM": 11,
+  "status": "operating",
+  "since": null,
+  "summary": "Wallops is one of the few ground stations NASA still owns in its Near Space Network. It talks to science satellites in orbit and sits beside NASA's own rocket range.",
+  "hardware": [
+   {
+    "name": "WG1",
+    "type": "11.3 m S-band and X-band tracking dish",
+    "count": 1,
+    "lat": 37.9249,
+    "lon": -75.4765,
+    "dims": {
+     "dishDiameterM": 11.3
+    },
+    "look": "White dish on a tall, slim white tapering tower, with counterweight arms behind the dish and red warning lights. It stands alone in an open field.",
+    "sources": [
+     "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf",
+     "https://www.openstreetmap.org/node/9965175049"
+    ]
+   },
+   {
+    "name": "Three-band antenna",
+    "type": "S-, X- and Ka-band tracking dish that entered service in December 2022",
+    "count": 1,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "No official photo of the Wallops unit was found.",
+    "sources": [
+     "https://www.nasa.gov/?p=284051"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Main dish",
+    "value": "11.3 m",
+    "source": "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf"
+   },
+   {
+    "label": "New antenna",
+    "value": "Three-band dish online since December 2022, built for data-heavy missions such as PACE",
+    "source": "https://www.nasa.gov/?p=284051"
+   },
+   {
+    "label": "Network role",
+    "value": "One of NASA's own stations, with White Sands and McMurdo",
+    "source": "https://explorers.larc.nasa.gov/APSMEX25/SMEX/pdf_files/Prog05c_NSN_UsersGuide.pdf"
+   },
+   {
+    "label": "Retired neighbour",
+    "value": "An 18 m UHF dish built in 1959 on a Navy gun mount ended satellite tracking on 30 September 2023",
+    "source": "https://www.nasa.gov/centers-and-facilities/wallops/nasa-retires-uhf-smallsat-tracking-site-ops-at-wallops"
+   }
+  ],
+  "coordinateSources": [
+   "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf",
+   "https://www.openstreetmap.org/node/9965175049",
+   "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  ],
+  "sources": [
+   "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf",
+   "https://explorers.larc.nasa.gov/APSMEX25/SMEX/pdf_files/Prog05c_NSN_UsersGuide.pdf",
+   "https://www.nasa.gov/?p=284051",
+   "https://www.nasa.gov/centers-and-facilities/wallops/nasa-retires-uhf-smallsat-tracking-site-ops-at-wallops"
+  ],
+  "unverified": [
+   "since: opening year not found",
+   "three-band antenna: size and exact position not published on the pages checked",
+   "other antennas: a 4.7 m dish and two VHF arrays are listed by NASA as not available, so they are left out",
+   "WG1 status: from NASA guides of 2019 and 2023; no 2026 statement found",
+   "hardware.dims (heights): not found",
+   "elevationM: ground height from USGS terrain data at the antennas, good to about 3 m"
+  ]
+ },
+ {
+  "id": "noaa-wallops-cdas",
+  "name": "Wallops Command and Data Acquisition Station",
+  "kind": "ground-station",
+  "operator": "NOAA",
+  "country": "United States",
+  "place": "Wallops Island, Virginia",
+  "lat": 37.946689,
+  "lon": -75.458697,
+  "elevationM": 5,
+  "status": "operating",
+  "since": "1965 (site permit signed)",
+  "summary": "This NOAA station commands the GOES weather satellites and receives their images, which feed forecasts across the Americas. It is next to NASA's Wallops airfield, about 3 km from NASA's own ground station.",
+  "hardware": [
+   {
+    "name": "26 m antenna",
+    "type": "26 m receive dish (VHF, L and S bands)",
+    "count": 1,
+    "lat": 37.946689,
+    "lon": -75.458697,
+    "dims": {
+     "dishDiameterM": 26.0
+    },
+    "look": "White dish on a tall open white steel lattice tower on a square concrete base, with curved gears that tip the dish and a lattice frame over its centre.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+    ]
+   },
+   {
+    "name": "18 m antenna A",
+    "type": "18 m S-band dish",
+    "count": 1,
+    "lat": 37.945877,
+    "lon": -75.460443,
+    "dims": {
+     "dishDiameterM": 18.0
+    },
+    "look": "White dish with a flared white cone rising from its centre instead of legs. It sits on a frame of grey diagonal beams on a turntable.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+    ]
+   },
+   {
+    "name": "HR1",
+    "type": "16.4 m GOES dish",
+    "count": 1,
+    "lat": 37.945499,
+    "lon": -75.461136,
+    "dims": {
+     "dishDiameterM": 16.4
+    },
+    "look": "White dish on a stout white pedestal, a cone-shaped base with a railed platform, and four legs holding the subreflector.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+    ]
+   },
+   {
+    "name": "HR2",
+    "type": "16.4 m GOES dish",
+    "count": 1,
+    "lat": 37.945426,
+    "lon": -75.46209,
+    "dims": {
+     "dishDiameterM": 16.4
+    },
+    "look": "White dish on a stout white pedestal, a cone-shaped base with a railed platform, and four legs holding the subreflector.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+    ]
+   },
+   {
+    "name": "HR4",
+    "type": "16.4 m GOES dish (adds X band)",
+    "count": 1,
+    "lat": 37.946139,
+    "lon": -75.462944,
+    "dims": {
+     "dishDiameterM": 16.4
+    },
+    "look": "White dish on a stout white pedestal, a cone-shaped base with a railed platform, and four legs holding the subreflector.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+    ]
+   },
+   {
+    "name": "HR5",
+    "type": "16.4 m GOES dish (adds X band)",
+    "count": 1,
+    "lat": 37.945583,
+    "lon": -75.462917,
+    "dims": {
+     "dishDiameterM": 16.4
+    },
+    "look": "White dish on a stout white pedestal, a cone-shaped base with a railed platform, and four legs holding the subreflector.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+    ]
+   },
+   {
+    "name": "HR6",
+    "type": "16.4 m GOES dish (adds X band)",
+    "count": 1,
+    "lat": 37.946511,
+    "lon": -75.462064,
+    "dims": {
+     "dishDiameterM": 16.4
+    },
+    "look": "White dish on a stout white pedestal, a cone-shaped base with a railed platform, and four legs holding the subreflector.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+    ]
+   },
+   {
+    "name": "14.2 m antenna",
+    "type": "14.2 m dish (VHF, L, S and X bands)",
+    "count": 1,
+    "lat": 37.946775,
+    "lon": -75.460063,
+    "dims": {
+     "dishDiameterM": 14.2
+    },
+    "look": "White dish with a lattice back on white legs with large curved gears, standing on a small white building.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+    ]
+   },
+   {
+    "name": "13 m antenna A",
+    "type": "13 m tracking dish (L, S and X bands)",
+    "count": 1,
+    "lat": 37.947234,
+    "lon": -75.463906,
+    "dims": {
+     "dishDiameterM": 13.0
+    },
+    "look": "White dish with a lattice back, straight legs holding the feed, and a slim white cylindrical pedestal that widens at the base.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+    ]
+   },
+   {
+    "name": "13 m antenna B",
+    "type": "13 m tracking dish (L, S and X bands)",
+    "count": 1,
+    "lat": 37.947447,
+    "lon": -75.461933,
+    "dims": {
+     "dishDiameterM": 13.0
+    },
+    "look": "White dish with a lattice back, straight legs holding the feed, and a slim white cylindrical pedestal that widens at the base.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+    ]
+   },
+   {
+    "name": "8 m antenna",
+    "type": "8 m dish (L and S bands)",
+    "count": 1,
+    "lat": 37.945778,
+    "lon": -75.461569,
+    "dims": {
+     "dishDiameterM": 8.0
+    },
+    "look": "Small white dish.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+    ]
+   },
+   {
+    "name": "7.2 m antenna",
+    "type": "7.2 m L-band receive dish",
+    "count": 1,
+    "lat": 37.945278,
+    "lon": -75.459444,
+    "dims": {
+     "dishDiameterM": 7.2
+    },
+    "look": "Small white dish.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+    ]
+   },
+   {
+    "name": "3.8 m antennas",
+    "type": "3.8 m UHF dishes",
+    "count": 3,
+    "lat": 37.945333,
+    "lon": -75.461333,
+    "dims": {
+     "dishDiameterM": 3.8
+    },
+    "look": "Row of three small dishes; the point is the first of them.",
+    "sources": [
+     "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Largest dish",
+    "value": "26 m",
+    "source": "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+   },
+   {
+    "label": "GOES dishes",
+    "value": "Five of 16.4 m",
+    "source": "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+   },
+   {
+    "label": "Antennas listed",
+    "value": "16, from 1.2 m to 26 m",
+    "source": "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+   },
+   {
+    "label": "Site permit",
+    "value": "Signed in 1965",
+    "source": "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+   },
+   {
+    "label": "Backup role",
+    "value": "Can run the satellites alone if the control centre in Maryland fails",
+    "source": "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station"
+   },
+   {
+    "label": "Recent activity",
+    "value": "Took over command of the EWS-G satellites in a May 2026 exercise",
+    "source": "https://www.ospo.noaa.gov/data/messages/2026/04/MSG_20260430_1808.html"
+   }
+  ],
+  "coordinateSources": [
+   "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station",
+   "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  ],
+  "sources": [
+   "https://www.nesdis.noaa.gov/about/our-offices/office-of-satellite-and-product-operations-ospo/wallops-command-and-data-acquisition-station",
+   "https://www.ospo.noaa.gov/data/messages/2026/04/MSG_20260430_1808.html"
+  ],
+  "unverified": [
+   "May 2026 exercise: from the notice announcing it, not from a report afterwards",
+   "a 1.2 m antenna in NOAA's table is left out as too small to show",
+   "hardware.dims (heights): NOAA does not publish them on this page",
+   "elevationM: ground height from USGS terrain data at the antennas, good to about 3 m"
+  ]
+ },
+ {
+  "id": "ksat-trollsat",
+  "name": "Troll Satellite Station (TrollSat)",
+  "kind": "ground-station",
+  "operator": "Kongsberg Satellite Services (KSAT)",
+  "country": "Antarctica (Norwegian station)",
+  "place": "above Troll research station, Queen Maud Land",
+  "lat": -72.002222,
+  "lon": 2.524167,
+  "elevationM": 1390,
+  "status": "operating",
+  "since": "2007",
+  "summary": "TrollSat is the southern partner of SvalSat, on a rocky ridge in Antarctica. Together the two stations can reach a polar-orbiting satellite twice on every orbit.",
+  "hardware": [
+   {
+    "name": "TR2",
+    "type": "7.3 m S-band and X-band tracking dish in a radome",
+    "count": 1,
+    "lat": -72.002222,
+    "lon": 2.524167,
+    "dims": {
+     "dishDiameterM": 7.3
+    },
+    "look": "White faceted ball-shaped cover (radome) on a dark red steel frame with short legs, set on bare broken rock.",
+    "sources": [
+     "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf"
+    ]
+   },
+   {
+    "name": "TR3",
+    "type": "7.3 m S-band and X-band tracking dish in a radome",
+    "count": 1,
+    "lat": -72.002147,
+    "lon": 2.525012,
+    "dims": {
+     "dishDiameterM": 7.3
+    },
+    "look": "White faceted ball-shaped cover (radome) on a dark red steel frame with short legs, set on bare broken rock.",
+    "sources": [
+     "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf"
+    ]
+   },
+   {
+    "name": "Whole antenna field, including the two above",
+    "type": "23 antennas planned by the end of the 2022-23 season",
+    "count": 23,
+    "lat": null,
+    "lon": null,
+    "dims": {},
+    "look": "White ball-shaped covers of several sizes on bare rock surrounded by ice.",
+    "sources": [
+     "https://www.ksat.no/news/news-archive/2022/the-second-fastest-growing-ksat-ground-station/",
+     "https://ksat.no/news/news-archive/2023/another-successful-season-in-antarctica"
+    ]
+   }
+  ],
+  "facts": [
+   {
+    "label": "Antennas",
+    "value": "23 planned after the 2022-23 season",
+    "source": "https://www.ksat.no/news/news-archive/2022/the-second-fastest-growing-ksat-ground-station/"
+   },
+   {
+    "label": "First signal",
+    "value": "1 March 2007",
+    "source": "https://www.ksat.no/news/news-archive/2022/celebrating-15-years-at-Troll-Station/"
+   },
+   {
+    "label": "Latitude",
+    "value": "72 degrees south",
+    "source": "https://www.ksat.no/news/news-archive/2022/the-second-fastest-growing-ksat-ground-station/"
+   },
+   {
+    "label": "Building season",
+    "value": "Mid-November to early March; 99 percent of equipment comes by ship",
+    "source": "https://www.ksat.no/news/news-archive/2022/the-second-fastest-growing-ksat-ground-station/"
+   },
+   {
+    "label": "Record season",
+    "value": "Six antennas built in the 2021-22 summer",
+    "source": "https://www.ksat.no/news/news-archive/2022/celebrating-15-years-at-Troll-Station/"
+   },
+   {
+    "label": "Last official check",
+    "value": "November 2025, by the Norwegian communications authority",
+    "source": "https://nkom.no/english/satellite/satellite-communication/_/attachment/download/c2048f39-f262-4d6f-a97d-fb98ee6d2af3:79c85274c239e78c28228e89a179054d75f6a57e/TILSYN%20MED%20SATELLITTJORDSTASJONER%20P%C3%85%20SVALBARD%20OG%20I%20ANTARKTIS%202.%20halv%C3%A5r%202025.pdf"
+   }
+  ],
+  "coordinateSources": [
+   "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf",
+   "https://www.openstreetmap.org/node/1034442782",
+   "https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer"
+  ],
+  "sources": [
+   "https://explorers.larc.nasa.gov/2021APMIDEX/pdf_files/453-UG-002905.pdf",
+   "https://www.ksat.no/news/news-archive/2022/celebrating-15-years-at-Troll-Station/",
+   "https://www.ksat.no/news/news-archive/2022/the-second-fastest-growing-ksat-ground-station/",
+   "https://ksat.no/news/news-archive/2023/another-successful-season-in-antarctica",
+   "https://nkom.no/english/satellite/satellite-communication/_/attachment/download/c2048f39-f262-4d6f-a97d-fb98ee6d2af3:79c85274c239e78c28228e89a179054d75f6a57e/TILSYN%20MED%20SATELLITTJORDSTASJONER%20P%C3%85%20SVALBARD%20OG%20I%20ANTARKTIS%202.%20halv%C3%A5r%202025.pdf"
+  ],
+  "unverified": [
+   "antenna count: 23 was a plan; no later total was found",
+   "coordinates: from NASA's guide only. The nearest second source, the OpenStreetMap peak Sofietoppen, is about 70 m away, and available imagery is too coarse to show the dishes. The table in the same NASA guide prints 2.0575 E, which is a misprint",
+   "look of TR3: assumed to match the official photo of TR2",
+   "elevationM: ground height from ASTER terrain data at the antennas, good to about 20 m",
+   "hardware.dims (radome size, sizes of the other antennas): not found"
+  ]
+ }
+]

@@ -1,0 +1,42 @@
+{
+ "base": 191,
+ "far": {
+  "east": -29.506620836612456,
+  "north": -2647.165677579115,
+  "size": 16090.799071412232,
+  "photo": {
+   "file": "vsfb-slc-4e-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-07-21"
+  }
+ },
+ "near": [
+  {
+   "east": 96.20274690879523,
+   "north": -7.268954925544676,
+   "size": 1508.5124129448968,
+   "column": 59,
+   "row": 79,
+   "cells": 12,
+   "photo": null
+  },
+  {
+   "east": 1981.843263089916,
+   "north": 998.4059870377187,
+   "size": 1508.5124129448968,
+   "column": 74,
+   "row": 87,
+   "cells": 12,
+   "photo": null
+  },
+  {
+   "east": -1663.728401526917,
+   "north": -5915.609238959724,
+   "size": 1508.5124129448968,
+   "column": 45,
+   "row": 32,
+   "cells": 12,
+   "photo": null
+  }
+ ]
+}

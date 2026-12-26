@@ -1,0 +1,75 @@
+{
+ "base": 0,
+ "far": {
+  "east": 1095.4389917787435,
+  "north": -3219.0419752208045,
+  "size": 19601.2277543847,
+  "photo": {
+   "file": "ksc-lc-39a-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-11-08"
+  }
+ },
+ "near": [
+  {
+   "east": 23.496848960829084,
+   "north": -3.2155467670636426,
+   "size": 1531.3459183113048,
+   "column": 52,
+   "row": 80,
+   "cells": 10,
+   "photo": {
+    "file": "ksc-lc-39a-near-0.webp",
+    "credit": "USGS The National Map"
+   }
+  },
+  {
+   "east": -1507.8490693504755,
+   "north": 2140.6687388687624,
+   "size": 1531.3459183113048,
+   "column": 42,
+   "row": 94,
+   "cells": 10,
+   "photo": {
+    "file": "ksc-lc-39a-near-1.webp",
+    "credit": "USGS The National Map"
+   }
+  },
+  {
+   "east": 2626.7849100900476,
+   "north": -5056.65707719437,
+   "size": 1531.3459183113048,
+   "column": 69,
+   "row": 47,
+   "cells": 10,
+   "photo": {
+    "file": "ksc-lc-39a-near-2.webp",
+    "credit": "USGS The National Map"
+   }
+  },
+  {
+   "east": 2167.381134596657,
+   "north": -2759.638199727413,
+   "size": 1531.3459183113048,
+   "column": 66,
+   "row": 62,
+   "cells": 10,
+   "photo": {
+    "file": "ksc-lc-39a-near-3.webp",
+    "credit": "USGS The National Map"
+   }
+  },
+  {
+   "east": 3851.8616447390923,
+   "north": -8425.61809747924,
+   "size": 1531.3459183113048,
+   "column": 77,
+   "row": 25,
+   "cells": 10,
+   "photo": {
+    "file": "ksc-lc-39a-near-4.webp",
+    "credit": "USGS The National Map"
+   }
+  }
+ ]
+}

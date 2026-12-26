@@ -38,13 +38,13 @@ interface Surroundings {
 }
 const LOW_ORBIT_SURROUNDINGS: Surroundings = { horizon: -0.33, sky: 0.02 };
 /** Earth is a small disc; the Milky Way is all there is to reflect. */
-const HIGH_ORBIT_SURROUNDINGS: Surroundings = { horizon: -0.985, sky: 0.22 };
+export const HIGH_ORBIT_SURROUNDINGS: Surroundings = { horizon: -0.985, sky: 0.22 };
 
 /**
  * What a spacecraft sees around it, for its reflections: clouds over a dark
  * ocean below, the thin bright limb, and dark sky above.
  */
-function createSurroundings(renderer: THREE.WebGLRenderer, { horizon, sky }: Surroundings): THREE.WebGLRenderTarget {
+export function createSurroundings(renderer: THREE.WebGLRenderer, { horizon, sky }: Surroundings): THREE.WebGLRenderTarget {
   const scene = new THREE.Scene();
   const material = new THREE.ShaderMaterial({
     side: THREE.BackSide,

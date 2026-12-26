@@ -11,6 +11,8 @@ import type { Satellite, SatelliteCategory } from '@/lib/satellite-data';
 import { getGMST, getStateVector } from '@/lib/satellite-engine';
 import { getFrameDate } from '@/lib/sim-clock';
 import { getView, setView, useView } from '@/lib/view-store';
+import { visitSite } from '@/lib/sites/site-store';
+import { openWorld, useWorld } from '@/lib/world-store';
 import { ArtemisSimulation, ORION_SIZE } from '@/components/simulations/artemis-ii-simulation';
 import { Aurora } from './scene/aurora';
 import { CameraRig, type CameraFocus } from './scene/camera-rig';
@@ -20,11 +22,13 @@ import { isTap } from './scene/pointer';
 import { HorizonLabels } from './scene/horizon-labels';
 import { HoloEarth } from './scene/holo-earth';
 import { Lights } from './scene/lights';
+import { Meteors } from './scene/meteors';
 import { Moon } from './scene/moon';
 import { OrbitZones } from './scene/orbit-zones';
 import { PostEffects } from './scene/post-effects';
 import { Atmosphere, EarthSurface } from './scene/realistic-earth';
 import { closeUpSize, Satellites } from './scene/satellites';
+import { SiteMarkers, type SitePicker } from './scene/site-markers';
 import { Sky } from './scene/sky';
 import { BordersAndGrid, ObserverMarker, UserPresenceDots } from './scene/surface-markers';
 
@@ -67,7 +71,7 @@ function QualityGuard() {
   return null;
 }
 
-function Earth({ onClick }: { onClick: (x: number, y: number) => void }) {
+function Earth({ onClick, sitePicker }: { onClick: (x: number, y: number) => void; sitePicker: { current: SitePicker | null } }) {
   const ground = useRef<THREE.Group>(null);
   const { earthStyle } = useView();
   const isReal = earthStyle === 'real';
@@ -86,14 +90,14 @@ function Earth({ onClick }: { onClick: (x: number, y: number) => void }) {
       >
         {isReal ? <EarthSurface /> : <HoloEarth />}
       </group>
-      <GroundFixed />
+      <GroundFixed sitePicker={sitePicker} />
       {isReal && <Atmosphere />}
     </>
   );
 }
 
 /** Overlays that turn with the Earth but never intercept the pointer. */
-function GroundFixed() {
+function GroundFixed({ sitePicker }: { sitePicker: { current: SitePicker | null } }) {
   const ground = useRef<THREE.Group>(null);
   useFrame(() => {
     if (ground.current) ground.current.rotation.y = getGMST(getFrameDate());
@@ -104,37 +108,47 @@ function GroundFixed() {
       <Aurora />
       <UserPresenceDots />
       <ObserverMarker />
+      <SiteMarkers picker={sitePicker} />
     </group>
   );
 }
 
-/** Hover feedback for catalogue points, which are too many for R3F events. */
+/** Hover feedback for catalogue points, which are too many for R3F events, and for the sites below them. */
 const HOVER_INTERVAL_MS = 90;
 const HOVER_RADIUS_PX = 7;
 const CLICK_RADIUS_PX = 12;
+const SITE_RADIUS_PX = 8;
 
-function CatalogHover({ picker, onHover }: {
+function CatalogHover({ picker, sitePicker, onHover }: {
   picker: { current: CatalogPicker | null };
+  sitePicker: { current: SitePicker | null };
   onHover: EarthSceneProps['onSatelliteHover'];
 }) {
   const canvas = useThree(state => state.gl.domElement);
   useEffect(() => {
     let last = 0;
     let hoveredId: number | null = null;
+    let hoveredPlace: string | undefined;
     const onMove = (e: PointerEvent) => {
       const now = performance.now();
       if (e.buttons || e.pointerType === 'touch' || now - last < HOVER_INTERVAL_MS) return;
       last = now;
-      const entry = picker.current?.pick(e.clientX, e.clientY, HOVER_RADIUS_PX) ?? null;
+      const place = sitePicker.current?.pick(e.clientX, e.clientY, SITE_RADIUS_PX) ?? null;
+      if (place?.id !== hoveredPlace) {
+        hoveredPlace = place?.id;
+        sitePicker.current?.hover(place);
+        canvas.style.cursor = place ? 'pointer' : '';
+      }
+      const entry = place ? null : picker.current?.pick(e.clientX, e.clientY, HOVER_RADIUS_PX) ?? null;
       if ((entry?.noradId ?? null) === hoveredId) return;
       hoveredId = entry?.noradId ?? null;
-      canvas.style.cursor = entry ? 'pointer' : '';
+      canvas.style.cursor = entry || place ? 'pointer' : '';
       if (entry) onHover(toSatellite(entry), e.clientX, e.clientY);
       else onHover(null, 0, 0);
     };
     canvas.addEventListener('pointermove', onMove);
     return () => canvas.removeEventListener('pointermove', onMove);
-  }, [canvas, picker, onHover]);
+  }, [canvas, picker, sitePicker, onHover]);
   return null;
 }
 
@@ -144,8 +158,10 @@ export function EarthScene({
   isStarlinkActive,
 }: EarthSceneProps) {
   const { quality } = useView();
+  const isOpen = useWorld() === 'earth';
   const catalog = useCatalog();
   const picker = useRef<CatalogPicker | null>(null);
+  const sitePicker = useRef<SitePicker | null>(null);
 
   const matches = useMemo(() => {
     const query = searchQuery.trim().toUpperCase();
@@ -158,6 +174,12 @@ export function EarthScene({
   }, [catalog, searchQuery]);
 
   const handleBackground = useCallback((x: number, y: number) => {
+    const place = sitePicker.current?.pick(x, y, SITE_RADIUS_PX);
+    if (place) {
+      visitSite(place.sites[0].id);
+      openWorld('site');
+      return;
+    }
     const entry = picker.current?.pick(x, y, CLICK_RADIUS_PX);
     if (entry && catalogId(entry.noradId) !== selectedSatellite?.id) onSatelliteClick(toSatellite(entry));
     else onBackgroundClick();
@@ -173,6 +195,7 @@ export function EarthScene({
 
   return (
     <Canvas
+      frameloop={isOpen ? 'always' : 'never'} // rest while another world covers it
       camera={{ position: [0, 3, 10], fov: 45, far: 3000 }}
       dpr={quality === 'high' ? [1, 2] : [1, 1.5]}
       shadows={quality === 'high'}
@@ -187,10 +210,11 @@ export function EarthScene({
 
       <Suspense fallback={null}>
         <Sky />
-        <Earth onClick={handleBackground} />
+        <Earth onClick={handleBackground} sitePicker={sitePicker} />
         <Moon isSelected={selectedSatellite?.special === 'MOON'} onClick={onMoonClick} />
         <OrbitZones />
         <HorizonLabels />
+        <Meteors />
         <Satellites
           satellites={satellites}
           selectedSatellite={selectedSatellite}
@@ -208,7 +232,7 @@ export function EarthScene({
             picker={picker}
           />
         )}
-        <CatalogHover picker={picker} onHover={onSatelliteHover} />
+        <CatalogHover picker={picker} sitePicker={sitePicker} onHover={onSatelliteHover} />
         {isArtemisActive && (
           <ArtemisSimulation
             onElapsedUpdate={onSimElapsedUpdate}

@@ -1,0 +1,24 @@
+{
+ "base": 1752,
+ "far": {
+  "east": 0,
+  "north": 0,
+  "size": 12000,
+  "photo": {
+   "file": "salt-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-01-06"
+  }
+ },
+ "near": [
+  {
+   "east": 46.875,
+   "north": 46.875,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": null
+  }
+ ]
+}

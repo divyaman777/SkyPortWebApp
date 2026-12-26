@@ -1,0 +1,24 @@
+{
+ "base": 1233,
+ "far": {
+  "east": 14.515861329208395,
+  "north": 4.1698155092909515,
+  "size": 12000,
+  "photo": {
+   "file": "ksat-trollsat-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-01-13"
+  }
+ },
+ "near": [
+  {
+   "east": 61.39086132920875,
+   "north": 51.044815509290856,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": null
+  }
+ ]
+}

@@ -23,6 +23,7 @@
 
 const REPO = 'https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/3D%20Models/';
 const VTAD = 'https://assets.science.nasa.gov/content/dam/science/';
+const CDS = `${VTAD}cds/3d/resources/model/`;
 const inRepo = (folder, file = folder) => `${REPO}${encodeURIComponent(folder)}/${encodeURIComponent(file)}.glb`;
 
 const SOLAR = /solar|cell/i;
@@ -97,4 +98,17 @@ export const NASA_MODELS = {
     panel: { cells: /SolarPanel\d/, board: /SolarPanel-black/, colour: [0.035, 0.05, 0.16] },
     finish: [[/SolarPanel/, 'paint'], [/Black-foil/, 'foil', [0.3, 0.3, 0.31]], [/MainBody22/, 'foil', [0.75, 0.6, 0.3]]],
     hinges: [wing({ box: [[-9, -9, 2.6], [9, 9, 20]] }, { id: 'starboard', litNormal: [0, 1, 0] }), wing({ box: [[-9, -9, -20], [9, 9, -2.6]] }, { id: 'port', litNormal: [0, 1, 0] })] },
+
+  // ── Deep space: +X is where the main dish points ──
+  voyager: { source: inRepo('Voyager Probe (B)'), metres: 16.9, forward: '+y', up: '+z', keepTextures: true, textureSize: 1024, skip: /^_root/ },
+  pioneer: { source: `${CDS}pioneer-10/Pioneer%2010.glb`, metres: 8.25, forward: '-z', up: '+y', keepTextures: true, textureSize: 1024, skip: /^_root/ },
+  'new-horizons': { source: `${VTAD}psd/solar/2023/09/n/New_Horizons.glb`, metres: 2.98, forward: '+y', up: '+z', keepTextures: true, textureSize: 1024, skip: /^_root/ },
+  juno: { source: `${VTAD}psd/solar/2023/09/j/Juno.glb`, metres: 18.5, forward: '+y', up: '+z', keepTextures: true, textureSize: 1024, skip: /^_root/ },
+  parker: { source: `${VTAD}psd/solar/2023/09/p/s/PSP.glb`, metres: 6.61, forward: '-z', up: '+y', keepTextures: true, textureSize: 1024, skip: /^_root/ },
+  'europa-clipper': { source: `${VTAD}psd/solar/2023/09/c/clipper_spacecraft.glb`, metres: 30.5, forward: '-y', up: '+z', keepTextures: true, textureSize: 1024, skip: /^_root/ },
+  'osiris-rex': { source: `${VTAD}psd/solar/2023/09/o/Osiris_Rex.glb`, metres: 10.57, forward: '+x', up: '+y', keepTextures: true, textureSize: 1024, skip: /^_root/ },
+
+  // ── On the launch pads ──
+  'shuttle-orbiter': { source: inRepo('Space Shuttle (D)'), metres: 37.2, forward: '+x', up: '+z', keepTextures: true, textureSize: 2048, detailTriangles: 60_000,
+    also: [inRepo('Space Shuttle (D)', 'Space Shuttle (D) door-prt'), inRepo('Space Shuttle (D)', 'Space Shuttle (D) door-stb')] }, // closed, as on the pad
 };

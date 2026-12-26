@@ -1,0 +1,24 @@
+{
+ "base": 1413,
+ "far": {
+  "east": 414.05921594599107,
+  "north": -101.63230333363096,
+  "size": 12000,
+  "photo": {
+   "file": "cn-kashgar-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-05-11"
+  }
+ },
+ "near": [
+  {
+   "east": 460.9342159459911,
+   "north": -54.75730333363117,
+   "size": 1593.75,
+   "column": 56,
+   "row": 56,
+   "cells": 17,
+   "photo": null
+  }
+ ]
+}

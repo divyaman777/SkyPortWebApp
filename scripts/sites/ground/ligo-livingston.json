@@ -1,0 +1,27 @@
+{
+ "base": 19,
+ "far": {
+  "east": 0,
+  "north": 0,
+  "size": 12000,
+  "photo": {
+   "file": "ligo-livingston-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-12-15"
+  }
+ },
+ "near": [
+  {
+   "east": 46.875,
+   "north": 46.875,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": {
+    "file": "ligo-livingston-near-0.webp",
+    "credit": "USGS The National Map"
+   }
+  }
+ ]
+}

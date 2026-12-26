@@ -38,6 +38,7 @@ describe('reading a link', () => {
     ];
     for (const view of views) {
       expect(parseSharedView(toQuery(view, time))).toEqual({
+        place: null,
         satellite: view.satellite && (view.satellite.registryId ?? String(view.satellite.noradId)),
         cameraMode: view.cameraMode,
         simulations: view.simulations,
@@ -58,6 +59,18 @@ describe('reading a link', () => {
     expect(parseSharedView('?sat=hubble&view=cupola').cameraMode).toBeNull();
     expect(parseSharedView('?sat=iss&view=nonsense').cameraMode).toBeNull();
     expect(parseSharedView('?view=cupola')).toMatchObject({ satellite: 'iss', cameraMode: 'cupola' });
+  });
+
+  it('leads to worlds and to sites on the ground', () => {
+    const time = new Date('2017-09-15T11:55:46Z');
+    const saturn = { ...HOME, place: { world: 'solar' as const, id: 'saturn' } };
+    const pad = { ...HOME, satellite: ISS, place: { world: 'site' as const, id: 'ksc-lc-39b' } };
+    expect(toQuery(saturn, time)).toBe('?world=saturn&t=20170915T115546Z');
+    expect(parseSharedView(toQuery(saturn, time))).toMatchObject({ place: saturn.place, time });
+    expect(toQuery(pad, null, '?utm_source=x&world=mars')).toBe('?utm_source=x&site=ksc-lc-39b');
+    expect(parseSharedView('?site=KSC-LC-39B&sat=iss')).toMatchObject({ place: pad.place, satellite: null });
+    expect(parseSharedView('?world=nibiru&site=atlantis&sat=iss')).toMatchObject({ place: null, satellite: 'iss' });
+    expect(isDefaultView(parseSharedView('?world=saturn'))).toBe(false);
   });
 
   it('ignores times that are not real', () => {

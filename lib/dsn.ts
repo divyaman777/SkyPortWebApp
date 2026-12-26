@@ -16,6 +16,17 @@ export interface DsnLink {
   band: string;         // X, Ka, S
 }
 
+/** Where a dish points, whether or not it is talking to anything. */
+export interface DsnDish {
+  dish: string;         // DSS26
+  /** Degrees clockwise from north. */
+  azimuth: number;
+  /** Degrees above the horizon. */
+  elevation: number;
+  activity: string;
+  links: DsnLink[];
+}
+
 const DSN_URL = 'https://eyes.nasa.gov/dsn/data/dsn.xml';
 
 const STATION_NAMES: Record<string, string> = {
@@ -58,19 +69,23 @@ const SPACECRAFT_NAMES: Record<string, string> = {
   EM1: 'Artemis',
 };
 
-let dsnCache: { links: DsnLink[]; fetchedAt: number } | null = null;
+interface DsnStatus { links: DsnLink[]; dishes: DsnDish[] }
+const NOTHING: DsnStatus = { links: [], dishes: [] };
+let dsnCache: (DsnStatus & { fetchedAt: number }) | null = null;
 const DSN_TTL = 60 * 1000; // refresh at most once a minute
 
-export async function fetchDsnStatus(): Promise<DsnLink[]> {
-  if (dsnCache && Date.now() - dsnCache.fetchedAt < DSN_TTL) {
-    return dsnCache.links;
-  }
+export const fetchDsnStatus = async (): Promise<DsnLink[]> => (await fetchStatus()).links;
+export const fetchDsnDishes = async (): Promise<DsnDish[]> => (await fetchStatus()).dishes;
+
+async function fetchStatus(): Promise<DsnStatus> {
+  if (dsnCache && Date.now() - dsnCache.fetchedAt < DSN_TTL) return dsnCache;
   try {
     const res = await fetch(DSN_URL);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const xml = new DOMParser().parseFromString(await res.text(), 'text/xml');
 
     const links: DsnLink[] = [];
+    const dishes: DsnDish[] = [];
     let currentStation = '';
 
     for (const node of Array.from(xml.documentElement?.children ?? [])) {
@@ -96,25 +111,28 @@ export async function fetchDsnStatus(): Promise<DsnLink[]> {
           entry.band = sig.getAttribute('band') || entry.band;
           perCraft.set(code, entry);
         }
-        for (const [code, e] of perCraft) {
-          links.push({
-            station: currentStation,
-            dish,
-            spacecraft: SPACECRAFT_NAMES[code] ?? code,
-            spacecraftCode: code,
-            direction: e.up && e.down ? 'both' : e.up ? 'up' : 'down',
-            dataRateBps: e.rate,
-            band: e.band,
-          });
+        const ownLinks = [...perCraft].map(([code, e]): DsnLink => ({
+          station: currentStation,
+          dish,
+          spacecraft: SPACECRAFT_NAMES[code] ?? code,
+          spacecraftCode: code,
+          direction: e.up && e.down ? 'both' : e.up ? 'up' : 'down',
+          dataRateBps: e.rate,
+          band: e.band,
+        }));
+        links.push(...ownLinks);
+        const [azimuth, elevation] = ['azimuthAngle', 'elevationAngle'].map(name => parseFloat(node.getAttribute(name) ?? ''));
+        if (Number.isFinite(azimuth) && Number.isFinite(elevation)) {
+          dishes.push({ dish, azimuth, elevation, activity: node.getAttribute('activity') ?? '', links: ownLinks });
         }
       }
     }
 
-    dsnCache = { links, fetchedAt: Date.now() };
-    return links;
+    dsnCache = { links, dishes, fetchedAt: Date.now() };
+    return dsnCache;
   } catch (err) {
     console.warn('[SKYPORT] DSN fetch failed:', err);
-    return dsnCache?.links ?? [];
+    return dsnCache ?? NOTHING;
   }
 }
 

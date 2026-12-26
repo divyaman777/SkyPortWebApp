@@ -1,0 +1,254 @@
+{
+ "eso1103a": {
+  "ra": 83.74977,
+  "dec": -5.4473,
+  "width": 35.504,
+  "height": 34.106,
+  "north": 0.011,
+  "stars": 80,
+  "errorArcsec": 0.4
+ },
+ "noao0126a": {
+  "ra": 85.23993,
+  "dec": -2.48168,
+  "width": 56.578,
+  "height": 57.513,
+  "north": 89.653,
+  "stars": 77,
+  "errorArcsec": 0.9
+ },
+ "noao-m45": {
+  "ra": 56.58127,
+  "dec": 24.10026,
+  "width": 68.675,
+  "height": 50.133,
+  "north": -90.681,
+  "stars": 110,
+  "errorArcsec": 1.1
+ },
+ "eso9948f": {
+  "ra": 83.63208,
+  "dec": 22.01194,
+  "width": 6.824,
+  "height": 6.862,
+  "north": -0.094,
+  "stars": 87,
+  "errorArcsec": 0.1
+ },
+ "noirlab2424a": {
+  "ra": 98.0457,
+  "dec": 4.91757,
+  "width": 94.763,
+  "height": 80.608,
+  "north": 0.003,
+  "stars": 50,
+  "errorArcsec": 1
+ },
+ "noao-m31lgs_ubvIha": {
+  "ra": 10.70539,
+  "dec": 41.20909,
+  "width": 217.489,
+  "height": 54.916,
+  "north": -125.823,
+  "stars": 63,
+  "errorArcsec": 1.9
+ },
+ "noao-m33lgs_ubvIha": {
+  "ra": 23.40586,
+  "dec": 30.6546,
+  "width": 47.376,
+  "height": 70.579,
+  "north": 0.029,
+  "stars": 77,
+  "errorArcsec": 0.5
+ },
+ "noao1309a": {
+  "ra": 202.4841,
+  "dec": 47.2422,
+  "width": 33.236,
+  "height": 30.951,
+  "north": -0.382,
+  "stars": 130,
+  "errorArcsec": 0.2
+ },
+ "noao-m81wideblock": {
+  "ra": 148.58915,
+  "dec": 69.19345,
+  "width": 131.314,
+  "height": 88.473,
+  "north": 89.524,
+  "stars": 80,
+  "errorArcsec": 1.1
+ },
+ "noao-m101ubviha": {
+  "ra": 210.84304,
+  "dec": 54.35089,
+  "width": 31.604,
+  "height": 31.842,
+  "north": 89.653,
+  "stars": 22,
+  "errorArcsec": 0.5
+ },
+ "noirlab2612a": {
+  "ra": 190.00194,
+  "dec": -11.6259,
+  "width": 63.592,
+  "height": 40.302,
+  "north": 0.033,
+  "stars": 55,
+  "errorArcsec": 0.5
+ },
+ "eso0825a": {
+  "ra": 204.24808,
+  "dec": -29.86985,
+  "width": 17.584,
+  "height": 17.584,
+  "north": 0.003,
+  "stars": 41,
+  "errorArcsec": 0.2
+ },
+ "eso1221a": {
+  "ra": 201.38652,
+  "dec": -43.00105,
+  "width": 33.907,
+  "height": 33.165,
+  "north": -0.007,
+  "stars": 99,
+  "errorArcsec": 0.3
+ },
+ "eso1914a": {
+  "ra": 81.382,
+  "dec": -70.07867,
+  "width": 468.364,
+  "height": 523.312,
+  "north": -2.414,
+  "stars": 15,
+  "errorArcsec": 9
+ },
+ "eso1714a": {
+  "ra": 13.6778,
+  "dec": -72.96187,
+  "width": 356.871,
+  "height": 315.831,
+  "north": 1.134,
+  "stars": 18,
+  "errorArcsec": 5.7
+ },
+ "eso1816a": {
+  "ra": 84.75311,
+  "dec": -69.44258,
+  "width": 59.39,
+  "height": 59.613,
+  "north": 0.01,
+  "stars": 55,
+  "errorArcsec": 0.8
+ },
+ "eso1250a": {
+  "ra": 161.2826,
+  "dec": -59.86559,
+  "width": 61.78,
+  "height": 66.297,
+  "north": -0.002,
+  "stars": 92,
+  "errorArcsec": 0.7
+ },
+ "eso0936a": {
+  "ra": 270.95123,
+  "dec": -24.13748,
+  "width": 93.493,
+  "height": 62.64,
+  "north": -0.013,
+  "stars": 86,
+  "errorArcsec": 1.2
+ },
+ "eso0930a": {
+  "ra": 270.57744,
+  "dec": -22.94254,
+  "width": 13.872,
+  "height": 22.811,
+  "north": 0.112,
+  "stars": 86,
+  "errorArcsec": 0.2
+ },
+ "eso0926a": {
+  "ra": 274.70578,
+  "dec": -13.76393,
+  "width": 32.068,
+  "height": 32.068,
+  "north": -0.001,
+  "stars": 157,
+  "errorArcsec": 0.3
+ },
+ "eso1537a": {
+  "ra": 275.26339,
+  "dec": -16.18845,
+  "width": 35.466,
+  "height": 33.138,
+  "north": 0.001,
+  "stars": 128,
+  "errorArcsec": 0.3
+ },
+ "noao1209a": {
+  "ra": 312.90926,
+  "dec": 31.03685,
+  "width": 173.18,
+  "height": 174.05,
+  "north": -0.598,
+  "stars": 36,
+  "errorArcsec": 2.7
+ },
+ "noao-m57largeblock": {
+  "ra": 283.39376,
+  "dec": 33.02957,
+  "width": 3.525,
+  "height": 3.399,
+  "north": -0.827,
+  "stars": 39,
+  "errorArcsec": 0.1
+ },
+ "noao-m27-kpno-mayall-4-m": {
+  "ra": 299.90445,
+  "dec": 22.72131,
+  "width": 20.66,
+  "height": 17.355,
+  "north": 89.979,
+  "stars": 26,
+  "errorArcsec": 0.3
+ },
+ "eso0907a": {
+  "ra": 337.41018,
+  "dec": -20.82541,
+  "width": 28.004,
+  "height": 25.921,
+  "north": 0.031,
+  "stars": 43,
+  "errorArcsec": 0.3
+ },
+ "noao-m13kpno4m": {
+  "ra": 250.43137,
+  "dec": 36.4601,
+  "width": 21.496,
+  "height": 21.496,
+  "north": 89.858,
+  "stars": 133,
+  "errorArcsec": 0.2
+ },
+ "eso0844a": {
+  "ra": 201.68488,
+  "dec": -47.49356,
+  "width": 31.897,
+  "height": 29.983,
+  "north": 0,
+  "stars": 116,
+  "errorArcsec": 0.4
+ },
+ "eso1302a": {
+  "ra": 6.02562,
+  "dec": -72.07779,
+  "width": 46.923,
+  "height": 46.923,
+  "north": -6.379,
+  "stars": 167,
+  "errorArcsec": 0.5
+ }
+}

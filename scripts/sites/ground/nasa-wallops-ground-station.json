@@ -1,0 +1,39 @@
+{
+ "base": 10,
+ "far": {
+  "east": 780.773487800861,
+  "north": 1253.5577370125038,
+  "size": 12000,
+  "photo": {
+   "file": "nasa-wallops-ground-station-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-10-08"
+  }
+ },
+ "near": [
+  {
+   "east": -16.101512199138597,
+   "north": -12.067262987496179,
+   "size": 1406.25,
+   "column": 48,
+   "row": 43,
+   "cells": 15,
+   "photo": {
+    "file": "nasa-wallops-ground-station-near-0.webp",
+    "credit": "USGS The National Map"
+   }
+  },
+  {
+   "east": 1296.3984878008614,
+   "north": 2425.432737012504,
+   "size": 1406.25,
+   "column": 62,
+   "row": 69,
+   "cells": 15,
+   "photo": {
+    "file": "nasa-wallops-ground-station-near-1.webp",
+    "credit": "USGS The National Map"
+   }
+  }
+ ]
+}

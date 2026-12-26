@@ -1,0 +1,27 @@
+{
+ "base": 4096,
+ "far": {
+  "east": 155.86033105804663,
+  "north": -159.56494013500463,
+  "size": 12000,
+  "photo": {
+   "file": "maunakea-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-09-28"
+  }
+ },
+ "near": [
+  {
+   "east": 155.86033105804654,
+   "north": -159.5649401350047,
+   "size": 1500,
+   "column": 56,
+   "row": 56,
+   "cells": 16,
+   "photo": {
+    "file": "maunakea-near-0.webp",
+    "credit": "USGS The National Map"
+   }
+  }
+ ]
+}

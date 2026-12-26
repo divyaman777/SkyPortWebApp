@@ -6,6 +6,7 @@ import { fetchUpcomingLaunches, fetchUpcomingEvents, formatCountdown, type Space
 import { fetchTopConjunctions, type Conjunction } from '@/lib/conjunctions';
 import { fetchDsnStatus, formatDataRate, type DsnLink } from '@/lib/dsn';
 import { fetchArissContacts, type ArissContact } from '@/lib/aprs-feed';
+import { ComingShowers } from '@/components/meteor-showers';
 import { trackDataFeedConnect } from '@/lib/analytics';
 
 interface SpaceEventsPanelProps {
@@ -141,6 +142,8 @@ export function SpaceEventsPanel({ isOpen, onClose }: SpaceEventsPanelProps) {
             </div>
           </section>
         )}
+
+        <ComingShowers onLeave={onClose} />
 
         {/* ARISS school contacts — hear astronauts talk live */}
         {arissContacts.length > 0 && (

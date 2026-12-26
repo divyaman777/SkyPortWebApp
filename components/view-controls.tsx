@@ -3,10 +3,11 @@
 /** How to look at the scene: camera views for the selected object, and display options. */
 
 import { useState, type ReactNode } from 'react';
-import { Binoculars, Eye, Globe, Orbit, Plane, Telescope } from 'lucide-react';
+import { Binoculars, Eye, Globe, Orbit, Plane, SatelliteDish, Sun, Telescope } from 'lucide-react';
 import { isCatalogUsable, useCatalog } from '@/lib/catalog';
 import { getSimDate } from '@/lib/sim-clock';
 import { setView, useView, type CameraMode, type ViewState } from '@/lib/view-store';
+import { openWorld } from '@/lib/world-store';
 
 interface CameraOption {
   mode: CameraMode;
@@ -38,7 +39,7 @@ export function CameraControls({ isIss, isMission, children }: { isIss: boolean;
   ];
   return (
     // Up beside the other buttons only where the panels leave room for them all
-    <div className="absolute top-14 @min-[60rem]:top-3 left-1/2 -translate-x-1/2 z-20 flex gap-2 max-w-[calc(100%-1rem)] font-mono text-[11px]">
+    <div className="absolute top-14 @min-[90rem]:top-3 left-1/2 -translate-x-1/2 z-20 flex gap-2 max-w-[calc(100%-1rem)] font-mono text-[11px]">
       <div role="group" aria-label="Camera view" className="flex min-w-0 overflow-x-auto glass-panel rounded">
         {options.map(({ mode, label, hint, icon: Icon }) => (
           <button
@@ -84,7 +85,7 @@ const QUALITY_LABELS: Record<ViewState['qualityPreference'], string> = { auto: '
 export function DisplayOptions({ trackedCount }: { trackedCount: number }) {
   const catalog = useCatalog();
   const catalogSize = catalog ? catalog.entries.length + trackedCount : 0;
-  const { earthStyle, trueScale, showCatalog, qualityPreference, quality, cameraMode, liveCloudDate } = useView();
+  const { earthStyle, trueScale, showCatalog, showSites, qualityPreference, quality, cameraMode, liveCloudDate } = useView();
   const [isOpen, setIsOpen] = useState(false);
   const isSky = cameraMode === 'sky';
 
@@ -110,6 +111,22 @@ export function DisplayOptions({ trackedCount }: { trackedCount: number }) {
           <Telescope className="w-3.5 h-3.5 text-[#FFB300]" />
           MY SKY
         </button>
+        <button
+          onClick={() => openWorld('solar')}
+          title="Fly to the planets, moons, comets and deep-space probes"
+          className="flex items-center gap-1.5 glass-panel rounded px-2.5 py-2 text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+        >
+          <Sun className="w-3.5 h-3.5 text-[#FFD54A]" />
+          SOLAR<span className="max-sm:sr-only"> SYSTEM</span>
+        </button>
+        <button
+          onClick={() => openWorld('site')}
+          title="Visit real launch pads, telescopes and antennas on the ground"
+          className="flex items-center gap-1.5 glass-panel rounded px-2.5 py-2 text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
+        >
+          <SatelliteDish className="w-3.5 h-3.5 text-[#ff9a4d]" />
+          <span className="max-sm:sr-only">SPACE </span>SITES
+        </button>
       </div>
 
       {isOpen && (
@@ -131,6 +148,12 @@ export function DisplayOptions({ trackedCount }: { trackedCount: number }) {
             hint="Every active satellite, from CelesTrak"
             isOn={showCatalog}
             onToggle={() => setView({ showCatalog: !showCatalog })}
+          />
+          <Toggle
+            label="Space sites"
+            hint="Launch pads, telescopes and antennas on the ground; select one to go there"
+            isOn={showSites}
+            onToggle={() => setView({ showSites: !showSites })}
           />
           <div className="flex items-center gap-1 px-1 pt-1.5">
             <span className="text-muted-foreground mr-1">Graphics:</span>

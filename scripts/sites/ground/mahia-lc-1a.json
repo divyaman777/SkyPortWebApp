@@ -1,0 +1,28 @@
+{
+ "base": 105,
+ "far": {
+  "east": 2.0662665278223713,
+  "north": 59.211380224583685,
+  "size": 12000,
+  "photo": {
+   "file": "mahia-lc-1a-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2025",
+   "date": "2025-12-07"
+  }
+ },
+ "near": [
+  {
+   "east": 48.941266527822336,
+   "north": 106.08638022458399,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": {
+    "file": "mahia-lc-1a-near-0.webp",
+    "credit": "Toitū Te Whenua LINZ and Hawke’s Bay councils, CC BY 4.0",
+    "date": "2023-02"
+   }
+  }
+ ]
+}

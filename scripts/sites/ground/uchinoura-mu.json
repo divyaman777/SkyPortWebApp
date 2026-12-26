@@ -1,0 +1,27 @@
+{
+ "base": 204,
+ "far": {
+  "east": 0,
+  "north": 0,
+  "size": 12000,
+  "photo": {
+   "file": "uchinoura-mu-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2025",
+   "date": "2025-11-26"
+  }
+ },
+ "near": [
+  {
+   "east": 46.875,
+   "north": 46.875,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": {
+    "file": "uchinoura-mu-near-0.webp",
+    "credit": "Geospatial Information Authority of Japan"
+   }
+  }
+ ]
+}

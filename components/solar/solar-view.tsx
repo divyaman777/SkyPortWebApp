@@ -1,0 +1,150 @@
+'use client';
+
+/** The solar system: the 3D scene with its controls and panel. */
+
+import { useEffect, useMemo, useState } from 'react';
+import { Compass, Eye, Footprints, Globe, History, Maximize } from 'lucide-react';
+import { usePastMission } from '@/hooks/use-past-mission';
+import { LANDED_MODELS } from '@/lib/landing/landed-models';
+import { visitLanding } from '@/lib/landing/landing-store';
+import { landingPlaceOf } from '@/lib/landing/places';
+import { getBody, type SolarBody } from '@/lib/solar/bodies';
+import { getDeepSkyObject } from '@/lib/solar/deep-sky';
+import { getSolarView, setSolarView, useSolarView, type SolarViewState } from '@/lib/solar/solar-store';
+import { getSolarClock, setSolarPaused } from '@/lib/solar/solar-clock';
+import { openWorld } from '@/lib/world-store';
+import { CraftPortrait } from './craft-portrait';
+import { DeepSkyPanel } from './deep-sky-panel';
+import { LabelBoard, SolarLabels } from './solar-labels';
+import { LandedList } from './landed-list';
+import { LandedPanel } from './landed-panel';
+import { SolarPanel } from './solar-panel';
+import { SolarScene } from './solar-scene';
+import { SolarTimeBar } from './solar-time-bar';
+import { MomentList } from './moment-list';
+import { TOOLBAR_BUTTON, ToolbarMenu } from './toolbar-menu';
+import { WorldPicker } from './world-picker';
+
+type Option = 'showOrbits' | 'showLabels' | 'showAsteroids' | 'showSpacecraft' | 'showDeepSky';
+const OPTIONS: { key: Option; label: string }[] = [
+  { key: 'showOrbits', label: 'ORBITS' },
+  { key: 'showLabels', label: 'NAMES' },
+  { key: 'showAsteroids', label: 'ASTEROIDS AND COMETS' },
+  { key: 'showSpacecraft', label: 'SPACECRAFT' },
+  { key: 'showDeepSky', label: 'NEBULAE AND GALAXIES' },
+];
+
+function Options({ view }: { view: SolarViewState }) {
+  return (
+    <div className="p-2">
+      {OPTIONS.map(({ key, label }) => (
+        <button
+          key={key}
+          role="switch"
+          aria-checked={view[key]}
+          onClick={() => setSolarView({ [key]: !view[key] })}
+          className="w-full flex items-center gap-2 px-1 py-1.5 text-left hover:bg-[rgba(0,255,65,0.05)] rounded"
+        >
+          <span className="text-[#00FF41]">[{view[key] ? 'x' : '\u00A0'}]</span>
+          <span className={view[key] ? 'text-foreground' : 'text-muted-foreground'}>{label}</span>
+        </button>
+      ))}
+      <p className="text-[10px] text-muted-foreground mt-2 px-1 leading-relaxed font-sans">
+        Sizes and distances are true to scale, and every dot in the asteroid belt is a real asteroid on its own orbit. Brightness is evened out, so that distant worlds stay visible. Nebulae and galaxies are long-exposure photos at their true place and size in the sky; the eye would see them far fainter.
+      </p>
+    </div>
+  );
+}
+
+type Menu = 'worlds' | 'moments' | 'options';
+
+function LandedCraft({ body }: { body: SolarBody }) {
+  const place = landingPlaceOf(body.id);
+  const model = LANDED_MODELS[body.id];
+  return (
+    <LandedPanel body={body} onClose={() => setSolarView({ selectedId: null })}>
+      {place && (
+        <button
+          onClick={() => {
+            visitLanding(place.id, body.id);
+            openWorld('landing');
+          }}
+          className="w-full flex items-center justify-center gap-2 rounded border border-[#7dffb0]/60 text-[#7dffb0] hover:bg-[#7dffb0]/10 px-3 py-2.5 text-xs transition-colors"
+        >
+          <Footprints className="w-4 h-4" /> STAND ON THE GROUND THERE
+        </button>
+      )}
+      {model && !place && (
+        <>
+          <CraftPortrait file={model.file} name={body.name} />
+          <p className="text-[10px] leading-relaxed text-muted-foreground">{model.note ?? '3D model by NASA.'}</p>
+        </>
+      )}
+      <LandedList world={getBody(body.parent!)!} except={body.id} />
+    </LandedPanel>
+  );
+}
+
+export default function SolarSystemView() {
+  const view = useSolarView();
+  const place = view.deepSkyId ?? view.selectedId ?? view.focusId;
+  const [opened, setOpened] = useState<{ menu: Menu; place: string } | null>(null);
+  const menu = opened?.place === place ? opened.menu : null; // going somewhere else closes it
+  const closeMenu = () => setOpened(null);
+  const toggleMenu = (name: Menu) => () => setOpened(menu === name ? null : { menu: name, place });
+  usePastMission(view.focusId);
+  const board = useMemo(() => new LabelBoard(), []);
+  const selected = view.selectedId ? getBody(view.selectedId) : undefined;
+  const deepSky = view.deepSkyId ? getDeepSkyObject(view.deepSkyId) : undefined;
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target !== document.body) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        setSolarPaused(!getSolarClock().paused);
+      } else if (e.key === 'Escape') {
+        setOpened(null);
+        const { selectedId, deepSkyId } = getSolarView();
+        if (selectedId || deepSkyId) setSolarView({ selectedId: null, deepSkyId: null });
+        else openWorld('earth');
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  return (
+    <>
+      <div className={`fixed inset-0 pt-14 pb-10 z-[36] bg-black transition-[padding] duration-300 ${selected || deepSky ? 'md:pr-[380px] max-md:pb-[calc(45dvh_+_2.5rem)]' : ''}`}>
+        <div className="relative w-full h-full">
+          <SolarScene board={board} />
+          <SolarLabels board={board} />
+          {menu && <div className="absolute inset-0 z-[34]" onClick={closeMenu} />}
+          <div className="absolute top-3 left-3 right-3 z-[35] font-mono text-[11px] flex flex-wrap items-start gap-2 pointer-events-none [&>*]:pointer-events-auto">
+            <button onClick={() => openWorld('earth')} className={`${TOOLBAR_BUTTON} !text-[#7fb4ff]`} title="Back to Earth and its satellites">
+              <Globe className="w-3.5 h-3.5" /> EARTH<span className="max-sm:sr-only"> VIEW</span>
+            </button>
+            <ToolbarMenu label="GO TO" icon={<Compass className="w-3.5 h-3.5 text-[#FFB300]" />} isOpen={menu === 'worlds'} onToggle={toggleMenu('worlds')}>
+              <WorldPicker onPicked={closeMenu} />
+            </ToolbarMenu>
+            <ToolbarMenu label="MOMENTS" icon={<History className="w-3.5 h-3.5 text-[#d39bff]" />} isOpen={menu === 'moments'} onToggle={toggleMenu('moments')} width="sm:w-96">
+              <MomentList onPicked={closeMenu} />
+            </ToolbarMenu>
+            <ToolbarMenu label="VIEW" icon={<Eye className="w-3.5 h-3.5 text-[#00D4FF]" />} isOpen={menu === 'options'} onToggle={toggleMenu('options')} width="sm:w-64">
+              <Options view={view} />
+            </ToolbarMenu>
+            {(view.focusId !== 'sun' || selected || deepSky) && (
+              <button onClick={() => setSolarView({ focusId: 'sun', selectedId: null, deepSkyId: null, flight: view.flight + 1 })} className={TOOLBAR_BUTTON} title="See the whole inner solar system">
+                <Maximize className="w-3.5 h-3.5" /> WHOLE SYSTEM
+              </button>
+            )}
+          </div>
+          {!deepSky && <SolarTimeBar />}
+        </div>
+      </div>
+      {selected && (selected.kind === 'landed' ? <LandedCraft key={selected.id} body={selected} /> : <SolarPanel key={selected.id} body={selected} />)}
+      {deepSky && <DeepSkyPanel key={deepSky.id} object={deepSky} />}
+    </>
+  );
+}

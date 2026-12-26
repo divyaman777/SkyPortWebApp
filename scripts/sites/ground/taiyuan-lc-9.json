@@ -1,0 +1,24 @@
+{
+ "base": 1460,
+ "far": {
+  "east": -405.9382003022446,
+  "north": 23.5733570096437,
+  "size": 12000,
+  "photo": {
+   "file": "taiyuan-lc-9-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-10-06"
+  }
+ },
+ "near": [
+  {
+   "east": -405.9382003022447,
+   "north": 23.573357009643587,
+   "size": 1687.5,
+   "column": 55,
+   "row": 55,
+   "cells": 18,
+   "photo": null
+  }
+ ]
+}

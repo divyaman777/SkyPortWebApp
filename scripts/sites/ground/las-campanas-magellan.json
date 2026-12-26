@@ -1,0 +1,33 @@
+{
+ "base": 2258,
+ "far": {
+  "east": 298.5252332445188,
+  "north": -1835.8307746554583,
+  "size": 12787.304432754154,
+  "photo": {
+   "file": "las-campanas-magellan-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-04-12"
+  }
+ },
+ "near": [
+  {
+   "east": 748.0789047085318,
+   "north": -3683.995868451957,
+   "size": 1498.5122382133775,
+   "column": 61,
+   "row": 38,
+   "cells": 15,
+   "photo": null
+  },
+  {
+   "east": -51.12762233860212,
+   "north": 112.23513502193236,
+   "size": 1498.5122382133775,
+   "column": 53,
+   "row": 76,
+   "cells": 15,
+   "photo": null
+  }
+ ]
+}

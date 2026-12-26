@@ -1,0 +1,27 @@
+{
+ "base": 2,
+ "far": {
+  "east": -161.4590275950733,
+  "north": -151.33650419775816,
+  "size": 12000,
+  "photo": {
+   "file": "mars-lp-0a-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-10-08"
+  }
+ },
+ "near": [
+  {
+   "east": -114.58402759507317,
+   "north": -104.46150419775859,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": {
+    "file": "mars-lp-0a-near-0.webp",
+    "credit": "USGS The National Map"
+   }
+  }
+ ]
+}

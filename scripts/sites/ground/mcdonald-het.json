@@ -1,0 +1,27 @@
+{
+ "base": 2016,
+ "far": {
+  "east": 0,
+  "north": 0,
+  "size": 12000,
+  "photo": {
+   "file": "mcdonald-het-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2025",
+   "date": "2025-12-02"
+  }
+ },
+ "near": [
+  {
+   "east": 46.875,
+   "north": 46.875,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": {
+    "file": "mcdonald-het-near-0.webp",
+    "credit": "USGS The National Map"
+   }
+  }
+ ]
+}

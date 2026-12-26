@@ -6,13 +6,30 @@
  *   ?view=sky                       the visitor's own sky; never the sender's location
  *   ?sim=artemis-ii                 a simulation
  *   ?sat=101512&t=20261226T143000Z  a moment (UTC) other than now
+ *   ?world=saturn                   a world or a craft in the solar system, with or without a moment
+ *   ?world=m42                      a nebula, a star cluster or another galaxy
+ *   ?site=ksc-lc-39b                a space site on the ground
+ *   ?landing=apollo-11              a landing place on the Moon or Mars, or a craft there (yutu)
  * Views that are the default for what is selected are left out.
  */
 
+import { getLandingPlace, landingPlaceOf } from './landing/places';
 import { REGISTRY_BY_NORAD } from './satellite-registry';
+import { getBody } from './solar/bodies';
+import { getDeepSkyObject } from './solar/deep-sky';
+import { getSite } from './sites/places';
 import { CAMERA_MODES, type CameraMode } from './view-store';
 
+/** Somewhere away from the globe. */
+export interface SharedPlace {
+  world: 'solar' | 'site' | 'landing';
+  /** Of a solar system body, a deep sky object, a site, a landing place or what stands on one. */
+  id: string;
+}
+
 export interface SharedView {
+  /** Null for the Earth view, which the other fields describe. */
+  place: SharedPlace | null;
   /** A registry id such as 'iss', or a catalogue number. */
   satellite: string | null;
   /** Null for the default view of whatever is selected. */
@@ -22,7 +39,9 @@ export interface SharedView {
   time: Date | null;
 }
 
-const PARAMS = ['sat', 'view', 'sim', 't'];
+/** The parameter that names a place in each world. */
+const PLACE_PARAMS: Record<SharedPlace['world'], string> = { solar: 'world', site: 'site', landing: 'landing' };
+const PARAMS = ['sat', 'view', 'sim', 't', ...Object.values(PLACE_PARAMS)];
 const ARTEMIS = 'artemis-ii';
 
 // ─── Reading ─────────────────────────────────────────────────
@@ -54,14 +73,28 @@ function isViewPossible(mode: CameraMode, satellite: string | null, isArtemis: b
   }
 }
 
+function parsePlace(params: URLSearchParams): SharedPlace | null {
+  const idIn = (world: SharedPlace['world']) => params.get(PLACE_PARAMS[world])?.toLowerCase() ?? '';
+  const places: [SharedPlace['world'], boolean][] = [
+    ['solar', !!getBody(idIn('solar')) || !!getDeepSkyObject(idIn('solar'))],
+    ['site', !!getSite(idIn('site'))],
+    ['landing', !!(getLandingPlace(idIn('landing')) ?? landingPlaceOf(idIn('landing')))],
+  ];
+  const world = places.find(([, isKnown]) => isKnown)?.[0];
+  return world ? { world, id: idIn(world) } : null;
+}
+
 /** Links get cut short and mistyped, so whatever makes no sense is left out. */
 export function parseSharedView(query: string): SharedView {
   const params = new URLSearchParams(query);
+  const place = parsePlace(params);
+  if (place) return { place, satellite: null, cameraMode: null, simulations: [], time: place.world === 'solar' ? parseTime(params.get('t')) : null };
   const mode = CAMERA_MODES.find(known => known === params.get('view')?.toLowerCase()) ?? null;
   const simulations = [...new Set(params.getAll('sim').map(id => id.toLowerCase()))];
   const isArtemis = simulations.includes(ARTEMIS);
   const satellite = normalizeSatellite(params.get('sat') ?? '') ?? (mode === 'cupola' ? 'iss' : null);
   return {
+    place: null,
     satellite,
     cameraMode: mode && isViewPossible(mode, satellite, isArtemis) ? mode : null,
     simulations,
@@ -70,11 +103,13 @@ export function parseSharedView(query: string): SharedView {
 }
 
 export const isDefaultView = (view: SharedView): boolean =>
-  !view.satellite && !view.cameraMode && view.simulations.length === 0 && !view.time;
+  !view.place && !view.satellite && !view.cameraMode && view.simulations.length === 0 && !view.time;
 
 // ─── Writing ─────────────────────────────────────────────────
 
 export interface CurrentView {
+  /** Covers everything else while open. */
+  place?: SharedPlace | null;
   satellite: { registryId?: string; noradId: number } | null;
   cameraMode: CameraMode;
   simulations: string[];
@@ -94,9 +129,13 @@ const compactTime = (date: Date): string => date.toISOString().slice(0, 19).repl
 export function toQuery(view: CurrentView, time: Date | null = null, existing = ''): string {
   const params = new URLSearchParams(existing);
   PARAMS.forEach(name => params.delete(name));
-  if (view.satellite) params.set('sat', view.satellite.registryId ?? String(view.satellite.noradId));
-  if (view.cameraMode !== defaultMode(view)) params.set('view', view.cameraMode);
-  view.simulations.forEach(id => params.append('sim', id));
+  if (view.place) {
+    params.set(PLACE_PARAMS[view.place.world], view.place.id);
+  } else {
+    if (view.satellite) params.set('sat', view.satellite.registryId ?? String(view.satellite.noradId));
+    if (view.cameraMode !== defaultMode(view)) params.set('view', view.cameraMode);
+    view.simulations.forEach(id => params.append('sim', id));
+  }
   if (time) params.set('t', compactTime(time));
   const query = params.toString();
   return query && `?${query}`;

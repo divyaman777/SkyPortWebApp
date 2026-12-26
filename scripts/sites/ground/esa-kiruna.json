@@ -1,0 +1,24 @@
+{
+ "base": 389,
+ "far": {
+  "east": 53.5417687367402,
+  "north": 72.27680215182546,
+  "size": 12000,
+  "photo": {
+   "file": "esa-kiruna-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2025",
+   "date": "2025-07-14"
+  }
+ },
+ "near": [
+  {
+   "east": 100.41676873673987,
+   "north": 119.1518021518259,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": null
+  }
+ ]
+}

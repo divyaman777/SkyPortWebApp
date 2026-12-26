@@ -11,6 +11,7 @@ import { pushSupport, togglePassAlerts, usePassAlerts } from '@/lib/push-alerts'
 interface StatusBarProps {
   /** Satellites over the user's horizon; null while their location is unknown. */
   overheadCount: number | null;
+  showOverhead: boolean;
   onOverheadClick: () => void;
   selectedSatellite: Satellite | null;
   onSupportClick?: () => void;
@@ -103,7 +104,7 @@ function KpChip() {
   );
 }
 
-export function StatusBar({ overheadCount, onOverheadClick, selectedSatellite, onSupportClick, onViewListClick, onEventsClick }: StatusBarProps) {
+export function StatusBar({ overheadCount, showOverhead, onOverheadClick, selectedSatellite, onSupportClick, onViewListClick, onEventsClick }: StatusBarProps) {
   const [cursorVisible, setCursorVisible] = useState(true);
 
   useEffect(() => {
@@ -149,7 +150,7 @@ export function StatusBar({ overheadCount, onOverheadClick, selectedSatellite, o
           <NextLaunchChip onClick={onEventsClick} />
           <KpChip />
           <AlertsChip />
-          <button
+          {showOverhead && <button
             onClick={onOverheadClick}
             title="Satellites over your horizon. Click to look up"
             className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0 hover:text-foreground"
@@ -158,7 +159,7 @@ export function StatusBar({ overheadCount, onOverheadClick, selectedSatellite, o
             <span className="text-[#00FF41] font-vt323 text-base glow-green">{overheadCount?.toLocaleString('en-US') ?? '?'}</span>
             <span className="text-muted-foreground hidden sm:inline">objects</span>
             <span className="text-muted-foreground sm:hidden">above you</span>
-          </button>
+          </button>}
           <button
             onClick={onViewListClick}
             className="hidden md:flex items-center gap-2 px-2 py-1 glass-panel rounded hover:bg-[rgba(0,255,65,0.1)] transition-colors flex-shrink-0"

@@ -1,0 +1,27 @@
+{
+ "base": 1497,
+ "far": {
+  "east": -478.00006082012027,
+  "north": 477.0824917419455,
+  "size": 12000,
+  "photo": {
+   "file": "jaxa-usuda-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-10-08"
+  }
+ },
+ "near": [
+  {
+   "east": -478.00006082011987,
+   "north": 477.0824917419459,
+   "size": 1500,
+   "column": 56,
+   "row": 56,
+   "cells": 16,
+   "photo": {
+    "file": "jaxa-usuda-near-0.webp",
+    "credit": "Geospatial Information Authority of Japan"
+   }
+  }
+ ]
+}

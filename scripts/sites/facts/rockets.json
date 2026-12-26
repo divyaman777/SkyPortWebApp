@@ -1,0 +1,3880 @@
+[
+ {
+  "id": "falcon-9",
+  "name": "Falcon 9 Block 5",
+  "maker": "SpaceX",
+  "country": "United States",
+  "status": "operating",
+  "firstFlight": "2018-05-11 (Block 5); 2010-06-04 (first Falcon 9)",
+  "dims": {
+   "heightM": 70.0,
+   "heightExtendedFairingM": 75.2,
+   "coreDiameterM": 3.66,
+   "fairingDiameterM": 5.2,
+   "fairingLengthM": 13.2,
+   "extendedFairingLengthM": 18.7,
+   "fairingDoorDiameterM": 0.61,
+   "landingLegs": 4,
+   "gridFins": 4
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "Merlin 1D",
+    "engineCount": 9,
+    "propellants": "LOX / RP-1",
+    "lengthM": 41.2,
+    "diameterM": 3.66
+   },
+   {
+    "name": "Second stage",
+    "engines": "Merlin Vacuum (MVac)",
+    "engineCount": 1,
+    "propellants": "LOX / RP-1",
+    "lengthM": 13.8,
+    "diameterM": 3.66
+   }
+  ],
+  "massAtLiftoffT": 549,
+  "thrustAtLiftoffKN": 7605,
+  "payloadLeoKg": null,
+  "look": "White rounded nose cone, wider than the body. White second stage, a black band (interstage) with four folded grid fins, then a long white booster that is often grey with soot after earlier flights. Four black folded landing legs around the bottom, tall dark SPACEX letters down the booster and a US flag.",
+  "sources": [
+   "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf",
+   "https://en.wikipedia.org/wiki/Falcon_9_Block_5"
+  ],
+  "unverified": [
+   "stage lengths and mass: from Wikipedia, not in the user guide"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg",
+   "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf"
+  ]
+ },
+ {
+  "id": "falcon-heavy",
+  "name": "Falcon Heavy",
+  "maker": "SpaceX",
+  "country": "United States",
+  "status": "operating",
+  "firstFlight": "2018-02-06",
+  "dims": {
+   "heightM": 70.0,
+   "heightExtendedFairingM": 75.2,
+   "coreDiameterM": 3.66,
+   "fairingDiameterM": 5.2,
+   "fairingLengthM": 13.2,
+   "extendedFairingLengthM": 18.7,
+   "boosterCount": 2,
+   "boosterDiameterM": 3.66,
+   "landingLegs": 12,
+   "gridFins": 12,
+   "maxWidthM": 12.2
+  },
+  "stages": [
+   {
+    "name": "Side boosters (2)",
+    "engines": "Merlin 1D",
+    "engineCount": 18,
+    "propellants": "LOX / RP-1",
+    "lengthM": null,
+    "diameterM": 3.66
+   },
+   {
+    "name": "Center core",
+    "engines": "Merlin 1D",
+    "engineCount": 9,
+    "propellants": "LOX / RP-1",
+    "lengthM": null,
+    "diameterM": 3.66
+   },
+   {
+    "name": "Second stage",
+    "engines": "Merlin Vacuum (MVac)",
+    "engineCount": 1,
+    "propellants": "LOX / RP-1",
+    "lengthM": 13.8,
+    "diameterM": 3.66
+   }
+  ],
+  "massAtLiftoffT": 1420,
+  "thrustAtLiftoffKN": 22819,
+  "payloadLeoKg": null,
+  "look": "Three white Falcon boosters side by side. The two outer ones end in white pointed nose cones; the middle one carries a black band, a white second stage and a wider white rounded nose cone. Folded grid fins near the top of each booster and black folded landing legs around the bottom.",
+  "sources": [
+   "https://www.spacex.com/assets/media/falcon-users-guide-2025-05-09.pdf",
+   "https://en.wikipedia.org/wiki/Falcon_Heavy",
+   "https://en.wikipedia.org/wiki/Falcon_9_Block_5"
+  ],
+  "unverified": [
+   "width, second stage length and mass: from Wikipedia"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/falcon_heavy_image_20220129192819.jpeg"
+  ]
+ },
+ {
+  "id": "sls-block-1",
+  "name": "Space Launch System (Block 1)",
+  "maker": "NASA; Boeing (core stage), Northrop Grumman (boosters), ULA (upper stage)",
+  "country": "United States",
+  "status": "operating",
+  "firstFlight": "2022-11-16",
+  "dims": {
+   "heightM": 98.3,
+   "coreDiameterM": 8.4,
+   "coreStageLengthM": 64.6,
+   "fairingDiameterM": null,
+   "fairingLengthM": null,
+   "boosterCount": 2,
+   "boosterLengthM": 54.0,
+   "boosterDiameterM": 3.7,
+   "upperStageLengthM": 13.7,
+   "upperStageDiameterM": 5.1,
+   "stageAdapterHeightM": 8.4,
+   "stageAdapterBottomDiameterM": 8.4,
+   "stageAdapterTopDiameterM": 5.0,
+   "orionStageAdapterHeightM": 1.5,
+   "orionStageAdapterDiameterM": 5.5,
+   "mainEngineHeightM": 4.3,
+   "mainEngineNozzleDiameterM": 2.4,
+   "hydrogenTankLengthM": 39.7,
+   "intertankLengthM": 6.7,
+   "engineSectionLengthM": 6.9
+  },
+  "stages": [
+   {
+    "name": "Solid rocket boosters (2)",
+    "engines": "Five-segment solid motor",
+    "engineCount": 2,
+    "propellants": "PBAN solid propellant",
+    "lengthM": 54.0,
+    "diameterM": 3.7,
+    "thrustKN": 14679
+   },
+   {
+    "name": "Core stage",
+    "engines": "RS-25",
+    "engineCount": 4,
+    "propellants": "LOX / LH2",
+    "lengthM": 64.6,
+    "diameterM": 8.4
+   },
+   {
+    "name": "Interim Cryogenic Propulsion Stage",
+    "engines": "RL10 (B-2 on Artemis I, C-2 on Artemis II)",
+    "engineCount": 1,
+    "propellants": "LOX / LH2",
+    "lengthM": 13.7,
+    "diameterM": 5.1
+   }
+  ],
+  "massAtLiftoffT": 2603,
+  "thrustAtLiftoffKN": 36786,
+  "payloadLeoKg": 95000,
+  "look": "White Orion capsule with a thin escape tower on top, a pale cone-shaped adapter, then a tall core covered in orange-brown foam. Two long white boosters stand on either side, with black-and-white check marks and the red NASA worm lettering.",
+  "sources": [
+   "https://www.nasa.gov/wp-content/uploads/2022/03/sls-reference-guide-2022-v2-508-0.pdf",
+   "https://www.nasa.gov/reference/space-launch-system/"
+  ],
+  "unverified": [],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/space_launch_sy_image_20260405204639.jpg"
+  ]
+ },
+ {
+  "id": "atlas-v",
+  "name": "Atlas V (551)",
+  "maker": "United Launch Alliance",
+  "country": "United States",
+  "status": "operating; being retired in favour of Vulcan",
+  "firstFlight": "2002-08-21 (401); 2006-01-19 (551)",
+  "dims": {
+   "heightM": 59.7,
+   "heightMediumFairingM": 62.5,
+   "heightLongFairingM": 65.5,
+   "height400SeriesM": 57.3,
+   "heightStarlinerM": 52.4,
+   "coreDiameterM": 3.81,
+   "coreLengthM": 32.5,
+   "fairingDiameterM": 5.4,
+   "fairingLengthM": 20.7,
+   "fairingMediumLengthM": 23.4,
+   "fairingLongLengthM": 26.5,
+   "boosterCount": 5,
+   "boosterLengthM": 20.1,
+   "boosterDiameterM": 1.58,
+   "centaurLengthM": 12.68,
+   "centaurDiameterM": 3.05,
+   "interstageDiameterM": 3.83
+  },
+  "stages": [
+   {
+    "name": "Solid rocket boosters (5)",
+    "engines": "GEM 63",
+    "engineCount": 5,
+    "propellants": "HTPB solid propellant",
+    "lengthM": 20.1,
+    "diameterM": 1.58
+   },
+   {
+    "name": "Common Core Booster",
+    "engines": "RD-180 (one engine, two nozzles)",
+    "engineCount": 1,
+    "propellants": "LOX / RP-1",
+    "lengthM": 32.5,
+    "diameterM": 3.81,
+    "thrustKN": 3827
+   },
+   {
+    "name": "Centaur",
+    "engines": "RL10C-1",
+    "engineCount": 1,
+    "propellants": "LOX / LH2",
+    "lengthM": 12.68,
+    "diameterM": 3.05
+   }
+  ],
+  "massAtLiftoffT": 590,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": 18510,
+  "look": "White nose cone in two styles: slim and pointed (400 series) or wide and rounded (500 series). White upper section, a bronze-coloured first stage and up to five slim white boosters around the bottom. Mission logos and a US flag on the upper part.",
+  "sources": [
+   "https://www.ulalaunch.com/docs/default-source/rockets/251015_atlas_cutawayposter.pdf",
+   "https://www.ulalaunch.com/docs/default-source/rockets/atlasvusersguide2010a.pdf",
+   "https://www.ulalaunch.com/rockets/atlas-v",
+   "https://en.wikipedia.org/wiki/Atlas_V"
+  ],
+  "unverified": [
+   "massAtLiftoffT: Wikipedia, largest version",
+   "boosters: GEM 63 name and length from Wikipedia; the user guide describes the older AJ-60A (17 m)"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/atlas_v_image_20201212013334.jpeg",
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/atlas2520v252_image_20200729144937.jpg"
+  ]
+ },
+ {
+  "id": "vulcan",
+  "name": "Vulcan Centaur",
+  "maker": "United Launch Alliance",
+  "country": "United States",
+  "status": "grounded after its failure on 15 November 2026",
+  "firstFlight": "2024-01-08",
+  "dims": {
+   "heightM": 61.6,
+   "heightLongFairingM": 67.4,
+   "coreDiameterM": 5.4,
+   "coreLengthM": 33.3,
+   "fairingDiameterM": 5.4,
+   "fairingLengthM": 15.5,
+   "fairingLongLengthM": 21.3,
+   "boosterCountOptions": [
+    0,
+    2,
+    4,
+    6
+   ],
+   "boosterLengthM": 21.98,
+   "boosterDiameterM": 1.62,
+   "centaurLengthM": 11.7,
+   "centaurDiameterM": 5.4
+  },
+  "stages": [
+   {
+    "name": "Solid rocket boosters (0, 2, 4 or 6)",
+    "engines": "GEM 63XL",
+    "engineCount": null,
+    "propellants": "HTPB solid propellant",
+    "lengthM": 21.98,
+    "diameterM": 1.62
+   },
+   {
+    "name": "Booster",
+    "engines": "BE-4",
+    "engineCount": 2,
+    "propellants": "LOX / liquefied natural gas",
+    "lengthM": 33.3,
+    "diameterM": 5.4,
+    "thrustKN": 4893
+   },
+   {
+    "name": "Centaur V",
+    "engines": "RL10C",
+    "engineCount": 2,
+    "propellants": "LOX / LH2",
+    "lengthM": 11.7,
+    "diameterM": 5.4
+   }
+  ],
+  "massAtLiftoffT": 546.7,
+  "thrustAtLiftoffKN": 17257,
+  "payloadLeoKg": 27200,
+  "look": "One straight, wide body of the same width from top to bottom. White rounded nose cone and white upper stage, a pale grey first stage with a large red panel near the bottom, and up to six slim white boosters with pointed tips.",
+  "sources": [
+   "https://www.ulalaunch.com/docs/default-source/rockets/vulcancentaur.pdf",
+   "https://www.ulalaunch.com/docs/default-source/rockets/2023_vulcan_user_guide.pdf",
+   "https://www.ulalaunch.com/rockets/vulcan-centaur",
+   "https://en.wikipedia.org/wiki/Vulcan_Centaur"
+  ],
+  "unverified": [
+   "thrustAtLiftoffKN: two BE-4 (4,893 kN, user guide) plus six boosters (12,364 kN, Wikipedia); with no boosters it is 4,893 kN",
+   "massAtLiftoffT: Wikipedia, version with six boosters"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/vulcan_vc4s_v-0_image_20250812014341.jpeg"
+  ]
+ },
+ {
+  "id": "electron",
+  "name": "Electron",
+  "maker": "Rocket Lab",
+  "country": "United States / New Zealand",
+  "status": "operating",
+  "firstFlight": "2017-05-25",
+  "dims": {
+   "heightM": 18.0,
+   "coreDiameterM": 1.2,
+   "fairingDiameterM": 1.2,
+   "fairingLengthM": 2.5,
+   "kickStageHeightM": 0.405,
+   "kickStageDiameterM": 1.2
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "Rutherford (sea level)",
+    "engineCount": 9,
+    "propellants": "LOX / kerosene",
+    "lengthM": 12.1,
+    "diameterM": 1.2
+   },
+   {
+    "name": "Second stage",
+    "engines": "Rutherford Vacuum",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": 2.4,
+    "diameterM": 1.2
+   },
+   {
+    "name": "Kick stage",
+    "engines": "Curie",
+    "engineCount": 1,
+    "propellants": "Liquid bipropellant",
+    "lengthM": 0.405,
+    "diameterM": 1.2
+   }
+  ],
+  "massAtLiftoffT": 13.0,
+  "thrustAtLiftoffKN": 224,
+  "payloadLeoKg": null,
+  "look": "Slim and small. Black pointed nose cone. The body is black carbon fibre, on many flights with a white first stage and black bands higher up.",
+  "sources": [
+   "https://rocketlabusa.com/assets/Electron-Payload-User-Guide-7.0-v6.pdf",
+   "https://en.wikipedia.org/wiki/Rocket_Lab_Electron"
+  ],
+  "unverified": [
+   "stage lengths: from Wikipedia",
+   "payloadLeoKg: sources mix older (225 kg) and newer (300 kg) values"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/electron_image_20190705175640.jpeg",
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/electron25202_image_20230824185319.jpeg",
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/electron25202_image_20201120015105.jpg"
+  ]
+ },
+ {
+  "id": "firefly-alpha",
+  "name": "Firefly Alpha",
+  "maker": "Firefly Aerospace",
+  "country": "United States",
+  "status": "operating",
+  "firstFlight": "2021-09-03",
+  "dims": {
+   "heightM": 29.48,
+   "heightBlock2M": 31.7,
+   "coreDiameterM": 1.82,
+   "fairingDiameterM": 2.2,
+   "fairingLengthM": 5.0
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "Reaver 1",
+    "engineCount": 4,
+    "propellants": "LOX / RP-1",
+    "lengthM": null,
+    "diameterM": 1.82
+   },
+   {
+    "name": "Second stage",
+    "engines": "Lightning 1",
+    "engineCount": 1,
+    "propellants": "LOX / RP-1",
+    "lengthM": null,
+    "diameterM": 1.82
+   }
+  ],
+  "massAtLiftoffT": 54.12,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": 1030,
+  "look": "Light grey rounded nose cone, slightly wider than the body, a black section with the white firefly logo below it, then a light first stage that turns dark black near the engines.",
+  "sources": [
+   "https://fireflyspace.com/wp-content/uploads/2026/09/Alpha-PUG-5.3-1.pdf",
+   "https://fireflyspace.com/alpha/",
+   "https://en.wikipedia.org/wiki/Firefly_Alpha"
+  ],
+  "unverified": [
+   "thrustAtLiftoffKN: the user guide gives only the vacuum value (836.3 kN); Wikipedia gives 736.1 kN",
+   "coreDiameterM: Wikipedia; the user guide gives the largest diameter, 2.2 m"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/firefly_alpha_l_image_20240605174156.jpeg"
+  ]
+ },
+ {
+  "id": "lvm3",
+  "name": "LVM3 (GSLV Mk III)",
+  "maker": "ISRO",
+  "country": "India",
+  "status": "operating",
+  "firstFlight": "2017-06-05 (first orbital flight); 2014-12-18 (suborbital test)",
+  "dims": {
+   "heightM": 43.5,
+   "coreDiameterM": 4.0,
+   "coreLengthM": 21.4,
+   "fairingDiameterM": 5.0,
+   "fairingLengthM": null,
+   "boosterCount": 2,
+   "boosterLengthM": 26.22,
+   "boosterDiameterM": 3.2,
+   "upperStageLengthM": 13.5,
+   "upperStageDiameterM": 4.0
+  },
+  "stages": [
+   {
+    "name": "S200 strap-ons (2)",
+    "engines": "S200 solid motor",
+    "engineCount": 2,
+    "propellants": "HTPB solid propellant",
+    "lengthM": 26.22,
+    "diameterM": 3.2
+   },
+   {
+    "name": "L110 core",
+    "engines": "Vikas",
+    "engineCount": 2,
+    "propellants": "UH25 / N2O4",
+    "lengthM": 21.4,
+    "diameterM": 4.0
+   },
+   {
+    "name": "C25 cryogenic stage",
+    "engines": "CE-20",
+    "engineCount": 1,
+    "propellants": "LOX / LH2",
+    "lengthM": 13.5,
+    "diameterM": 4.0
+   }
+  ],
+  "massAtLiftoffT": 640,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": 10000,
+  "look": "Light grey egg-shaped nose cone with the ISRO logo, wider than the body, a dark upper stage, a light core and two very large white boosters with slanted pointed tips. The boosters are more than half as tall as the rocket.",
+  "sources": [
+   "https://www.isro.gov.in/media_isro/pdf/LVM3M6/LVM3M6_Brochure_201225.pdf",
+   "https://www.isro.gov.in/media_isro/pdf/CMS-03-LVM3M5_Brochure.pdf",
+   "https://www.isro.gov.in/GSLVmk3_CON.html",
+   "https://en.wikipedia.org/wiki/LVM3"
+  ],
+  "unverified": [
+   "payloadLeoKg, engine names: from Wikipedia"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/gslv2520mk2520iii_image_20190604000938.jpg"
+  ]
+ },
+ {
+  "id": "gslv-mk2",
+  "name": "GSLV Mk II",
+  "maker": "ISRO",
+  "country": "India",
+  "status": "operating",
+  "firstFlight": "2010-04-15",
+  "dims": {
+   "heightM": 51.7,
+   "coreDiameterM": 2.8,
+   "firstStageLengthM": 20.176,
+   "fairingDiameterM": 4.0,
+   "fairingLengthM": null,
+   "boosterCount": 4,
+   "boosterLengthM": 19.682,
+   "boosterDiameterM": 2.1,
+   "secondStageLengthM": 11.958,
+   "thirdStageLengthM": 9.894
+  },
+  "stages": [
+   {
+    "name": "L40H strap-ons (4)",
+    "engines": "Vikas",
+    "engineCount": 4,
+    "propellants": "UH25 / N2O4",
+    "lengthM": 19.682,
+    "diameterM": 2.1
+   },
+   {
+    "name": "GS1 (S139)",
+    "engines": "S139 solid motor",
+    "engineCount": 1,
+    "propellants": "HTPB solid propellant",
+    "lengthM": 20.176,
+    "diameterM": 2.8
+   },
+   {
+    "name": "GS2 (GL40HT)",
+    "engines": "Vikas",
+    "engineCount": 1,
+    "propellants": "UH25 / N2O4",
+    "lengthM": 11.958,
+    "diameterM": 2.8
+   },
+   {
+    "name": "GS3 (CUS15)",
+    "engines": "CE-7.5",
+    "engineCount": 1,
+    "propellants": "LOX / LH2",
+    "lengthM": 9.894,
+    "diameterM": 2.8
+   }
+  ],
+  "massAtLiftoffT": 420.5,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": 6000,
+  "look": "White pointed nose cone with the ISRO logo, wider than the body. Slim upper stages in white and black, and four long white boosters around the first stage. A deep black band separates the stages.",
+  "sources": [
+   "https://sky-brokers.com/wp-content/uploads/2025/09/ISRO-GSLV-F16NISAR-Launch-Brochure.pdf",
+   "https://www.isro.gov.in/GSLV_CON.html",
+   "https://en.wikipedia.org/wiki/Geosynchronous_Satellite_Launch_Vehicle"
+  ],
+  "unverified": [
+   "third stage engine name (CE-7.5): from Wikipedia"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/gslv2520mk2520ii_image_20190825171642.jpg",
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/second_launch_p_image_20240311093204.jpeg"
+  ]
+ },
+ {
+  "id": "pslv",
+  "name": "PSLV (XL configuration)",
+  "maker": "ISRO",
+  "country": "India",
+  "status": "operating",
+  "firstFlight": "1993-09-20 (first PSLV); 2008-10-22 (XL)",
+  "dims": {
+   "heightM": 44.5,
+   "coreDiameterM": 2.8,
+   "firstStageLengthM": 20.0,
+   "fairingDiameterM": null,
+   "fairingLengthM": null,
+   "boosterCount": 6,
+   "boosterLengthM": 12.0,
+   "boosterDiameterM": 1.0,
+   "secondStageLengthM": 12.8,
+   "thirdStageLengthM": 3.6,
+   "thirdStageDiameterM": 2.0,
+   "fourthStageLengthM": 3.0,
+   "fourthStageDiameterM": 1.34
+  },
+  "stages": [
+   {
+    "name": "PSOM-XL strap-ons (6)",
+    "engines": "S12 solid motor",
+    "engineCount": 6,
+    "propellants": "HTPB solid propellant",
+    "lengthM": 12.0,
+    "diameterM": 1.0
+   },
+   {
+    "name": "PS1",
+    "engines": "S139 solid motor",
+    "engineCount": 1,
+    "propellants": "HTPB solid propellant",
+    "lengthM": 20.0,
+    "diameterM": 2.8
+   },
+   {
+    "name": "PS2",
+    "engines": "Vikas",
+    "engineCount": 1,
+    "propellants": "UH25 / N2O4",
+    "lengthM": 12.8,
+    "diameterM": 2.8
+   },
+   {
+    "name": "PS3",
+    "engines": "S7 solid motor",
+    "engineCount": 1,
+    "propellants": "HTPB solid propellant",
+    "lengthM": 3.6,
+    "diameterM": 2.0
+   },
+   {
+    "name": "PS4",
+    "engines": "PS-4 (L-2-5)",
+    "engineCount": 2,
+    "propellants": "MMH / MON-3",
+    "lengthM": 3.0,
+    "diameterM": 1.34
+   }
+  ],
+  "massAtLiftoffT": 321,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": null,
+  "look": "White nose cone with an Indian flag, then a body in broad bands of white and brick red. The tall first stage is white with INDIA written down it, and six slim boosters stand around the bottom in the XL version. The version in the reference photo flew without boosters.",
+  "sources": [
+   "https://www.isro.gov.in/media_isro/pdf/PSLVC61/PSLV_C61_EOS_09_Brochure.pdf",
+   "https://www.isro.gov.in/media_isro/pdf/PSLVC62/PSLV_C62_Brochure080126.pdf",
+   "https://www.isro.gov.in/PSLV_CON.html",
+   "https://en.wikipedia.org/wiki/Polar_Satellite_Launch_Vehicle"
+  ],
+  "unverified": [
+   "look: colours from a PSLV-CA photo (no boosters)"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/pslv_image_20230730102956.jpeg"
+  ]
+ },
+ {
+  "id": "sslv",
+  "name": "SSLV",
+  "maker": "ISRO",
+  "country": "India",
+  "status": "operating",
+  "firstFlight": "2022-08-07",
+  "dims": {
+   "heightM": 34.0,
+   "coreDiameterM": 2.0,
+   "firstStageLengthM": 22.5,
+   "secondStageLengthM": 3.2,
+   "thirdStageLengthM": 2.8,
+   "thirdStageDiameterM": 1.7,
+   "vtmLengthM": 0.85,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "SS1",
+    "engines": "S85 solid motor",
+    "engineCount": 1,
+    "propellants": "HTPB solid propellant",
+    "lengthM": 22.5,
+    "diameterM": 2.0
+   },
+   {
+    "name": "SS2",
+    "engines": "S7 solid motor",
+    "engineCount": 1,
+    "propellants": "HTPB solid propellant",
+    "lengthM": 3.2,
+    "diameterM": 2.0
+   },
+   {
+    "name": "SS3",
+    "engines": "S4 solid motor",
+    "engineCount": 1,
+    "propellants": "HTPB solid propellant",
+    "lengthM": 2.8,
+    "diameterM": 1.7
+   },
+   {
+    "name": "Velocity Trimming Module",
+    "engines": "50 N thrusters",
+    "engineCount": 16,
+    "propellants": "MMH / MON-3",
+    "lengthM": 0.85,
+    "diameterM": 2.0
+   }
+  ],
+  "massAtLiftoffT": 119,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": null,
+  "look": "Slim white rocket with a rounded nose cone, a light blue band below the tip and red-and-white check rings at the joints between the stages.",
+  "sources": [
+   "https://sky-brokers.com/wp-content/uploads/2025/07/ISRO-SSLV-D3EOS-08-Mission-Press-Kit.pdf",
+   "https://www.isro.gov.in/sslv_CON.html",
+   "https://en.wikipedia.org/wiki/Small_Satellite_Launch_Vehicle"
+  ],
+  "unverified": [
+   "motor names: from Wikipedia"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/sslv_image_20220912001724.jpeg"
+  ]
+ },
+ {
+  "id": "long-march-3b-e",
+  "name": "Long March 3B/E",
+  "maker": "China Academy of Launch Vehicle Technology (CALT)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2007-05-13",
+  "dims": {
+   "heightM": 56.326,
+   "coreDiameterM": 3.35,
+   "thirdStageDiameterM": 3.0,
+   "fairingDiameterM": 4.2,
+   "fairingLengthM": 9.56,
+   "boosterCount": 4,
+   "boosterDiameterM": 2.25,
+   "boosterLengthM": 16.1,
+   "secondStageLengthM": 9.943,
+   "thirdStageLengthM": 12.375,
+   "firstStageLengthM": 24.76
+  },
+  "stages": [
+   {
+    "name": "Boosters (4)",
+    "engines": "YF-25",
+    "engineCount": 4,
+    "propellants": "UDMH / N2O4",
+    "lengthM": 16.1,
+    "diameterM": 2.25,
+    "thrustKN": 740.4
+   },
+   {
+    "name": "First stage",
+    "engines": "YF-21C (four YF-20C chambers)",
+    "engineCount": 4,
+    "propellants": "UDMH / N2O4",
+    "lengthM": 24.76,
+    "diameterM": 3.35,
+    "thrustKN": 2961.6
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-24E",
+    "engineCount": 1,
+    "propellants": "UDMH / N2O4",
+    "lengthM": 9.943,
+    "diameterM": 3.35
+   },
+   {
+    "name": "Third stage",
+    "engines": "YF-75",
+    "engineCount": 2,
+    "propellants": "LOX / LH2",
+    "lengthM": 12.375,
+    "diameterM": 3.0
+   }
+  ],
+  "massAtLiftoffT": 458.97,
+  "thrustAtLiftoffKN": 5923,
+  "payloadLeoKg": null,
+  "look": "White rocket with thin dark blue rings at the joints. White nose cone wider than the body, dark letters CZ-3B on the second stage, and four white boosters with pointed tips around the bottom.",
+  "sources": [
+   "https://cgwic.com/Launchservice/LM3B.html",
+   "https://en.wikipedia.org/wiki/Long_March_3B"
+  ],
+  "unverified": [
+   "booster and first stage lengths: from Wikipedia",
+   "engineCount of the first stage: one YF-21C is a group of four engines"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long2520march_image_20230907120240.jpeg",
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long2520march_image_20230728061656.jpeg"
+  ]
+ },
+ {
+  "id": "long-march-2c",
+  "name": "Long March 2C",
+  "maker": "China Academy of Launch Vehicle Technology (CALT)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "1982-09-09",
+  "dims": {
+   "heightM": 42.0,
+   "coreDiameterM": 3.35,
+   "fairingDiameterM": 3.35,
+   "fairingLengthM": null,
+   "firstStageLengthM": 25.72,
+   "secondStageLengthM": 7.757
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "YF-21C (four YF-20C chambers)",
+    "engineCount": 4,
+    "propellants": "UDMH / N2O4",
+    "lengthM": 25.72,
+    "diameterM": 3.35
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-24E",
+    "engineCount": 1,
+    "propellants": "UDMH / N2O4",
+    "lengthM": 7.757,
+    "diameterM": 3.35
+   }
+  ],
+  "massAtLiftoffT": 233,
+  "thrustAtLiftoffKN": 2961.6,
+  "payloadLeoKg": 3850,
+  "look": "White rocket with thin dark blue rings, a red Chinese flag on the pointed nose cone, the CASC logo and CZ-2C below it, and four small white fins at the bottom.",
+  "sources": [
+   "https://cgwic.com/Launchservice/LM2C.html",
+   "https://en.wikipedia.org/wiki/Long_March_2C"
+  ],
+  "unverified": [],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long_march_2_image_20230803100234.jpeg"
+  ]
+ },
+ {
+  "id": "long-march-2d",
+  "name": "Long March 2D",
+  "maker": "Shanghai Academy of Spaceflight Technology (SAST)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "1992-08-09",
+  "dims": {
+   "heightM": 41.056,
+   "coreDiameterM": 3.35,
+   "fairingDiameterM": 3.35,
+   "fairingLengthM": 6.983,
+   "firstStageLengthM": 27.91,
+   "secondStageLengthM": 10.9
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "YF-21C (four YF-20C chambers)",
+    "engineCount": 4,
+    "propellants": "UDMH / N2O4",
+    "lengthM": 27.91,
+    "diameterM": 3.35
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-24C",
+    "engineCount": 1,
+    "propellants": "UDMH / N2O4",
+    "lengthM": 10.9,
+    "diameterM": 3.35
+   }
+  ],
+  "massAtLiftoffT": 250,
+  "thrustAtLiftoffKN": 2961.6,
+  "payloadLeoKg": null,
+  "look": "White rocket with thin dark blue rings, a row of red squares down each stage and a white nose cone about as wide as the body.",
+  "sources": [
+   "https://cgwic.com/Launchservice/LM2D.html",
+   "https://en.wikipedia.org/wiki/Long_March_2D"
+  ],
+  "unverified": [
+   "look: the bottom of the rocket is hidden by flame in the photo"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long2520march25202d_image_20190222031211.jpeg"
+  ]
+ },
+ {
+  "id": "h3",
+  "name": "H3 (H3-22 and H3-24)",
+  "maker": "Mitsubishi Heavy Industries / JAXA",
+  "country": "Japan",
+  "status": "operating",
+  "firstFlight": "2023-03-07",
+  "dims": {
+   "heightM": 57.0,
+   "heightLongFairingM": 63.0,
+   "heightWideFairingM": 64.0,
+   "coreDiameterM": 5.2,
+   "firstStageLengthM": 37.0,
+   "secondStageLengthM": 12.0,
+   "fairingDiameterM": 5.2,
+   "fairingLengthM": 10.4,
+   "fairingLongLengthM": 16.4,
+   "fairingWideDiameterM": 5.4,
+   "boosterCountOptions": [
+    0,
+    2,
+    4
+   ],
+   "boosterLengthM": 15.0,
+   "boosterDiameterM": 2.5,
+   "mainEngineLengthM": 3.75
+  },
+  "stages": [
+   {
+    "name": "SRB-3 (0, 2 or 4)",
+    "engines": "SRB-3 solid motor",
+    "engineCount": null,
+    "propellants": "Composite solid propellant",
+    "lengthM": 15.0,
+    "diameterM": 2.5,
+    "thrustVacKN": 2300
+   },
+   {
+    "name": "First stage",
+    "engines": "LE-9 (2, or 3 without boosters)",
+    "engineCount": 2,
+    "propellants": "LOX / LH2",
+    "lengthM": 37.0,
+    "diameterM": 5.2,
+    "thrustVacKN": 1471
+   },
+   {
+    "name": "Second stage",
+    "engines": "LE-5B-3",
+    "engineCount": 1,
+    "propellants": "LOX / LH2",
+    "lengthM": 12.0,
+    "diameterM": 5.2,
+    "thrustVacKN": 137
+   }
+  ],
+  "massAtLiftoffT": 422,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": null,
+  "look": "White rounded nose cone with the JAXA and H3 logos, then a tall straight body covered in orange-yellow foam with a dark JAPAN lettering strip. White engine section at the bottom, with two or four short white boosters, or none.",
+  "sources": [
+   "https://fanfun.jaxa.jp/countdown/h3f9/files/h3f9_presskit_20260730.pdf",
+   "https://www.mhi.com/products/space/launch_srv_lineup.html",
+   "https://global.jaxa.jp/projects/rockets/h3/"
+  ],
+  "unverified": [],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/h3-22_liftoff__image_20251028183835.jpg"
+  ]
+ },
+ {
+  "id": "starship-v3",
+  "name": "Starship (Version 3)",
+  "maker": "SpaceX",
+  "country": "United States",
+  "status": "operating (in test flights)",
+  "firstFlight": "2026-05-22 (Version 3); 2023-04-20 (first Starship)",
+  "dims": {
+   "heightM": 124.4,
+   "coreDiameterM": 9.0,
+   "boosterStageLengthM": 72.3,
+   "shipLengthM": 52.1,
+   "gridFins": 3,
+   "shipFlaps": 4,
+   "fairingDiameterM": 9.0,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Super Heavy (Block 3)",
+    "engines": "Raptor 3",
+    "engineCount": 33,
+    "propellants": "LOX / liquid methane",
+    "lengthM": 72.3,
+    "diameterM": 9.0,
+    "thrustKN": 80807
+   },
+   {
+    "name": "Ship (Block 3)",
+    "engines": "Raptor 3 (3 sea-level, 3 vacuum)",
+    "engineCount": 6,
+    "propellants": "LOX / liquid methane",
+    "lengthM": 52.1,
+    "diameterM": 9.0
+   }
+  ],
+  "massAtLiftoffT": 5250,
+  "thrustAtLiftoffKN": 80807,
+  "payloadLeoKg": 100000,
+  "look": "Bare shiny stainless steel from top to bottom. One side of the ship is covered in black six-sided heat tiles; it has two small flaps near the nose and two larger ones at the back. The booster has three large grid fins at its top.",
+  "sources": [
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/522/",
+   "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy",
+   "https://en.wikipedia.org/wiki/SpaceX_Starship",
+   "https://www.space.com/space-exploration/launches-spacecraft/the-worlds-biggest-rocket-how-spacexs-new-starship-v3-differs-from-its-predecessors"
+  ],
+  "unverified": [
+   "shipLengthM: total height minus booster length (124.4 - 72.3); no source states it for Version 3",
+   "massAtLiftoffT: Launch Library value",
+   "look: from the text and photos of earlier versions; no close photo of Version 3 was checked"
+  ],
+  "lookSources": [
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Starship_Booster_Return_on_Final_Approach_%2854063904149%29.jpg/960px-Starship_Booster_Return_on_Final_Approach_%2854063904149%29.jpg",
+   "https://en.wikipedia.org/wiki/SpaceX_Starship_(spacecraft)",
+   "https://en.wikipedia.org/wiki/SpaceX_Super_Heavy"
+  ]
+ },
+ {
+  "id": "new-glenn",
+  "name": "New Glenn (7x2)",
+  "maker": "Blue Origin",
+  "country": "United States",
+  "status": "grounded since a rocket exploded in a pad test on 28 May 2026",
+  "firstFlight": "2025-01-16",
+  "dims": {
+   "heightM": 98.0,
+   "coreDiameterM": 7.0,
+   "fairingDiameterM": 7.0,
+   "fairingLengthM": 21.9
+  },
+  "stages": [
+   {
+    "name": "GS1",
+    "engines": "BE-4",
+    "engineCount": 7,
+    "propellants": "LOX / liquefied natural gas",
+    "lengthM": 57.5,
+    "diameterM": 7.0,
+    "thrustKN": 17126
+   },
+   {
+    "name": "GS2",
+    "engines": "BE-3U",
+    "engineCount": 2,
+    "propellants": "LOX / LH2",
+    "lengthM": 23.4,
+    "diameterM": 7.0,
+    "thrustKN": 1424
+   }
+  ],
+  "massAtLiftoffT": null,
+  "thrustAtLiftoffKN": 17126,
+  "payloadLeoKg": 45000,
+  "look": "Tall white rocket of even width with a white rounded nose cone, dark BLUE ORIGIN lettering and a US flag. The booster has a dark band with fins at its top, side fins (strakes) near the bottom and a blue band above the white engine section.",
+  "sources": [
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/138/",
+   "https://en.wikipedia.org/wiki/New_Glenn",
+   "https://ui.adsabs.harvard.edu/abs/2019AGUFM.P34C..18E/abstract"
+  ],
+  "unverified": [
+   "massAtLiftoffT: not published",
+   "stage lengths: from Wikipedia",
+   "landing legs: it has them, but no source read gives the number"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/new_glenn_on_lc_image_20240313170026.jpeg",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/New_Glenn_-_BlueBird_7_Launch_%289628277%29_%28cropped%29.jpg/960px-New_Glenn_-_BlueBird_7_Launch_%289628277%29_%28cropped%29.jpg"
+  ]
+ },
+ {
+  "id": "minotaur-iv",
+  "name": "Minotaur IV",
+  "maker": "Northrop Grumman",
+  "country": "United States",
+  "status": "operating (rare launches)",
+  "firstFlight": "2010-04-22 (suborbital); 2010-09-26 (first orbital flight)",
+  "dims": {
+   "heightM": 23.88,
+   "coreDiameterM": 2.34,
+   "fairingDiameterM": 2.34,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Stage 1",
+    "engines": "SR-118 (Peacekeeper motor)",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 2.34,
+    "thrustKN": 2224
+   },
+   {
+    "name": "Stage 2",
+    "engines": "SR-119 (Peacekeeper motor)",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 2.34,
+    "thrustKN": 1223
+   },
+   {
+    "name": "Stage 3",
+    "engines": "SR-120 (Peacekeeper motor)",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 2.34,
+    "thrustKN": 289
+   },
+   {
+    "name": "Stage 4",
+    "engines": "Orion 38",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": null
+   }
+  ],
+  "massAtLiftoffT": 86.3,
+  "thrustAtLiftoffKN": 2224,
+  "payloadLeoKg": null,
+  "look": "Plain white rocket with a pointed nose cone of the same width as the body, mission logos near the top, a US flag and the letters USAF (on older flights).",
+  "sources": [
+   "https://sky-brokers.com/wp-content/uploads/2025/06/Northrop-Grumman-Minotaur-IV-V-VI-User-Guide.pdf",
+   "https://en.wikipedia.org/wiki/Minotaur_IV"
+  ],
+  "unverified": [
+   "fairingLengthM and stage lengths: not read from the guide"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/minotaur_iv_lau_image_20240307170209.jpeg",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Minotaur-4-Lite_HTV-2a_2.jpg/960px-Minotaur-4-Lite_HTV-2a_2.jpg"
+  ]
+ },
+ {
+  "id": "soyuz-2",
+  "name": "Soyuz-2 (2.1a and 2.1b)",
+  "maker": "RKTs Progress",
+  "country": "Russia",
+  "status": "operating",
+  "firstFlight": "2004-11-08 (2.1a, suborbital); 2006-12-27 (2.1b)",
+  "dims": {
+   "heightM": 46.3,
+   "maxWidthM": 10.3,
+   "coreDiameterM": 2.95,
+   "coreLengthM": 27.1,
+   "boosterCount": 4,
+   "boosterLengthM": 19.6,
+   "boosterDiameterM": 2.68,
+   "thirdStageLengthM": 6.7,
+   "thirdStageDiameterM": 2.66,
+   "fregatHeightM": 1.5,
+   "fregatDiameterM": 3.35,
+   "fairingDiameterM": 4.11,
+   "fairingLengthM": 11.433
+  },
+  "stages": [
+   {
+    "name": "Boosters (4)",
+    "engines": "RD-107A (four chambers plus two steering chambers)",
+    "engineCount": 4,
+    "propellants": "LOX / kerosene",
+    "lengthM": 19.6,
+    "diameterM": 2.68,
+    "thrustKN": 838.5
+   },
+   {
+    "name": "Core stage",
+    "engines": "RD-108A (four chambers plus four steering chambers)",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": 27.1,
+    "diameterM": 2.95,
+    "thrustKN": 792.5
+   },
+   {
+    "name": "Third stage",
+    "engines": "RD-0124 on 2.1b, RD-0110 on 2.1a",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": 6.7,
+    "diameterM": 2.66,
+    "thrustKN": 297.9
+   },
+   {
+    "name": "Fregat (optional)",
+    "engines": "S5.92",
+    "engineCount": 1,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": 1.5,
+    "diameterM": 3.35
+   }
+  ],
+  "massAtLiftoffT": 312,
+  "thrustAtLiftoffKN": 4146.5,
+  "payloadLeoKg": 8200,
+  "look": "White nose cone, wider than the body, above white and grey-green bands with one bright orange band on the third stage. The core is grey and four cone-shaped boosters lean against it, giving the rocket its wide skirt. On frosty days the lower part turns white with ice.",
+  "sources": [
+   "https://sky-brokers.com/wp-content/uploads/2025/04/Soyuz-Users-Manual-2018.pdf",
+   "https://en.wikipedia.org/wiki/Soyuz-2",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/15/"
+  ],
+  "unverified": [
+   "thrustAtLiftoffKN: sum of the sea-level values in the Soyuz CSG manual (4 x 838.5 + 792.5)",
+   "fairing: ST fairing of the Kourou version; the crew (Soyuz) and cargo (Progress) versions use different shrouds"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/soyuz_2.1b_image_20230802085331.jpg",
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/soyuz25202.1b_image_20230807181912.jpg",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Soyuz_MS-16_rollout_to_the_launch_pad_%2810%29.jpg/960px-Soyuz_MS-16_rollout_to_the_launch_pad_%2810%29.jpg"
+  ]
+ },
+ {
+  "id": "soyuz-5",
+  "name": "Soyuz-5",
+  "maker": "RKTs Progress",
+  "country": "Russia",
+  "status": "in test flights (one suborbital flight, successful)",
+  "firstFlight": "2026-04-30",
+  "dims": {
+   "heightM": 65.26,
+   "coreDiameterM": 4.1,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "RD-171MV (four chambers)",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": 37.14,
+    "diameterM": 4.1,
+    "thrustKN": 7257
+   },
+   {
+    "name": "Second stage",
+    "engines": "RD-0124MS",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": 7.77,
+    "diameterM": 4.1,
+    "thrustKN": 588.6
+   }
+  ],
+  "massAtLiftoffT": 530,
+  "thrustAtLiftoffKN": 7257,
+  "payloadLeoKg": 17000,
+  "look": "White rocket of even width with a rounded white nose cone carrying Russian and Kazakh flags. A black band sits between the two stages, and blue and black lettering runs down the first stage.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Soyuz-5_(rocket)",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/521/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "fairing: not found"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/soyuz-5_at_baik_image_20260501030446.png",
+   "https://upload.wikimedia.org/wikipedia/commons/1/18/%D0%A1%D0%BE%D1%8E%D0%B7_-_5.jpg"
+  ]
+ },
+ {
+  "id": "angara-1-2",
+  "name": "Angara 1.2",
+  "maker": "Khrunichev",
+  "country": "Russia",
+  "status": "operating",
+  "firstFlight": "2014-07-09 (test version); 2022-04-29 (first orbital flight)",
+  "dims": {
+   "heightM": 42.2,
+   "coreDiameterM": 2.9,
+   "firstStageLengthM": 25.6,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "URM-1",
+    "engines": "RD-191",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": 25.6,
+    "diameterM": 2.9,
+    "thrustKN": 1920
+   },
+   {
+    "name": "URM-2",
+    "engines": "RD-0124A",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": null,
+    "thrustKN": 294.3
+   }
+  ],
+  "massAtLiftoffT": 171.5,
+  "thrustAtLiftoffKN": 1920,
+  "payloadLeoKg": 3500,
+  "look": "Slim white rocket of nearly even width with a pointed nose cone and small round emblems.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Angara_1.2",
+   "https://www.russianspaceweb.com/angara_urm1.html",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/136/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "heightM: Launch Library gives 41.5 m",
+   "fairing and second stage size: not found",
+   "look: only night launch photos were found, so shades may be off"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/angara_1.2_-_ko_image_20261211062959.jpg",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Angara-1.2_second_flight.jpg/960px-Angara-1.2_second_flight.jpg"
+  ]
+ },
+ {
+  "id": "angara-a5",
+  "name": "Angara A5",
+  "maker": "Khrunichev",
+  "country": "Russia",
+  "status": "operating (last launch 19 June 2025)",
+  "firstFlight": "2014-12-23",
+  "dims": {
+   "heightM": 55.4,
+   "maxWidthM": 8.86,
+   "coreDiameterM": 2.9,
+   "coreLengthM": 25.6,
+   "boosterCount": 4,
+   "boosterLengthM": 25.6,
+   "boosterDiameterM": 2.9,
+   "secondStageDiameterM": 3.6,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Boosters, URM-1 (4)",
+    "engines": "RD-191",
+    "engineCount": 4,
+    "propellants": "LOX / kerosene",
+    "lengthM": 25.6,
+    "diameterM": 2.9,
+    "thrustKN": 1920
+   },
+   {
+    "name": "Core, URM-1",
+    "engines": "RD-191",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": 25.6,
+    "diameterM": 2.9,
+    "thrustKN": 1920
+   },
+   {
+    "name": "URM-2",
+    "engines": "RD-0124A",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.6,
+    "thrustKN": 294.3
+   },
+   {
+    "name": "Briz-M or Blok DM-03 / Orion (optional)",
+    "engines": null,
+    "engineCount": 1,
+    "propellants": null,
+    "lengthM": null,
+    "diameterM": null
+   }
+  ],
+  "massAtLiftoffT": 773,
+  "thrustAtLiftoffKN": 9600,
+  "payloadLeoKg": 24500,
+  "look": "Tall white and pale grey rocket. Four side boosters, the same size as the core, stand around it, with slanted white tips. A slimmer middle section leads to a wide pointed nose cone. Red and blue round emblems near the bottom.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Angara_A5",
+   "https://www.russianspaceweb.com/angara_urm1.html",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/504/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "fairing: not found"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/angara_a5_vosto_image_20261211063254.jpg",
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/angara_a5_lifto_image_20240411095331.jpg",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/The_second_test_launch_of_Angara-A5_from_the_Plesetsk_cosmodrome.jpg/960px-The_second_test_launch_of_Angara-A5_from_the_Plesetsk_cosmodrome.jpg"
+  ]
+ },
+ {
+  "id": "proton-m",
+  "name": "Proton-M",
+  "maker": "Khrunichev",
+  "country": "Russia",
+  "status": "operating (rare launches)",
+  "firstFlight": "2001-04-07",
+  "dims": {
+   "heightM": 58.2,
+   "coreDiameterM": 4.1,
+   "firstStageMaxDiameterM": 7.4,
+   "firstStageLengthM": 21.18,
+   "secondStageLengthM": 17.05,
+   "thirdStageLengthM": 4.11,
+   "upperStageHeightM": 2.654,
+   "upperStageDiameterM": 4.35,
+   "fairingDiameterM": 4.35,
+   "fairingLengthM": 15.255,
+   "strapOnTanks": 6
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "RD-276, one on each of six outer fuel tanks",
+    "engineCount": 6,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": 21.18,
+    "diameterM": 7.4,
+    "thrustKN": 10000
+   },
+   {
+    "name": "Second stage",
+    "engines": "RD-0210 (3) and RD-0211 (1)",
+    "engineCount": 4,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": 17.05,
+    "diameterM": 4.1,
+    "thrustKN": 2400
+   },
+   {
+    "name": "Third stage",
+    "engines": "RD-0213 main and RD-0214 steering",
+    "engineCount": 2,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": 4.11,
+    "diameterM": 4.1,
+    "thrustKN": 614
+   },
+   {
+    "name": "Breeze M (or Blok DM-03)",
+    "engines": "S5.98M",
+    "engineCount": 1,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": 2.654,
+    "diameterM": 4.35
+   }
+  ],
+  "massAtLiftoffT": 705,
+  "thrustAtLiftoffKN": 10000,
+  "payloadLeoKg": 23000,
+  "look": "White upper body with red letters down the side, a lattice ring between the stages, and a wide first stage made of a core with six outer tanks. The lower stage is white or silver-grey. The top is a pointed nose cone that differs by mission.",
+  "sources": [
+   "https://www.ilslaunch.com/wp-content/uploads/pdf/PMPG%20Section%20A.pdf",
+   "https://en.wikipedia.org/wiki/Proton-M"
+  ],
+  "unverified": [
+   "heightM: maker's guide says about 60 m; 58.2 m is from Wikipedia, and the total depends on the fairing and upper stage",
+   "stage lengths: from Wikipedia",
+   "look: the reference photos show other upper stages and nose cones than the commercial Breeze M version in dims"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/proton-m_image_20201205235758.jpg",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Proton_Zvezda.jpg/960px-Proton_Zvezda.jpg"
+  ]
+ },
+ {
+  "id": "ariane-6",
+  "name": "Ariane 6 (62 and 64)",
+  "maker": "ArianeGroup",
+  "country": "Europe (France, Germany and others)",
+  "status": "operating",
+  "firstFlight": "2024-07-09 (Ariane 62); 2026-02-12 (Ariane 64)",
+  "dims": {
+   "heightM": 62.0,
+   "coreDiameterM": 5.4,
+   "fairingDiameterM": 5.4,
+   "fairingLengthM": 20.0,
+   "fairingShortLengthM": 14.0,
+   "boosterCountOptions": [
+    2,
+    4
+   ],
+   "boosterLengthM": 13.5,
+   "boosterDiameterM": 3.4,
+   "boosterBlock2LengthM": 14.5
+  },
+  "stages": [
+   {
+    "name": "Boosters (2 or 4)",
+    "engines": "P120C; longer P160C on Block 2 since June 2026",
+    "engineCount": null,
+    "propellants": "HTPB solid propellant",
+    "lengthM": 13.5,
+    "diameterM": 3.4
+   },
+   {
+    "name": "Core stage",
+    "engines": "Vulcain 2.1",
+    "engineCount": 1,
+    "propellants": "LOX / LH2",
+    "lengthM": null,
+    "diameterM": 5.4,
+    "thrustKN": 1370
+   },
+   {
+    "name": "Upper stage",
+    "engines": "Vinci",
+    "engineCount": 1,
+    "propellants": "LOX / LH2",
+    "lengthM": null,
+    "diameterM": 5.4,
+    "thrustKN": 180
+   }
+  ],
+  "massAtLiftoffT": 860,
+  "thrustAtLiftoffKN": 15000,
+  "payloadLeoKg": 21600,
+  "look": "White rocket of even width with a pointed white nose cone carrying ESA and partner logos. The core is pale, with grey joints, and two or four short white boosters with pointed tips stand around the bottom third.",
+  "massAtLiftoffTAriane62": 530,
+  "payloadLeoKgAriane62": 10300,
+  "sources": [
+   "https://ariane.group/app/uploads/sites/4/2024/10/Mua-6_Issue-2_Revision-0_March-2021.pdf",
+   "https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Ariane_6_overview",
+   "https://en.wikipedia.org/wiki/Ariane_6",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/116/"
+  ],
+  "unverified": [
+   "heightM: sources say 62 to 63 m",
+   "thrustAtLiftoffKN: Launch Library value for Ariane 64",
+   "boosterLengthM: motor length; the full booster with nose cone and nozzle is longer",
+   "core and upper stage lengths: not found"
+  ],
+  "lookSources": [
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Ariane_6_ESA-CC.jpg/960px-Ariane_6_ESA-CC.jpg",
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/ariane_64_lifto_image_20260213070745.jpg"
+  ]
+ },
+ {
+  "id": "vega-c",
+  "name": "Vega-C",
+  "maker": "Avio",
+  "country": "Europe (Italy and others)",
+  "status": "operating",
+  "firstFlight": "2022-07-13",
+  "dims": {
+   "heightM": 34.8,
+   "coreDiameterM": 3.4,
+   "fairingDiameterM": 3.317,
+   "fairingLengthM": 9.374,
+   "secondStageDiameterM": 2.4,
+   "thirdStageDiameterM": 1.9,
+   "upperStageDiameterM": 2.18,
+   "upperStageHeightM": 2.04
+  },
+  "stages": [
+   {
+    "name": "P120C",
+    "engines": "Solid motor",
+    "engineCount": 1,
+    "propellants": "HTPB solid propellant",
+    "lengthM": 13.38,
+    "diameterM": 3.4,
+    "thrustKN": 4650
+   },
+   {
+    "name": "Zefiro 40",
+    "engines": "Solid motor",
+    "engineCount": 1,
+    "propellants": "HTPB solid propellant",
+    "lengthM": 8.07,
+    "diameterM": 2.4,
+    "thrustKN": 1304
+   },
+   {
+    "name": "Zefiro 9",
+    "engines": "Solid motor",
+    "engineCount": 1,
+    "propellants": "HTPB solid propellant",
+    "lengthM": 4.12,
+    "diameterM": 1.9,
+    "thrustKN": 317
+   },
+   {
+    "name": "AVUM+",
+    "engines": "MEA (RD-869 family)",
+    "engineCount": 1,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": 2.04,
+    "diameterM": 2.18,
+    "thrustKN": 2.45
+   }
+  ],
+  "massAtLiftoffT": 210,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": 3300,
+  "look": "Small, stubby white rocket. The white nose cone is wider than the slim middle stages, and the first stage is wide again with a large esa logo and a row of small national flags.",
+  "sources": [
+   "https://sky-brokers.com/wp-content/uploads/2026/04/AVIO-Vega-C-User-s-Manual.pdf",
+   "https://www.esa.int/Enabling_Support/Space_Transportation/Launch_vehicles/Vega-C"
+  ],
+  "unverified": [
+   "thrustAtLiftoffKN: the manual gives only the maximum vacuum thrust (4,650 kN)"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/vega-c_image_20220713154437.jpg"
+  ]
+ },
+ {
+  "id": "nuri",
+  "name": "Nuri (KSLV-II)",
+  "maker": "Korea Aerospace Research Institute and Hanwha Aerospace",
+  "country": "South Korea",
+  "status": "operating",
+  "firstFlight": "2021-10-21",
+  "dims": {
+   "heightM": 47.2,
+   "coreDiameterM": 3.5,
+   "secondStageDiameterM": 2.6,
+   "thirdStageDiameterM": 2.6,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "KRE-075",
+    "engineCount": 4,
+    "propellants": "LOX / Jet A-1",
+    "lengthM": 21.6,
+    "diameterM": 3.5,
+    "thrustKN": 2942
+   },
+   {
+    "name": "Second stage",
+    "engines": "KRE-075 (vacuum)",
+    "engineCount": 1,
+    "propellants": "LOX / Jet A-1",
+    "lengthM": null,
+    "diameterM": 2.6,
+    "thrustKN": 788
+   },
+   {
+    "name": "Third stage",
+    "engines": "KRE-007",
+    "engineCount": 1,
+    "propellants": "LOX / Jet A-1",
+    "lengthM": 3.5,
+    "diameterM": 2.6,
+    "thrustKN": 68.7
+   }
+  ],
+  "massAtLiftoffT": 200,
+  "thrustAtLiftoffKN": 2942,
+  "payloadLeoKg": 3300,
+  "look": "White rocket that narrows towards the top, with a pointed white nose cone and a Korean flag. Black letters KOREA run down the upper part and KSLV-II down the first stage.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Nuri_(rocket)",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/117/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "fairing: not confirmed"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/nuri_on_the_lau_image_20240307163812.jpeg",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/KSLV-II_Nuri_Launch_2021-10-21.jpg/960px-KSLV-II_Nuri_Launch_2021-10-21.jpg"
+  ]
+ },
+ {
+  "id": "kairos",
+  "name": "KAIROS",
+  "maker": "Space One",
+  "country": "Japan",
+  "status": "operating; all three flights so far failed",
+  "firstFlight": "2024-03-13",
+  "dims": {
+   "heightM": 18.0,
+   "coreDiameterM": 1.35,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Stages 1 to 3",
+    "engines": "Solid motors",
+    "engineCount": 3,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": null
+   },
+   {
+    "name": "Stage 4",
+    "engines": "Liquid kick stage",
+    "engineCount": 1,
+    "propellants": "Liquid propellant",
+    "lengthM": null,
+    "diameterM": null
+   }
+  ],
+  "massAtLiftoffT": 23,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": 250,
+  "look": "Plain white rocket with a pointed grey-white nose cone wider than the body, the dark blue Space One logo and SPACE ONE written down the side.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Space_One_KAIROS"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "stage lengths: not found",
+   "look: from a full-size model, not the flight rocket"
+  ],
+  "lookSources": [
+   "https://upload.wikimedia.org/wikipedia/commons/7/76/%E3%82%AB%E3%82%A4%E3%83%AD%E3%82%B9%E3%83%AD%E3%82%B1%E3%83%83%E3%83%88.png"
+  ]
+ },
+ {
+  "id": "epsilon",
+  "name": "Epsilon (enhanced version)",
+  "maker": "IHI Aerospace",
+  "country": "Japan",
+  "status": "retired after its failure in October 2022; its successor Epsilon S has not flown",
+  "firstFlight": "2013-09-14",
+  "dims": {
+   "heightM": 26.0,
+   "coreDiameterM": 2.5,
+   "fairingDiameterM": 2.5,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "SRB-A3",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 2.5,
+    "thrustKN": 2271
+   },
+   {
+    "name": "Second stage",
+    "engines": "M-35",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 2.5,
+    "thrustKN": 445
+   },
+   {
+    "name": "Third stage",
+    "engines": "KM-V2c",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 2.5,
+    "thrustKN": 99.6
+   },
+   {
+    "name": "Post-boost stage",
+    "engines": "Hydrazine thrusters",
+    "engineCount": null,
+    "propellants": "Hydrazine",
+    "lengthM": null,
+    "diameterM": null
+   }
+  ],
+  "massAtLiftoffT": 95.4,
+  "thrustAtLiftoffKN": 2271,
+  "payloadLeoKg": null,
+  "look": "White rocket of almost even width with a pointed nose cone and small red marks on the body.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Epsilon_(rocket)",
+   "https://global.jaxa.jp/projects/rockets/epsilon/"
+  ],
+  "unverified": [
+   "stage lengths and fairing length: not found"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/epsilon_image_20221009075145.jpg",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Epsilon_rocket_F2.jpg/960px-Epsilon_rocket_F2.jpg"
+  ]
+ },
+ {
+  "id": "vikram-1",
+  "name": "Vikram-I",
+  "maker": "Skyroot Aerospace",
+  "country": "India",
+  "status": "operating",
+  "firstFlight": "2026-07-18",
+  "dims": {
+   "heightM": 24.0,
+   "coreDiameterM": 1.7,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Stage 1",
+    "engines": "Kalam-1200",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 1.7,
+    "thrustKN": 1000
+   },
+   {
+    "name": "Stage 2",
+    "engines": "Kalam-250",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 1.5,
+    "thrustKN": 250
+   },
+   {
+    "name": "Stage 3",
+    "engines": "Kalam-100",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 1.5,
+    "thrustKN": 100
+   },
+   {
+    "name": "Stage 4",
+    "engines": "Raman (one main, four larger and four small thrusters)",
+    "engineCount": null,
+    "propellants": "N2O4 / MMH",
+    "lengthM": null,
+    "diameterM": 1.5,
+    "thrustKN": 5.26
+   }
+  ],
+  "massAtLiftoffT": null,
+  "thrustAtLiftoffKN": 1000,
+  "payloadLeoKg": 350,
+  "look": "White upper part with an Indian flag and VIKRAM 1 written down it. Grey, yellow, orange and red chevrons mark the change to a deep blue first stage with SKYROOT in white letters.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Vikram-1",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/532/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "heightM: Launch Library gives 20 m"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/vikram-i_on_lau_image_20260717052522.jpg"
+  ]
+ },
+ {
+  "id": "spectrum",
+  "name": "Spectrum",
+  "maker": "Isar Aerospace",
+  "country": "Germany",
+  "status": "operating",
+  "firstFlight": "2025-03-30 (failed); 2026-09-05 (first success)",
+  "dims": {
+   "heightM": 28.0,
+   "coreDiameterM": 2.0,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "Aquila",
+    "engineCount": 9,
+    "propellants": "LOX / propane",
+    "lengthM": null,
+    "diameterM": 2.0
+   },
+   {
+    "name": "Second stage",
+    "engines": "Aquila (vacuum)",
+    "engineCount": 1,
+    "propellants": "LOX / propane",
+    "lengthM": null,
+    "diameterM": 2.0
+   }
+  ],
+  "massAtLiftoffT": null,
+  "thrustAtLiftoffKN": 675,
+  "payloadLeoKg": 1000,
+  "look": "Pale grey pointed nose cone, a black upper stage, a white band with black marks, then a long black first stage and a white engine section.",
+  "sources": [
+   "https://isaraerospace.com/spectrum",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/491/"
+  ],
+  "unverified": [
+   "stage lengths and fairing: not published"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/spectrum_on_the_image_20250321072643.jpeg"
+  ]
+ },
+ {
+  "id": "hanbit-nano",
+  "name": "HANBIT-Nano",
+  "maker": "Innospace",
+  "country": "South Korea",
+  "status": "operating; its only orbital attempt failed",
+  "firstFlight": "2025-12-23",
+  "dims": {
+   "heightM": 21.8,
+   "coreDiameterM": 1.4,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "Hybrid engine",
+    "engineCount": 1,
+    "propellants": "LOX / paraffin",
+    "lengthM": null,
+    "diameterM": 1.4,
+    "thrustKN": 245
+   },
+   {
+    "name": "Second stage",
+    "engines": null,
+    "engineCount": 1,
+    "propellants": null,
+    "lengthM": null,
+    "diameterM": null
+   }
+  ],
+  "massAtLiftoffT": 18.8,
+  "thrustAtLiftoffKN": 245,
+  "payloadLeoKg": null,
+  "look": "White rocket with a pointed nose cone, black outlines around white panels on the first stage, INNOSPACE written down the side and flags of Brazil and Korea higher up.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Innospace_HANBIT-NANO",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/530/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "second stage engine: not confirmed"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/hanbit-nano_spa_image_20251224011159.jpg"
+  ]
+ },
+ {
+  "id": "eris",
+  "name": "Eris (Block 1)",
+  "maker": "Gilmour Space Technologies",
+  "country": "Australia",
+  "status": "operating; its only flight failed",
+  "firstFlight": "2025-07-29",
+  "dims": {
+   "heightM": 25.0,
+   "coreDiameterM": 2.0,
+   "fairingDiameterM": 1.5,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Three stages",
+    "engines": "Hybrid main engines",
+    "engineCount": null,
+    "propellants": "Hybrid propellant",
+    "lengthM": null,
+    "diameterM": null
+   }
+  ],
+  "massAtLiftoffT": null,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": 305,
+  "look": null,
+  "sources": [
+   "https://www.gspace.com/launch",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/460/",
+   "https://en.wikipedia.org/wiki/Gilmour_Space_Technologies"
+  ],
+  "unverified": [
+   "stage lengths and engine counts: not confirmed",
+   "look: the only photo found is against the sun, so colours cannot be read"
+  ],
+  "lookSources": []
+ },
+ {
+  "id": "shavit-2",
+  "name": "Shavit-2",
+  "maker": "Israel Aerospace Industries",
+  "country": "Israel",
+  "status": "operating (rare launches)",
+  "firstFlight": null,
+  "dims": {
+   "heightM": 26.4,
+   "coreDiameterM": 1.35,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Three stages",
+    "engines": "Solid motors",
+    "engineCount": 3,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": null
+   }
+  ],
+  "massAtLiftoffT": null,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": null,
+  "look": "Straight, slim rocket of even width with a short pointed nose cone and a dark band below it. Star of David, a red emblem and the IAI logo on the body.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Shavit",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/110/",
+   "https://en.wikipedia.org/wiki/Shavit_2"
+  ],
+  "unverified": [
+   "look: from a night photo, so the exact base colour (looks beige to white) is uncertain",
+   "firstFlight: sources disagree (first Shavit 19 September 1988; Launch Library dates Shavit-2 to 5 April 1995)",
+   "dims: from Wikipedia only",
+   "massAtLiftoffT: Wikipedia gives a range of 30.5 to 70 t across versions"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/shavit-2_liftof_image_20240918164729.jpeg"
+  ]
+ },
+ {
+  "id": "simorgh",
+  "name": "Simorgh",
+  "maker": "Iranian Space Agency",
+  "country": "Iran",
+  "status": "retired, according to Wikipedia; last launch 6 December 2024",
+  "firstFlight": "2016-04-19 (suborbital); 2017-07-27 (first orbital attempt)",
+  "dims": {
+   "heightM": 25.9,
+   "coreDiameterM": 2.4,
+   "secondStageDiameterM": 1.5,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "Four main engines and four steering engines",
+    "engineCount": 8,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": 17.8,
+    "diameterM": 2.4,
+    "thrustKN": 1590
+   },
+   {
+    "name": "Second stage",
+    "engines": "LRE-4",
+    "engineCount": 4,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": null,
+    "diameterM": 1.5,
+    "thrustKN": 71.6
+   }
+  ],
+  "massAtLiftoffT": 87,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": 350,
+  "look": "White nose and slim upper stage, a wider white first stage with blue artwork, and a red ring with small fins at the bottom. The tip is dark.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Simorgh_(rocket)"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "thrustAtLiftoffKN: the published 1,590 kN looks high for the rocket's mass, so it is not repeated as a headline number"
+  ],
+  "lookSources": [
+   "https://upload.wikimedia.org/wikipedia/commons/6/61/%D8%B3%DB%8C%D9%85%D8%B1%D8%BA_-_%D8%A7%D9%81%D8%AA%D8%AA%D8%A7%D8%AD_%D9%BE%D8%A7%DB%8C%DA%AF%D8%A7%D9%87_%D9%85%D9%84%DB%8C_%D9%81%D8%B6%D8%A7%DB%8C%DB%8C_%D8%A7%D9%85%D8%A7%D9%85_%D8%AE%D9%85%DB%8C%D9%86%DB%8C%28%D8%B1%D9%87%29_%284%29.jpg"
+  ]
+ },
+ {
+  "id": "qased",
+  "name": "Qased",
+  "maker": "Islamic Revolutionary Guard Corps",
+  "country": "Iran",
+  "status": "operating (rare launches)",
+  "firstFlight": "2020-04-22",
+  "dims": {
+   "heightM": 18.6,
+   "coreDiameterM": 1.25,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "Ghadr",
+    "engineCount": 1,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": null,
+    "diameterM": 1.25
+   },
+   {
+    "name": "Second stage",
+    "engines": "Salman",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 1.0
+   },
+   {
+    "name": "Third stage",
+    "engines": null,
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 1.0
+   }
+  ],
+  "massAtLiftoffT": null,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": null,
+  "look": "Slim white rocket with a rounded tip, a slightly wider first stage and four small fins at the bottom.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Qased_(rocket)"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/qased_image_20220308095543.jpg"
+  ]
+ },
+ {
+  "id": "qaem-100",
+  "name": "Qaem 100",
+  "maker": "Islamic Revolutionary Guard Corps",
+  "country": "Iran",
+  "status": "operating (rare launches)",
+  "firstFlight": "2022-11-05 (suborbital); 2023-03-04 (first orbital attempt)",
+  "dims": {
+   "heightM": null,
+   "coreDiameterM": null,
+   "secondStageDiameterM": 1.0,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "Rafe",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": null
+   },
+   {
+    "name": "Second stage",
+    "engines": "Salman",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 1.0
+   },
+   {
+    "name": "Third stage",
+    "engines": "Vahab",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 1.0
+   }
+  ],
+  "massAtLiftoffT": null,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": 80,
+  "look": "White rocket with a rounded nose cone, green-white-red flag bands near the top, black-and-white check rings at the joints and dark Persian lettering down the wider first stage.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Qaem_100",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/505/"
+  ],
+  "unverified": [
+   "heightM and first stage diameter: not published"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/qaem_100_image_20240123065309.jpg"
+  ]
+ },
+ {
+  "id": "chollima-1",
+  "name": "Chollima-1",
+  "maker": "National Aerospace Technology Administration",
+  "country": "North Korea",
+  "status": "last flight 21 November 2023 (success)",
+  "firstFlight": "2023-05-30",
+  "dims": {
+   "heightM": null,
+   "coreDiameterM": null,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Three stages",
+    "engines": null,
+    "engineCount": null,
+    "propellants": "Liquid propellant",
+    "lengthM": null,
+    "diameterM": null
+   }
+  ],
+  "massAtLiftoffT": null,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": null,
+  "look": "White rocket with a white nose cone wider than the body, grey-and-white check rings at the joints, red Korean lettering, a North Korean flag and a black winged-horse emblem. The lowest part looks like bare silver metal.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Chollima-1",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/495/"
+  ],
+  "unverified": [
+   "dims: only outside estimates exist (about 36 to 40 m tall, 2.4 to 2.6 m wide), so they are left out",
+   "a different new rocket failed from the same pad on 27 May 2024"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/chollima-1_lift_image_20240919165247.jpeg"
+  ]
+ },
+ {
+  "id": "space-shuttle",
+  "name": "Space Shuttle",
+  "maker": "NASA",
+  "country": "United States",
+  "status": "retired (last flight July 2011)",
+  "firstFlight": "1981-04-12",
+  "dims": {
+   "heightM": 56.1,
+   "orbiterLengthM": 37.2,
+   "orbiterWingspanM": 23.8,
+   "orbiterHeightOnRunwayM": 17.4,
+   "boosterCount": 2,
+   "boosterLengthM": 45.4,
+   "boosterDiameterM": 3.71,
+   "externalTankLengthM": 46.9,
+   "externalTankDiameterM": 8.4,
+   "cargoBayLengthM": 18.3,
+   "cargoBayDiameterM": 4.6
+  },
+  "stages": [
+   {
+    "name": "Solid rocket boosters (2)",
+    "engines": "Solid motor",
+    "engineCount": 2,
+    "propellants": "PBAN solid propellant",
+    "lengthM": 45.4,
+    "diameterM": 3.71,
+    "thrustKN": 11788
+   },
+   {
+    "name": "Orbiter",
+    "engines": "RS-25 (Space Shuttle Main Engine)",
+    "engineCount": 3,
+    "propellants": "LOX / LH2 from the external tank",
+    "lengthM": 37.2,
+    "diameterM": null
+   }
+  ],
+  "massAtLiftoffT": 2041,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": null,
+  "look": "White orbiter with black tiles underneath and around the nose, mounted on a big orange-brown tank with a pointed top. Two slim white boosters with pointed tips stand on either side of the tank.",
+  "history": true,
+  "sources": [
+   "https://www.nasa.gov/reference/the-space-shuttle/",
+   "https://en.wikipedia.org/wiki/Space_Shuttle",
+   "https://en.wikipedia.org/wiki/Space_Shuttle_Solid_Rocket_Booster"
+  ],
+  "unverified": [
+   "heightM, orbiter sizes: converted from feet in NASA's reference page (184, 122, 78 and 57 ft)",
+   "boosterDiameterM: 12.17 ft from Wikipedia, converted"
+  ],
+  "lookSources": [
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/STS120LaunchHiRes-edit1.jpg/960px-STS120LaunchHiRes-edit1.jpg",
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/space_shuttle_image_20230422074810.jpeg"
+  ]
+ },
+ {
+  "id": "saturn-v",
+  "name": "Saturn V",
+  "maker": "NASA; Boeing, North American Aviation, Douglas",
+  "country": "United States",
+  "status": "retired (last flight May 1973)",
+  "firstFlight": "1967-11-09",
+  "dims": {
+   "heightM": 110.6,
+   "coreDiameterM": 10.1,
+   "secondStageDiameterM": 10.1,
+   "thirdStageDiameterM": 6.6,
+   "firstStageLengthM": 42.1,
+   "secondStageLengthM": 24.8,
+   "thirdStageLengthM": 17.9
+  },
+  "stages": [
+   {
+    "name": "S-IC",
+    "engines": "F-1",
+    "engineCount": 5,
+    "propellants": "LOX / RP-1",
+    "lengthM": 42.1,
+    "diameterM": 10.1
+   },
+   {
+    "name": "S-II",
+    "engines": "J-2",
+    "engineCount": 5,
+    "propellants": "LOX / LH2",
+    "lengthM": 24.8,
+    "diameterM": 10.1
+   },
+   {
+    "name": "S-IVB",
+    "engines": "J-2",
+    "engineCount": 1,
+    "propellants": "LOX / LH2",
+    "lengthM": 17.9,
+    "diameterM": 6.6
+   }
+  ],
+  "massAtLiftoffT": 2970,
+  "thrustAtLiftoffKN": 35100,
+  "payloadLeoKg": 140000,
+  "look": "White rocket with black blocks and bands at the joints and around the bottom, red USA letters on the first stage, and a white Apollo spacecraft with a thin escape tower on top. Each stage is narrower towards the top.",
+  "history": true,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Saturn_V",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/93/"
+  ],
+  "unverified": [
+   "stage sizes: from Wikipedia, converted from feet"
+  ],
+  "lookSources": [
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Apollo_11_Launch_-_GPN-2000-000630.jpg/960px-Apollo_11_Launch_-_GPN-2000-000630.jpg",
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/saturn2520v_image_20190222030036.jpeg"
+  ]
+ },
+ {
+  "id": "long-march-2f",
+  "name": "Long March 2F/G",
+  "maker": "China Academy of Launch Vehicle Technology (CALT)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "1999-11-19 (2F); 2011-10-31 (2F/G)",
+  "dims": {
+   "heightM": 58.34,
+   "coreDiameterM": 3.35,
+   "boosterCount": 4,
+   "boosterLengthM": 15.33,
+   "boosterDiameterM": 2.25,
+   "fairingDiameterM": 3.8,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Boosters (4)",
+    "engines": "YF-20B",
+    "engineCount": 4,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": 15.33,
+    "diameterM": 2.25,
+    "thrustKN": 816.3
+   },
+   {
+    "name": "First stage",
+    "engines": "YF-20B (four, together YF-21B)",
+    "engineCount": 4,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": 23.7,
+    "diameterM": 3.35,
+    "thrustKN": 3265
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-24B",
+    "engineCount": 1,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": 15.52,
+    "diameterM": 3.35,
+    "thrustKN": 831
+   }
+  ],
+  "massAtLiftoffT": 464,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": 8400,
+  "look": "White rocket with thin dark blue rings. A white crew shroud with a red Chinese flag and a thin escape tower on top, blue characters for China Aerospace down the core, and four white boosters around the bottom.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_March_2F",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/84/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "heightM: Launch Library gives 62 m",
+   "massAtLiftoffT: 464 t in the specification box, 479.8 t for the 2F/G in the text"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/shenzhou_22_lau_image_20251129175823.jpg"
+  ]
+ },
+ {
+  "id": "long-march-4b",
+  "name": "Long March 4B",
+  "maker": "Shanghai Academy of Spaceflight Technology (SAST)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "1999-05-10",
+  "dims": {
+   "heightM": 44.1,
+   "coreDiameterM": 3.35,
+   "thirdStageDiameterM": 2.9,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "YF-20C (four, together YF-21C)",
+    "engineCount": 4,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": 27.91,
+    "diameterM": 3.35,
+    "thrustKN": 2961.6
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-24C",
+    "engineCount": 1,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": 10.9,
+    "diameterM": 3.35,
+    "thrustKN": 742
+   },
+   {
+    "name": "Third stage",
+    "engines": "YF-40",
+    "engineCount": 2,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": null,
+    "diameterM": 2.9,
+    "thrustKN": 100.85
+   }
+  ],
+  "massAtLiftoffT": 249.2,
+  "thrustAtLiftoffKN": 2961.6,
+  "payloadLeoKg": 4200,
+  "look": "White rocket with dark blue rings, rows of red squares down the stages, a white nose cone wider than the body with a red Chinese flag, and four small fins at the bottom.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_March_4B",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/10/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "third stage length: the published 14.79 m cannot fit the total height, so it is left out"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long_march_4b_l_image_20251209044050.jpeg"
+  ]
+ },
+ {
+  "id": "long-march-4c",
+  "name": "Long March 4C",
+  "maker": "Shanghai Academy of Spaceflight Technology (SAST)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2006-04-26",
+  "dims": {
+   "heightM": 45.8,
+   "coreDiameterM": 3.35,
+   "thirdStageDiameterM": 2.9,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "YF-20C (four, together YF-21C)",
+    "engineCount": 4,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": 27.91,
+    "diameterM": 3.35,
+    "thrustKN": 2961.6
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-24C",
+    "engineCount": 1,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": 10.9,
+    "diameterM": 3.35,
+    "thrustKN": 742
+   },
+   {
+    "name": "Third stage",
+    "engines": "YF-40A",
+    "engineCount": 2,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": null,
+    "diameterM": 2.9,
+    "thrustKN": 100.85
+   }
+  ],
+  "massAtLiftoffT": 250,
+  "thrustAtLiftoffKN": 2961.6,
+  "payloadLeoKg": 4200,
+  "look": "White rocket with dark blue rings, a white nose cone wider than the body with a red Chinese flag, blue characters for China Aerospace on the first stage, and four small fins at the bottom.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_March_4C",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/64/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "third stage length: the published 14.79 m cannot fit the total height, so it is left out"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long_march_4c_image_20230801172338.jpeg"
+  ]
+ },
+ {
+  "id": "long-march-5",
+  "name": "Long March 5 (and 5B)",
+  "maker": "China Academy of Launch Vehicle Technology (CALT)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2016-11-03 (5); 2020-05-05 (5B)",
+  "dims": {
+   "heightM": 57.0,
+   "height5BM": 53.66,
+   "coreDiameterM": 5.0,
+   "coreLengthM": 33.16,
+   "boosterCount": 4,
+   "boosterLengthM": 27.6,
+   "boosterDiameterM": 3.35,
+   "secondStageLengthM": 11.54,
+   "fairingDiameterM": null,
+   "fairingLengthM": null,
+   "heightLongFairingM": 63.2
+  },
+  "stages": [
+   {
+    "name": "Boosters (4)",
+    "engines": "YF-100 (two on each booster)",
+    "engineCount": 8,
+    "propellants": "LOX / kerosene",
+    "lengthM": 27.6,
+    "diameterM": 3.35,
+    "thrustKN": 2400
+   },
+   {
+    "name": "First stage",
+    "engines": "YF-77",
+    "engineCount": 2,
+    "propellants": "LOX / LH2",
+    "lengthM": 33.16,
+    "diameterM": 5.0,
+    "thrustKN": 1036
+   },
+   {
+    "name": "Second stage (not on 5B)",
+    "engines": "YF-75D",
+    "engineCount": 2,
+    "propellants": "LOX / LH2",
+    "lengthM": 11.54,
+    "diameterM": 5.0,
+    "thrustKN": 176.7
+   }
+  ],
+  "massAtLiftoffT": 851.8,
+  "thrustAtLiftoffKN": 10600,
+  "payloadLeoKg": 25000,
+  "look": "Thick white rocket with a white pointed nose cone, a red Chinese flag and blue characters for China Aerospace. Four white boosters with slanted tips stand around the bottom half.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_March_5",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/128/",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/208/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "massAtLiftoffT: Launch Library gives 867 t",
+   "thrustAtLiftoffKN: Launch Library value",
+   "payloadLeoKg: for the 5B version"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long_march_5_tj_image_20260612043435.jpg"
+  ]
+ },
+ {
+  "id": "long-march-6",
+  "name": "Long March 6",
+  "maker": "Shanghai Academy of Spaceflight Technology (SAST)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2015-09-19",
+  "dims": {
+   "heightM": 29.0,
+   "coreDiameterM": 3.35,
+   "secondStageDiameterM": 2.25,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "YF-100",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.35,
+    "thrustKN": 1188
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-115",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 2.25,
+    "thrustKN": 180
+   },
+   {
+    "name": "Third stage",
+    "engines": null,
+    "engineCount": 1,
+    "propellants": "N2O4 / UDMH",
+    "lengthM": null,
+    "diameterM": 2.25,
+    "thrustKN": 6.5
+   }
+  ],
+  "massAtLiftoffT": 103,
+  "thrustAtLiftoffKN": 1188,
+  "payloadLeoKg": null,
+  "look": "White rocket with dark blue bands, rows of small red checks down the side, a slimmer upper part and a pointed white nose cone.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_March_6",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/54/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "third stage propellants: sources differ"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long_march_6_image_20210709074933.jpg"
+  ]
+ },
+ {
+  "id": "long-march-6a",
+  "name": "Long March 6A",
+  "maker": "Shanghai Academy of Spaceflight Technology (SAST)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2022-03-29",
+  "dims": {
+   "heightM": 50.0,
+   "heightLongFairingM": 52.0,
+   "coreDiameterM": 3.35,
+   "coreLengthM": 30.5,
+   "boosterCount": 4,
+   "boosterLengthM": 15.1,
+   "boosterDiameterM": 2.0,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Boosters (4)",
+    "engines": "Solid motor",
+    "engineCount": 4,
+    "propellants": "Solid propellant",
+    "lengthM": 15.1,
+    "diameterM": 2.0,
+    "thrustKN": 1214
+   },
+   {
+    "name": "First stage",
+    "engines": "YF-100",
+    "engineCount": 2,
+    "propellants": "LOX / kerosene",
+    "lengthM": 30.5,
+    "diameterM": 3.35,
+    "thrustKN": 2376
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-115",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.35,
+    "thrustKN": 180
+   }
+  ],
+  "massAtLiftoffT": 530,
+  "thrustAtLiftoffKN": 7230,
+  "payloadLeoKg": 8000,
+  "look": "White rocket with a red Chinese flag on the white nose cone, thin blue rings, small red check rows and four short white boosters at the bottom.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_March_6A",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/478/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long_march_6a__image_20251209050223.jpeg"
+  ]
+ },
+ {
+  "id": "long-march-6c",
+  "name": "Long March 6C",
+  "maker": "Shanghai Academy of Spaceflight Technology (SAST)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2024-05-07",
+  "dims": {
+   "heightM": 43.0,
+   "coreDiameterM": 3.35,
+   "secondStageDiameterM": 2.9,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "YF-100",
+    "engineCount": 2,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.35,
+    "thrustKN": 2376
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-115",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 2.9,
+    "thrustKN": 180
+   }
+  ],
+  "massAtLiftoffT": 217,
+  "thrustAtLiftoffKN": 2376,
+  "payloadLeoKg": 4500,
+  "look": "White rocket with a red Chinese flag on the rounded nose cone, CZ-6C on the second stage, blue characters for China Aerospace with a red-blue 6 on the first stage, and a dark blue ring at the bottom.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_March_6C",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/510/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/cz-6c_on_the_la_image_20240507065151.jpg"
+  ]
+ },
+ {
+  "id": "long-march-7",
+  "name": "Long March 7",
+  "maker": "China Academy of Launch Vehicle Technology (CALT)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2016-06-25",
+  "dims": {
+   "heightM": 53.1,
+   "coreDiameterM": 3.35,
+   "boosterCount": 4,
+   "boosterLengthM": 27.0,
+   "boosterDiameterM": 2.25,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Boosters (4)",
+    "engines": "YF-100",
+    "engineCount": 4,
+    "propellants": "LOX / kerosene",
+    "lengthM": 27.0,
+    "diameterM": 2.25,
+    "thrustKN": 1200
+   },
+   {
+    "name": "First stage",
+    "engines": "YF-100",
+    "engineCount": 2,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.35,
+    "thrustKN": 2400
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-115",
+    "engineCount": 4,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.35,
+    "thrustKN": 706
+   }
+  ],
+  "massAtLiftoffT": null,
+  "thrustAtLiftoffKN": 7200,
+  "payloadLeoKg": 13500,
+  "look": "White rocket with dark blue rings. White nose cone wider than the body with a red Chinese flag, CZ-7 in dark letters, and four white boosters with red check rows and small fins.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_March_7",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/100/",
+   "http://cgwic.com/Launchservice/LM7.html"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "thrustAtLiftoffKN: sum of the published engine values"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long_march_7_image_20210513083007.jpeg"
+  ]
+ },
+ {
+  "id": "long-march-7a",
+  "name": "Long March 7A",
+  "maker": "China Academy of Launch Vehicle Technology (CALT)",
+  "country": "China",
+  "status": "grounded after a failure on 10 August 2026",
+  "firstFlight": "2020-03-16",
+  "dims": {
+   "heightM": 60.13,
+   "coreDiameterM": 3.35,
+   "boosterCount": 4,
+   "boosterLengthM": 27.0,
+   "boosterDiameterM": 2.25,
+   "thirdStageDiameterM": 3.0,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Boosters (4)",
+    "engines": "YF-100",
+    "engineCount": 4,
+    "propellants": "LOX / kerosene",
+    "lengthM": 27.0,
+    "diameterM": 2.25,
+    "thrustKN": 1200
+   },
+   {
+    "name": "First stage",
+    "engines": "YF-100",
+    "engineCount": 2,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.35,
+    "thrustKN": 2400
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-115",
+    "engineCount": 4,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.35,
+    "thrustKN": 706
+   },
+   {
+    "name": "Third stage",
+    "engines": "YF-75",
+    "engineCount": 2,
+    "propellants": "LOX / LH2",
+    "lengthM": null,
+    "diameterM": 3.0,
+    "thrustKN": 167
+   }
+  ],
+  "massAtLiftoffT": null,
+  "thrustAtLiftoffKN": 7200,
+  "payloadLeoKg": null,
+  "look": "White rocket, taller and slimmer than Long March 7, with a white nose cone and red Chinese flag, CZ-7A in dark letters and four white boosters around the bottom.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_March_7",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/216/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "status: no launch found since the failure; not confirmed that it is formally grounded"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/cz-7a_launch_2_image_20251206093324.jpeg"
+  ]
+ },
+ {
+  "id": "long-march-8",
+  "name": "Long March 8",
+  "maker": "China Academy of Launch Vehicle Technology (CALT)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2020-12-22",
+  "dims": {
+   "heightM": 50.34,
+   "coreDiameterM": 3.35,
+   "coreLengthM": 25.083,
+   "boosterCount": 2,
+   "boosterLengthM": 26.903,
+   "boosterDiameterM": 2.25,
+   "secondStageLengthM": 12.375,
+   "secondStageDiameterM": 3.0,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Boosters (2, or none)",
+    "engines": "YF-100",
+    "engineCount": 2,
+    "propellants": "LOX / kerosene",
+    "lengthM": 26.903,
+    "diameterM": 2.25,
+    "thrustKN": 1200
+   },
+   {
+    "name": "First stage",
+    "engines": "YF-100",
+    "engineCount": 2,
+    "propellants": "LOX / kerosene",
+    "lengthM": 25.083,
+    "diameterM": 3.35,
+    "thrustKN": 2400
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-75",
+    "engineCount": 2,
+    "propellants": "LOX / LH2",
+    "lengthM": 12.375,
+    "diameterM": 3.0,
+    "thrustKN": 167
+   }
+  ],
+  "massAtLiftoffT": 356,
+  "thrustAtLiftoffKN": 4800,
+  "payloadLeoKg": 8100,
+  "look": "White rocket with a white nose cone and red Chinese flag, CZ-8 in dark letters on the first stage and two white boosters, one on each side.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_March_8",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/462/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/cz-8_liftoff_2_image_20240315183218.jpg"
+  ]
+ },
+ {
+  "id": "long-march-8a",
+  "name": "Long March 8A",
+  "maker": "China Academy of Launch Vehicle Technology (CALT)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2025-02-11",
+  "dims": {
+   "heightM": 50.5,
+   "coreDiameterM": 3.35,
+   "boosterCount": 2,
+   "boosterLengthM": 26.903,
+   "boosterDiameterM": 2.25,
+   "secondStageDiameterM": 3.35,
+   "fairingDiameterM": 5.2,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Boosters (2)",
+    "engines": "YF-100",
+    "engineCount": 2,
+    "propellants": "LOX / kerosene",
+    "lengthM": 26.903,
+    "diameterM": 2.25,
+    "thrustKN": 1200
+   },
+   {
+    "name": "First stage",
+    "engines": "YF-100",
+    "engineCount": 2,
+    "propellants": "LOX / kerosene",
+    "lengthM": 25.083,
+    "diameterM": 3.35,
+    "thrustKN": 2400
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-75H",
+    "engineCount": 2,
+    "propellants": "LOX / LH2",
+    "lengthM": null,
+    "diameterM": 3.35,
+    "thrustKN": 200
+   }
+  ],
+  "massAtLiftoffT": 371,
+  "thrustAtLiftoffKN": 4800,
+  "payloadLeoKg": 9800,
+  "look": "White rocket with a large white nose cone clearly wider than the body, a red Chinese flag, CZ-8A in dark letters and two white boosters.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_March_8",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/518/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/cz-8a_launch_2_image_20251206093107.jpeg"
+  ]
+ },
+ {
+  "id": "long-march-10b",
+  "name": "Long March 10B",
+  "maker": "China Academy of Launch Vehicle Technology (CALT)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2026-07-10",
+  "dims": {
+   "heightM": null,
+   "coreDiameterM": 5.0,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "YF-100K",
+    "engineCount": 7,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 5.0,
+    "thrustKN": 8750
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-219",
+    "engineCount": 1,
+    "propellants": "LOX / liquid methane",
+    "lengthM": null,
+    "diameterM": 5.0
+   }
+  ],
+  "massAtLiftoffT": 760,
+  "thrustAtLiftoffKN": 8750,
+  "payloadLeoKg": 16000,
+  "look": "Thick white rocket of even width with a white pointed nose cone and red Chinese flag. Dark grid fins sit at the top of the booster and a black band runs around the engine section.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_March_10B",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/554/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "heightM: Wikipedia says 70.2 m, Launch Library 63 m",
+   "massAtLiftoffT: Launch Library value",
+   "payloadLeoKg: with the booster recovered"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long_march_10b__image_20260710054044.jpeg"
+  ]
+ },
+ {
+  "id": "long-march-12",
+  "name": "Long March 12",
+  "maker": "Shanghai Academy of Spaceflight Technology (SAST)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2024-11-30",
+  "dims": {
+   "heightM": 62.0,
+   "coreDiameterM": 3.8,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "YF-100K",
+    "engineCount": 4,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.8,
+    "thrustKN": 5000
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-115",
+    "engineCount": 2,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.8,
+    "thrustKN": 360
+   }
+  ],
+  "massAtLiftoffT": 433,
+  "thrustAtLiftoffKN": 5000,
+  "payloadLeoKg": 12000,
+  "look": "Tall white rocket of nearly even width with a red Chinese flag on the nose cone, a dark band near the top, a blue ring and blue characters for China Aerospace on the first stage.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_March_12",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/517/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/cz-12_on_its_la_image_20241128132937.jpg"
+  ]
+ },
+ {
+  "id": "long-march-12a",
+  "name": "Long March 12A",
+  "maker": "Shanghai Academy of Spaceflight Technology (SAST)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2025-12-23",
+  "dims": {
+   "heightM": 69.0,
+   "coreDiameterM": 3.8,
+   "fairingDiameterM": 4.2,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "Longyun-70",
+    "engineCount": 7,
+    "propellants": "LOX / liquid methane",
+    "lengthM": null,
+    "diameterM": 3.8,
+    "thrustKN": 5215
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-209V",
+    "engineCount": 1,
+    "propellants": "LOX / liquid methane",
+    "lengthM": null,
+    "diameterM": 3.8,
+    "thrustKN": 940
+   }
+  ],
+  "massAtLiftoffT": 437,
+  "thrustAtLiftoffKN": 5215,
+  "payloadLeoKg": null,
+  "look": "Tall white rocket with a red Chinese flag on the nose cone, CZ-12A on the second stage, a dark band with grid fins at the top of the booster, and four landing legs folded against the bottom with dark tips.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_March_12A",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/538/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "heightM: published as about 69 m",
+   "payloadLeoKg: sources differ (9,000 and 12,000 kg)"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long_march_12a__image_20251224005749.jpg"
+  ]
+ },
+ {
+  "id": "long-march-12b",
+  "name": "Long March 12B",
+  "maker": "CASC Commercial Rocket Co.",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2026-06-01",
+  "dims": {
+   "heightM": 72.0,
+   "coreDiameterM": 4.37,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "YF-102R",
+    "engineCount": 9,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 4.37,
+    "thrustKN": 7515
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-102RV",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 4.37,
+    "thrustKN": 835
+   }
+  ],
+  "massAtLiftoffT": null,
+  "thrustAtLiftoffKN": 7515,
+  "payloadLeoKg": 20000,
+  "look": "Tall white rocket of even width with a red Chinese flag on the nose cone, round logos on the second stage, dark grid fins at the top of the booster and white folded landing legs at the bottom.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_March_12B",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/552/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "heightM: published as about 72 m"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long_march_12b__image_20260601133855.jpeg"
+  ]
+ },
+ {
+  "id": "kinetica-1",
+  "name": "Kinetica-1 (Lijian-1)",
+  "maker": "CAS Space",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2022-07-27",
+  "dims": {
+   "heightM": 30.0,
+   "coreDiameterM": 2.65,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Stage 1",
+    "engines": "Solid motor SP70",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 2.65,
+    "thrustKN": 2066.8
+   },
+   {
+    "name": "Stage 2",
+    "engines": "Solid motor",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 2.65,
+    "thrustKN": 1081.2
+   },
+   {
+    "name": "Stage 3",
+    "engines": "Solid motor",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": null,
+    "thrustKN": 439.3
+   },
+   {
+    "name": "Stage 4",
+    "engines": "Solid motor",
+    "engineCount": 1,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": null,
+    "thrustKN": 78
+   }
+  ],
+  "massAtLiftoffT": 135,
+  "thrustAtLiftoffKN": 1961,
+  "payloadLeoKg": 2000,
+  "look": "Plain white rocket with a pointed nose cone and red Chinese flag. Black brush characters run down the body, naming the rocket and the Chinese Academy of Sciences.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kinetica-1",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/483/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/zhongke-1a_image_20220912002218.png"
+  ]
+ },
+ {
+  "id": "kinetica-2",
+  "name": "Kinetica-2 (Lijian-2)",
+  "maker": "CAS Space",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2026-03-30",
+  "dims": {
+   "heightM": 53.0,
+   "coreDiameterM": 3.35,
+   "boosterCount": 2,
+   "boosterDiameterM": 3.35,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Boosters (2)",
+    "engines": "YF-102",
+    "engineCount": 6,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.35
+   },
+   {
+    "name": "First stage",
+    "engines": "YF-102",
+    "engineCount": 3,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.35
+   },
+   {
+    "name": "Second stage",
+    "engines": "YF-102V",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.35
+   }
+  ],
+  "massAtLiftoffT": 625,
+  "thrustAtLiftoffKN": 7515,
+  "payloadLeoKg": 12000,
+  "look": "White rocket made of three equal boosters side by side in a row, the middle one carrying a second stage and a white nose cone. Dark characters for CAS Space on the core.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kinetica-2",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/541/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "heightM: Launch Library gives 52 m"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/kinetica_2_firs_image_20260330153456.jpg",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Lijian-2_Y1_launch_02.png/960px-Lijian-2_Y1_launch_02.png"
+  ]
+ },
+ {
+  "id": "zhuque-2e",
+  "name": "Zhuque-2E (Block 2)",
+  "maker": "LandSpace",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2024-11-27 (2E); 2026-05-14 (Block 2)",
+  "dims": {
+   "heightM": 55.0,
+   "coreDiameterM": 3.35,
+   "fairingDiameterM": 3.35,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "TQ-12A",
+    "engineCount": 4,
+    "propellants": "LOX / liquid methane",
+    "lengthM": null,
+    "diameterM": 3.35
+   },
+   {
+    "name": "Second stage",
+    "engines": "TQ-15A",
+    "engineCount": 1,
+    "propellants": "LOX / liquid methane",
+    "lengthM": null,
+    "diameterM": 3.35
+   }
+  ],
+  "massAtLiftoffT": 264,
+  "thrustAtLiftoffKN": 3207,
+  "payloadLeoKg": 6000,
+  "look": "White rocket of even width with a red Chinese flag on the slightly wider nose cone, black characters for Zhuque and a red bird mark on the body.",
+  "sources": [
+   "https://www.landspace.com/product.html",
+   "https://www.landspace.com/news-detail.html?itemid=85",
+   "https://en.wikipedia.org/wiki/Zhuque-2",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/556/"
+  ],
+  "unverified": [
+   "heightM: LandSpace says 55 m, Launch Library 55.9 m for Block 2",
+   "thrustAtLiftoffKN: LandSpace's 327 tonnes-force, converted"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/zhuque-2e_y6_la_image_20260609122825.jpeg"
+  ]
+ },
+ {
+  "id": "zhuque-3",
+  "name": "Zhuque-3",
+  "maker": "LandSpace",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2025-12-03",
+  "dims": {
+   "heightM": 66.1,
+   "coreDiameterM": 4.5,
+   "heightPlannedVersionM": 76.6,
+   "landingLegs": 4,
+   "gridFins": 4,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "TQ-12A",
+    "engineCount": 9,
+    "propellants": "LOX / liquid methane",
+    "lengthM": null,
+    "diameterM": 4.5
+   },
+   {
+    "name": "Second stage",
+    "engines": "TQ-15A",
+    "engineCount": 1,
+    "propellants": "LOX / liquid methane",
+    "lengthM": null,
+    "diameterM": 4.5
+   }
+  ],
+  "massAtLiftoffT": 570,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": 11800,
+  "look": "White nose cone with a red Chinese flag, then a body of bare shiny steel with a white band marked ZQ-3. A long red bird shape and black LANDSPACE letters run down the booster, with black grid fins at its top and folded landing legs at the bottom.",
+  "sources": [
+   "https://www.landspace.com/news-detail.html?itemid=84",
+   "https://www.landspace.com/product.html",
+   "https://en.wikipedia.org/wiki/Zhuque-3",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/539/"
+  ],
+  "unverified": [
+   "payloadLeoKg: Wikipedia, without booster recovery",
+   "look: colours partly from a drawing on Wikipedia",
+   "landing legs: number seen only in the drawing"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/zq-3_flight_1_l_image_20251203064230.jpg",
+   "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Zhuque-3_rendering.png/960px-Zhuque-3_rendering.png"
+  ]
+ },
+ {
+  "id": "tianlong-3",
+  "name": "Tianlong-3",
+  "maker": "Space Pioneer",
+  "country": "China",
+  "status": "its only flight, on 3 April 2026, failed",
+  "firstFlight": "2026-04-03",
+  "dims": {
+   "heightM": 72.0,
+   "coreDiameterM": 3.8,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "TH-12",
+    "engineCount": 9,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.8
+   },
+   {
+    "name": "Second stage",
+    "engines": "TH-12V",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.8,
+    "thrustKN": 1350
+   }
+  ],
+  "massAtLiftoffT": 600,
+  "thrustAtLiftoffKN": 8385,
+  "payloadLeoKg": 17000,
+  "look": "White rocket of even width with a rounded white nose cone and red Chinese flag.",
+  "sources": [
+   "http://www.spacepioneer.cc/en/tianlong/TL3",
+   "https://en.wikipedia.org/wiki/Tianlong-3",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/540/"
+  ],
+  "unverified": [
+   "thrustAtLiftoffKN: Space Pioneer's 855 tonnes-force, converted",
+   "look: only a photo of the rocket lying in its hall was checked"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/tianlong-3_full_image_20260330045730.jpg"
+  ]
+ },
+ {
+  "id": "ceres-1",
+  "name": "Ceres-1 (and sea-launched 1S)",
+  "maker": "Galactic Energy",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2020-11-07; 2023-09-05 (1S)",
+  "dims": {
+   "heightM": null,
+   "coreDiameterM": 1.4,
+   "fairingDiameterM": 1.6,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Stages 1 to 3",
+    "engines": "Solid motors GS-1, GS-2, GS-3",
+    "engineCount": 3,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 1.4
+   },
+   {
+    "name": "Stage 4",
+    "engines": "Liquid upper stage",
+    "engineCount": null,
+    "propellants": "Liquid propellant",
+    "lengthM": null,
+    "diameterM": null
+   }
+  ],
+  "massAtLiftoffT": 32.7,
+  "thrustAtLiftoffKN": 588,
+  "payloadLeoKg": 420,
+  "look": "Slim white rocket with a pointed nose cone and red Chinese flag, thin red rings at the joints and purple characters down the body.",
+  "sources": [
+   "https://www.galactic-energy.cn/index.php/En/List/cid/14",
+   "https://en.wikipedia.org/wiki/Ceres-1",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/461/"
+  ],
+  "unverified": [
+   "heightM: about 20 m according to Wikipedia, not given by the maker"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/ceres-1_image_20230722081939.jpeg"
+  ]
+ },
+ {
+  "id": "ceres-2",
+  "name": "Ceres-2",
+  "maker": "Galactic Energy",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2026-01-17 (failed); 2026-11-06 (first success)",
+  "dims": {
+   "heightM": null,
+   "coreDiameterM": null,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Stages 1 to 3",
+    "engines": "Solid motors",
+    "engineCount": 3,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": null
+   },
+   {
+    "name": "Stage 4",
+    "engines": "Liquid upper stage",
+    "engineCount": null,
+    "propellants": "Liquid propellant",
+    "lengthM": null,
+    "diameterM": null
+   }
+  ],
+  "massAtLiftoffT": 98,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": 1600,
+  "look": null,
+  "sources": [
+   "https://en.wikipedia.org/wiki/Ceres-2",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/546/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "size: not confirmed (3.35 m in Launch Library may be the fairing)",
+   "look: only a night launch photo was found, so colours cannot be read"
+  ],
+  "lookSources": []
+ },
+ {
+  "id": "pallas-1",
+  "name": "Pallas-1",
+  "maker": "Galactic Energy",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2026-09-01",
+  "dims": {
+   "heightM": 52.0,
+   "coreDiameterM": 3.35,
+   "fairingDiameterM": 4.2,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "First stage",
+    "engines": "CQ-50 (Welkin)",
+    "engineCount": 7,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.35,
+    "thrustKN": 3500
+   },
+   {
+    "name": "Second stage",
+    "engines": "CQ-50 vacuum (Welkin)",
+    "engineCount": 1,
+    "propellants": "LOX / kerosene",
+    "lengthM": null,
+    "diameterM": 3.35,
+    "thrustKN": 600
+   }
+  ],
+  "massAtLiftoffT": 283,
+  "thrustAtLiftoffKN": 3500,
+  "payloadLeoKg": 7000,
+  "look": "Tall slim white rocket with a red Chinese flag on the nose cone, thin red rings and large dark characters for Galactic Energy down the first stage.",
+  "sources": [
+   "https://www.galactic-energy.cn/index.php/En/List/cid/15",
+   "https://en.wikipedia.org/wiki/Pallas-1",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/542/"
+  ],
+  "unverified": [
+   "heightM: Wikipedia; Launch Library gives 49.6 m",
+   "engine name: Wikipedia calls it Welkin; the CQ-50 name comes from the maker's site and was not cross-checked"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/pallas-1_y1_image_20260901030251.jpg"
+  ]
+ },
+ {
+  "id": "gravity-1",
+  "name": "Gravity-1",
+  "maker": "Orienspace",
+  "country": "China",
+  "status": "operating (launched from ships)",
+  "firstFlight": "2024-01-11",
+  "dims": {
+   "heightM": 30.0,
+   "coreDiameterM": 2.65,
+   "boosterCount": 4,
+   "boosterDiameterM": 2.65,
+   "fairingDiameterM": 4.2,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Boosters (4)",
+    "engines": "Solid motor",
+    "engineCount": 4,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 2.65
+   },
+   {
+    "name": "Three core stages",
+    "engines": "Solid motors",
+    "engineCount": 3,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 2.65
+   }
+  ],
+  "massAtLiftoffT": 405,
+  "thrustAtLiftoffKN": 5884,
+  "payloadLeoKg": 6500,
+  "look": "Short, wide white rocket. A large rounded white nose cone sits on a slim core, and four fat white boosters with slanted tips and deep blue bottoms stand around it.",
+  "sources": [
+   "https://www.orienspace.com/productPage",
+   "https://en.wikipedia.org/wiki/Gravity-1",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/503/"
+  ],
+  "unverified": [
+   "thrustAtLiftoffKN: Orienspace's 600 tonnes-force, converted",
+   "boosterDiameterM: from Wikipedia's 2.65 m rocket diameter"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/gravity-1_image_20240108105446.jpeg"
+  ]
+ },
+ {
+  "id": "smart-dragon-3",
+  "name": "Smart Dragon 3 (Jielong-3)",
+  "maker": "China Academy of Launch Vehicle Technology (CALT)",
+  "country": "China",
+  "status": "operating (launched from ships)",
+  "firstFlight": "2022-12-09",
+  "dims": {
+   "heightM": 31.0,
+   "coreDiameterM": 2.64,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Four stages",
+    "engines": "Solid motors",
+    "engineCount": 4,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": null
+   }
+  ],
+  "massAtLiftoffT": 145,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": null,
+  "look": "White rocket with blue lettering and a white nose cone wider than the body. It is launched from a ship.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Jielong_3",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/484/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "heightM: Launch Library gives 32 m"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/smart_dragon_3__image_20240925074606.jpg"
+  ]
+ },
+ {
+  "id": "long-march-11",
+  "name": "Long March 11",
+  "maker": "China Academy of Launch Vehicle Technology (CALT)",
+  "country": "China",
+  "status": "operating (last launch 8 November 2025)",
+  "firstFlight": "2015-09-25",
+  "dims": {
+   "heightM": 20.8,
+   "coreDiameterM": 2.0,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Four stages",
+    "engines": "Solid motors",
+    "engineCount": 4,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 2.0
+   }
+  ],
+  "massAtLiftoffT": 58,
+  "thrustAtLiftoffKN": 1200,
+  "payloadLeoKg": 500,
+  "look": "Slim white rocket with a red Chinese flag near the pointed tip and thin dark rings at the joints.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Long_March_11",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/47/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/long2520march252011_image_20190222031217.jpeg"
+  ]
+ },
+ {
+  "id": "kuaizhou-1a",
+  "name": "Kuaizhou-1A",
+  "maker": "ExPace (CASIC)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2017-01-09",
+  "dims": {
+   "heightM": 19.4,
+   "coreDiameterM": 1.4,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Stages 1 to 3",
+    "engines": "Solid motors",
+    "engineCount": 3,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 1.4
+   },
+   {
+    "name": "Stage 4",
+    "engines": "Liquid upper stage",
+    "engineCount": 1,
+    "propellants": "Liquid propellant",
+    "lengthM": null,
+    "diameterM": null
+   }
+  ],
+  "massAtLiftoffT": 30,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": 300,
+  "look": "White rocket with a pointed nose cone and red Chinese flag, a dark grey band across the middle, red Chinese characters and small fins at the bottom.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kuaizhou",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/135/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/kuaizhou_1a_lau_image_20251206092920.jpeg"
+  ]
+ },
+ {
+  "id": "kuaizhou-11",
+  "name": "Kuaizhou-11",
+  "maker": "ExPace (CASIC)",
+  "country": "China",
+  "status": "operating",
+  "firstFlight": "2020-07-10",
+  "dims": {
+   "heightM": null,
+   "coreDiameterM": 2.2,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Stages 1 to 3",
+    "engines": "Solid motors",
+    "engineCount": 3,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": 2.2
+   },
+   {
+    "name": "Stage 4",
+    "engines": "Liquid upper stage",
+    "engineCount": 1,
+    "propellants": "Liquid propellant",
+    "lengthM": null,
+    "diameterM": null
+   }
+  ],
+  "massAtLiftoffT": 78,
+  "thrustAtLiftoffKN": null,
+  "payloadLeoKg": 1000,
+  "look": "White rocket with a very pointed nose cone and red Chinese flag, a wide dark grey band below it, red KUAIZHOU lettering and small fins at the bottom.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Kuaizhou",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/194/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/kuaizhou_11_lif_image_20240520155835.jpg"
+  ]
+ },
+ {
+  "id": "hyperbola-1",
+  "name": "Hyperbola-1",
+  "maker": "i-Space",
+  "country": "China",
+  "status": "operating (last launch July 2025)",
+  "firstFlight": "2019-07-25",
+  "dims": {
+   "heightM": 24.0,
+   "coreDiameterM": 1.4,
+   "fairingDiameterM": null,
+   "fairingLengthM": null
+  },
+  "stages": [
+   {
+    "name": "Four stages",
+    "engines": "Solid motors",
+    "engineCount": 4,
+    "propellants": "Solid propellant",
+    "lengthM": null,
+    "diameterM": null
+   }
+  ],
+  "massAtLiftoffT": 42,
+  "thrustAtLiftoffKN": 770,
+  "payloadLeoKg": 300,
+  "look": "White rocket with a pointed nose cone and red Chinese flag, blue brush characters down the side, a red and brown flame mark near the bottom and four grid-like fins.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Hyperbola-1",
+   "https://lldev.thespacedevs.com/2.3.0/launcher_configurations/193/"
+  ],
+  "unverified": [
+   "dims: taken from Wikipedia and Launch Library; no public maker's document found",
+   "heightM: Wikipedia gives both 24 m (current) and 20.8 m (first version)"
+  ],
+  "lookSources": [
+   "https://thespacedevs-dev.nyc3.digitaloceanspaces.com/media/images/hyperbola-1_in__image_20240711064715.jpeg"
+  ]
+ }
+]

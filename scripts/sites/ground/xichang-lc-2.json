@@ -1,0 +1,24 @@
+{
+ "base": 1852,
+ "far": {
+  "east": 114.60716976173347,
+  "north": 90.2904051496079,
+  "size": 12000,
+  "photo": {
+   "file": "xichang-lc-2-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-01-18"
+  }
+ },
+ "near": [
+  {
+   "east": 161.48216976173353,
+   "north": 137.16540514960798,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": null
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "base": 4490,
+ "far": {
+  "east": 36.46046610901241,
+  "north": -16.679262034793542,
+  "size": 12000,
+  "photo": {
+   "file": "iao-hanle-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-11-29"
+  }
+ },
+ "near": [
+  {
+   "east": 83.33546610901249,
+   "north": 30.195737965206717,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": null
+  }
+ ]
+}

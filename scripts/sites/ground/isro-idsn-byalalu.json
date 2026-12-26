@@ -1,0 +1,24 @@
+{
+ "base": 821,
+ "far": {
+  "east": -8.725183254562266,
+  "north": -133.1561085796515,
+  "size": 12000,
+  "photo": {
+   "file": "isro-idsn-byalalu-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-11-23"
+  }
+ },
+ "near": [
+  {
+   "east": 38.14981674543742,
+   "north": -86.28110857965112,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": null
+  }
+ ]
+}

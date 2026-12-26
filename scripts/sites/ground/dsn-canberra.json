@@ -1,0 +1,27 @@
+{
+ "base": 647,
+ "far": {
+  "east": -130.6963555981624,
+  "north": 407.0851887350779,
+  "size": 12000,
+  "photo": {
+   "file": "dsn-canberra-far.webp",
+   "credit": "Contains modified Copernicus Sentinel data 2026",
+   "date": "2026-01-08"
+  }
+ },
+ "near": [
+  {
+   "east": -83.82135559816197,
+   "north": 453.9601887350782,
+   "size": 1406.25,
+   "column": 57,
+   "row": 57,
+   "cells": 15,
+   "photo": {
+    "file": "dsn-canberra-near-0.webp",
+    "credit": "© State of New South Wales (Spatial Services), CC BY"
+   }
+  }
+ ]
+}
