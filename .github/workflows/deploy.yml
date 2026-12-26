@@ -18,6 +18,8 @@ jobs:
         env:
           # Kept fresh by update-catalog.yml; the bundled copy is the fallback
           NEXT_PUBLIC_CATALOG_URL: https://raw.githubusercontent.com/${{ github.repository }}/catalog-data/catalog.json
+          # Kept fresh by update-paths.yml, in the same way
+          NEXT_PUBLIC_PATHS_URL: https://raw.githubusercontent.com/${{ github.repository }}/spacecraft-paths/paths.json
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,41 @@
+# Records the paths of working spacecraft again once a week, as far ahead as JPL
+# now predicts them, and publishes them as the only commit on the
+# `spacecraft-paths` branch, so the site stays current without redeploying.
+name: Update spacecraft paths
+on:
+  schedule:
+    - cron: '43 5 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: update-paths
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Get what was published last time
+        run: |
+          # The first time there is nothing yet. Not reaching GitHub is an error, and stops here
+          published=$(git ls-remote --heads origin spacecraft-paths)
+          if [ -n "$published" ]; then
+            git fetch --quiet --depth 1 origin spacecraft-paths
+            git show FETCH_HEAD:paths.json > "$RUNNER_TEMP/paths.json"
+          fi
+      - run: node scripts/refresh-paths.mjs "$RUNNER_TEMP/paths.json"
+      - name: Publish to the spacecraft-paths branch
+        run: |
+          git switch --orphan spacecraft-paths
+          cp "$RUNNER_TEMP/paths.json" .
+          git add paths.json
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit --quiet -m 'Update spacecraft paths'
+          git push --force origin spacecraft-paths

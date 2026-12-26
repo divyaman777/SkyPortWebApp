@@ -17,6 +17,7 @@
     "build-cities": "node scripts/build-cities.mjs",
     "build-tracks": "node scripts/build-tracks.mjs",
     "build-orbiters": "node scripts/build-orbiters.mjs",
+    "refresh-paths": "node scripts/refresh-paths.mjs",
     "build-spacecraft": "node scripts/build-spacecraft.mjs",
     "build-moons": "node scripts/build-moons.mjs",
     "build-asteroids": "node scripts/build-asteroids.mjs",

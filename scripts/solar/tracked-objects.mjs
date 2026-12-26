@@ -4,9 +4,14 @@
  * them. A spacecraft's path ends where it went into orbit around its target:
  * from there on the app shows it at that world, or on its `orbit` for the time
  * that is recorded.
+ *
+ * scripts/refresh-paths.mjs carries the paths of spacecraft on, past `to`. For
+ * those on their way into orbit, `arrivesAt` names the planet where that has to
+ * stop; `hasArrived` marks those that are there.
  */
 
-const spacecraft = (id, horizons, from, to, passes = []) => ({ id, horizons: String(horizons), from, to, passes, toleranceKm: 30000 });
+const spacecraft = (id, horizons, from, to, passes = []) => ({ id, horizons: String(horizons), from, to, passes, toleranceKm: 30000, isSpacecraft: true });
+const arriving = (planet, craft) => ({ ...craft, arrivesAt: planet });
 const comet = (id, designation, from, to) => ({ id, horizons: `DES=${designation};CAP;NOFRAG;`, from, to, toleranceKm: 100000 });
 const asteroid = (id, number, from = '1990-01-01', to = '2060-01-01', passes = []) => ({ id, horizons: String(number).endsWith('I') ? `DES=${number};` : `${number};`, from, to, passes, toleranceKm: 100000 });
 const dwarfPlanet = (id, number) => asteroid(id, number, '1950-01-01', '2080-01-01');
@@ -52,9 +57,9 @@ export const TRACKED = [
   spacecraft('solar-orbiter', -144, '2020-02-12', '2030-11-01', ['venus', 'earth']),
   // JPL's plan for its orbits ends in September 2028; the years before 2026 would take too many points
   { ...spacecraft('juno', -61, '2011-08-07', '2016-07-04', ['earth', 'jupiter']), orbit: { planet: 'jupiter', from: '2026-10-01', to: '2028-09-01' } },
-  spacecraft('europa-clipper', -159, '2024-10-16', '2030-04-01', ['mars', 'earth', 'jupiter']),
-  spacecraft('juice', -28, '2023-04-16', '2031-07-15', ['earth', 'venus', 'jupiter']),
-  spacecraft('bepicolombo', -121, '2018-10-22', '2026-11-15', ['earth', 'venus']),
+  arriving('jupiter', spacecraft('europa-clipper', -159, '2024-10-16', '2030-04-01', ['mars', 'earth', 'jupiter'])),
+  arriving('jupiter', spacecraft('juice', -28, '2023-04-16', '2031-07-15', ['earth', 'venus', 'jupiter'])),
+  { ...spacecraft('bepicolombo', -121, '2018-10-22', '2026-11-15', ['earth', 'venus']), hasArrived: true },
   spacecraft('lucy', -49, '2021-10-18', '2033-03-01', ['earth']),
   spacecraft('psyche', -255, '2023-10-15', '2029-02-01', ['mars']),
   spacecraft('hera', -91, '2024-10-09', '2027-01-10', ['mars']),
@@ -80,9 +85,9 @@ export const TRACKED = [
   spacecraft('herschel', -486, '2009-05-15', '2049-12-01', ['earth']),
   spacecraft('planck', -489, '2009-05-15', '2049-12-01', ['earth']),
   spacecraft('tesla-roadster', -143205, '2018-02-08', '2060-01-01', ['earth']),
-  spacecraft('escapade-blue', -9, '2025-11-14', '2027-09-05', ['earth']),
-  spacecraft('escapade-gold', -10, '2025-11-14', '2027-09-05', ['earth']),
-  spacecraft('mmx', -239, '2026-10-21', '2027-01-15', ['earth']),
+  arriving('mars', spacecraft('escapade-blue', -9, '2025-11-14', '2027-09-05', ['earth'])),
+  arriving('mars', spacecraft('escapade-gold', -10, '2025-11-14', '2027-09-05', ['earth'])),
+  arriving('mars', spacecraft('mmx', -239, '2026-10-21', '2027-01-15', ['earth'])),
   spacecraft('biosentinel', -70007, '2022-11-17', '2028-01-01', ['earth']),
   spacecraft('lunar-trailblazer', -242, '2025-03-01', '2050-01-01', ['earth']),
   spacecraft('lunar-flashlight', -164, '2022-12-12', '2037-12-01', ['earth']),

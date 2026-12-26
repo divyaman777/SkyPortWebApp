@@ -11,28 +11,67 @@ import { join } from 'path';
 const API = 'https://ssd.jpl.nasa.gov/api/horizons.api';
 export const J2000_JD = 2451545;
 const PAUSE_MS = 400; // JPL asks for one request at a time
+/** Waits before trying again, while the server is busy or unreachable. */
+const RETRY_AFTER_MS = [5_000, 30_000];
+const TIMEOUT_MS = 120_000;
 
 /** Set HORIZONS_CACHE to a directory to keep replies while working on the scripts. */
 const cacheDir = process.env.HORIZONS_CACHE;
 
 export const dayOf = isoDate => Date.parse(isoDate) / 86400000 + 2440587.5 - J2000_JD;
+/** The date (YYYY-MM-DD) of a day since J2000. */
+export const isoDayOf = days => new Date((days + J2000_JD - 2440587.5) * 86400000).toISOString().slice(0, 10);
+
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+/** @returns {Promise<{ ok: boolean, status: number, text: string }>} */
+async function ask(query) {
+  for (let attempt = 0; ; attempt++) {
+    await wait(PAUSE_MS);
+    try {
+      const res = await fetch(`${API}?${query}`, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+      const text = await res.text();
+      if (res.status < 500 || attempt === RETRY_AFTER_MS.length) return { ok: res.ok, status: res.status, text };
+    } catch (err) {
+      if (attempt === RETRY_AFTER_MS.length) throw new Error(`Horizons cannot be reached: ${err.message}`, { cause: err });
+    }
+    await wait(RETRY_AFTER_MS[attempt]);
+  }
+}
 
 async function request(params) {
   const query = new URLSearchParams({ format: 'text', ...params }).toString();
   const cached = cacheDir && join(cacheDir, `${createHash('sha1').update(query).digest('hex')}.txt`);
   if (cached && existsSync(cached)) return readFileSync(cached, 'utf8');
 
-  await new Promise(resolve => setTimeout(resolve, PAUSE_MS));
-  const res = await fetch(`${API}?${query}`);
-  const text = await res.text();
-  if (!res.ok || !text.includes('$$SOE')) {
-    throw new Error(`Horizons gave no ephemeris for ${params.COMMAND} (${res.status}): ${text.slice(-400)}`);
+  const { ok, status, text } = await ask(query);
+  if (!ok || !text.includes('$$SOE')) {
+    throw new Error(`Horizons gave no ephemeris for ${params.COMMAND} (${status}): ${text.slice(-400)}`);
   }
   if (cached) {
     mkdirSync(cacheDir, { recursive: true });
     writeFileSync(cached, text);
   }
   return text;
+}
+
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+/** The day on which a path ends, from the message that Horizons gives when asked for more; null if there is none. */
+export function endInMessage(text) {
+  const match = text.match(/No ephemeris for target .* after A\.D\. (\d{4})-([A-Z]{3})-(\d\d)/);
+  return match && `${match[1]}-${String(MONTHS.indexOf(match[2]) + 1).padStart(2, '0')}-${match[3]}`;
+}
+
+/** @returns {Promise<string>} the last day (YYYY-MM-DD) for which Horizons knows or predicts where a spacecraft is */
+export async function lastDayOf(body) {
+  const { status, text } = await ask(new URLSearchParams({
+    format: 'text', COMMAND: `'${body}'`, CENTER: "'500@10'", OBJ_DATA: 'NO', MAKE_EPHEM: 'YES', EPHEM_TYPE: 'VECTORS',
+    START_TIME: `'${new Date().toISOString().slice(0, 10)}'`, STOP_TIME: "'2199-01-01'", STEP_SIZE: "'1'",
+  }));
+  const end = endInMessage(text);
+  if (!end) throw new Error(`Horizons does not say how far it knows ${body} (${status}): ${text.slice(-400)}`);
+  return end;
 }
 
 /**

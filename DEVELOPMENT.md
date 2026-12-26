@@ -29,6 +29,7 @@ npm run build-cities   # places to choose from in My Sky, GeoNames → public/da
 # Solar system view
 npm run build-tracks      # paths of spacecraft, comets and asteroids, JPL Horizons → public/data/solar/tracks.json; one: -- juno
 npm run build-orbiters    # orbits around the Moon and Mars, Horizons → public/data/solar/orbiters.json
+npm run refresh-paths -- <file>   # the paths of working craft, as far as Horizons predicts them now; what update-paths.yml runs weekly
 npm run build-spacecraft  # everything else about spacecraft, from scripts/solar/*-facts.json; run it after the two above
 npm run build-moons       # orbits of the major moons, fitted to Horizons → public/data/solar/moons.json
 npm run build-asteroids   # the asteroid belt, JPL → public/data/solar/asteroids.*
@@ -107,7 +108,9 @@ All app state lives in `app/page.tsx` via `useState` (no state library): satelli
 - Bodies without a free official model or a measured size are only named dots. Say in `picture` what is simplified about the others.
 - How worlds are turned: `orientation.ts`. For the Sun, planets, Pluto and the Moon use only its `axesOf()`, never `poleRaDec` from `facts.json`: those numbers lack the periodic terms (Mars would be 1.6° off, and the Moon rocks by up to 8°).
 - Spacecraft: `craft-facts.json` and `landed-facts.json` hold every fact with its source. Orbits around the Moon and Mars are slowly changing ellipses, good to about 2°. `untracked` says why a craft has no place on the map; never give it one. A mission that is over is shown on its `seenOn` day (`hooks/use-past-mission.ts`).
-- **Recorded paths end.** Horizons only predicts working craft a few weeks to months ahead (some end in January 2027). Rerun `build-tracks`, `build-orbiters` and `build-spacecraft` then; until that, a craft in orbit is shown at its world without its exact place.
+- **Recorded paths end.** Horizons only predicts working craft a few weeks to months ahead. `.github/workflows/update-paths.yml` records those again every Monday and publishes them to the `spacecraft-paths` branch, which the deployed site reads through `NEXT_PUBLIC_PATHS_URL` and lays over the paths in the repo (`lib/solar/path-updates.ts`). Without them the site still works, but a craft past the end of its path is not shown, or only at the world it orbits.
+   - The job checks each new path against the one in the repo and keeps last week's for a craft that fails. It fails as a whole, and publishes nothing, when that happens to more than half of them. Its warnings name craft that failed or whose path ends within two weeks.
+   - A craft that goes into orbit needs a hand: the job stops its path there and says so. Add it to `scripts/solar/orbiters.mjs`, mark it `hasArrived` in `tracked-objects.mjs`, add the day to `ARRIVALS` in `craft.mjs`, then run `build-orbiters` and `build-spacecraft`. Next are MMX and the two ESCAPADE craft at Mars in 2027.
 - Nebulae and galaxies sit where `measure-deep-sky` found them by matching their stars with ESA's Gaia catalogue. Do not use the positions printed on the photo pages; about a third are off by several arcminutes or more.
 
 ### Nebulae and galaxies in 3D (`components/solar/deep-sky-3d/`)

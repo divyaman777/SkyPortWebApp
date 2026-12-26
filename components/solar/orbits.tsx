@@ -10,7 +10,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { BODIES, type SolarBody } from '@/lib/solar/bodies';
-import { arrivalDay, AU_KM, hostOf, offsetFromHost, positionOf, recordedSpan, velocityOf } from '@/lib/solar/ephemeris';
+import { arrivalDay, AU_KM, hostOf, offsetFromHost, positionOf, recordedSpan, useSolarData, velocityOf } from '@/lib/solar/ephemeris';
 import { anomalyAt, orbitShape, type OrbitShape } from '@/lib/solar/orbit-shape';
 import { samplePath } from '@/lib/solar/path-samples';
 import { useSolarView } from '@/lib/solar/solar-store';
@@ -131,11 +131,12 @@ const PATH_POINTS = 2000;
 
 function RecordedPath({ body }: { body: SolarBody }) {
   const line = useRef<THREE.Line>(null);
+  const paths = useSolarData();
   const span = recordedSpan(body.id);
 
   const path = useMemo(
     () => span && samplePath(time => positionOf(body.id, time), span[0], arrivalDay(body.id) ?? span[1], PATH_POINTS),
-    [body.id, span?.[0], span?.[1]], // eslint-disable-line react-hooks/exhaustive-deps
+    [body.id, paths], // eslint-disable-line react-hooks/exhaustive-deps
   );
 
   const object = useMemo(() => {

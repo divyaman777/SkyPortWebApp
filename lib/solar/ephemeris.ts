@@ -9,14 +9,18 @@
  *   other moons                ellipses fitted to JPL Horizons (moons.json)
  *   spacecraft around worlds   ellipses recorded from JPL Horizons (orbiters.json)
  *   everything else            paths recorded from JPL Horizons (tracks.json)
+ *
+ * The recorded paths of working spacecraft are refreshed weekly: path-updates.ts.
  */
 
+import { useSyncExternalStore } from 'react';
 import * as Astronomy from 'astronomy-engine';
 import { moonOffset, type MoonOrbit } from '@/lib/moon-orbit.mjs';
-import { orbiterOffset, type OrbiterPath } from '@/lib/orbiter-path.mjs';
-import { trackPosition, type TrackSegment } from '@/lib/track.mjs';
+import { orbiterOffset } from '@/lib/orbiter-path.mjs';
+import { trackPosition } from '@/lib/track.mjs';
 import type { Vec3 } from '@/lib/frames';
 import { getBody, type SolarBody } from './bodies';
+import { applyUpdates, fetchPathUpdates, trackEnd, type Paths, type PathUpdates } from './path-updates';
 
 export const AU_KM = 149597870.7;
 const OBLIQUITY = 23.4392911 * (Math.PI / 180);
@@ -37,18 +41,26 @@ const GALILEAN = ['io', 'europa', 'ganymede', 'callisto'] as const;
 
 // ─── Recorded paths and fitted orbits ────────────────────────
 
-interface SolarData {
-  moons: Record<string, MoonOrbit>;
-  tracks: Record<string, TrackSegment[]>;
-  orbiters: Record<string, OrbiterPath>;
-}
+interface SolarData extends Paths { moons: Record<string, MoonOrbit> }
 let data: SolarData = { moons: {}, tracks: {}, orbiters: {} };
+const listeners = new Set<() => void>();
 
 /** Called once by loadSolarData(), or by a test. */
 export function setSolarData(next: SolarData): void {
   data = next;
   positions.clear();
+  listeners.forEach(listener => listener());
 }
+
+/** For drawings that are made once from a path: changes when other paths have been loaded. */
+export const useSolarData = (): object => useSyncExternalStore(
+  listener => {
+    listeners.add(listener);
+    return () => { listeners.delete(listener); };
+  },
+  () => data,
+  () => data,
+);
 
 async function fetchJson(url: string) {
   const res = await fetch(url);
@@ -56,10 +68,25 @@ async function fetchJson(url: string) {
   return res.json();
 }
 
+/** How long the other paths wait for the refreshed ones, which are laid over them whenever they come. */
+const UPDATE_PATIENCE_MS = 2500;
+const patience = () => new Promise<null>(resolve => setTimeout(resolve, UPDATE_PATIENCE_MS, null));
+
+async function fetchSolarData(): Promise<void> {
+  const updates = fetchPathUpdates();
+  const [[moons, tracks, orbiters], inTime] = await Promise.all([
+    Promise.all(['moons', 'tracks', 'orbiters'].map(name => fetchJson(`/data/solar/${name}.json`))),
+    Promise.race([updates, patience()]),
+  ]);
+  const madeAt = { tracks: tracks.generatedAt, orbiters: orbiters.made };
+  const withUpdates = (paths: SolarData, update: PathUpdates | null) => (update ? { ...paths, ...applyUpdates(paths, update, madeAt) } : paths);
+  setSolarData(withUpdates({ moons: moons.orbits, tracks: tracks.tracks, orbiters: orbiters.orbiters }, inTime));
+  if (!inTime) void updates.then(late => { if (late) setSolarData(withUpdates(data, late)); });
+}
+
 let loading: Promise<void> | null = null;
 export function loadSolarData(): Promise<void> {
-  loading ??= Promise.all(['moons', 'tracks', 'orbiters'].map(name => fetchJson(`/data/solar/${name}.json`)))
-    .then(([moons, tracks, orbiters]) => setSolarData({ moons: moons.orbits, tracks: tracks.tracks, orbiters: orbiters.orbiters }))
+  loading ??= fetchSolarData()
     .catch(err => {
       loading = null; // a later visit may try again
       throw err;
@@ -153,7 +180,7 @@ export function nearbyWorld(id: string, days: number): string | null {
 export function recordedSpan(id: string): [number, number] | null {
   const segments = data.tracks[id];
   if (!segments) return null;
-  return [Math.min(...segments.map(({ t }) => t[0])), Math.max(...segments.map(({ t }) => t[t.length - 1]))];
+  return [Math.min(...segments.map(({ t }) => t[0])), trackEnd(segments)];
 }
 
 /** The orbit a spacecraft is in on this day; null while it is still travelling, and once it is gone. */
