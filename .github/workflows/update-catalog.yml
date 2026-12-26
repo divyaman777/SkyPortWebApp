@@ -24,6 +24,7 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/publish"
           cp public/data/catalog.json "$RUNNER_TEMP/publish/"
+          git restore . # git refuses to leave a branch with changed files
           git switch --orphan catalog-data
           cp "$RUNNER_TEMP/publish/catalog.json" .
           git add catalog.json
