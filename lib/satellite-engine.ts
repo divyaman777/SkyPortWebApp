@@ -48,6 +48,7 @@ interface TLEData {
 
 const TLE_CACHE_KEY = 'skyport_tle_cache';
 const TLE_CACHE_DURATION = 3600000; // 1 hour
+const FETCH_TIMEOUT_MS = 10000;
 
 interface TLECacheEntry {
   noradId: number;
@@ -95,7 +96,7 @@ async function fetchTLEForNorad(noradId: number): Promise<{ line1: string; line2
   const url = `https://celestrak.org/NORAD/elements/gp.php?CATNR=${noradId}&FORMAT=TLE`;
 
   try {
-    const response = await fetch(url);
+    const response = await fetch(url, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const text = await response.text();
     const lines = text.trim().split('\n').map(l => l.trim()).filter(l => l.length > 0);

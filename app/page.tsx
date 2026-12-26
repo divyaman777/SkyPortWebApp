@@ -24,11 +24,11 @@ import { TimeBar } from '@/components/time-bar';
 import { CameraControls, DisplayOptions } from '@/components/view-controls';
 import { useShareableView } from '@/hooks/use-shareable-view';
 import { trackAboveMe, trackFilterPanelToggle, trackFilterToggle, trackMoonClick, trackSatelliteClick, trackSearch } from '@/lib/analytics';
-import { isCatalogSatellite, loadCatalog, useCatalog } from '@/lib/catalog';
+import { isCatalogSatellite, useCatalog } from '@/lib/catalog';
+import { loadFirstOrbits } from '@/lib/first-orbits';
 import { createRegistrySatellites, withLivePosition } from '@/lib/live-satellites';
 import { getObserver, getObserverLocation, useObserver } from '@/lib/observer-location';
 import { categoryColors, getCategoryCounts, matchesAlias, type Satellite, type SatelliteCategory } from '@/lib/satellite-data';
-import { initializeTLEs } from '@/lib/satellite-engine';
 import { getClockSnapshot, getSimDate, resetClockToNow, setClockPaused } from '@/lib/sim-clock';
 import { surveySky } from '@/lib/sky-watch';
 import { isStarlink } from '@/lib/starlink-links';
@@ -76,13 +76,9 @@ export default function Skyport() {
     let cancelled = false;
     getObserverLocation();
     import('@/components/worlds'); // fetch the 3D code while the boot screen plays
-    initializeTLEs()
-      .catch(err => console.error('[SKYPORT] Initialization failed:', err))
-      .then(() => {
-        if (cancelled) return;
-        setTracked(createRegistrySatellites().map(refreshed));
-        loadCatalog();
-      });
+    loadFirstOrbits().then(() => {
+      if (!cancelled) setTracked(createRegistrySatellites().map(refreshed));
+    });
     return () => { cancelled = true; };
   }, []);
 
