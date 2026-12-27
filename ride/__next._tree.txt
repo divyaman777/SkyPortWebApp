@@ -1,0 +1,9 @@
+:HL["/_next/static/chunks/12opnp~d1l8px.css","style"]
+:HL["/_next/static/chunks/0vxuj3a~b6gb8.css","style"]
+:HL["/_next/static/chunks/0e994frfhhgme.css","style"]
+:HL["/_next/static/media/0c8c4ded07fff55c-s.p.0wf336i9wr3zj.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/70bc3e132a0a741e-s.p.1409xf.ylxg8g.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/c9bd7381a27f2960-s.p.0nt9ayxdmqydo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/textures/earth-day-2k.jpg","image",{"crossOrigin":"anonymous","fetchPriority":"high"}]
+:HL["/textures/earth-masks-2k.jpg","image",{"crossOrigin":"anonymous","fetchPriority":"high"}]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"ride","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"ftXLHAqN8ZY42fnQGuGgG"}
