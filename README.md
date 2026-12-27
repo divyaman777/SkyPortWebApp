@@ -34,6 +34,8 @@ It runs entirely in the browser. No backend, no login, no ads. Just orbital mech
 
 ## `>` features
 
+- **Take me to space** — a 100-second ride from your own city, past the space station's window, over the edge of the Moon and behind Saturn into a nebula, on real land and at a moment when the station really passes
+- **My sky tonight** — a picture or video of what stands over you this evening, made for a story or a post: the space station over the real lights of your city, Saturn or the Moon close up, a constellation over the edge of the Earth, every satellite at once, or the star whose light is as old as you
 - **Live satellite positions** — SGP4 propagation from real TLE data (updated hourly from CelesTrak)
 - **10 hand-modelled 3D spacecraft** — ISS, Hubble, GOES, NOAA, Landsat 9, JWST, Tiangong, AO-91 CubeSat, Orion MPCV, and Starlink v2 Mini — built from primitives in React Three Fiber
 - **Live Artemis II tracking** — Real trajectory data straight from NASA's JPL Horizons system
@@ -250,6 +252,16 @@ Most models come from NASA; the ones NASA has none of are **built here in code**
 - **Space site photos** — contains modified Copernicus Sentinel data; USGS The National Map; PNOA, © Instituto Geográfico Nacional de España (CC BY 4.0); Beeldmateriaal Nederland (CC BY 4.0); © State of New South Wales (Spatial Services, CC BY); Geospatial Information Authority of Japan; Toitū Te Whenua LINZ and Hawke's Bay councils (CC BY 4.0). Colours are matched, and dishes shown as models are painted out
 - **Space site terrain** — [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/) and the Geospatial Information Authority of Japan
 - **Space site positions** — facilities' own pages, © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), the FAA's obstacle file and [Launch Library 2](https://thespacedevs.com/llapi); each site lists its sources in the app
+- **Land below the ride** — [EOxCloudless](https://cloudless.eox.at) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017, CC BY 4.0); heights from [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/); clouds from NASA GIBS
+- **City lights on the posters** — NASA Black Marble (Suomi NPP VIIRS), through NASA GIBS
+- **Milky Way** — [Deep Star Maps 2020](https://svs.gsfc.nasa.gov/4851), NASA/Goddard Space Flight Center Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC
+- **The Moon on the posters** — [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720), NASA's Scientific Visualization Studio, from LRO's camera and laser altimeter
+- **The Moon below the ride** — heights from SLDEM2015 (NASA LRO's LOLA and JAXA's Kaguya), colours from NASA's LROC
+- **Saturn's radio sound** — Cassini RPWS, [University of Iowa](https://space.physics.uiowa.edu/space-audio/) (CC BY 3.0), as part of the ride's music
+- **Star distances** — ESA's Hipparcos catalogue in its new reduction (van Leeuwen, 2007), with the star names of the [IAU](https://www.iau.org/public/themes/naming_stars/)
+- **Cities and time zones** — [GeoNames](https://www.geonames.org/) (CC BY 4.0)
+- **Constellation lines** — [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause)
+- **Videos** — packed with [mediabunny](https://mediabunny.dev) (MPL 2.0)
 - **Meteor showers** — [International Meteor Organization](https://www.imo.net/resources/calendar/) and the [IAU Meteor Data Center](https://www.ta3.sk/IAUC22DB/)
 
 ## `>` support the mission

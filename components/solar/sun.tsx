@@ -90,10 +90,25 @@ function uncovered(): number {
   return share;
 }
 
-export function Sun() {
+export function SunDisc() {
   const mesh = useRef<THREE.Mesh>(null);
-  const glareMesh = useRef<THREE.Mesh>(null);
   const disc = useMemo(() => new THREE.ShaderMaterial({ vertexShader: DISC_VERTEX, fragmentShader: DISC_FRAGMENT }), []);
+  useEffect(() => () => disc.dispose(), [disc]);
+  useFrame(() => {
+    if (!mesh.current) return;
+    toScene([0, 0, 0], mesh.current.position);
+    mesh.current.scale.setScalar(SUN_RADIUS_KM * solarFrame.unitsPerKm);
+  });
+  return (
+    <mesh ref={mesh} material={disc} frustumCulled={false}>
+      <sphereGeometry args={[1, 96, 48]} />
+    </mesh>
+  );
+}
+
+/** @param shareSeen what is left of it behind something that the solar system knows nothing of, 0 to 1 */
+export function SunGlare({ shareSeen = () => 1 }: { shareSeen?: () => number }) {
+  const mesh = useRef<THREE.Mesh>(null);
   const glare = useMemo(() => new THREE.ShaderMaterial({
     vertexShader: GLARE_VERTEX,
     fragmentShader: GLARE_FRAGMENT,
@@ -103,17 +118,14 @@ export function Sun() {
     depthTest: false,
     depthWrite: false,
   }), []);
-  useEffect(() => () => { disc.dispose(); glare.dispose(); }, [disc, glare]);
+  useEffect(() => () => glare.dispose(), [glare]);
 
   useFrame(({ camera, size }) => {
-    if (!mesh.current || !glareMesh.current) return;
+    if (!mesh.current) return;
     toScene([0, 0, 0], position);
-    mesh.current.position.copy(position);
-    mesh.current.scale.setScalar(SUN_RADIUS_KM * solarFrame.unitsPerKm);
-
     projected.copy(position).project(camera);
     const isAhead = position.dot(camera.getWorldDirection(ahead)) > 0;
-    glareMesh.current.visible = isAhead;
+    mesh.current.visible = isAhead;
     if (!isAhead) return;
     const discPx = (solarFrame.pixelsPerTangent * SUN_RADIUS_KM * solarFrame.unitsPerKm) / position.length();
     // Calmer when the Sun itself is what is being looked at
@@ -122,19 +134,16 @@ export function Sun() {
     glare.uniforms.uCentre.value.set(projected.x, projected.y);
     glare.uniforms.uSize.value.set((reach * 4) / size.width, (reach * 4) / size.height);
     glare.uniforms.uDisc.value = discPx / reach;
-    glare.uniforms.uStrength.value = uncovered();
+    glare.uniforms.uStrength.value = uncovered() * shareSeen();
   });
 
   return (
-    <>
-      <mesh ref={mesh} material={disc} frustumCulled={false}>
-        <sphereGeometry args={[1, 96, 48]} />
-      </mesh>
-      <mesh ref={glareMesh} material={glare} frustumCulled={false} renderOrder={20} raycast={() => null}>
-        <planeGeometry />
-      </mesh>
-    </>
+    <mesh ref={mesh} material={glare} frustumCulled={false} renderOrder={20} raycast={() => null}>
+      <planeGeometry />
+    </mesh>
   );
 }
+
+export const Sun = () => <><SunDisc /><SunGlare /></>;
 
 const ahead = new THREE.Vector3();

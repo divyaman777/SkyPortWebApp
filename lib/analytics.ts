@@ -17,9 +17,21 @@ function trackEvent(eventName: string, params?: GtagEvent) {
 
 // ─── Start Page ─────────────────────────────────────────────
 
-/** How someone left the start page: straight to the globe, or to their own sky. */
-export function trackStart(choice: 'globe' | 'sky') {
+/** How someone left the start page: to the globe, to their own sky, or on the ride to space. */
+export function trackStart(choice: 'globe' | 'sky' | 'ride') {
   trackEvent('start_choice', { event_category: 'start', choice });
+}
+
+// ─── The ride and the picture of tonight's sky ──────────────
+
+/** How far people get on the ride to space. */
+export function trackRide(step: 'open' | 'depart' | 'arrive') {
+  trackEvent('ride', { event_category: 'ride', step });
+}
+
+/** A picture or video that was made to be shared, and what became of it. */
+export function trackCreation(kind: 'ride' | 'tonight', medium: 'picture' | 'video', outcome: string) {
+  trackEvent('creation', { event_category: 'share', kind, medium, outcome });
 }
 
 // ─── Satellite Interactions ─────────────────────────────────

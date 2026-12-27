@@ -433,6 +433,20 @@ export interface PassSearch {
   limit?: number;
 }
 
+const PEAK_STEP_MS = 2000;
+
+/** A high pass climbs by many degrees between two steps of the search, so its top is looked for more closely. */
+function highestPoint(noradId: number, observer: satellite.GeodeticLocation, near: Date): Pick<PassPrediction, 'peak' | 'maxElevation'> {
+  let best = { peak: near, maxElevation: -90 };
+  for (let t = -PASS_STEP_MS; t <= PASS_STEP_MS; t += PEAK_STEP_MS) {
+    const peak = new Date(near.getTime() + t);
+    const state = getStateVector({ noradId }, peak);
+    const maxElevation = state ? lookAngles(state.r, observer, peak).elevation : -90;
+    if (maxElevation > best.maxElevation) best = { peak, maxElevation };
+  }
+  return best;
+}
+
 export function predictPasses(
   noradId: number,
   observerLat: number,
@@ -467,6 +481,7 @@ export function predictPasses(
       }
     } else if (current) {
       current.duration = (date.getTime() - current.start.getTime()) / 1000;
+      Object.assign(current, highestPoint(noradId, observer, current.peak));
       if (current.maxElevation >= minElevation && (current.firstSeen || !visibleOnly)) passes.push(current);
       current = null;
     }

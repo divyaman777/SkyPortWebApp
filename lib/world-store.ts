@@ -2,12 +2,12 @@
  * world-store.ts
  *
  * Which of the app's places is open: Earth and its satellites, the solar system,
- * a site on the ground, or a landing place on another world. The Earth scene pauses while another is open.
+ * a site on the ground, a landing place on another world, or the ride through all of them. The Earth scene pauses while another is open.
  */
 
 import { useSyncExternalStore } from 'react';
 
-export type World = 'earth' | 'solar' | 'site' | 'landing';
+export type World = 'earth' | 'solar' | 'site' | 'landing' | 'ride';
 
 let world: World = 'earth';
 const listeners = new Set<() => void>();

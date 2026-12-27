@@ -24,6 +24,7 @@ const EARTH_EQUATORIAL_RADIUS_KM = 6378.137;
 const SUN_RADIUS_KM = 695700;
 
 export const dot = (a: Vec3, b: Vec3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+export const cross = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 export const length = (a: Vec3): number => Math.hypot(a[0], a[1], a[2]);
 
 // ─── J2000 → equator of date ─────────────────────────────────
@@ -57,6 +58,12 @@ export function precessionMatrix(date: Date): Matrix3x3 {
 export function j2000ToEci(v: Vec3, date: Date): Vec3 {
   const m = precessionMatrix(date);
   return [dot(m[0], v), dot(m[1], v), dot(m[2], v)];
+}
+
+/** The other way round: the turned matrix undoes the turn. */
+export function eciToJ2000(v: Vec3, date: Date): Vec3 {
+  const m = precessionMatrix(date);
+  return [0, 1, 2].map(k => m[0][k] * v[0] + m[1][k] * v[1] + m[2][k] * v[2]) as Vec3;
 }
 
 // ─── Scene axes ──────────────────────────────────────────────

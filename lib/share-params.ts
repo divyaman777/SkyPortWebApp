@@ -2,8 +2,12 @@
 
 import type { World } from './world-store';
 
-export type PlaceWorld = Exclude<World, 'earth'>;
+export type PlaceWorld = Exclude<World, 'earth' | 'ride'>;
 
 /** The parameter that names a place in each world. */
 export const PLACE_PARAMS: Record<PlaceWorld, string> = { solar: 'world', site: 'site', landing: 'landing' };
-export const SHARED_VIEW_PARAMS = ['sat', 'view', 'sim', 't', ...Object.values(PLACE_PARAMS)];
+/** Opens something that lies over the globe: the ride to space, or the picture of tonight's sky. */
+export const FEATURE_PARAM = 'open';
+export const FEATURES = ['ride', 'tonight'] as const;
+export type Feature = (typeof FEATURES)[number];
+export const SHARED_VIEW_PARAMS = [FEATURE_PARAM, 'sat', 'view', 'sim', 't', ...Object.values(PLACE_PARAMS)];

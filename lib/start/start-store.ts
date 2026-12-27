@@ -11,7 +11,7 @@ import { getView } from '@/lib/view-store';
 import type { Arrival } from './arrival';
 
 /** What a visitor can do on the start page. */
-export type StartChoice = 'globe' | 'sky';
+export type StartChoice = 'globe' | 'sky' | 'ride';
 
 /** In the order in which they normally finish. */
 export const LOADING_STEPS = ['picture', 'globe', 'satellites'] as const;

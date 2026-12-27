@@ -10,6 +10,7 @@ import { useEffect, useState, type MouseEvent } from 'react';
 import { useLingering } from '@/hooks/use-lingering';
 import { trackStart } from '@/lib/analytics';
 import { START_PAGE_HASH, VISITED_KEY } from '@/lib/start/arrival';
+import { allowSound } from '@/lib/ride/ride-sound';
 import { getStart, leaveStart, LOADING_STEPS, useStart, type LoadingStep, type StartChoice, type StartState } from '@/lib/start/start-store';
 import { useView } from '@/lib/view-store';
 import { useWorld } from '@/lib/world-store';
@@ -84,6 +85,7 @@ function Welcome() {
   const chooseInstead = (choice: StartChoice) => (e: MouseEvent) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey) return; // they want it in a new tab
     e.preventDefault();
+    if (choice === 'ride') allowSound(); // its music starts later, but browsers want a tap
     choose(choice);
   };
   return (
@@ -94,7 +96,8 @@ function Welcome() {
         Then fly on to the Moon, Mars and beyond.
       </p>
       <div className="start-buttons">
-        <a href="?view=sky" onClick={chooseInstead('sky')} className="bg-[#00FF41] text-[#021206] hover:bg-[#5cff85]">What&rsquo;s above me?</a>
+        <a href="?open=ride" onClick={chooseInstead('ride')} className="start-main bg-[#00FF41] text-[#021206] hover:bg-[#5cff85]">Take me to space</a>
+        <a href="?view=sky" onClick={chooseInstead('sky')} className="border border-white/30 bg-[#03050a]/40 text-[#e8eef5] hover:bg-white/10">What&rsquo;s above me?</a>
         <a href={GLOBE_HASH} onClick={chooseInstead('globe')} className="border border-white/30 bg-[#03050a]/40 text-[#e8eef5] hover:bg-white/10">Explore Earth</a>
       </div>
       <p className="start-free">Free. No sign-up.</p>

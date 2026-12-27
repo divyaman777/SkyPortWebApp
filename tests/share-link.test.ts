@@ -39,6 +39,7 @@ describe('reading a link', () => {
     for (const view of views) {
       expect(parseSharedView(toQuery(view, time))).toEqual({
         place: null,
+        feature: null,
         satellite: view.satellite && (view.satellite.registryId ?? String(view.satellite.noradId)),
         cameraMode: view.cameraMode,
         simulations: view.simulations,
@@ -84,5 +85,13 @@ describe('reading a link', () => {
     expect(isDefaultView(parseSharedView(''))).toBe(true);
     expect(isDefaultView(parseSharedView('?utm_source=x&fbclid=y'))).toBe(true);
     expect(isDefaultView(parseSharedView('?sat=iss'))).toBe(false);
+  });
+});
+
+describe('links to the ride and to tonight’s sky', () => {
+  it('open the feature and nothing else', () => {
+    expect(toQuery({ ...HOME, feature: 'ride', satellite: ISS }, null, '?utm_source=x')).toBe('?utm_source=x&open=ride');
+    expect(parseSharedView('?open=Tonight&sat=iss')).toMatchObject({ feature: 'tonight', satellite: null });
+    expect(parseSharedView('?open=nonsense&sat=iss')).toMatchObject({ feature: null, satellite: 'iss' });
   });
 });

@@ -2,8 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { eciToSceneAxes, moonPosition, sunPosition, type Vec3 } from '@/lib/frames';
 import { getGMST } from '@/lib/satellite-engine';
 import { nameOf, parseSharedView } from '@/lib/share-link';
-import { SHARED_VIEW_PARAMS } from '@/lib/share-params';
-import { ARRIVAL_SCRIPT, arrivalOf } from '@/lib/start/arrival';
+import { FEATURE_PARAM, FEATURES, SHARED_VIEW_PARAMS } from '@/lib/share-params';
+import { addressOf, ARRIVAL_SCRIPT, arrivalOf } from '@/lib/start/arrival';
 import { focalLength, frameEarth, globeArea, GLOBE_DISTANCE, yawOver } from '@/lib/start/framing';
 import { skyNow } from '@/lib/start/sky-now';
 
@@ -109,14 +109,17 @@ describe('how someone arrives', () => {
     });
 
   it('leaves its answer on the document before anything is drawn', () => {
-    const run = (search: string, storage: unknown) => {
+    const run = (search: string, storage: unknown, pathname = '/') => {
       const document = { documentElement: { dataset: {} as Record<string, string> } };
-      new Function('document', 'location', 'localStorage', ARRIVAL_SCRIPT)(document, { search, hash: '' }, storage);
+      const location = { pathname, search, hash: '' };
+      const history = { state: null, replaceState: (_: unknown, __: string, address: string) => { location.search = address.slice(1); } };
+      new Function('document', 'location', 'history', 'localStorage', ARRIVAL_SCRIPT)(document, location, history, storage);
       return document.documentElement.dataset.arrival;
     };
     expect(run('', { getItem: () => null })).toBe('first');
     expect(run('', { getItem: () => '1' })).toBe('again');
     expect(run('?sat=iss', { getItem: () => { throw new Error('storage is blocked'); } })).toBe('link');
+    expect(run('', { getItem: () => null }, '/ride')).toBe('link');
   });
 });
 
@@ -161,5 +164,18 @@ describe('leaving the start page', () => {
     reportLoaded('globe');
     expect(isStartPictureUp()).toBe(false);
     expect(getStart()).toMatchObject({ satelliteCount: 17_003, loaded: { picture: false, globe: true, satellites: true } });
+  });
+});
+
+describe('the pages of the ride and of tonight’s sky', () => {
+  const address = (path: string, query = '', hash = '') => addressOf(path, query, hash, FEATURES, FEATURE_PARAM);
+
+  it('lead into the app, with campaign tags kept', () => {
+    expect(address('/ride')).toBe('/?open=ride');
+    expect(address('/tonight/', '?utm_source=x', '#a')).toBe('/?open=tonight&utm_source=x#a');
+  });
+
+  it('leave every other page alone', () => {
+    for (const path of ['/', '/riders', '/ride/more', '/index.html']) expect(address(path)).toBeNull();
   });
 });

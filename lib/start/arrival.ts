@@ -6,7 +6,7 @@
  * out by a script in the document's head and left on the <html> element.
  */
 
-import { SHARED_VIEW_PARAMS } from '@/lib/share-params';
+import { FEATURE_PARAM, FEATURES, SHARED_VIEW_PARAMS } from '@/lib/share-params';
 
 export type Arrival =
   | 'first' // sees the start page
@@ -25,7 +25,16 @@ export function arrivalOf(query: string, hash: string, hasVisited: boolean, star
   return hasVisited ? 'again' : 'first';
 }
 
+/** "/ride?utm_source=x" means "/?open=ride&utm_source=x". Null for the front page. Runs as text, too. */
+export function addressOf(path: string, query: string, hash: string, features: readonly string[], param: string): string | null {
+  const name = path.replace(/^\/|\/$/g, '');
+  if (features.indexOf(name) < 0) return null;
+  return '/?' + param + '=' + name + (query ? '&' + query.slice(1) : '') + hash;
+}
+
 export const ARRIVAL_SCRIPT = `(function () {
+  var address = (${addressOf.toString()})(location.pathname, location.search, location.hash, ${JSON.stringify(FEATURES)}, ${JSON.stringify(FEATURE_PARAM)});
+  if (address) history.replaceState(history.state, '', address);
   var hasVisited = false;
   try { hasVisited = !!localStorage.getItem(${JSON.stringify(VISITED_KEY)}); } catch (e) {}
   document.documentElement.dataset.arrival = (${arrivalOf.toString()})(

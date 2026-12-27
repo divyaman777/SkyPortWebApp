@@ -14,6 +14,7 @@ import { MySkyPanel } from '@/components/my-sky-panel';
 import { NavigationBar, SIMULATION_IDS } from '@/components/navigation-bar';
 import { Notice } from '@/components/notice';
 import { OnlineCount } from '@/components/online-count';
+import { RideButton } from '@/components/ride-button';
 import { SatelliteDetail } from '@/components/satellite-detail';
 import { SatelliteTooltip } from '@/components/satellite-tooltip';
 import { ShareButton } from '@/components/share-button';
@@ -33,7 +34,9 @@ import { categoryColors, getCategoryCounts, matchesAlias, type Satellite, type S
 import { getClockSnapshot, getSimDate, resetClockToNow, setClockPaused } from '@/lib/sim-clock';
 import { surveySky } from '@/lib/sky-watch';
 import { isStarlink } from '@/lib/starlink-links';
+import { openRide } from '@/lib/ride/ride-store';
 import { getStart, leaveStart, reportSatellites, useStart } from '@/lib/start/start-store';
+import { useTonightOpen } from '@/lib/tonight/tonight-store';
 import { getView, setView, useView } from '@/lib/view-store';
 import { SEARCH_PLACES } from '@/lib/search-places';
 import { getWorld, openWorld, useWorld } from '@/lib/world-store';
@@ -43,6 +46,8 @@ import { WorldLoading } from '@/components/world-loading';
 const SiteView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadSiteView()), { ssr: false, loading: () => <WorldLoading /> });
 const LandingView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadLandingView()), { ssr: false, loading: () => <WorldLoading /> });
 const SolarSystemView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadSolarSystemView()), { ssr: false, loading: () => <WorldLoading /> });
+const RideView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadRideView()), { ssr: false, loading: () => <WorldLoading /> });
+const TonightView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadTonightView()), { ssr: false, loading: () => <WorldLoading /> });
 
 const ALL_CATEGORIES = Object.keys(categoryColors) as SatelliteCategory[];
 const REFRESH_MS = 1000;
@@ -68,6 +73,7 @@ export function SkyportApp() {
   const observer = useObserver();
   const { cameraMode } = useView();
   const world = useWorld();
+  const isTonightOpen = useTonightOpen();
   const { isWelcoming, choice, loaded } = useStart();
 
   const isArtemisActive = activeSimulations.includes('artemis-ii');
@@ -260,6 +266,7 @@ export function SkyportApp() {
   openAbove.current = showWhatIsAbove;
   useEffect(() => {
     if (choice === 'sky') openAbove.current();
+    if (choice === 'ride') openRide(true);
   }, [choice]);
 
   // Touching the globe also leaves the start page. That touch can turn it, but
@@ -280,7 +287,7 @@ export function SkyportApp() {
     <div className="min-h-screen bg-[#0a0a0f] overflow-hidden relative">
       {!isWelcoming && (
         <div className="fade-in">
-          {world !== 'site' && <div className="scanlines" />}
+          {world !== 'site' && world !== 'ride' && <div className="scanlines" />}
           <NavigationBar
             searchQuery={searchQuery}
             onSearchChange={handleSearchChange}
@@ -342,7 +349,12 @@ export function SkyportApp() {
               )}
               {cameraMode === 'sky' && <MySkyPanel survey={survey} onSatelliteSelect={select} getLink={getLink} />}
               {cameraMode === 'sky' && <MeteorCaption />}
-              {cameraMode === 'globe' && !hasPanel && <AboveMeButton survey={survey} onClick={showWhatIsAbove} />}
+              {cameraMode === 'globe' && !hasPanel && (
+                <div className="globe-ways">
+                  <AboveMeButton survey={survey} onClick={showWhatIsAbove} />
+                  <RideButton />
+                </div>
+              )}
               {notice && <Notice text={notice} onDismiss={dismissNotice} />}
               <TimeBar />
             </div>
@@ -372,6 +384,8 @@ export function SkyportApp() {
       {world === 'solar' && <SolarSystemView />}
       {world === 'site' && <SiteView />}
       {world === 'landing' && <LandingView />}
+      {world === 'ride' && <RideView />}
+      {isTonightOpen && <TonightView />}
 
       {hover && !isWelcoming && world === 'earth' && hover.satellite.id !== selectedSatellite?.id && (
         <SatelliteTooltip satellite={hover.satellite} x={hover.x} y={hover.y} />

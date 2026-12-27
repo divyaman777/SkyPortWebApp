@@ -3,7 +3,7 @@
 /** Companion to the "My Sky" view: what is above you, and what passes over next. */
 
 import { useMemo, useSyncExternalStore } from 'react';
-import { X } from 'lucide-react';
+import { Image as ImageIcon, X } from 'lucide-react';
 import { LocationPicker } from '@/components/location-picker';
 import { MeteorShowers } from '@/components/meteor-showers';
 import { PassAlerts } from '@/components/pass-alerts';
@@ -13,6 +13,7 @@ import type { Satellite } from '@/lib/satellite-data';
 import { isSkyDark, MIN_VIEWING_ELEVATION } from '@/lib/satellite-engine';
 import { getClockSnapshot, getSimDate, seekClock, subscribeClock } from '@/lib/sim-clock';
 import { brightOrbits, compass, nextVisiblePass, upcomingPasses, visibleNow, type SkySurvey } from '@/lib/sky-watch';
+import { setTonightOpen } from '@/lib/tonight/tonight-store';
 import { setView } from '@/lib/view-store';
 
 const HOURS_AHEAD = 36;
@@ -50,6 +51,13 @@ export function MySkyPanel({ survey, onSatelliteSelect, getLink }: MySkyPanelPro
       </div>
 
       <LocationPicker />
+
+      <button
+        onClick={() => setTonightOpen(true)}
+        className="flex items-center justify-center gap-2 w-full mt-3 px-3 py-2 rounded bg-[#00FF41] hover:bg-[#5cff85] text-[12px] font-bold text-[#021206] transition-colors"
+      >
+        <ImageIcon className="w-4 h-4" aria-hidden /> Picture of my sky tonight
+      </button>
 
       {observer && (
         <>

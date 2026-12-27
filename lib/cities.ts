@@ -12,15 +12,20 @@ export interface City {
   place: string;
   lat: number;
   lon: number;
+  /** "Asia/Kolkata" */
+  timeZone: string;
 }
 
-type CityRow = [name: string, country: string, lat: number, lon: number, region?: string];
+type CityRow = [name: string, country: string, lat: number, lon: number, zone: number, region?: string];
 
 interface CityFile {
+  zones: string[];
   cities: CityRow[]; // the biggest first
   aliases: [alias: string, cityIndex: number][];
 }
 
+const KM_PER_DEGREE = 111.2;
+const AROUND_KM = 25;
 const CITY_FILE_URL = '/data/cities.json';
 
 /** Lower case, without accents: "São Paulo" is also found as "sao paulo". */
@@ -29,9 +34,13 @@ const simplify = (text: string): string =>
 
 export class CityIndex {
   private names: { text: string; row: CityRow }[];
+  private cities: CityRow[];
+  private zones: string[];
   private countries = new Intl.DisplayNames(['en'], { type: 'region' });
 
-  constructor({ cities, aliases }: CityFile) {
+  constructor({ zones, cities, aliases }: CityFile) {
+    this.zones = zones;
+    this.cities = cities;
     const alternatives = aliases.map(([alias, index]) => ({ text: simplify(alias), row: cities[index] }));
     this.names = [...alternatives, ...cities.map(row => ({ text: simplify(row[0]), row }))];
   }
@@ -48,9 +57,20 @@ export class CityIndex {
     return [...new Set(matches)].slice(0, limit).map(row => this.toCity(row));
   }
 
-  private toCity([name, country, lat, lon, region]: CityRow): City {
+  /** The city that people there would name: the biggest one around, or else the closest. */
+  nearest(lat: number, lon: number): City {
+    const shrink = Math.cos((lat * Math.PI) / 180); // degrees of longitude are shorter away from the equator
+    const awayKm = ([, , rowLat, rowLon]: CityRow) => {
+      const east = Math.abs(rowLon - lon);
+      return Math.hypot(rowLat - lat, Math.min(east, 360 - east) * shrink) * KM_PER_DEGREE;
+    };
+    const around = this.cities.find(row => awayKm(row) < AROUND_KM); // the biggest come first
+    return this.toCity(around ?? this.cities.reduce((best, row) => (awayKm(row) < awayKm(best) ? row : best)));
+  }
+
+  private toCity([name, country, lat, lon, zone, region]: CityRow): City {
     const countryName = this.countries.of(country) ?? country;
-    return { name, place: region ? `${region}, ${countryName}` : countryName, lat, lon };
+    return { name, place: region ? `${region}, ${countryName}` : countryName, lat, lon, timeZone: this.zones[zone] };
   }
 }
 

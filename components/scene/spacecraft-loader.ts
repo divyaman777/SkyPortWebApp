@@ -77,6 +77,15 @@ function assemble(template: THREE.Object3D, isLite: boolean, sunlit: SunlitUnifo
   return { root, metres, hinges };
 }
 
+/** For a drawing that is made once. Null if the model did not load. */
+export async function loadSpacecraft(file: string, sunlit: SunlitUniform): Promise<Spacecraft | null> {
+  const template = await loadFile(file);
+  return template && assemble(template, false, sunlit);
+}
+
+export const discardSurfaces = ({ root }: Spacecraft): void =>
+  root.traverse(object => { if (object instanceof THREE.Mesh) (object.material as THREE.Material).dispose(); });
+
 function useModelFile(file: string | null): { file: string; template: THREE.Object3D } | null {
   const [loaded, setLoaded] = useState<{ file: string; template: THREE.Object3D } | null>(null);
   useEffect(() => {
@@ -101,8 +110,6 @@ export function useSpacecraft(file: string, wanted: Wanted, sunlit: SunlitUnifor
   const isLite = !detailed;
   const template = (detailed ?? lite)?.template ?? null;
   const spacecraft = useMemo(() => template && assemble(template, isLite, sunlit), [template, isLite, sunlit]);
-  useEffect(() => () => {
-    spacecraft?.root.traverse(object => { if (object instanceof THREE.Mesh) (object.material as THREE.Material).dispose(); });
-  }, [spacecraft]);
+  useEffect(() => () => { if (spacecraft) discardSurfaces(spacecraft); }, [spacecraft]);
   return spacecraft;
 }

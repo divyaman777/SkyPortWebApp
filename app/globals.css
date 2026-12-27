@@ -428,6 +428,28 @@ html[data-arrival='link'] .start-welcome {
   transition: background-color 0.15s;
 }
 
+/* On the plain globe: what is overhead, and the ride to space */
+.globe-ways {
+  position: absolute;
+  z-index: 20;
+  inset: auto 0.75rem 5.25rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  pointer-events: none;
+}
+
+.globe-ways > * {
+  pointer-events: auto;
+}
+
+/* On a phone held sideways they would cover the globe */
+@media (max-height: 500px) {
+  .globe-ways {
+    inset: 3.5rem auto auto 0.75rem;
+  }
+}
+
 .start-free {
   margin-top: 18px;
   font-size: 14px;
@@ -495,6 +517,11 @@ html[data-arrival='link'] .start-welcome {
     flex: 1;
     padding-inline: 10px;
     font-size: 15px;
+  }
+
+  .start-buttons .start-main {
+    flex-basis: 100%;
+    font-size: 17px;
   }
 }
 

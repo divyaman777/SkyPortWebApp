@@ -153,7 +153,7 @@ export async function openTiff(url, cacheDir) {
 
   const [scale, tie] = [await field(TAG.pixelScale), await field(TAG.tiePoint)];
   const map = { url, width, height, window, scale, tie, geo: await geoKeys(field) };
-  return { ...map, locate: locator(map) };
+  return { ...map, locate: map.geo.size ? locator(map) : null }; // a plain picture of a whole world says nothing about places
 }
 
 const GAP_BYTES = 200_000;

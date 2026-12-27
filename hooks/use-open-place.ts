@@ -26,7 +26,8 @@ function snapshot(): string {
     case 'solar': return `solar/${getSolarView().deepSkyId ?? getSolarView().focusId}`;
     case 'site': return `site/${getSiteView().siteId}`;
     case 'landing': return `landing/${landingId()}`;
-    case 'earth': return EARTH;
+    case 'earth':
+    case 'ride': return EARTH;
   }
 }
 

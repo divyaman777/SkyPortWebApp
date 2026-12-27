@@ -32,6 +32,11 @@
     "build-ground-detail": "node scripts/build-ground-detail.mjs",
     "build-site-ground": "node scripts/build-site-ground.mjs",
     "build-sites": "node scripts/build-sites.mjs",
+    "build-ride-moon": "node scripts/build-ride-moon.mjs",
+    "build-near-side": "node scripts/build-near-side.mjs",
+    "build-ride-music": "vite-node --config vitest.config.ts scripts/build-ride-music.mjs",
+    "build-sky-figures": "node scripts/build-sky-figures.mjs",
+    "build-star-distances": "node scripts/build-star-distances.mjs",
     "test": "vitest run"
   },
   "dependencies": {
@@ -77,6 +82,7 @@
     "firebase": "^12.11.0",
     "input-otp": "1.4.2",
     "lucide-react": "^0.564.0",
+    "mediabunny": "^1.66.8",
     "next": "16.2.0",
     "next-themes": "^0.4.6",
     "react": "19.2.4",

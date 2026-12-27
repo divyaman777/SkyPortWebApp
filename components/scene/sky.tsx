@@ -15,6 +15,7 @@ import * as Astronomy from 'astronomy-engine';
 import { precessionMatrix, sunlitFraction, type Vec3 } from '@/lib/frames';
 import { UNITS_PER_KM } from '@/lib/space-scale';
 import { getFrameDate } from '@/lib/sim-clock';
+import { starColor } from '@/lib/star-color';
 import { useView } from '@/lib/view-store';
 import { frameState } from './frame-state';
 import { SceneLabel } from './scene-label';
@@ -50,17 +51,6 @@ const POINT_FRAGMENT = /* glsl */ `
   }
 `;
 
-/** Star colour from its B-V index (Ballesteros temperature, then black body). */
-function starColor(bv: number, out: THREE.Color): THREE.Color {
-  const kelvin = 4600 * (1 / (0.92 * bv + 1.7) + 1 / (0.92 * bv + 0.62));
-  const t = kelvin / 100;
-  const red = t <= 66 ? 255 : 329.7 * Math.pow(t - 60, -0.1332);
-  const green = t <= 66 ? 99.47 * Math.log(t) - 161.12 : 288.12 * Math.pow(t - 60, -0.0755);
-  const blue = t >= 66 ? 255 : t <= 19 ? 0 : 138.52 * Math.log(t - 10) - 305.04;
-  const channel = (value: number) => THREE.MathUtils.clamp(value / 255, 0, 1);
-  return out.setRGB(channel(red), channel(green), channel(blue), THREE.SRGBColorSpace);
-}
-
 function pointGeometry(positions: Float32Array, tints: Float32Array, magnitudes: Float32Array) {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
@@ -80,7 +70,7 @@ function starGeometry(data: Float32Array): THREE.BufferGeometry {
   for (let i = 0; i < count; i++) {
     const [x, y, z, magnitude, bv] = data.subarray(i * STAR_STRIDE, (i + 1) * STAR_STRIDE);
     positions.set([x * SKY_DISTANCE, y * SKY_DISTANCE, z * SKY_DISTANCE], i * 3);
-    starColor(bv, color).toArray(tints, i * 3);
+    color.setRGB(...starColor(bv), THREE.SRGBColorSpace).toArray(tints, i * 3);
     magnitudes[i] = magnitude;
   }
   return pointGeometry(positions, tints, magnitudes);

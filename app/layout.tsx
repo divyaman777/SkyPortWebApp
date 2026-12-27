@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { JetBrains_Mono, VT323, Share_Tech_Mono } from 'next/font/google'
+import { JetBrains_Mono, Jost, VT323, Share_Tech_Mono } from 'next/font/google'
 import { GoogleAnalytics } from '@next/third-parties/google'
 import { ARRIVAL_SCRIPT } from '@/lib/start/arrival'
 import { START_MAPS } from '@/lib/start/maps'
 import './globals.css'
+import './ride.css'
+import './studio.css'
 
 const jetbrainsMono = JetBrains_Mono({ 
   subsets: ["latin"],
@@ -20,6 +22,14 @@ const shareTechMono = Share_Tech_Mono({
   weight: '400',
   subsets: ["latin"],
   variable: '--font-share-tech',
+})
+
+/** The typeface of the posters. Only downloaded when somebody makes one. */
+const jost = Jost({
+  weight: ['300', '400', '500'],
+  subsets: ["latin", "latin-ext"],
+  variable: '--font-jost',
+  preload: false,
 })
 
 const SITE_URL = 'https://skyport.space';
@@ -144,7 +154,9 @@ export default function RootLayout({
     featureList: [
       'Real-time satellite positions via SGP4 propagation',
       'Every active satellite, about 17,000, at its live position',
+      'A 100-second ride from your own city to Saturn, a nebula and back',
       'What is above you now, and when the ISS passes next',
+      'Pictures and videos of your sky tonight to share',
       'Every active Starlink satellite',
       'Replay of the Artemis II flight around the Moon on its recorded path',
       'The solar system, with landing places on the Moon and Mars',
@@ -231,7 +243,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://celestrak.org" />
         <link rel="dns-prefetch" href="https://cdn.star.nesdis.noaa.gov" />
       </head>
-      <body className={`${jetbrainsMono.variable} ${vt323.variable} ${shareTechMono.variable} font-mono antialiased`}>
+      <body className={`${jetbrainsMono.variable} ${vt323.variable} ${shareTechMono.variable} ${jost.variable} font-mono antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppJsonLd) }}
@@ -265,7 +277,9 @@ export default function RootLayout({
             </ul>
             <h2>Features</h2>
             <ul>
+              <li><a href="/ride">Take me to space</a>: a 100-second ride from your own city to Saturn, a nebula and back</li>
               <li>What is above you now, and when the ISS passes next</li>
+              <li><a href="/tonight">My sky tonight</a>: a picture or video of what flies over you, to share</li>
               <li>The solar system, with its spacecraft and landing places on the Moon and Mars</li>
               <li>Launch pads, observatories and antennas on real terrain</li>
               <li>GOES weather satellite imagery</li>

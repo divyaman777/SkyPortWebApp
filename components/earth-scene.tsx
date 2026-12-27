@@ -13,6 +13,7 @@ import { getFrameDate } from '@/lib/sim-clock';
 import { getStart } from '@/lib/start/start-store';
 import { getView, setView, useView } from '@/lib/view-store';
 import { visitSite } from '@/lib/sites/site-store';
+import { useTonightOpen } from '@/lib/tonight/tonight-store';
 import { openWorld, useWorld } from '@/lib/world-store';
 import { ArtemisSimulation, ORION_SIZE } from '@/components/simulations/artemis-ii-simulation';
 import { Aurora } from './scene/aurora';
@@ -160,7 +161,8 @@ export function EarthScene({
   isStarlinkActive,
 }: EarthSceneProps) {
   const { quality } = useView();
-  const isOpen = useWorld() === 'earth';
+  const isElsewhere = useWorld() !== 'earth';
+  const isTonightOpen = useTonightOpen();
   const catalog = useCatalog();
   const picker = useRef<CatalogPicker | null>(null);
   const sitePicker = useRef<SitePicker | null>(null);
@@ -197,7 +199,7 @@ export function EarthScene({
 
   return (
     <Canvas
-      frameloop={isOpen ? 'always' : 'never'} // rest while another world covers it
+      frameloop={isElsewhere || isTonightOpen ? 'never' : 'always'} // rest while something covers it
       camera={{ position: [0, 3, 10], fov: 45, far: 3000 }}
       dpr={quality === 'high' ? [1, 2] : [1, 1.5]}
       shadows={quality === 'high'}

@@ -13,6 +13,7 @@ import { isDefaultView, nameOf, parseSharedView, toQuery, type SharedView } from
 import { getClockSnapshot, getSimDate, MAX_OFFSET_MS, seekClock } from '@/lib/sim-clock';
 import { setDestination } from '@/lib/start/start-store';
 import { getView, setView, useView, type CameraMode } from '@/lib/view-store';
+import { getOpenFeature, openFeature, useOpenFeature } from './use-open-feature';
 import { getOpenPlace, openPlace, useOpenPlaceKey } from './use-open-place';
 
 const opening = (view: SharedView): string => {
@@ -36,6 +37,7 @@ interface ShareableViewOptions {
 export function useShareableView(options: ShareableViewOptions) {
   const { cameraMode } = useView();
   const placeKey = useOpenPlaceKey();
+  const feature = useOpenFeature();
   const latest = useRef(options);
   latest.current = options;
   const hasStarted = useRef(false);
@@ -48,20 +50,25 @@ export function useShareableView(options: ShareableViewOptions) {
   useEffect(() => {
     if (hasStarted.current) return;
     const view = parseSharedView(window.location.search);
-    if (!isLoaded && !view.place) { // only places can be opened without the satellites
+    const standsAlone = view.place !== null || view.feature !== null; // can be opened without the satellites
+    if (!isLoaded && !standsAlone) {
       setDestination(nameOf(view));
       if (view.satellite) setNotice(opening(view)); // the globe may be there before them
       return;
     }
     hasStarted.current = true;
     setDestination(nameOf(view));
-    if (hasMovedOn(latest.current.selected) && !view.place) {
+    if (hasMovedOn(latest.current.selected) && !standsAlone) {
       setNotice(null);
       setIsLinkOpened(true);
       return;
     }
 
     const openLink = async (view: SharedView): Promise<string | null> => {
+      if (view.feature) {
+        openFeature(view.feature);
+        return null;
+      }
       if (view.place) {
         openPlace(view.place, view.time);
         return null;
@@ -98,7 +105,7 @@ export function useShareableView(options: ShareableViewOptions) {
       return null;
     };
 
-    if (!isDefaultView(view)) trackSharedLinkOpen(view.place?.id ?? view.satellite ?? view.cameraMode ?? 'moment');
+    if (!isDefaultView(view)) trackSharedLinkOpen(view.feature ?? view.place?.id ?? view.satellite ?? view.cameraMode ?? 'moment');
     openLink(view)
       .then(setNotice)
       .finally(() => setIsLinkOpened(true));
@@ -107,7 +114,7 @@ export function useShareableView(options: ShareableViewOptions) {
   // ── The app → the address ──
   const currentQuery = useCallback((time: Date | null, existing?: string) => {
     const { selected, simulations } = latest.current;
-    return toQuery({ place: getOpenPlace(), satellite: selected, cameraMode: getView().cameraMode, simulations }, time, existing);
+    return toQuery({ place: getOpenPlace(), feature: getOpenFeature(), satellite: selected, cameraMode: getView().cameraMode, simulations }, time, existing);
   }, []);
 
   const { selected, simulations } = options;
@@ -123,7 +130,7 @@ export function useShareableView(options: ShareableViewOptions) {
     // Straight from the prototype: Google Analytics wraps history.replaceState,
     // and would count every satellite someone looks at as another page view
     History.prototype.replaceState.call(window.history, window.history.state, '', pathname + query + hash);
-  }, [isLinkOpened, placeKey, selected?.id, cameraMode, simulations, currentQuery]);
+  }, [isLinkOpened, placeKey, feature, selected?.id, cameraMode, simulations, currentQuery]);
 
   /** A link to what is on screen, with the moment if the clock is not simply on now. */
   const getLink = useCallback(() => {

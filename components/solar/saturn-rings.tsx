@@ -88,25 +88,28 @@ const FRAGMENT = /* glsl */ `
 const [north, sun, position] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
 const UP = new THREE.Vector3(0, 1, 0);
 
-export function SaturnRings() {
-  const mesh = useRef<THREE.Mesh>(null);
-  const saturn = getBody('saturn')!;
-  const material = useMemo(() => new THREE.ShaderMaterial({
+export function createRings(): { geometry: THREE.BufferGeometry; material: THREE.ShaderMaterial } {
+  const [equator, , pole] = getBody('saturn')!.facts.radiiKm!;
+  const geometry = new THREE.RingGeometry(RING_FROM_KM, RING_TO_KM, 256, 1);
+  geometry.rotateX(-Math.PI / 2);
+  const material = new THREE.ShaderMaterial({
     vertexShader: VERTEX,
     fragmentShader: FRAGMENT,
     uniforms: {
       uRings: { value: null }, uScale: { value: 1 }, uSun: { value: new THREE.Vector3() }, uNormal: { value: new THREE.Vector3() },
-      uRadii: { value: new THREE.Vector2(saturn.facts.radiiKm![0], saturn.facts.radiiKm![2]) },
+      uRadii: { value: new THREE.Vector2(equator, pole) },
     },
     side: THREE.DoubleSide,
     transparent: true,
     depthWrite: false,
-  }), [saturn]);
-  const geometry = useMemo(() => {
-    const flat = new THREE.RingGeometry(RING_FROM_KM, RING_TO_KM, 256, 1);
-    flat.rotateX(-Math.PI / 2);
-    return flat;
-  }, []);
+  });
+  return { geometry, material };
+}
+
+export function SaturnRings() {
+  const mesh = useRef<THREE.Mesh>(null);
+  const saturn = getBody('saturn')!;
+  const { geometry, material } = useMemo(createRings, []);
   useEffect(() => () => { material.dispose(); geometry.dispose(); }, [material, geometry]);
 
   const isRequested = useRef(false);

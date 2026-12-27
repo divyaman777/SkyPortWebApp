@@ -18,6 +18,9 @@ function trianglesOf(object: THREE.Object3D): number {
 
 const kindsOf = (kind: StructureSpec['kind']) => entries.filter(({ spec }) => spec.kind === kind);
 
+/** Building every pad takes seconds, and longer on a busy machine. */
+const SLOW_MS = 30_000;
+
 describe('structures around launch pads', () => {
   it('names where every size and position comes from', () => {
     for (const { id, name, source } of entries) expect(source, `${id} ${name}`).toBeTruthy();
@@ -89,5 +92,5 @@ describe('structures around launch pads', () => {
       const triangles = list.reduce((sum, { spec }) => sum + trianglesOf(buildStructure(spec)), 0);
       expect(triangles, id).toBeLessThan(300_000);
     }
-  });
+  }, SLOW_MS);
 });

@@ -22,9 +22,9 @@ npm run fetch-artemis  # Artemis II trajectory, JPL Horizons → public/artemis-
 npm run fetch-jwst     # JWST path, JPL Horizons → public/data/jwst-ephemeris.json
 npm run build-borders  # country/state borders → lib/earth-borders.json
 npm run build-textures # NASA GIBS → public/textures/earth-*.jpg
-npm run build-sky      # star catalogue and Milky Way → public/data/stars.bin, public/textures/milkyway-2k.jpg
+npm run build-sky      # star catalogue and Milky Way → public/data/stars.bin, public/textures/milkyway-2k.jpg, cinema/milkyway-6k.webp
 npm run build-models   # spacecraft, mostly NASA's → public/models/*.glb; one: -- hubble (the ISS alone takes minutes)
-npm run build-cities   # places to choose from in My Sky, GeoNames → public/data/cities.json
+npm run build-cities   # places to choose from in My Sky, with their time zones, GeoNames → public/data/cities.json
 
 # Solar system view
 npm run build-tracks      # paths of spacecraft, comets and asteroids, JPL Horizons → public/data/solar/tracks.json; one: -- juno
@@ -49,11 +49,18 @@ npm run build-antennas    # NASA's 34 m and 70 m antennas → public/models/dsn-
 npm run build-rocket-models   # NASA's SLS → public/models/sls-block-1.glb
 npm run build-ground-detail -- <folder>   # what grass, soil, paving and rock look like close up → public/textures/sites/ground-*.webp
 # Sharp photos, laser scans and the land out to the horizon: Python, see scripts/sites/closeups/README.md
+
+# The ride to space and the picture of tonight's sky
+npm run build-ride-moon -- <download-dir> [east|west]   # the edges of the Moon, 0.6 GB of sources for each → public/textures/ride/, public/data/ride/
+npm run build-ride-music -- <dir>   # composes the music; macOS only → public/audio/*.m4a
+npm run build-near-side             # relief of the Moon for the posters → public/textures/cinema/moon-*.webp
+npm run build-sky-figures           # constellation lines → public/data/sky-figures.json
+npm run build-star-distances -- [saved-answer.csv]   # named stars by distance, ESA Hipparcos → public/data/star-distances.json
 ```
 
 `npm run lint` does not work: eslint is neither a dependency nor configured. `next.config.mjs` sets `typescript.ignoreBuildErrors: true`, so **a passing build does not mean the types are clean**.
 
-The tests cover positions, eclipses, clock, scale, the Artemis trajectory (all checked against JPL Horizons values in `tests/fixtures/`), the catalogue and its conversion, what is overhead, city search, shared links, the start page (who sees it, framing, day and night), the clouds at the date line, the solar system (against Horizons), nebula positions, spacecraft and landing places (orbits against Horizons, the Sun against the labels of photos), meteor showers and the space sites (sizes against published ones, level pads, flame pits, that nothing mapped stands inside a rocket). Nothing tests the UI or rendering; check those in a browser.
+The tests cover positions, eclipses, clock, scale, the Artemis trajectory (all checked against JPL Horizons values in `tests/fixtures/`), the catalogue and its conversion, what is overhead, city search, shared links, the start page (who sees it, framing, day and night), the clouds at the date line, the solar system (against Horizons), nebula positions, spacecraft and landing places (orbits against Horizons, the Sun against the labels of photos), meteor showers, the ride to space (that it never jumps, spins, or flies through the ground, however its film is cut), tonight's sky (against an almanac), local times, the music in videos and the space sites (sizes against published ones, level pads, flame pits, that nothing mapped stands inside a rocket). Nothing tests the UI or rendering; check those in a browser.
 
 Never hand-edit the baked files; rerun the scripts. None of them runs as part of `npm run build`. The JWST file ends on 2029-01-01; after that the app falls back to the L2 point until it is refetched.
 
@@ -110,6 +117,50 @@ All app state lives in `components/skyport-app.tsx` via `useState` (no state lib
 
 - `components/my-sky-panel.tsx` shows what is above the user, from `lib/sky-watch.ts`. Only the ISS, Tiangong and Hubble are ever announced as visible: the others are not reliably bright enough. "Visible" means sunlit, over 10° up, with the Sun well down for the observer; the time and direction given are where it first appears, not where it rises.
 - `lib/share-link.ts` turns a view into a query string and back (`?sat=iss&view=cupola`, `?sat=101512`, `?sim=artemis-ii`, `?t=20261226T143000Z`), and `hooks/use-shareable-view.ts` opens links and keeps the address bar in step. Links come from strangers: anything unknown in one is ignored, and a user's location is never put in one. The hook writes the address with `History.prototype.replaceState` because GA4 counts a page view for each call to the patched `history.replaceState`.
+
+### The ride to space (`components/ride/`, `lib/ride/`)
+
+"Take me to space" is a film of 100 seconds that is worked out while it plays. **Everything follows from one number, the film time**, so it can be paused, searched through and drawn again frame by frame.
+
+- `film.ts` has the running order. `plan.ts` picks a departure in the next days at which the station really passes the visitor's city in daylight, and the clock of the ride starts there. `director.ts` turns a film time into a camera, in km from the middle of the Earth. Never add anything that moves by itself.
+- The picture is painted in layers (`ride-scene.tsx`), each with a scene and a camera of its own, because metres inside the Cupola and light-years to the nebula do not fit into one depth buffer. `useFrame` priorities below 0 move things, 1 paints.
+- The land is photographed: `ground-tiles.ts` picks map squares, `ground-loader.ts` downloads them, `ground-painter.ts` builds and drops them. Use only the 2016 mosaic of EOxCloudless (CC BY 4.0): the later ones forbid commercial use. Its credit must stay on the boarding page and on every shared picture that shows land.
+- The Moon's horizon is measured ground, one strip for each edge of its disc (`moon-ground.tsx`). Its light follows from slopes and horizons that were worked out beforehand, which is enough because the Sun always stands over the Moon's equator.
+- With reduced motion, the ride is a series of still views, one for each caption.
+- Sound starts only after a tap (`allowSound()`), as browsers demand. The music is played once, and the picture follows its clock (`ride-sound.ts`): never correct the music while it plays, that is heard as stutter.
+- Two people from one city should not post the same thing. `Dice` (`lib/dice.ts`), chance that can be repeated from one number, deals the moment (`moments.ts`), the words (`souvenir.ts`) and the takes of the short film (`SCENES` in `film.ts`). All takes of a scene last equally long, because the music is written for these lengths. Every line of words must be true at every moment it can appear on.
+- `ride-finish.ts` turns what the ride draws into a poster or a frame of the film. The giant word is drawn between the layers of the scene (`Lettering` in `ride-scene.tsx`), so that Saturn stands before it and the horizon uncovers it. A view that a visitor has picked may have a world in front of the word, so there it comes to the front.
+
+### Tonight's sky (`components/tonight/`, `lib/tonight/`)
+
+Each post is a film poster: one real scene, one giant word that stands inside it, and two or three small lines. Its film is a single camera move that ends on exactly that poster, so both come from the same few lines of code.
+
+- `cards.ts` deals the subjects of an evening: passes, planets, the Moon, constellations, all satellites at once, and the star whose light is as old as the visitor. `evening.ts` works out where everything stands, and `words.ts` says it. Whatever a picture says must have been worked out for that evening; only the ISS has a brightness that anyone has measured.
+- `takes.ts` has one shot for each kind of evening: what stands in front of the camera, how it moves and where it comes to rest. `Dice` deals each person another side, distance and tilt. `post-maker.ts` puts a post together.
+- The stations hang over the real lights of the city, where they really are at that moment; the Moon has its real phase and tilt as seen from the place; constellations and the birthday star stand over the edge of the Earth in their real direction and height. The planets are seen from space, from the side that shows them best, and nothing in the words may claim otherwise.
+- Times are always those of the city in the picture (`lib/clock-words.ts`), and days are named as people there would name them.
+- City lights (NASA Black Marble, through GIBS) are asked for the nearest listed city, **never for the visitor's own place**, and not at all when the visitor hides the city. If they do not arrive, the coarse map in the repo is used. A year of birth and the visitor's own words stay on the device.
+
+### The film studio (`components/cinema/`)
+
+- `darkroom.ts` develops every poster and film frame: the scene is drawn with its full range of brightness, then come glow, exposure, a film's curve, colours, vignette and grain. Scenes for it must give out linear light, without tone mapping. The ride is already tone-mapped, so `picture-light.ts` turns it back into light first, and calms white clouds where words will stand.
+- `night-earth.ts`, `station-shot.ts`, `planet-shot.ts`, `moon-shot.ts`, `orbit-shot.ts` and `swarm-shot.ts` are the sets. The Moon's shadows follow from measured heights (`scripts/build-near-side.mjs`).
+- `lettering.ts` sets the words in Jost. It spaces letters one by one, because Safari cannot space those of a canvas. Load the typeface with `loadPosterFont()` first: a canvas falls back to another one without a word.
+- A texture lookup that wraps around the sky must choose its longitude in the same way in neighbouring pixels (`stars.ts`), or the graphics chip picks its blurriest copy there.
+- Each stage is a WebGL context of its own beside the globe's. Browsers allow only a few, so always `close()` it.
+
+### Pictures and videos to share (`components/share/`, `lib/share/`)
+
+- Both features hand `ShareStudio` a `paint` and a `film` function. `movie.ts` packs the video on the visitor's own device (H.264, through mediabunny, which is loaded only then). Nothing is uploaded.
+- Many Android phones cannot make H.264 in its High profile, so `findEncoding` also asks for Main and Baseline.
+- Posts are painted by the processor (`lib/tonight/paper.ts`): on an Android test phone the graphics chip lost the stars when one canvas was drawn onto another.
+- The globe rests while the studio covers it (`frameloop` in `components/earth-scene.tsx`). Otherwise it slows the making of a video down many times over.
+- The music goes into the video as it is, packet by packet (`copyMusic`). Many phones, such as iPhones with iOS 18, cannot encode sound, so never go back to encoding it. A film must therefore be exactly as long as its music.
+- Posts use only the app's own views and music. The licences of the land, the nebula photo and Saturn's radio sound ask for a credit on them (`creditAt` in `lib/ride/souvenir.ts`).
+- Phones get their own share sheet with **only the file** and an empty title: with words beside it, Instagram offers no stories or drops out of the list. No web page can hand Instagram a file in any other way.
+- The Instagram button is always there. Without a share sheet (computers, old browsers, plain http) it saves the file and shows the steps by hand (`instagram.ts`). On iPhones, downloads land in Files, where Instagram does not look, so the steps lead to Photos.
+- `/ride` and `/tonight` are pages for the sake of their link pictures (`public/share-ride.jpg`, `public/share-tonight.jpg`). A script in the head turns them into `/?open=ride` and `/?open=tonight` before anything is drawn.
+- `navigator.share`, video encoding and the clipboard need https (or localhost). On a phone in the home network, test with the deployed site.
 
 ### Clouds on the globe
 

@@ -5,7 +5,7 @@
  * capital. Biggest first, so that a search can list them as they come.
  *
  * Output: public/data/cities.json
- *   { source, cities: [[name, countryCode, lat, lon, region?], ...], aliases: [[alias, cityIndex], ...] }
+ *   { source, zones: ["Asia/Kolkata", ...], cities: [[name, countryCode, lat, lon, zoneIndex, region?], ...], aliases: [[alias, cityIndex], ...] }
  *   `region` tells apart places of the same name in one country.
  *
  * Usage: node scripts/build-cities.mjs
@@ -66,7 +66,7 @@ async function main() {
   const selected = places
     .map(row => ({
       name: row[1], lat: Number(row[4]), lon: Number(row[5]), kind: row[7],
-      country: row[8], region: regionNames.get(`${row[8]}.${row[10]}`), population: Number(row[14]),
+      country: row[8], region: regionNames.get(`${row[8]}.${row[10]}`), population: Number(row[14]), zone: row[17],
     }))
     .filter(place => place.kind !== PART_OF_A_CITY && (place.population >= MIN_POPULATION || CAPITAL_CODES.has(place.kind)))
     .sort((a, b) => b.population - a.population);
@@ -76,8 +76,9 @@ async function main() {
   selected.forEach(place => timesUsed.set(nameKey(place), (timesUsed.get(nameKey(place)) ?? 0) + 1));
 
   const round = degrees => Number(degrees.toFixed(2)); // about 1 km
+  const zones = [...new Set(selected.map(place => place.zone))].sort();
   const cities = selected.map(place => {
-    const city = [place.name, place.country, round(place.lat), round(place.lon)];
+    const city = [place.name, place.country, round(place.lat), round(place.lon), zones.indexOf(place.zone)];
     return timesUsed.get(nameKey(place)) > 1 && place.region ? [...city, place.region] : city;
   });
 
@@ -88,7 +89,7 @@ async function main() {
       return others.map(alias => [alias, index]);
     }));
 
-  writeFileSync(OUT_FILE, JSON.stringify({ source: 'GeoNames, CC BY 4.0', cities, aliases }));
+  writeFileSync(OUT_FILE, JSON.stringify({ source: 'GeoNames, CC BY 4.0', zones, cities, aliases }));
   console.log(`[CITIES] ${cities.length} cities, ${aliases.length} other names`);
 }
 

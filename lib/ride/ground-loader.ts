@@ -1,0 +1,163 @@
+/**
+ * ground-loader.ts
+ *
+ * Downloads the squares of ground that a ride passes over: photos without
+ * clouds (Copernicus Sentinel-2, mosaic by EOX), measured heights (Terrain
+ * Tiles on AWS), and yesterday's clouds (NASA GIBS). All three are asked for by
+ * the numbers of map squares around a listed city, never by a visitor's place.
+ */
+
+import { daysAgo } from '@/lib/gibs';
+import { TILE_PIXELS, tileKey, type Tile } from './ground-tiles';
+
+export type GroundLayer = 'photo' | 'heights' | 'clouds';
+
+/** Where most of the pictures come from: worth connecting to before the first one is known. */
+export const PHOTO_HOST = 'https://tiles.maps.eox.at';
+
+export const LAST_CLOUD_ZOOM = 8;
+/** Clouds this coarse are loaded for every square first, and stand in for finer ones that are late. */
+export const FIRST_CLOUD_ZOOM = 4;
+export const LAST_HEIGHT_ZOOM = 11;
+/** One square of heights serves the photos of three levels further in: 32 heights along each side. */
+export const HEIGHT_ZOOMS_OUT = 3;
+
+/** Pictures of the last day but one always cover the whole Earth; those of yesterday may still have gaps. */
+const CLOUD_DAYS_AGO = 2;
+export const cloudDate = (): string => daysAgo(CLOUD_DAYS_AGO);
+export const cloudDay = (): Date => new Date(`${cloudDate()}T12:00:00Z`);
+
+const ADDRESS: Record<GroundLayer, (tile: Tile) => string> = {
+  photo: ({ z, x, y }) => `${PHOTO_HOST}/wmts/1.0.0/s2cloudless_3857/default/g/${z}/${y}/${x}.jpg`,
+  heights: ({ z, x, y }) => `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`,
+  clouds: ({ z, x, y }) => 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/'
+    + `${cloudDate()}/GoogleMapsCompatible_Level9/${z}/${y}/${x}.jpg`,
+};
+
+/** Downloads at once. Each service has its own, so that the slow one with the heights holds nobody up. */
+const AT_ONCE: Record<GroundLayer, number> = { photo: 20, heights: 6, clouds: 20 };
+const ATTEMPTS = 2;
+const PATIENCE_MS = 12_000;
+
+export interface GroundPiece { layer: GroundLayer; tile: Tile }
+const keyOf = ({ layer, tile }: GroundPiece): string => `${layer}/${tileKey(tile)}`;
+
+/** Holds the files as they came: a picture is only unpacked shortly before it is seen. */
+export class GroundLoader {
+  private readonly files = new Map<string, Promise<Blob | null>>();
+  private readonly waiting: Record<GroundLayer, (() => void)[]> = { photo: [], heights: [], clouds: [] };
+  private readonly running: Record<GroundLayer, number> = { photo: 0, heights: 0, clouds: 0 };
+  private readonly ending = new AbortController();
+  failed = 0;
+
+  /** Null if it cannot be had. Asking twice downloads once. */
+  file(piece: GroundPiece): Promise<Blob | null> {
+    const key = keyOf(piece);
+    let file = this.files.get(key);
+    if (!file) {
+      file = this.download(piece);
+      this.files.set(key, file);
+    }
+    return file;
+  }
+
+  private async download({ layer, tile }: GroundPiece): Promise<Blob | null> {
+    const url = ADDRESS[layer](tile);
+    await this.turn(layer);
+    try {
+      for (let attempt = 1; attempt <= ATTEMPTS && !this.ending.signal.aborted; attempt++) {
+        const file = await this.request(url);
+        if (file) return file;
+      }
+      this.failed++;
+      return null;
+    } finally {
+      this.running[layer]--;
+      this.waiting[layer].shift()?.();
+    }
+  }
+
+  private async request(url: string): Promise<Blob | null> {
+    // By hand, because AbortSignal.any() is too new for many phones
+    const tooSlow = new AbortController();
+    const stop = () => tooSlow.abort();
+    const timer = setTimeout(stop, PATIENCE_MS);
+    this.ending.signal.addEventListener('abort', stop);
+    try {
+      const response = await fetch(url, { signal: tooSlow.signal });
+      return response.ok ? await response.blob() : null;
+    } catch {
+      return null; // no network, or too slow: tried once more
+    } finally {
+      clearTimeout(timer);
+      this.ending.signal.removeEventListener('abort', stop);
+    }
+  }
+
+  private async turn(layer: GroundLayer): Promise<void> {
+    if (this.running[layer] >= AT_ONCE[layer]) await new Promise<void>(resolve => this.waiting[layer].push(resolve));
+    this.running[layer]++;
+  }
+
+  dispose(): void {
+    this.ending.abort();
+    this.files.clear();
+  }
+}
+
+const RING = [[-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0]] as const;
+/** Rings around a point, in pixels, and the steepest rise to it that is still believed. */
+const CHECKS = [{ radius: 6, steepest: 0.8 }, { radius: 3, steepest: 1.1 }];
+const ALWAYS_BELIEVED = 90; // metres
+
+/**
+ * The radar that measured the heights left false needles and pits, thousands of
+ * metres high, where its echo was lost. They are replaced by the land around them.
+ */
+export function removeSpikes(heights: Float32Array, side: number, metresPerPixel: number): Float32Array {
+  let current = heights;
+  const around = new Float32Array(RING.length); // one for all points: there are 65,000 of them in a picture
+  const clamp = (place: number) => Math.min(side - 1, Math.max(0, place));
+  for (const { radius, steepest } of CHECKS) {
+    const limit = ALWAYS_BELIEVED + radius * metresPerPixel * steepest;
+    const checked = current.slice();
+    for (let row = 0; row < side; row++) {
+      for (let column = 0; column < side; column++) {
+        for (let i = 0; i < RING.length; i++) {
+          around[i] = current[clamp(row + RING[i][1] * radius) * side + clamp(column + RING[i][0] * radius)];
+        }
+        around.sort();
+        const middle = (around[3] + around[4]) / 2;
+        const k = row * side + column;
+        if (Math.abs(current[k] - middle) > limit) checked[k] = middle;
+      }
+    }
+    current = checked;
+  }
+  return current;
+}
+
+/** Heights in metres, row by row from the north. The sea is flat. */
+export async function readHeights(file: Blob, metresPerPixel: number): Promise<Float32Array> {
+  // The numbers are stored as colours, so nothing may "correct" them
+  const picture = await createImageBitmap(file, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = TILE_PIXELS;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  if (!context) throw new Error('2D canvas unavailable');
+  context.drawImage(picture, 0, 0);
+  picture.close();
+  const { data } = context.getImageData(0, 0, TILE_PIXELS, TILE_PIXELS);
+  const metres = Float32Array.from({ length: TILE_PIXELS ** 2 }, (_, i) => Math.max(0, data[i * 4] * 256 + data[i * 4 + 1] + data[i * 4 + 2] / 256 - 32768));
+  return removeSpikes(metres, TILE_PIXELS, metresPerPixel);
+}
+
+/** Between the four nearest heights; `column` and `row` from 0 to 1 across the square. */
+export function heightAt(heights: Float32Array, column: number, row: number): number {
+  const place = (share: number) => Math.min(TILE_PIXELS - 1.001, Math.max(0, share * TILE_PIXELS - 0.5));
+  const [x, y] = [place(column), place(row)];
+  const [left, top] = [Math.floor(x), Math.floor(y)];
+  const [u, v] = [x - left, y - top];
+  const at = (r: number, c: number) => heights[r * TILE_PIXELS + c];
+  return (at(top, left) * (1 - u) + at(top, left + 1) * u) * (1 - v) + (at(top + 1, left) * (1 - u) + at(top + 1, left + 1) * u) * v;
+}

@@ -3,6 +3,7 @@
  * Bakes the night sky from real catalogues (both public domain):
  *   public/data/stars.bin          Yale Bright Star Catalogue, 5th ed. (~9,100 stars)
  *   public/textures/milkyway-2k.jpg NASA SVS Deep Star Maps 2020 (diffuse Milky Way)
+ *   public/textures/cinema/milkyway-6k.webp the same, sharper
  *
  * stars.bin is little-endian Float32, 5 values per star, brightest first:
  *   x, y, z  unit vector, equatorial J2000 (ECI axes)
@@ -13,7 +14,7 @@
  */
 
 import { mkdirSync, writeFileSync, statSync } from 'fs';
-import { resolve, dirname } from 'path';
+import { basename, dirname, resolve } from 'path';
 import { fileURLToPath } from 'url';
 import { gunzipSync } from 'zlib';
 import sharp from 'sharp';
@@ -22,7 +23,9 @@ import { EXRLoader } from 'three/examples/jsm/loaders/EXRLoader.js';
 
 const PUBLIC_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const STAR_CATALOGUE_URL = 'http://tdc-www.harvard.edu/catalogs/bsc5.dat.gz';
-const MILKY_WAY_URL = 'https://svs.gsfc.nasa.gov/vis/a000000/a004800/a004851/milkyway_2020_4k.exr';
+const STAR_MAPS = 'https://assets.science.nasa.gov/content/dam/science/cds/svs/a000000/a004800/a004851';
+const MILKY_WAY_URL = `${STAR_MAPS}/milkyway_2020_4k.exr`;
+const SHARP_MILKY_WAY_URL = `${STAR_MAPS}/milkyway_2020_8k.exr`;
 const MILKY_WAY_WIDTH = 2048;
 
 async function download(url) {
@@ -60,18 +63,19 @@ async function buildStars() {
   console.log(`[SKY] ${stars.length} stars, brightest mag ${stars[0].mag} (${(packed.byteLength / 1024).toFixed(0)} KB)`);
 }
 
-async function buildMilkyWay() {
-  const file = await download(MILKY_WAY_URL);
+/** The diffuse Milky Way as an sRGB picture, north up. Only the galactic core approaches white. */
+async function developMilkyWay(url, width, whiteQuantile) {
+  const file = await download(url);
   const exr = new EXRLoader().parse(
     file.buffer.slice(file.byteOffset, file.byteOffset + file.length),
   );
   const channels = exr.data.length / (exr.width * exr.height);
-  const block = exr.width / MILKY_WAY_WIDTH;
-  const height = MILKY_WAY_WIDTH / 2;
-  const linear = new Float32Array(MILKY_WAY_WIDTH * height * 3);
+  const block = exr.width / width;
+  const height = width / 2;
+  const linear = new Float32Array(width * height * 3);
 
   for (let y = 0; y < height; y++) {
-    for (let x = 0; x < MILKY_WAY_WIDTH; x++) {
+    for (let x = 0; x < width; x++) {
       for (let c = 0; c < 3; c++) {
         let sum = 0;
         for (let j = 0; j < block; j++) {
@@ -82,29 +86,41 @@ async function buildMilkyWay() {
             sum += DataUtils.fromHalfFloat(exr.data[source]);
           }
         }
-        linear[(y * MILKY_WAY_WIDTH + x) * 3 + c] = sum / (block * block);
+        linear[(y * width + x) * 3 + c] = sum / (block * block);
       }
     }
   }
 
-  // Scale so only the galactic core approaches white, then encode as sRGB
-  const white = [...linear].sort((a, b) => a - b)[Math.floor(linear.length * 0.9995)];
+  const white = linear.slice().sort()[Math.floor(linear.length * whiteQuantile)];
   const pixels = Buffer.alloc(linear.length);
   for (let i = 0; i < linear.length; i++) {
     pixels[i] = Math.round(255 * Math.pow(Math.min(1, linear[i] / white), 1 / 2.2));
   }
+  return sharp(pixels, { raw: { width, height, channels: 3 } });
+}
 
+const report = file => console.log(`[SKY] ${basename(file)} (${(statSync(file).size / 1024).toFixed(0)} KB)`);
+
+/** Behind the globe. */
+async function buildMilkyWay() {
   const out = resolve(PUBLIC_DIR, 'textures', 'milkyway-2k.jpg');
-  await sharp(pixels, { raw: { width: MILKY_WAY_WIDTH, height, channels: 3 } })
-    .jpeg({ quality: 82, mozjpeg: true })
-    .toFile(out);
-  console.log(`[SKY] milkyway-2k.jpg (${(statSync(out).size / 1024).toFixed(0)} KB)`);
+  const picture = await developMilkyWay(MILKY_WAY_URL, MILKY_WAY_WIDTH, 0.9995);
+  await picture.jpeg({ quality: 82, mozjpeg: true }).toFile(out);
+  report(out);
+}
+
+/** For the posters, which show a small part of it at the full height of a phone. */
+async function buildSharpMilkyWay() {
+  const out = resolve(PUBLIC_DIR, 'textures', 'cinema', 'milkyway-6k.webp');
+  const picture = await developMilkyWay(SHARP_MILKY_WAY_URL, 8192, 0.9998);
+  await picture.resize(6144, 3072).webp({ quality: 72, effort: 5 }).toFile(out);
+  report(out);
 }
 
 async function main() {
   mkdirSync(resolve(PUBLIC_DIR, 'data'), { recursive: true });
-  mkdirSync(resolve(PUBLIC_DIR, 'textures'), { recursive: true });
-  await Promise.all([buildStars(), buildMilkyWay()]);
+  mkdirSync(resolve(PUBLIC_DIR, 'textures', 'cinema'), { recursive: true });
+  await Promise.all([buildStars(), buildMilkyWay(), buildSharpMilkyWay()]);
 }
 
 main().catch(err => {

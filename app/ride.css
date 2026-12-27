@@ -1,0 +1,424 @@
+/* "Take me to space" (components/ride/) */
+.ride {
+  --ride-side: clamp(16px, 4vw, 48px);
+  --ride-bottom: calc(clamp(14px, 3vh, 28px) + env(safe-area-inset-bottom));
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  background: #000;
+  color: #f2f6fa;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ride-picture {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease-out;
+}
+
+.ride-picture.is-ready {
+  opacity: 1;
+}
+
+/* Soft dark edges keep the words readable on clouds */
+.ride-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 90px var(--ride-side) calc(var(--ride-bottom) + 78px);
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.62), rgba(0, 0, 0, 0.36) 52%, transparent);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.ride-caption-title {
+  font-size: clamp(26px, 3.6vw, 50px);
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.ride-caption-text {
+  margin-top: 10px;
+  max-width: 60ch;
+  font-size: clamp(15px, 1.35vw, 20px);
+  line-height: 1.5;
+  color: #dbe4ed;
+  text-wrap: pretty;
+}
+
+.ride-distance {
+  position: absolute;
+  top: calc(clamp(16px, 3vh, 28px) + env(safe-area-inset-top));
+  left: var(--ride-side);
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(18px, 1.9vw, 26px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+}
+
+.ride-distance small {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #dbe4ed;
+}
+
+.ride-round {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(6, 9, 14, 0.5);
+  backdrop-filter: blur(12px);
+  font-size: 22px;
+  color: #f2f6fa;
+  transition: background-color 0.15s;
+}
+
+@media (hover: hover) {
+  .ride-round:hover {
+    background: rgba(40, 52, 66, 0.72);
+  }
+}
+
+.ride-round svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ride-close {
+  position: absolute;
+  z-index: 2;
+  top: calc(clamp(12px, 2.4vh, 22px) + env(safe-area-inset-top));
+  right: var(--ride-side);
+}
+
+.ride-controls {
+  position: absolute;
+  inset: auto var(--ride-side) var(--ride-bottom);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: opacity 0.4s;
+}
+
+.ride-controls.is-quiet:not(:focus-within) {
+  opacity: 0;
+}
+
+.ride-timeline {
+  position: relative;
+  flex: 1;
+  height: 44px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.ride-timeline-track {
+  position: absolute;
+  inset: 20px 0;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.ride-timeline-track div {
+  height: 100%;
+  background: #00d4ff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.ride-timeline i {
+  position: absolute;
+  top: 18px;
+  width: 3px;
+  height: 8px;
+  margin-left: -1px;
+  background: #05080d;
+}
+
+.ride-waiting {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(6, 9, 14, 0.7);
+  font-size: 14px;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  animation: ride-waiting 0.3s 0.8s backwards; /* a short wait needs no words */
+}
+
+@keyframes ride-waiting {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Before and after the ride */
+.ride-boarding {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 80px clamp(20px, 9vw, 140px);
+  overflow-y: auto;
+  background: linear-gradient(90deg, rgba(3, 5, 10, 0.88), rgba(3, 5, 10, 0.5) 55%, rgba(3, 5, 10, 0.18));
+}
+
+/* The view that waits up there, from a ride that started in India */
+.ride-poster {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.ride-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 0;
+}
+
+.ride-boarding h1 {
+  font-size: clamp(36px, 6vw, 84px);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.ride-boarding > p {
+  margin-top: 20px;
+  max-width: 52ch;
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.55;
+  color: #cfdae5;
+  text-wrap: pretty;
+}
+
+.ride-boarding p button,
+.ride-city-search > button {
+  min-height: 32px;
+  color: #5fe0ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ride-boarding strong {
+  font-weight: 700;
+  color: #fff;
+}
+
+.ride-boarding > .ride-problem {
+  color: #ffc14d;
+}
+
+.ride-start {
+  min-height: 58px;
+  margin-top: 32px;
+  padding-inline: 34px;
+  border-radius: 14px;
+  background: #00ff41;
+  font-size: 18px;
+  font-weight: 700;
+  color: #021206;
+  transition: background-color 0.15s;
+}
+
+@media (hover: hover) {
+  .ride-start:hover {
+    background: #5cff85;
+  }
+}
+
+.ride-loading {
+  width: min(420px, 100%);
+  margin-top: 36px;
+  font-size: 14px;
+  color: #cfdae5;
+}
+
+.ride-loading > div {
+  height: 4px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ride-loading > div > div {
+  height: 100%;
+  background: #00d4ff;
+  transform-origin: left;
+  transition: transform 0.3s ease-out;
+}
+
+.ride-city-search {
+  width: min(420px, 100%);
+  margin-top: 24px;
+}
+
+.ride-city-search input {
+  width: 100%;
+  height: 52px;
+  padding-inline: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 12px;
+  background: rgba(3, 5, 10, 0.72);
+  font-size: 17px;
+  color: #fff;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.ride-city-search ul {
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: rgba(12, 17, 25, 0.96);
+}
+
+.ride-city-search li {
+  padding: 12px 16px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.ride-city-search li[aria-selected='true'] {
+  background: rgba(0, 212, 255, 0.16);
+}
+
+.ride-city-search li span {
+  font-size: 14px;
+  color: #a9b7c6;
+}
+
+.ride-city-search > p,
+.ride-city-search > button {
+  margin-top: 10px;
+  font-size: 15px;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .ride-boarding {
+    justify-content: flex-end;
+    padding: 80px 22px calc(40px + env(safe-area-inset-bottom));
+    background: linear-gradient(0deg, rgba(3, 5, 10, 0.95) 26%, rgba(3, 5, 10, 0.55) 60%, rgba(3, 5, 10, 0.1));
+  }
+
+  .ride-start {
+    width: min(480px, 100%);
+  }
+
+  .ride-controls {
+    gap: 8px;
+  }
+}
+
+@media (max-height: 480px) {
+  .ride-boarding {
+    justify-content: flex-start;
+    padding-block: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ride-picture,
+  .ride-controls {
+    transition: none;
+  }
+}
+
+.ride-end {
+  background: linear-gradient(90deg, rgba(3, 5, 10, 0.8), rgba(3, 5, 10, 0.4) 60%, rgba(3, 5, 10, 0.1));
+}
+
+.ride-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.ride-next button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  margin-top: 0;
+  padding-inline: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+  background: rgba(3, 5, 10, 0.4);
+  font-size: 16px;
+  font-weight: 700;
+  color: #f2f6fa;
+  transition: background-color 0.15s;
+}
+
+@media (hover: hover) {
+  .ride-next button:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.ride-next .ride-start {
+  border-color: transparent;
+  background: #00ff41;
+  color: #021206;
+}
+
+@media (hover: hover) {
+  .ride-next .ride-start:hover {
+    background: #5cff85;
+  }
+}
+
+.ride-next svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ride-boarding > .ride-credits {
+  margin-top: 36px;
+  max-width: 78ch;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #93a3b4;
+}
+
+.ride-credits a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .ride-next {
+    display: grid;
+    width: min(480px, 100%);
+  }
+
+  .ride-next .ride-start {
+    width: 100%;
+  }
+
+  .ride-boarding > .ride-credits {
+    margin-top: 22px;
+  }
+}

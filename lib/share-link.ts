@@ -9,13 +9,14 @@
  *   ?world=saturn                   a world or a craft in the solar system, with or without a moment
  *   ?world=m42                      a nebula, a star cluster or another galaxy
  *   ?site=ksc-lc-39b                a space site on the ground
+ *   ?open=ride                      the ride to space; ?open=tonight is the picture of tonight's sky
  *   ?landing=apollo-11              a landing place on the Moon or Mars, or a craft there (yutu)
  * Views that are the default for what is selected are left out.
  */
 
 import { getLandingPlace, landingPlaceOf } from './landing/places';
 import { REGISTRY_BY_NORAD, REGISTRY_MAP } from './satellite-registry';
-import { PLACE_PARAMS, SHARED_VIEW_PARAMS, type PlaceWorld } from './share-params';
+import { FEATURE_PARAM, FEATURES, PLACE_PARAMS, SHARED_VIEW_PARAMS, type Feature, type PlaceWorld } from './share-params';
 import { getBody } from './solar/bodies';
 import { getDeepSkyObject } from './solar/deep-sky';
 import { getSite } from './sites/places';
@@ -31,6 +32,7 @@ export interface SharedPlace {
 export interface SharedView {
   /** Null for the Earth view, which the other fields describe. */
   place: SharedPlace | null;
+  feature: Feature | null;
   /** A registry id such as 'iss', or a catalogue number. */
   satellite: string | null;
   /** Null for the default view of whatever is selected. */
@@ -85,14 +87,17 @@ function parsePlace(params: URLSearchParams): SharedPlace | null {
 /** Links get cut short and mistyped, so whatever makes no sense is left out. */
 export function parseSharedView(query: string): SharedView {
   const params = new URLSearchParams(query);
+  const feature = FEATURES.find(known => known === params.get(FEATURE_PARAM)?.toLowerCase()) ?? null;
+  if (feature) return { place: null, feature, satellite: null, cameraMode: null, simulations: [], time: null };
   const place = parsePlace(params);
-  if (place) return { place, satellite: null, cameraMode: null, simulations: [], time: place.world === 'solar' ? parseTime(params.get('t')) : null };
+  if (place) return { place, feature: null, satellite: null, cameraMode: null, simulations: [], time: place.world === 'solar' ? parseTime(params.get('t')) : null };
   const mode = CAMERA_MODES.find(known => known === params.get('view')?.toLowerCase()) ?? null;
   const simulations = [...new Set(params.getAll('sim').map(id => id.toLowerCase()))];
   const isArtemis = simulations.includes(ARTEMIS);
   const satellite = normalizeSatellite(params.get('sat') ?? '') ?? (mode === 'cupola' ? 'iss' : null);
   return {
     place: null,
+    feature: null,
     satellite,
     cameraMode: mode && isViewPossible(mode, satellite, isArtemis) ? mode : null,
     simulations,
@@ -101,10 +106,13 @@ export function parseSharedView(query: string): SharedView {
 }
 
 export const isDefaultView = (view: SharedView): boolean =>
-  !view.place && !view.satellite && !view.cameraMode && view.simulations.length === 0 && !view.time;
+  !view.place && !view.feature && !view.satellite && !view.cameraMode && view.simulations.length === 0 && !view.time;
+
+const FEATURE_NAMES: Record<Feature, string> = { ride: 'the ride to space', tonight: 'your sky tonight' };
 
 /** What a link leads to, if that has a name we know without the catalogue. */
-export function nameOf({ place, satellite }: SharedView): string | null {
+export function nameOf({ place, feature, satellite }: SharedView): string | null {
+  if (feature) return FEATURE_NAMES[feature];
   if (!place) return (satellite && REGISTRY_MAP.get(satellite)?.name) ?? null;
   const { world, id } = place;
   switch (world) {
@@ -119,6 +127,8 @@ export function nameOf({ place, satellite }: SharedView): string | null {
 export interface CurrentView {
   /** Covers everything else while open. */
   place?: SharedPlace | null;
+  /** Lies over the globe while open. */
+  feature?: Feature | null;
   satellite: { registryId?: string; noradId: number } | null;
   cameraMode: CameraMode;
   simulations: string[];
@@ -138,7 +148,9 @@ const compactTime = (date: Date): string => date.toISOString().slice(0, 19).repl
 export function toQuery(view: CurrentView, time: Date | null = null, existing = ''): string {
   const params = new URLSearchParams(existing);
   SHARED_VIEW_PARAMS.forEach(name => params.delete(name));
-  if (view.place) {
+  if (view.feature) {
+    params.set(FEATURE_PARAM, view.feature);
+  } else if (view.place) {
     params.set(PLACE_PARAMS[view.place.world], view.place.id);
   } else {
     if (view.satellite) params.set('sat', view.satellite.registryId ?? String(view.satellite.noradId));
