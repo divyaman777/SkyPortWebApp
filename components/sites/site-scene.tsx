@@ -2,7 +2,7 @@
 
 /** One place on Earth in 3D: its ground, sky and hardware. */
 
-import { useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { DsnDish } from '@/lib/dsn';
@@ -11,8 +11,10 @@ import { rocketHeight } from '@/lib/sites/rocket-shapes';
 import type { LoadedPlace } from '@/lib/sites/site-data';
 import { useSiteView } from '@/lib/sites/site-store';
 import { useView } from '@/lib/view-store';
+import { hiddenRocketShare } from './arrival-view';
 import { CloseSurroundings } from './close-surroundings';
 import { LaserArms } from './laser-arms';
+import { hiddenShare } from './obstacles';
 import { PadRocket } from './pad-rocket';
 import { SiteCamera } from './site-camera';
 import { SiteGround } from './site-ground';
@@ -47,11 +49,16 @@ export function SiteScene({ place, items, board, date, sun, dishes, rocketId, on
   const { size } = terrain.notes.far;
   const close = terrain.closeups.find(ground => ground.siteId === siteId) ?? null;
   const framing = useMemo(() => framingOf(place, items, siteId, focus), [place, items, siteId, focus]);
-  const obstacles = useMemo(() => items.flatMap(item => item.obstacles), [items]);
   const pad = useMemo(() => {
     const site = details.sites.find(({ id }) => id === siteId);
     return site ? standOf(place, site) : null;
   }, [details, place, siteId]);
+  const hiddenFrom = useCallback((eye: THREE.Vector3) => {
+    const hidden = hiddenShare(framing.target, framing.radius, eye, items.flatMap(({ obstacles }) => obstacles));
+    if (!rocketId || !pad || focus) return hidden;
+    const structures = items.flatMap(({ object }) => object ?? []);
+    return hidden + hiddenRocketShare({ position: pad.position, height: rocketHeight(rocketId) }, eye, structures);
+  }, [framing, items, rocketId, pad, focus]);
   /** The name of a pad goes above the rocket on it. */
   const named = useMemo(() => {
     if (!rocketId || !pad) return items;
@@ -70,7 +77,7 @@ export function SiteScene({ place, items, board, date, sun, dishes, rocketId, on
       role="img"
       aria-label={`${details.sites[0].name} and its surroundings in 3D`}
     >
-      <SiteCamera framing={framing} flightNumber={flight} sun={sun} heightAt={terrain.heightAt} topAt={terrain.topAt} obstacles={obstacles} size={size} />
+      <SiteCamera framing={framing} flightNumber={flight} sun={sun} heightAt={terrain.heightAt} topAt={terrain.topAt} hiddenFrom={hiddenFrom} size={size} />
       <LabelUpdater board={board} items={named} />
       <SiteSky date={date} sun={sun} lat={details.lat} lon={details.lon} elevationM={terrain.notes.base} />
       <SiteGround placeId={details.id} terrain={terrain} close={close} onReady={onReady} />

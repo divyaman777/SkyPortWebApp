@@ -8,7 +8,8 @@ import * as THREE from 'three';
 import { listenForOrbitGestures } from '@/lib/orbit-gestures';
 import type { SunPlace } from '@/lib/sites/daylight';
 import { getView } from '@/lib/view-store';
-import { hiddenShare, keepOutside, type Obstacle } from './obstacles';
+import { arrivalAzimuth } from './arrival-view';
+import { keepOutside } from './obstacles';
 import { siteFrame } from './site-frame';
 import type { Framing } from './stage';
 
@@ -20,8 +21,6 @@ const EASE_PER_SECOND = 9;
 const STEEPEST_ARRIVAL = 1.2;
 const [CLEARANCE_M, CLEARANCE_SHARE] = [3, 0.1]; // over the hills in between; less for something small
 const DESCENT_SECONDS = 3.2;
-const SHOULDER = 0.75;
-const FAR_SHOULDER = 1.3; // where something stands in the way of the usual views
 
 interface Pose { azimuth: number; elevation: number; distance: number; target: THREE.Vector3 }
 interface Flight { from: Pose; seconds: number; elapsed: number; lift: number }
@@ -38,15 +37,15 @@ interface SiteCameraProps {
   heightAt: (east: number, north: number) => number;
   /** Height of what one stands on: the ground, or a roof. */
   topAt?: (east: number, north: number) => number;
-  /** What may stand in the way of the view on arrival. */
-  obstacles?: readonly Obstacle[];
+  /** Share of what is framed, 0 to 1, that something in front of it hides. */
+  hiddenFrom?: (eye: THREE.Vector3) => number;
   /** Width of the ground. */
   size: number;
   /** As close as one can get, metres. */
   nearest?: number;
 }
 
-export function SiteCamera({ framing, flightNumber, sun, heightAt, topAt = heightAt, obstacles = [], size, nearest = 6 }: SiteCameraProps) {
+export function SiteCamera({ framing, flightNumber, sun, heightAt, topAt = heightAt, hiddenFrom = () => 0, size, nearest = 6 }: SiteCameraProps) {
   const { camera, gl, size: screen } = useThree();
   const pose = useRef<Pose>({ azimuth: 0, elevation: 1.2, distance: size * 0.3, target: framing.target.clone() });
   const goal = useRef<Pose>(copyPose(pose.current));
@@ -77,20 +76,13 @@ export function SiteCamera({ framing, flightNumber, sun, heightAt, topAt = heigh
     const lens = camera as THREE.PerspectiveCamera;
     const halfHeight = Math.tan(THREE.MathUtils.degToRad(lens.fov / 2)) * Math.min(1, lens.aspect);
     const isArrival = shownFlight.current === null;
-    // With the Sun over one shoulder, so that shadows model the shape: the one nearer the north-south
-    // line, because most launch pads have their boosters and towers set out across it
-    const sunward = THREE.MathUtils.degToRad(sun.azimuth);
-    const alongMeridian = (angle: number) => Math.abs(Math.cos(angle));
-    const shoulders = [SHOULDER, FAR_SHOULDER].flatMap(turn =>
-      [sunward + turn, sunward - turn].sort((a, b) => alongMeridian(b) - alongMeridian(a)));
     const distance = framing.radius / (halfHeight * FILL);
-    const hiddenFrom = (azimuth: number) => {
+    const wanted = arrivalAzimuth(THREE.MathUtils.degToRad(sun.azimuth), azimuth => {
       const elevation = clearElevation(azimuth, distance);
       const [level, up] = [Math.cos(elevation) * distance, Math.sin(elevation) * distance];
       const eye = new THREE.Vector3(Math.sin(azimuth) * level, up, -Math.cos(azimuth) * level).add(framing.target);
-      return hiddenShare(framing.target, framing.radius, eye, obstacles);
-    };
-    const wanted = shoulders.reduce((best, azimuth) => (hiddenFrom(azimuth) < hiddenFrom(best) ? azimuth : best));
+      return hiddenFrom(eye);
+    });
     widest.current = distance;
     const from = pose.current;
     if (isArrival) from.azimuth = wanted + 0.9;
