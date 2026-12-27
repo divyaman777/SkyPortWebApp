@@ -18,7 +18,12 @@
    "column": 57,
    "row": 57,
    "cells": 15,
-   "photo": null
+   "photo": {
+    "file": "starbase-pad-1-near-0.webp",
+    "kinds": "starbase-pad-1-near-0-kinds.webp",
+    "credit": "USDA NAIP",
+    "date": "2024-10-14"
+   }
   }
  ]
 }

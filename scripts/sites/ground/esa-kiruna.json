@@ -18,7 +18,12 @@
    "column": 57,
    "row": 57,
    "cells": 15,
-   "photo": null
+   "photo": {
+    "file": "esa-kiruna-near-0.webp",
+    "kinds": "esa-kiruna-near-0-kinds.webp",
+    "credit": "\u00a9 Lantm\u00e4teriet, CC BY 4.0",
+    "date": "2021-07"
+   }
   }
  ]
 }

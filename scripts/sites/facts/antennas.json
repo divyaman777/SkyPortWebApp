@@ -1445,8 +1445,8 @@
   "operator": "China Satellite Launch and Tracking Control General (CLTC)",
   "country": "Argentina",
   "place": "Quintuco, near Bajada del Agrio, Neuquén",
-  "lat": -38.191417,
-  "lon": -70.149697,
+  "lat": -38.191362,
+  "lon": -70.14944,
   "elevationM": 810,
   "status": "operating",
   "since": "2018",
@@ -1456,8 +1456,8 @@
     "name": "Neuquén 35 m antenna",
     "type": "35 m dish, azimuth-elevation turning-head mount",
     "count": 1,
-    "lat": -38.191417,
-    "lon": -70.149697,
+    "lat": -38.191362,
+    "lon": -70.14944,
     "dims": {
      "dishDiameterM": 35.0
     },
@@ -2334,8 +2334,8 @@
     "name": "7.2 m antenna",
     "type": "7.2 m L-band receive dish",
     "count": 1,
-    "lat": 37.945278,
-    "lon": -75.459444,
+    "lat": 37.945329,
+    "lon": -75.459475,
     "dims": {
      "dishDiameterM": 7.2
     },
@@ -2348,8 +2348,8 @@
     "name": "3.8 m antennas",
     "type": "3.8 m UHF dishes",
     "count": 3,
-    "lat": 37.945333,
-    "lon": -75.461333,
+    "lat": 37.945425,
+    "lon": -75.461392,
     "dims": {
      "dishDiameterM": 3.8
     },

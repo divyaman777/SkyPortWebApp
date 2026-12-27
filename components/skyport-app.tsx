@@ -280,7 +280,7 @@ export function SkyportApp() {
     <div className="min-h-screen bg-[#0a0a0f] overflow-hidden relative">
       {!isWelcoming && (
         <div className="fade-in">
-          <div className="scanlines" />
+          {world !== 'site' && <div className="scanlines" />}
           <NavigationBar
             searchQuery={searchQuery}
             onSearchChange={handleSearchChange}

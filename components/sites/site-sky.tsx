@@ -6,46 +6,14 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import * as Astronomy from 'astronomy-engine';
+import { SKY_MAP_GLSL, type SkyMap } from '@/lib/sites/atmosphere';
 import type { SunPlace } from '@/lib/sites/daylight';
+import { lightAt } from '@/lib/sites/light';
+import { getView } from '@/lib/view-store';
 import { MILKY_WAY_BRIGHTNESS, MilkyWay, STAR_BRIGHTNESS, useStars } from '../scene/sky';
+import { groundLook, setAir } from './ground-material';
 import { siteFrame } from './site-frame';
 import { SunLamp, sunDirection } from './sun-lamp';
-
-// ─── Colours by the Sun's height ─────────────────────────────
-
-interface Light {
-  zenith: THREE.Color;
-  horizon: THREE.Color;
-  /** Around the Sun. */
-  glow: THREE.Color;
-  sun: THREE.Color;
-  sunIntensity: number;
-  skyIntensity: number;
-  /** 0 = day, 1 = full night. */
-  darkness: number;
-}
-type Stop = [altitude: number, zenith: string, horizon: string, glow: string, sun: string, sunIntensity: number, skyIntensity: number, darkness: number];
-const STOPS: Stop[] = [
-  [-18, '#070c18', '#18223a', '#0a101c', '#000000', 0, 3.2, 1],
-  [-10, '#0b1730', '#263453', '#5a4a4a', '#000000', 0, 2.4, 0.75],
-  [-4, '#16294f', '#5e6480', '#d9814e', '#ff7a3c', 0, 1.1, 0.2],
-  [0, '#2c4d85', '#a9a3a6', '#ff9d52', '#ff8a45', 0.35, 0.75, 0],
-  [6, '#3569b0', '#c4ccd4', '#ffc98a', '#ffc48a', 2.1, 0.95, 0],
-  [20, '#2f69b8', '#bfd3e6', '#fff0d2', '#ffeacb', 3.1, 1.15, 0],
-  [60, '#2660b4', '#b9d2ea', '#ffffff', '#fff6ea', 3.5, 1.25, 0],
-];
-const PARSED = STOPS.map(([altitude, zenith, horizon, glow, sun, ...numbers]) =>
-  ({ altitude, colors: [zenith, horizon, glow, sun].map(color => new THREE.Color(color)), numbers }));
-
-export function lightAt(altitude: number): Light {
-  const k = Math.max(1, PARSED.findIndex(stop => stop.altitude >= altitude));
-  const above = altitude > PARSED[PARSED.length - 1].altitude ? PARSED[PARSED.length - 1] : PARSED[k];
-  const below = altitude > PARSED[PARSED.length - 1].altitude ? above : PARSED[k - 1];
-  const share = above === below ? 0 : THREE.MathUtils.clamp((altitude - below.altitude) / (above.altitude - below.altitude), 0, 1);
-  const [zenith, horizon, glow, sun] = below.colors.map((color, c) => color.clone().lerp(above.colors[c], share));
-  const [sunIntensity, skyIntensity, darkness] = below.numbers.map((value, n) => THREE.MathUtils.lerp(value, above.numbers[n], share));
-  return { zenith, horizon, glow, sun, sunIntensity, skyIntensity, darkness };
-}
 
 // ─── The dome ────────────────────────────────────────────────
 
@@ -55,22 +23,24 @@ const DOME_VERTEX = /* glsl */ `
     vDirection = position;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }`;
+const SUN_RADIUS_DEG = 0.2666;
 const DOME_FRAGMENT = /* glsl */ `
-  uniform vec3 uZenith, uHorizon, uGlow, uSun, uGround;
+  uniform vec3 uSun, uSunlight, uGround;
   uniform float uOpacity, uDisc;
   varying vec3 vDirection;
+  ${SKY_MAP_GLSL}
   void main() {
     vec3 d = normalize(vDirection);
-    float up = max(d.y, 0.0);
-    vec3 sky = mix(uHorizon, uZenith, 1.0 - exp(-up * 4.2));
-    float towards = max(dot(d, uSun), 0.0);
-    float low = exp(-up * 5.0);
-    sky += uGlow * (pow(towards, 6.0) * 0.28 * low + pow(towards, 60.0) * 0.32 + pow(towards, 900.0) * 1.2);
-    float angle = acos(clamp(dot(d, uSun), -1.0, 1.0)) * 57.29578;
-    sky += uGlow * (1.0 - smoothstep(0.24, 0.3, angle)) * uDisc;
-    sky = mix(sky, uGround, smoothstep(0.0, 0.06, -d.y));
+    // Below the horizon the ground takes over, which every mesh here hides
+    vec3 sky = skyFrom(normalize(vec3(d.x, max(d.y, 0.002), d.z)));
+    sky = mix(sky, uGround, uGround.x < 0.0 ? 0.0 : smoothstep(0.0, 0.03, -d.y));
+    float angle = degrees(acos(clamp(dot(d, uSun), -1.0, 1.0)));
+    float disc = 1.0 - smoothstep(${SUN_RADIUS_DEG.toFixed(4)} * 0.92, ${SUN_RADIUS_DEG.toFixed(4)} * 1.08, angle);
+    // Much dimmer than the real disc, yet far brighter than the screen; the glare around it is what the eye adds
+    float glare = 0.05 / (0.12 + angle * angle);
+    sky += uSunlight * uDisc * (disc * 40.0 + glare * step(0.0, d.y + 0.02));
     // Thick air hides the stars near the horizon
-    gl_FragColor = vec4(sky, mix(uOpacity, 1.0, exp(-up * 9.0)));
+    gl_FragColor = vec4(sky, mix(uOpacity, 1.0, exp(-max(d.y, 0.0) * 9.0)));
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }`;
@@ -78,20 +48,23 @@ const DOME_FRAGMENT = /* glsl */ `
 const newDomeMaterial = () => new THREE.ShaderMaterial({
   vertexShader: DOME_VERTEX, fragmentShader: DOME_FRAGMENT, side: THREE.BackSide,
   depthTest: false, depthWrite: false,
-  // The haze over the ground is not tone mapped either, so the two meet without a line
-  toneMapped: false,
   // Blended over the stars, yet not marked transparent: those things are drawn last, over the ground
   transparent: false, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
   uniforms: {
-    uZenith: { value: new THREE.Color() }, uHorizon: { value: new THREE.Color() }, uGlow: { value: new THREE.Color() }, uGround: { value: new THREE.Color() },
-    uSun: { value: new THREE.Vector3(0, 1, 0) }, uOpacity: { value: 1 }, uDisc: { value: 1 },
+    uSky: { value: null }, uSunFlat: { value: new THREE.Vector2(1, 0) }, uSunlight: { value: new THREE.Vector3() },
+    uSun: { value: new THREE.Vector3(0, 1, 0) }, uGround: { value: new THREE.Vector3(-1, -1, -1) }, uOpacity: { value: 1 }, uDisc: { value: 1 },
   },
 });
 
+function skyTexture({ data, columns, rows }: SkyMap): THREE.DataTexture {
+  const texture = new THREE.DataTexture(Uint16Array.from(data, THREE.DataUtils.toHalfFloat), columns, rows, THREE.RGBAFormat, THREE.HalfFloatType);
+  texture.minFilter = texture.magFilter = THREE.LinearFilter;
+  texture.needsUpdate = true;
+  return texture;
+}
+
 const DOME_RADIUS = 800;
-const SKY_LIGHT_WHITENESS = 0.62;
 const STAR_BOOST = 1.7; // makes up for the veil of air in front of them
-const brightnessOf = ({ r, g, b }: THREE.Color) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 
 /** Celestial axes (z to the north pole) → scene axes at the site. */
 function skyTurn(date: Date, lat: number, lon: number): THREE.Quaternion {
@@ -104,47 +77,47 @@ function skyTurn(date: Date, lat: number, lon: number): THREE.Quaternion {
   ));
 }
 
-interface SiteSkyProps { date: Date; sun: SunPlace; lat: number; lon: number; size: number }
+interface SiteSkyProps { date: Date; sun: SunPlace; lat: number; lon: number; elevationM: number }
 
-export function SiteSky({ date, sun, lat, lon, size }: SiteSkyProps) {
+export function SiteSky({ date, sun, lat, lon, elevationM }: SiteSkyProps) {
   const { gl, scene } = useThree();
   const pixelRatio = useThree(state => state.viewport.dpr);
   const { stars, material: starMaterial } = useStars(pixelRatio);
   const milkyWay = useMemo(() => ({ value: 0 }), []);
   const dome = useMemo(newDomeMaterial, []);
-  const light = useMemo(() => lightAt(sun.altitude), [sun.altitude]);
+  const light = useMemo(() => lightAt(sun.altitude, elevationM), [sun.altitude, elevationM]);
   const direction = useMemo(() => sunDirection(sun), [sun]);
   const turn = useMemo(() => skyTurn(date, lat, lon), [date, lat, lon]);
   const backdrop = useRef<THREE.Group>(null);
-  const fog = useMemo(() => new THREE.FogExp2('#ffffff', 0.0002), []);
+  const sunlight = useMemo(() => {
+    const intensity = Math.max(...light.sun);
+    return { intensity, color: new THREE.Color(...light.sun).multiplyScalar(1 / Math.max(intensity, 1e-6)) };
+  }, [light]);
 
   useEffect(() => {
-    const { uZenith, uHorizon, uGlow, uSun, uOpacity, uGround } = dome.uniforms;
-    uZenith.value.copy(light.zenith);
-    uHorizon.value.copy(light.horizon);
-    uGlow.value.copy(light.glow).multiplyScalar(1 - light.darkness);
-    uGround.value.copy(light.horizon);
+    const map = skyTexture(light.sky);
+    const flat = new THREE.Vector2(direction.x, direction.z).normalize();
+    const { uSky, uSunFlat, uSun, uSunlight, uOpacity } = dome.uniforms;
+    uSky.value = map;
+    uSunFlat.value.copy(flat);
     uSun.value.copy(direction);
+    uSunlight.value.set(...light.sun);
     uOpacity.value = 1 - light.darkness * 0.8;
+    groundLook.uSky.value = map;
+    groundLook.uSunFlat.value.copy(flat);
+    setAir(elevationM);
     starMaterial.uniforms.uBrightness.value = STAR_BRIGHTNESS * STAR_BOOST * light.darkness;
     milkyWay.value = MILKY_WAY_BRIGHTNESS * STAR_BOOST * light.darkness;
-    fog.color.copy(light.horizon);
-    scene.fog = fog;
 
-    // The same sky, over brown ground, is what metal reflects
+    // The same sky, over sunlit ground, lights everything from all sides and is what metal reflects
     const mirror = newDomeMaterial();
-    Object.entries(dome.uniforms).forEach(([name, { value }]) => { mirror.uniforms[name].value = typeof value === 'number' ? value : value.clone(); });
-    mirror.uniforms.uOpacity.value = 1;
-    mirror.uniforms.uDisc.value = 0;
-    // White clouds and lit ground share in a real sky's light: shade is cool, not blue
-    mirror.uniforms.uZenith.value.lerp(new THREE.Color(1, 1, 1).multiplyScalar(brightnessOf(light.zenith)), SKY_LIGHT_WHITENESS);
-    mirror.uniforms.uHorizon.value.lerp(new THREE.Color(1, 1, 1).multiplyScalar(brightnessOf(light.horizon)), SKY_LIGHT_WHITENESS);
-    mirror.uniforms.uGround.value.copy(light.horizon).multiply(new THREE.Color('#8c7f6c')).multiplyScalar(0.7);
+    Object.assign(mirror.uniforms, { uSky: { value: map }, uSunFlat: { value: flat }, uDisc: { value: 0 }, uGround: { value: new THREE.Vector3(...light.fromGround) } });
+    mirror.toneMapped = false;
     const surroundings = new THREE.Scene();
-    const ball = new THREE.SphereGeometry(5, 48, 32);
+    const ball = new THREE.SphereGeometry(5, 64, 48);
     surroundings.add(new THREE.Mesh(ball, mirror));
     const generator = new THREE.PMREMGenerator(gl);
-    const target = generator.fromScene(surroundings, 0.02);
+    const target = generator.fromScene(surroundings, 0);
     generator.dispose();
     ball.dispose();
     mirror.dispose();
@@ -152,17 +125,15 @@ export function SiteSky({ date, sun, lat, lon, size }: SiteSkyProps) {
     siteFrame.areShadowsStale = true;
     return () => {
       scene.environment = null;
-      scene.fog = null;
       target.dispose();
+      map.dispose();
     };
-  }, [gl, scene, dome, light, direction, starMaterial, milkyWay, fog]);
+  }, [gl, scene, dome, light, direction, starMaterial, milkyWay, elevationM]);
   useEffect(() => () => dome.dispose(), [dome]);
 
-  useFrame(({ camera }) => {
+  useFrame(({ camera, clock }) => {
     backdrop.current?.position.copy(camera.position);
-    // Haze hides the edge of the photo, and thins out as one rises above it
-    fog.density = 1.5 / (size / 2 + siteFrame.distance * 1.5);
-    scene.environmentIntensity = light.skyIntensity;
+    if (!getView().reducedMotion) groundLook.uSeconds.value = clock.elapsedTime;
   }, -40);
 
   return (
@@ -178,8 +149,7 @@ export function SiteSky({ date, sun, lat, lon, size }: SiteSkyProps) {
           <sphereGeometry args={[DOME_RADIUS, 48, 32]} />
         </mesh>
       </group>
-      <SunLamp color={light.sun} intensity={light.sunIntensity} direction={direction} />
-      <hemisphereLight color={light.darkness > 0.5 ? '#8fa3cc' : '#e9eef4'} groundColor="#7a705f" intensity={light.skyIntensity * 0.55} />
+      <SunLamp color={sunlight.color} intensity={sunlight.intensity} direction={direction} />
     </>
   );
 }

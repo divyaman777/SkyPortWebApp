@@ -18,7 +18,12 @@
    "column": 54,
    "row": 54,
    "cells": 20,
-   "photo": null
+   "photo": {
+    "file": "paranal-near-0.webp",
+    "kinds": "paranal-near-0-kinds.webp",
+    "credit": "CBERS-4A, INPE, CC BY 4.0",
+    "date": "2026-10-19"
+   }
   }
  ]
 }

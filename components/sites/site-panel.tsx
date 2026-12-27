@@ -173,8 +173,22 @@ function Credits({ site, place }: { site: SiteDetails; place: PlaceDetails }) {
   const mappers = [...new Set(site.models.flatMap(({ source }) => source ?? []))];
   return (
     <footer className="text-[10px] text-muted-foreground leading-relaxed space-y-1.5 pt-1">
-      <p>Models are built to the published sizes, simplified. Which way a dish or dome faces is live only for NASA’s Deep Space Network.</p>
-      <p>Ground: {credits.join('; ')}. Heights: Terrain Tiles (Mapzen, SRTM and others). Fine grain is added close up; aerial photos can be some years old.</p>
+      <p>Models are simplified and built to published sizes. Where none are published, sizes are measured in photos, maps and scans, and details inside domes are typical. Which way a dish or dome faces is live only for NASA’s Deep Space Network.</p>
+      {site.scan && (
+        <p>Within 250 m: ground, buildings, tanks and trees where a laser scan of {site.scan.year} ({site.scan.by}) found them and the newer photo still shows them. What walls and trees look like, nobody recorded: those are typical ones, and the trees are those of the region’s natural forest (RESOLVE Ecoregions 2017).</p>
+      )}
+      {site.mapped && (
+        <p>
+          Within 250 m: {site.mapped === 'everything' && 'roads, rails, '}buildings and tanks stand where the map has them (© OpenStreetMap contributors, Overture Maps Foundation, Google, Microsoft), trees where Meta and the World Resources Institute measured their height from space.{' '}
+          {site.mapped === 'everything' && 'No sharp photo of this place is free to use: colours are those that the satellite saw, 10 m apart. '}
+          Typical, because nobody recorded them: the height of most buildings, {site.mapped === 'everything' && 'the width of roads, '}what walls and the round covers of antennas look like, and the trees, which are those of the region’s natural forest (RESOLVE Ecoregions 2017).
+        </p>
+      )}
+      <p>
+        Ground: {credits.join('; ')}. Dishes that stand here as models are taken out of the photos. Finer grain than the photos have is added from scans of ordinary soil, grass and rock (ambientCG).
+        Heights: Terrain Tiles (Mapzen, SRTM and others). Out to the horizon: © ESA WorldCover 2021, contains modified Copernicus Sentinel data.
+      </p>
+      <p>The light is calculated for a clear day; real weather is not shown.</p>
       {mappers.length > 0 && <p>Positions of towers: {mappers.join('; ').replace('OpenStreetMap', '© OpenStreetMap contributors')}.</p>}
       <p>
         Facts:{' '}
@@ -216,6 +230,7 @@ export function SitePanel({ site, place, items, dishes, rockets, shownRocketId }
       </header>
       <div className="flex-1 overflow-y-auto p-4 space-y-4 font-mono">
         <p className="text-[13px] leading-relaxed text-foreground/90 font-sans">{site.summary}</p>
+        {site.shownAs && <p className="text-xs text-muted-foreground leading-relaxed">{site.shownAs}</p>}
         {site.arms && <p className="text-xs text-[#ff8a80]">The red lines show where the laser light runs{site.arms.isUnderground ? ', deep below the surface' : ', inside long tubes on the ground'}.</p>}
         {nextLaunch && <NextLaunch launch={nextLaunch} />}
         <Antennas names={site.hardware.map(({ name }) => name)} dishes={dishes} />

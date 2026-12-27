@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { daylightAt, isDaylight, sunAt } from '@/lib/sites/daylight';
 import { describeSize, rocketRows } from '@/lib/sites/describe';
 import { getSite, placeOf, PLACES, SITES } from '@/lib/sites/places';
+import { ENGINES } from '@/lib/sites/rocket-engines';
 import { hasRocketModel, ROCKET_SHAPES, rocketHeight, SHUTTLE } from '@/lib/sites/rocket-shapes';
 import type { PlaceDetails, Rocket } from '@/lib/sites/site-data';
 import { GRID, SIDE, Terrain } from '@/lib/sites/terrain';
@@ -43,6 +44,33 @@ describe('rocket models', () => {
     const widths = sections.flatMap(([, diameter, , top = diameter]) => [diameter, top]);
     if (coreDiameterM) expect(Math.min(...widths.map(width => Math.abs(width - coreDiameterM)))).toBeLessThan(0.11);
     if (fairingDiameterM) expect(Math.abs(nose.diameter - fairingDiameterM)).toBeLessThan(0.11);
+  });
+
+  const boosted = shapes.filter(([, { boosters }]) => boosters);
+  /** Published is the length of the motor alone, without skirt and nose. */
+  const MOTOR_ONLY = ['ariane-6'];
+
+  it.each(boosted)('%s has boosters of the published size', (id, { boosters }) => {
+    const { boosterCount, boosterLengthM, boosterDiameterM } = (rocketById.get(id)!.dims as Record<string, number | null>);
+    if (boosterCount) expect(boosters!.count).toBe(boosterCount);
+    if (boosterDiameterM) expect(Math.abs(boosters!.diameter - boosterDiameterM)).toBeLessThan(0.06);
+    if (boosterLengthM && MOTOR_ONLY.includes(id)) expect(boosters!.length).toBeGreaterThan(boosterLengthM);
+    else if (boosterLengthM) expect(Math.abs(boosters!.length - boosterLengthM)).toBeLessThan(0.1);
+  });
+
+  /** The Moon rocket's outer engines really do stand out from its body, under their own fairings. */
+  const WIDER_THAN_THEIR_STAGE = ['saturn-v'];
+  const stages = shapes.flatMap(([id, { engines, sections, boosters }]) => [
+    { stage: id, engines, radius: sections[0][1] / 2 },
+    ...(boosters ? [{ stage: `${id} booster`, engines: boosters.engines, radius: (boosters.skirt ?? boosters.diameter) / 2 }] : []),
+  ]).filter(({ stage }) => !WIDER_THAN_THEIR_STAGE.includes(stage));
+
+  it.each(stages)('$stage: its engines fit under it without touching', ({ engines, radius: stageRadius }) => {
+    for (const { engine, count, radius = 0 } of engines) {
+      const { exit, chambers } = ENGINES[engine];
+      expect(radius + (chambers?.radius ?? 0) + exit / 2).toBeLessThan(stageRadius * 1.15);
+      if (count > 1 && !chambers) expect(2 * radius * Math.sin(Math.PI / count)).toBeGreaterThan(exit * 0.98);
+    }
   });
 
   it('knows the Space Shuttle too, and nothing it has no height for', () => {

@@ -17,8 +17,8 @@
     "name": "Keck I",
     "type": "10 m segmented optical/infrared telescope in rotating dome",
     "count": 1,
-    "lat": 19.82594,
-    "lon": -155.47474,
+    "lat": 19.825969,
+    "lon": -155.47471,
     "dims": {
      "domeDiameterM": 37,
      "domeHeightM": 33.9,
@@ -29,7 +29,8 @@
      "https://netspublic.grc.nasa.gov/main/OTP%20FEIS%20Vol%201%20P%201-60.pdf",
      "https://keckobservatory.org/telescopes-instrumentation/",
      "https://en.wikipedia.org/wiki/W._M._Keck_Observatory",
-     "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html"
+     "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html",
+     "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/HI_Hawaii_Island_2017/ept.json"
     ],
     "primarySegments": 36
    },
@@ -37,8 +38,8 @@
     "name": "Keck II",
     "type": "10 m segmented optical/infrared telescope in rotating dome",
     "count": 1,
-    "lat": 19.82656,
-    "lon": -155.47426,
+    "lat": 19.826568,
+    "lon": -155.47423,
     "dims": {
      "domeDiameterM": 37,
      "domeHeightM": 33.9,
@@ -49,7 +50,8 @@
      "https://netspublic.grc.nasa.gov/main/OTP%20FEIS%20Vol%201%20P%201-60.pdf",
      "https://keckobservatory.org/telescopes-instrumentation/",
      "https://en.wikipedia.org/wiki/W._M._Keck_Observatory",
-     "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html"
+     "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html",
+     "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/HI_Hawaii_Island_2017/ept.json"
     ],
     "primarySegments": 36
    },
@@ -57,8 +59,8 @@
     "name": "Subaru Telescope",
     "type": "8.2 m optical/infrared telescope in rotating cylindrical enclosure",
     "count": 1,
-    "lat": 19.8255,
-    "lon": -155.47604,
+    "lat": 19.825532,
+    "lon": -155.47601,
     "dims": {
      "enclosureHeightM": 43,
      "enclosureBaseDiameterM": 40,
@@ -70,7 +72,8 @@
     "look": "Tall cylindrical enclosure, not a round dome, with an outer wall of silver aluminium panels. The upper part turns with the telescope. Alt-azimuth mount with a single thin mirror.",
     "sources": [
      "https://subarutelescope.org/Telescope/Parameters/",
-     "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html"
+     "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html",
+     "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/HI_Hawaii_Island_2017/ept.json"
     ],
     "enclosureMassT": 2000,
     "telescopeMassT": 555
@@ -79,8 +82,8 @@
     "name": "Gemini North",
     "type": "8.1 m optical/infrared telescope in rotating dome",
     "count": 1,
-    "lat": 19.82381,
-    "lon": -155.46907,
+    "lat": 19.823825,
+    "lon": -155.469029,
     "dims": {
      "enclosureDiameterM": 36,
      "enclosureHeightM": 46,
@@ -93,7 +96,8 @@
     "sources": [
      "https://webarchive.gemini.edu/media/factsheets/enclosurefacts.html",
      "https://noirlab.edu/public/programs/gemini-observatory/gemini-north/",
-     "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html"
+     "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html",
+     "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/HI_Hawaii_Island_2017/ept.json"
     ],
     "enclosureMassT": 673
    },
@@ -101,18 +105,19 @@
     "name": "Canada-France-Hawaii Telescope (CFHT)",
     "type": "3.58 m optical/infrared telescope in rotating dome",
     "count": 1,
-    "lat": 19.82544,
-    "lon": -155.46891,
+    "lat": 19.825267,
+    "lon": -155.468863,
     "dims": {
      "primaryMirrorM": 3.58,
-     "domeDiameterM": null,
-     "buildingHeightM": null
+     "domeDiameterM": 33.3,
+     "buildingHeightM": 38.5
     },
     "look": "White, slightly bulbous dome with added ventilation openings, on a white cylindrical building with a ring walkway.",
     "sources": [
      "https://en.wikipedia.org/wiki/Canada%E2%80%93France%E2%80%93Hawaii_Telescope",
      "https://arxiv.org/pdf/1810.08695",
-     "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html"
+     "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html",
+     "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/HI_Hawaii_Island_2017/ept.json"
     ],
     "enclosureMassT": 386,
     "telescopeMassT": 255
@@ -121,36 +126,38 @@
     "name": "NASA Infrared Telescope Facility (IRTF)",
     "type": "3.2 m infrared telescope in rotating dome",
     "count": 1,
-    "lat": 19.82623,
-    "lon": -155.47203,
+    "lat": 19.826232,
+    "lon": -155.471985,
     "dims": {
      "primaryMirrorM": 3.2,
-     "domeDiameterM": null,
-     "domeHeightM": null
+     "domeDiameterM": 18.9,
+     "domeHeightM": 16.5
     },
     "look": "Shiny silver hemispherical dome on a low, flat, rectangular building. English yoke equatorial mount.",
     "sources": [
      "https://en.wikipedia.org/wiki/NASA_Infrared_Telescope_Facility",
      "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/community/nasa-irtf-semester-2027a-call-for-proposals/",
-     "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html"
+     "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html",
+     "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/HI_Hawaii_Island_2017/ept.json"
     ]
    },
    {
     "name": "United Kingdom Infrared Telescope (UKIRT)",
     "type": "3.8 m infrared telescope in rotating dome (science ended 2026, awaiting removal)",
     "count": 1,
-    "lat": 19.82245,
-    "lon": -155.47035,
+    "lat": 19.822438,
+    "lon": -155.470316,
     "dims": {
      "primaryMirrorM": 3.8,
-     "domeDiameterM": null,
-     "domeHeightM": null
+     "domeDiameterM": 20,
+     "domeHeightM": 16.7
     },
     "look": "Small ribbed hemispherical dome on a low building.",
     "sources": [
      "https://mauinow.com/2026/07/02/uh-continues-decommissioning-of-ukirt-telescope-science-operations-to-end-this-fall/",
      "https://en.wikipedia.org/wiki/United_Kingdom_Infrared_Telescope",
-     "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html"
+     "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html",
+     "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/HI_Hawaii_Island_2017/ept.json"
     ]
    },
    {
@@ -158,34 +165,36 @@
     "type": "2.2 m optical telescope in dome",
     "count": 1,
     "lat": 19.82301,
-    "lon": -155.46946,
+    "lon": -155.469431,
     "dims": {
      "primaryMirrorM": 2.24,
-     "domeDiameterM": null,
-     "domeHeightM": null
+     "domeDiameterM": 20.8,
+     "domeHeightM": 23.4
     },
     "look": "Equatorial telescope in a classical dome.",
     "sources": [
      "https://en.wikipedia.org/wiki/UH88",
-     "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html"
+     "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html",
+     "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/HI_Hawaii_Island_2017/ept.json"
     ]
    },
    {
     "name": "James Clerk Maxwell Telescope (JCMT)",
     "type": "15 m submillimetre dish in co-rotating carousel",
     "count": 1,
-    "lat": 19.82286,
-    "lon": -155.47705,
+    "lat": 19.82283,
+    "lon": -155.476993,
     "dims": {
      "dishDiameterM": 15,
-     "carouselDiameterM": null,
-     "carouselHeightM": null
+     "carouselDiameterM": 29.4,
+     "carouselHeightM": 26
     },
     "look": "15 m dish of 276 panels inside a white, boxy carousel that turns with it on a round base. The open front, between two tall white side towers, is covered by a large pale woven membrane that glows when lit from inside.",
     "sources": [
      "https://www.eaobservatory.org/jcmt/about-jcmt/",
      "https://www.eaobservatory.org/jcmt/",
-     "https://www.astropy.org/astropy-data/coordinates/sites.json"
+     "https://www.astropy.org/astropy-data/coordinates/sites.json",
+     "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/HI_Hawaii_Island_2017/ept.json"
     ],
     "dishPanels": 276
    },
@@ -277,12 +286,10 @@
    "https://arxiv.org/pdf/astro-ph/0508492"
   ],
   "unverified": [
-   "CFHT domeDiameterM/buildingHeightM: no readable operator source (cfht.hawaii.edu could not be reached). A design book says its planned replacement, 18.4 m in radius and 42 m high, would be only about 10% larger",
-   "IRTF, UKIRT and UH88 domeDiameterM/domeHeightM: operator pages at hawaii.edu could not be reached",
-   "UH88 exterior appearance: not confirmed from a photo",
-   "JCMT carouselDiameterM/carouselHeightM: not published on the pages read",
    "IRTF mirror: 3.2 m on current pages, 3.0 m in some older ones",
-   "elevationM: rounded from 4159.6 m at Keck; other telescopes stand between about 4125 m and 4213 m"
+   "elevationM: rounded from 4159.6 m at Keck; other telescopes stand between about 4125 m and 4213 m",
+   "positions of all domes, and the sizes of CFHT, IRTF, UKIRT, UH88 and JCMT: no operator page with them could be read; measured in the USGS laser scan of 2017",
+   "Gemini North height: 46 m is published, the scan shows its top 39.5 m above the ground beside it"
   ]
  },
  {
@@ -889,19 +896,19 @@
   "operator": "Carnegie Institution for Science and its Magellan partners",
   "country": "Chile",
   "place": "Las Campanas, Atacama Region",
-  "lat": -29.01479,
-  "lon": -70.69086,
+  "lat": -29.014457,
+  "lon": -70.692217,
   "elevationM": 2392,
   "status": "operating",
   "since": "2000",
-  "summary": "Twin 6.5-metre telescopes stand about 120 metres apart on a ridge at the southern edge of the Atacama Desert. They are named after the astronomer Walter Baade and the philanthropist Landon T. Clay.",
+  "summary": "Twin 6.5-metre telescopes stand 60 metres apart on a ridge at the southern edge of the Atacama Desert. They are named after the astronomer Walter Baade and the philanthropist Landon T. Clay.",
   "hardware": [
    {
     "name": "Walter Baade Telescope (Magellan I)",
     "type": "6.5 m optical/infrared telescope in octagonal rotating enclosure",
     "count": 1,
-    "lat": -29.01479,
-    "lon": -70.69086,
+    "lat": -29.014457,
+    "lon": -70.692217,
     "dims": {
      "primaryMirrorM": 6.5,
      "azimuthTrackDiameterM": 9,
@@ -920,8 +927,8 @@
     "name": "Landon T. Clay Telescope (Magellan II)",
     "type": "6.5 m optical/infrared telescope in octagonal rotating enclosure",
     "count": 1,
-    "lat": -29.01427,
-    "lon": -70.69197,
+    "lat": -29.014053,
+    "lon": -70.692629,
     "dims": {
      "primaryMirrorM": 6.5,
      "azimuthTrackDiameterM": 9,
@@ -977,7 +984,10 @@
   "unverified": [
    "enclosureDiameterM/enclosureHeightM: not published on the pages read",
    "elevationM: Wikipedia/Wikidata value; no operator figure read",
-   "distance between the telescopes: worked out from their coordinates (122 m)"
+   "distance between the telescopes: 60 m according to the observatory, and 60 m from the coordinates here",
+   "measured, not published: turning dome 22 m from side to side and 20.8 m high to the top of the shutters, eaves at 13 m, fixed ring 21 m wide between 3 m and 7 m above the ground, each to about 1.5 m. Two photos on Wikimedia Commons (Magellan Telescopes at LCO 2014 04 19.jpg and Magellan Campanas.jpg) were fitted together with the published 60 m as the scale; a satellite view gives the same width. The outline in OpenStreetMap is 25 m wide and drawn too generously",
+   "measured in the same photo, with the ground plan from OpenStreetMap: the building between the domes is 17 m by 22 m and 11 m high. Its door and stair, and the exact bearing of the two annexes, follow photos and are approximate",
+   "inside of the dome in the 3D model: the mirror sizes are published; the steelwork, the heights of the axes and some focal lengths and secondary mirrors are typical, not sourced"
   ]
  },
  {
@@ -1354,8 +1364,8 @@
   "operator": "SALT Foundation, operated by the South African Astronomical Observatory",
   "country": "South Africa",
   "place": "Sutherland, Northern Cape",
-  "lat": -32.37582,
-  "lon": 20.81081,
+  "lat": -32.37589,
+  "lon": 20.81075,
   "elevationM": 1798,
   "status": "operating",
   "since": "2005",
@@ -1365,8 +1375,8 @@
     "name": "SALT telescope and dome",
     "type": "About 11 m segmented fixed-elevation telescope in rotating dome",
     "count": 1,
-    "lat": -32.37582,
-    "lon": 20.81081,
+    "lat": -32.37589,
+    "lon": 20.81075,
     "dims": {
      "domeDiameterM": 25,
      "primaryMirrorM": 11,
@@ -1375,7 +1385,7 @@
      "buildingHeightM": null,
      "alignmentTowerHeightM": null
     },
-    "look": "Silver half-sphere dome made of a triangulated geodesic frame, on a tall white many-sided building with four rows of small dark windows and louvres. A slim white cylindrical alignment tower topped by a small ball-shaped dome stands right beside it, reaching slightly higher than the main dome.",
+    "look": "Silver half-sphere dome made of a triangulated geodesic frame with round caps on its joints, on a tall white building with fifteen flat walls and four rows of louvred windows. The shutter is a wide slice of the dome that reaches up to its very top. A slim white ribbed alignment tower topped by a small ball-shaped dome stands right beside it on a low annexe, reaching slightly higher than the main dome.",
     "sources": [
      "https://www.salt.ac.za/telescope/",
      "https://www.astro.wisc.edu/research/research-observations/southern-african-large-telescope/"
@@ -1423,8 +1433,12 @@
    "https://en.wikipedia.org/wiki/Southern_African_Large_Telescope"
   ],
   "unverified": [
-   "buildingHeightM and alignmentTowerHeightM: not published on the pages read",
-   "dome diameter: SALT's own page says 25 m, a newspaper says 26 m"
+   "buildingHeightM and alignmentTowerHeightM: not published on the pages read; a page of the Astronomical Society of Southern Africa gives a dome height of 26 m",
+   "measured, not published: the walls end 15.6 m above the ground, the top of the dome is at 28.3 m and the top of the ball on the alignment tower at 31.8 m, each to about 1 m. Found by fitting a camera with the known focal length to a photo from Wikimedia Commons, with the published 25 m of the dome as the scale",
+   "measured, not published: the walls stand 25.6 m apart and the tower 14.6 m from the middle of the dome, towards the east-north-east (outline in OpenStreetMap); the shutter is about 82 degrees wide (two photos of one evening). How the shutter moves aside is not described anywhere we looked: that it swings about the vertical follows from its shape",
+   "coordinates: the middle of the dome's outline in OpenStreetMap; published ones lie 10 m off",
+   "dome diameter: SALT's own page says 25 m, a newspaper says 26 m",
+   "inside of the dome in the 3D model: the mirror sizes are published; the steelwork, the heights of the axes and some focal lengths and secondary mirrors are typical, not sourced"
   ]
  },
  {
@@ -1445,8 +1459,8 @@
     "name": "Hale Telescope (200-inch)",
     "type": "5.1 m equatorial optical telescope in rotating dome",
     "count": 1,
-    "lat": 33.35628,
-    "lon": -116.86489,
+    "lat": 33.356279,
+    "lon": -116.864863,
     "dims": {
      "domeHeightM": 41,
      "domeDiameterM": 42,
@@ -1456,7 +1470,8 @@
     "sources": [
      "https://sites.astro.caltech.edu/palomar/about/telescopes/hale.html",
      "https://sites.astro.caltech.edu/palomar/about/architecture.html",
-     "https://en.wikipedia.org/wiki/Hale_Telescope"
+     "https://en.wikipedia.org/wiki/Hale_Telescope",
+     "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/CA_SanDiego_2015_C17_1/ept.json"
     ],
     "telescopeMassT": 481,
     "rotatingDomeMassT": 900
@@ -1505,7 +1520,8 @@
    "https://sites.astro.caltech.edu/palomar/homepage.html"
   ],
   "unverified": [
-   "coordinates: Wikipedia/Wikidata value; the Astropy value agrees only at three decimals, and the Minor Planet Center entry is a general point for the mountain"
+   "coordinates: Wikipedia/Wikidata value; the Astropy value agrees only at three decimals, and the Minor Planet Center entry is a general point for the mountain",
+   "position of the building: measured in the USGS laser scan of 2015"
   ]
  },
  {
@@ -1526,20 +1542,21 @@
     "name": "Hobby-Eberly Telescope (HET)",
     "type": "10 m segmented fixed-elevation telescope in rotating dome",
     "count": 1,
-    "lat": 30.68144,
-    "lon": -104.01472,
+    "lat": 30.681414,
+    "lon": -104.014712,
     "dims": {
      "domeDiameterM": 26,
      "primaryMirrorM": 10.0,
      "segmentWidthM": 1.0,
      "mirrorThicknessM": 0.05,
      "mirrorCurvatureRadiusM": 26,
-     "buildingHeightM": null,
-     "alignmentTowerHeightM": null
+     "buildingHeightM": 29,
+     "alignmentTowerHeightM": 30.9
     },
     "look": "Silver-white geodesic dome of triangular panels with a large round-topped opening, on a cylindrical drum with a white open louvre framework. A low white building is attached, and a white cylindrical alignment tower stands close by.",
     "sources": [
-     "https://mcdonald.utexas.edu/research-facilities/HET"
+     "https://mcdonald.utexas.edu/research-facilities/HET",
+     "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/TX_WestTexas_B7_2018/ept.json"
     ],
     "primarySegments": 91,
     "domeMassT": 20
@@ -1582,8 +1599,9 @@
    "https://tacc.utexas.edu/news/latest-news/2026/06/04/hetdex-opens-massive-cosmic-dataset-to-scientists-novices-and-ai/"
   ],
   "unverified": [
-   "buildingHeightM and alignmentTowerHeightM: not on the pages read",
-   "primary mirror size: McDonald lists 10.0 m, Wikipedia describes the hexagon as about 11 x 9.8 m"
+   "buildingHeightM and alignmentTowerHeightM: not on the pages read; measured in the USGS laser scan of 2018",
+   "primary mirror size: McDonald lists 10.0 m, Wikipedia describes the hexagon as about 11 x 9.8 m",
+   "position of the building: measured in the USGS laser scan of 2018"
   ]
  },
  {
@@ -1604,8 +1622,8 @@
     "name": "Large Binocular Telescope",
     "type": "Two 8.4 m mirrors on one mount, in rotating box-shaped enclosure",
     "count": 1,
-    "lat": 32.70148,
-    "lon": -109.88961,
+    "lat": 32.701427,
+    "lon": -109.889237,
     "dims": {
      "buildingHeightM": 40,
      "telescopeAxisHeightM": 25,
@@ -1613,12 +1631,14 @@
      "cRingSpacingM": 10,
      "primaryMirrorM": 8.4,
      "mirrorSpacingM": 14.4,
-     "enclosureWidthM": null
+     "enclosureWidthM": 31.3,
+     "enclosureDepthM": 36.8
     },
     "look": "Pale blue-white rectangular box with two tall slit openings separated by a central column and large ventilation doors, turning on a narrower, darker fixed round base. The alt-azimuth telescope inside rests on two big C-shaped rings.",
     "sources": [
      "https://www.lbto.org/quick-facts/",
-     "https://www.eie.it/en/progetti/lbt-dome"
+     "https://www.eie.it/en/progetti/lbt-dome",
+     "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/USGS_LPC_AZ_Safford_QL2_2016_LAS_2018/ept.json"
     ],
     "mirrorCount": 2,
     "telescopeMassT": 580
@@ -1662,9 +1682,10 @@
    "https://www.lbto.org/"
   ],
   "unverified": [
-   "enclosureWidthM/length: not found",
+   "enclosureWidthM/enclosureDepthM: not published on the pages read; measured in the USGS laser scan of 2016, which also shows the top 51.4 m above the ground",
    "telescope mass: LBTO says about 580 t, the enclosure builder about 700 t; LBTO is used",
-   "coordinates: the longitude in Astropy's site list (-109.8719) is about 1.6 km off and was rejected"
+   "coordinates: the longitude in Astropy's site list (-109.8719) is about 1.6 km off and was rejected",
+   "position of the building: measured in the USGS laser scan of 2016"
   ]
  },
  {
@@ -1685,8 +1706,8 @@
     "name": "Nicholas U. Mayall 4-metre Telescope",
     "type": "4 m equatorial optical telescope in rotating dome",
     "count": 1,
-    "lat": 31.96403,
-    "lon": -111.59989,
+    "lat": 31.964053,
+    "lon": -111.600019,
     "dims": {
      "domeTopHeightM": 56.2,
      "domeDiameterM": 33.0,
@@ -1698,7 +1719,8 @@
     "look": "Silver dome with an up-and-over slit on top of a very tall white faceted tower building that flares outward. Equatorial horseshoe mount.",
     "sources": [
      "https://noirlab.edu/science/programs/kpno/telescopes/nicholas-mayall-4m-telescope/basic-parameters",
-     "https://noirlab.edu/public/programs/kitt-peak-national-observatory/nicholas-mayall-4m-telescope/"
+     "https://noirlab.edu/public/programs/kitt-peak-national-observatory/nicholas-mayall-4m-telescope/",
+     "https://s3-us-west-2.amazonaws.com/usgs-lidar-public/AZ_BrawleyRillito_TL_2018/ept.json"
     ],
     "domeMassT": 453
    }
@@ -1739,7 +1761,8 @@
    "https://noirlab.edu/public/programs/kitt-peak-national-observatory/nicholas-mayall-4m-telescope/"
   ],
   "unverified": [
-   "domeDiameterM: twice the published exterior radius of 54 ft (16.5 m)"
+   "domeDiameterM: twice the published exterior radius of 54 ft (16.5 m)",
+   "position of the building: measured in the USGS laser scan of 2018"
   ]
  },
  {
@@ -1749,8 +1772,8 @@
   "operator": "Australian National University, for a consortium of Australian universities",
   "country": "Australia",
   "place": "Siding Spring Mountain, near Coonabarabran, New South Wales",
-  "lat": -31.27704,
-  "lon": 149.06609,
+  "lat": -31.275445,
+  "lon": 149.067238,
   "elevationM": 1164,
   "status": "operating (funded only until December 2027)",
   "since": "1974",
@@ -1760,8 +1783,8 @@
     "name": "Anglo-Australian Telescope (AAT)",
     "type": "3.9 m equatorial optical telescope in rotating dome",
     "count": 1,
-    "lat": -31.27704,
-    "lon": 149.06609,
+    "lat": -31.275445,
+    "lon": 149.067238,
     "dims": {
      "domeDiameterM": 36,
      "domeTopHeightM": 50,
@@ -1823,8 +1846,8 @@
   "operator": "Special Astrophysical Observatory, Russian Academy of Sciences",
   "country": "Russia",
   "place": "Near Nizhny Arkhyz, Karachay-Cherkessia",
-  "lat": 43.64671,
-  "lon": 41.44067,
+  "lat": 43.64668,
+  "lon": 41.44076,
   "elevationM": 2070,
   "status": "operating",
   "since": "1975",
@@ -1834,18 +1857,20 @@
     "name": "BTA-6",
     "type": "6 m optical telescope in rotating dome",
     "count": 1,
-    "lat": 43.64671,
-    "lon": 41.44067,
+    "lat": 43.64668,
+    "lon": 41.44076,
     "dims": {
      "domeHeightM": 53,
      "telescopeHeightM": 42,
      "primaryMirrorM": 6.05,
      "primaryThicknessM": 0.65,
-     "domeDiameterM": null
+     "domeDiameterM": 45.2,
+     "slitWidthM": 11
     },
-    "look": "Very large silver-grey dome, more than a hemisphere, made of vertical ribbed metal panels with an arched up-and-over shutter. It sits on a short, wide, metal-clad round base with a band of windows. Alt-azimuth mount.",
+    "look": "Very large silver-grey dome of 22 slices of flat aluminium sheets, half a ball on short upright walls, with one long shutter that runs up and over the top on two rails. It sits on a short, wide, metal-clad round base with bands of windows, a gate for the mirror and an entrance like a metal tube on the north side. Alt-azimuth mount.",
     "sources": [
      "https://www.sao.ru/Doc-en/Telescopes/bta/descrip.html",
+     "https://www.sao.ru/hq/sekbta/40_SAO/SAO_40/SAO_40.htm",
      "https://en.wikipedia.org/wiki/BTA-6"
     ],
     "telescopeMassT": 850,
@@ -1891,9 +1916,12 @@
    "https://www.sao.ru/hq/sekbta/"
   ],
   "unverified": [
-   "domeDiameterM: one Wikipedia article gives 48 m as the diameter, another gives 48 m as the height above the base; no operator figure was found",
+   "building size: the operator publishes a dome 45.2 m wide in a tower 53 m high, and in a later report a tower 53 m wide and 56 m high; other texts give 48 m by 45 m. None of these fits photos and the map, so the 3D model uses measured sizes",
+   "measured, not published: the round building is 49.6 m wide (outline in OpenStreetMap and satellite view; 45.2 m may be the inner of the two skins, which stand 2 m apart). Its top is 45.7 m above the ground beside it, the lower edge of the dome 13.2 m and the ledge 10.6 to 11.9 m, measured against that width in a photo taken from about 480 m away (Wikimedia Commons, BTA-6-Archiz.jpg), to about 1 m",
+   "coordinates: the middle of the building's outline in OpenStreetMap; published ones lie 8 m off",
    "coordinates: the observatory's own page gives rounded values about 650 m too far north",
-   "status in 2026: the operator's telescope page was updated in November 2026 but no dated observing news was read"
+   "status in 2026: the operator's telescope page was updated in November 2026 but no dated observing news was read",
+   "inside of the dome in the 3D model: the mirror sizes are published; the steelwork, the heights of the axes and some focal lengths and secondary mirrors are typical, not sourced"
   ]
  },
  {
@@ -1928,7 +1956,7 @@
      "buildingHeightM": null,
      "buildingLengthM": null
     },
-    "look": "Three towers in a north-south line. The first is a round tower with a small dome that opens completely, holding Mirror A. Beside it, a thick rectangular tube, sloping up at about 25 degrees, rises over a middle tower with the instruments to a tall end tower holding Mirror B, leaving an open gap underneath.",
+    "look": "Three white towers in a north-south line. The first is an open frame of columns with a small white dome that rolls away completely, holding Mirror A. South of it, a broad tunnel with a rounded roof rises over a middle tower with the instruments to a tall end tower holding Mirror B, where its roof curls out like a horn; footbridges cross the open gap underneath.",
     "sources": [
      "https://www.lamost.org/lmusers/",
      "https://arxiv.org/pdf/1206.3569",
@@ -1983,10 +2011,15 @@
    "https://en.wikipedia.org/wiki/LAMOST"
   ],
   "unverified": [
-   "buildingHeightM, buildingLengthM and tower sizes: not found, so the building can only be modelled by shape",
-   "colour of the building: the photo seen was a silhouette",
+   "buildingHeightM, buildingLengthM and tower sizes: not published on the pages read",
+   "measured, not published: the frame that the dome rolls on is 41.6 m by 15 m, the middle tower 22.8 m by 11.2 m, the tunnel 9 m wide in the north and 13.7 m in the south, 56 m from the north side of the frame to the tip of the roof. These come from a satellite view, because the outline in OpenStreetMap is shifted by 5 m",
+   "measured, not published: top of the dome 24 m, middle tower 24 m and tip of the roof 46 m above the ground, each to about 2 m, from the photo from the east on Wikimedia Commons (LAMOST telescope org.jpg) with the distances in the satellite view as the scale",
+   "distance between the two mirrors: worked out as 40 m. A field of 5 degrees on a surface 1.75 m wide means a focal length of 20 m, and in a Schmidt telescope the first mirror stands twice as far away. That Mirror A stands 17 m above the ground follows from where the published axis of 25 degrees fits into the tunnel",
+   "how the dome opens: published is only that it moves away completely. That it parts into two halves, one for each round end of the frame, was concluded from the dark seam over the middle of the dome and from the shape of the frame",
+   "sides of the building that no photo shows (north, south and west) are drawn without windows, except those of the tunnel, which are repeated from the east",
    "Mirror B width: LAMOST's own site says 6.05 m, Wikipedia 6.09 m",
-   "coordinates: Wikidata/Wikipedia value; the Minor Planet Center point is 168 m away but is listed for Xinglong Station as a whole"
+   "coordinates: Wikidata/Wikipedia value; the Minor Planet Center point is 168 m away but is listed for Xinglong Station as a whole",
+   "inside of the dome in the 3D model: the mirror sizes are published; the steelwork, the heights of the axes and some focal lengths and secondary mirrors are typical, not sourced"
   ]
  },
  {
@@ -1996,8 +2029,8 @@
   "operator": "Indian Institute of Astrophysics (IIA); MACE is run by the Bhabha Atomic Research Centre",
   "country": "India",
   "place": "Hanle, Ladakh",
-  "lat": 32.77954,
-  "lon": 78.96383,
+  "lat": 32.77964,
+  "lon": 78.96385,
   "elevationM": 4500,
   "status": "operating",
   "since": "2000",
@@ -2007,14 +2040,14 @@
     "name": "Himalayan Chandra Telescope (HCT)",
     "type": "2 m optical/infrared telescope in rotating dome",
     "count": 1,
-    "lat": 32.77954,
-    "lon": 78.96383,
+    "lat": 32.77964,
+    "lon": 78.96385,
     "dims": {
      "primaryMirrorM": 2.01,
      "domeDiameterM": null,
      "buildingHeightM": null
     },
-    "look": "Shiny silver dome with an up-and-over slit on a tall silver ribbed cylindrical tower, with a small round-roofed metal hut against its foot. Alt-azimuth mount.",
+    "look": "Shiny silver dome with two curved shutters that part sideways, on a white eight-sided tower clad in ribbed sheet metal with a rust-brown balcony all round. A stepped white annexe stands against its north side. Alt-azimuth mount.",
     "sources": [
      "https://www.iiap.res.in/centers/iao/facilities/hct/",
      "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html"
@@ -2024,15 +2057,16 @@
     "name": "GROWTH-India Telescope",
     "type": "0.7 m robotic optical telescope in small dome",
     "count": 1,
-    "lat": 32.77924,
-    "lon": 78.96461,
+    "lat": 32.77925,
+    "lon": 78.96457,
     "dims": {
      "primaryMirrorM": 0.7,
      "domeDiameterM": null
     },
-    "look": "Small ribbed dome with a slit.",
+    "look": "Small silver dome with an up-and-over shutter on a tall silver ribbed round tower, with a small round-roofed metal hut against its foot.",
     "sources": [
      "https://www.iiap.res.in/centers/iao/facilities/growth/",
+     "https://www.growth.caltech.edu/growth-india-telescope-connect-newsletter.pdf",
      "https://arxiv.org/pdf/2206.13535",
      "https://www.minorplanetcenter.net/iau/lists/ObsCodes.html"
     ]
@@ -2113,8 +2147,12 @@
   "unverified": [
    "MACE lat/lon: no reliable instrument position found. Wikidata reuses the observatory's general point, but MACE stands lower down, so it is left null",
    "HCT domeDiameterM/buildingHeightM and GROWTH-India domeDiameterM: not published on the pages read",
+   "HCT, measured, not published: dome 11.2 m wide (outline in OpenStreetMap, agrees with a satellite view), lower edge of the dome 8.4 m and top 16.7 m above the ground, balcony at 5.7 m, each to about 1 m. The heights come from a photo with known focal length on Wikimedia Commons (Himalayan chandra telescope.jpg) with that width as the scale",
+   "GROWTH-India, measured, not published: dome about 4.8 m wide (4.5 m in a satellite view, 5.0 m in the background of the photo of the HCT) and 8.6 m high, the height from the photo in the GROWTH newsletter against that width. OpenStreetMap has a circle of 4.6 m around the hut beside it, not around the dome",
+   "coordinates: the middle of the HCT's outline in OpenStreetMap and of the GROWTH-India dome in a satellite view; published ones lie 12 m and 4 m off",
    "MACE altitude: 4270 m in technical papers, about 4300 m in the government release",
-   "MACE opticalCentreHeightM: the source gives about 42 m above ground without saying for which pointing"
+   "MACE opticalCentreHeightM: the source gives about 42 m above ground without saying for which pointing",
+   "inside of the dome in the 3D model: the mirror sizes are published; the steelwork, the heights of the axes and some focal lengths and secondary mirrors are typical, not sourced"
   ]
  },
  {

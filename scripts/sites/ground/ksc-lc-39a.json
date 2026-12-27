@@ -20,7 +20,9 @@
    "cells": 10,
    "photo": {
     "file": "ksc-lc-39a-near-0.webp",
-    "credit": "USGS The National Map"
+    "kinds": "ksc-lc-39a-near-0-kinds.webp",
+    "credit": "USDA NAIP",
+    "date": "2025-07-30"
    }
   },
   {
@@ -32,7 +34,9 @@
    "cells": 10,
    "photo": {
     "file": "ksc-lc-39a-near-1.webp",
-    "credit": "USGS The National Map"
+    "kinds": "ksc-lc-39a-near-1-kinds.webp",
+    "credit": "USDA NAIP",
+    "date": "2025-07-30"
    }
   },
   {
@@ -44,7 +48,9 @@
    "cells": 10,
    "photo": {
     "file": "ksc-lc-39a-near-2.webp",
-    "credit": "USGS The National Map"
+    "kinds": "ksc-lc-39a-near-2-kinds.webp",
+    "credit": "USDA NAIP",
+    "date": "2025-07-30"
    }
   },
   {
@@ -56,7 +62,9 @@
    "cells": 10,
    "photo": {
     "file": "ksc-lc-39a-near-3.webp",
-    "credit": "USGS The National Map"
+    "kinds": "ksc-lc-39a-near-3-kinds.webp",
+    "credit": "USDA NAIP",
+    "date": "2025-07-30"
    }
   },
   {
@@ -68,7 +76,9 @@
    "cells": 10,
    "photo": {
     "file": "ksc-lc-39a-near-4.webp",
-    "credit": "USGS The National Map"
+    "kinds": "ksc-lc-39a-near-4-kinds.webp",
+    "credit": "USDA NAIP",
+    "date": "2025-07-30"
    }
   }
  ]

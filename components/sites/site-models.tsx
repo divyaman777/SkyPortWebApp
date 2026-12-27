@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { DsnDish } from '@/lib/dsn';
+import { addObstacle } from './obstacles';
 import { siteFrame } from './site-frame';
 import type { StageItem } from './stage';
 
@@ -47,6 +48,10 @@ export function SiteModels({ items, dishes, isNight }: SiteModelsProps) {
     items.forEach(({ built }) => built?.setOpen?.(isNight));
     siteFrame.areShadowsStale = true;
   }, [items, isNight]);
+  useEffect(() => {
+    const removers = items.flatMap(({ obstacles }) => obstacles.map(addObstacle));
+    return () => removers.forEach(remove => remove());
+  }, [items]);
   return (
     <>
       {items.map(({ key, object }) => object && <primitive key={key} object={object} />)}

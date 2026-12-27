@@ -18,7 +18,12 @@
    "column": 57,
    "row": 57,
    "cells": 15,
-   "photo": null
+   "photo": {
+    "file": "isro-idsn-byalalu-near-0.webp",
+    "kinds": "isro-idsn-byalalu-near-0-kinds.webp",
+    "credit": "CBERS-4A, INPE, CC BY 4.0",
+    "date": "2026-11-10"
+   }
   }
  ]
 }

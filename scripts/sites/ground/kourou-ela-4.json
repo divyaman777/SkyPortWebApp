@@ -1,9 +1,9 @@
 {
- "base": 12,
+ "base": 13,
  "far": {
-  "east": 941.5033454448948,
-  "north": -1535.4928629448762,
-  "size": 12070.985725889752,
+  "east": 955.454628779934,
+  "north": -1542.5537505397049,
+  "size": 12085.10750107941,
   "photo": {
    "file": "kourou-ela-4-far.webp",
    "credit": "Contains modified Copernicus Sentinel data 2026",
@@ -12,22 +12,32 @@
  },
  "near": [
   {
-   "east": 45.609873601514664,
-   "north": 20.53264078309985,
-   "size": 1414.5686397527054,
-   "column": 47,
+   "east": -35.901845917986066,
+   "north": 15.292138271312979,
+   "size": 1416.2235352827433,
+   "column": 46,
    "row": 73,
    "cells": 15,
-   "photo": null
+   "photo": {
+    "file": "kourou-ela-4-near-0.webp",
+    "kinds": "kourou-ela-4-near-0-kinds.webp",
+    "credit": "CBERS-4A, INPE, CC BY 4.0",
+    "date": "2025-02-14"
+   }
   },
   {
-   "east": 1931.7013932717882,
-   "north": -3091.5183666728517,
-   "size": 1414.5686397527054,
+   "east": 1946.811103477854,
+   "north": -3100.399639350723,
+   "size": 1416.2235352827433,
    "column": 67,
    "row": 40,
    "cells": 15,
-   "photo": null
+   "photo": {
+    "file": "kourou-ela-4-near-1.webp",
+    "kinds": "kourou-ela-4-near-1-kinds.webp",
+    "credit": "CBERS-4A, INPE, CC BY 4.0",
+    "date": "2025-02-14"
+   }
   }
  ]
 }

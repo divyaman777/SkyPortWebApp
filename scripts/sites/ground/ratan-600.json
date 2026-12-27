@@ -18,7 +18,12 @@
    "column": 57,
    "row": 57,
    "cells": 15,
-   "photo": null
+   "photo": {
+    "file": "ratan-600-near-0.webp",
+    "kinds": "ratan-600-near-0-kinds.webp",
+    "credit": "CBERS-4A, INPE, CC BY 4.0",
+    "date": "2021-05-15"
+   }
   }
  ]
 }

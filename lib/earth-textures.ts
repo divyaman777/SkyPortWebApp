@@ -92,7 +92,9 @@ export async function loadLiveClouds(): Promise<LiveClouds | null> {
 
     for (const days of DAYS_TO_TRY) {
       const date = daysAgo(days);
-      const photo = await loadPixels(gibsTrueColorUrl(date, '-90,-180,90,180', CLOUD_WIDTH, CLOUD_HEIGHT), CLOUD_WIDTH);
+      // NASA's server can fail for one day and have the day before
+      const photo = await loadPixels(gibsTrueColorUrl(date, '-90,-180,90,180', CLOUD_WIDTH, CLOUD_HEIGHT), CLOUD_WIDTH).catch(() => null);
+      if (!photo) continue;
       const { mask, missing } = extractCloudMask(photo, ground, fallback);
       if (missing > MAX_MISSING) continue;
       try {

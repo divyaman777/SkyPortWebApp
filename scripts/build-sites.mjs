@@ -10,7 +10,7 @@
  *   node scripts/build-sites.mjs
  */
 
-import { readFileSync, writeFileSync } from 'fs';
+import { existsSync, readFileSync, writeFileSync } from 'fs';
 import { modelsOf } from './sites/models.mjs';
 import { groupIntoPlaces, loadRockets, loadSites, offsetFrom } from './sites/places.mjs';
 
@@ -26,9 +26,9 @@ const sourcesOf = site => [...new Set([
 ])].filter(source => /^https?:\/\//.test(source ?? '')).slice(0, 8);
 
 function detailsOf(site, place) {
-  const { id, name, kind, operator, country, place: town, lat, lon, elevationM, status, since, summary, arms, rockets, history, launchLibraryPadIds } = site;
+  const { id, name, kind, operator, country, place: town, lat, lon, elevationM, status, since, summary, shownAs, arms, rockets, history, launchLibraryPadIds } = site;
   return {
-    id, name, kind, operator, country, town, lat, lon, elevationM, status, since, summary, arms, rockets, history, launchLibraryPadIds,
+    id, name, kind, operator, country, town, lat, lon, elevationM, status, since, summary, shownAs, arms, rockets, history, launchLibraryPadIds,
     at: offsetFrom(place, site).map(x => Number(x.toFixed(1))),
     facts: site.facts.filter(({ label }) => label !== ELEVATION || elevationM === null).map(({ label, value, source }) => ({ label, value, source })),
     hardware: site.hardware.map(item => ({
@@ -52,11 +52,18 @@ const index = places.map(place => ({
 }));
 save('lib/sites/places.json', index);
 
+/** Where the surroundings of a site are from. */
+function originOf(id) {
+  const { scan, mapped } = JSON.parse(readFileSync(project(`public/data/sites/close/${id}.json`), 'utf8'));
+  return { ...(scan && { scan: { by: scan.name.startsWith('LINZ') ? 'LINZ' : 'USGS', year: scan.year } }), ...(mapped && { mapped }) };
+}
+
 for (const place of places) {
   const ground = JSON.parse(readFileSync(project(`scripts/sites/ground/${place.id}.json`), 'utf8'));
+  const closeups = place.sites.map(({ id }) => id).filter(id => existsSync(project(`public/data/sites/close/${id}.json`)));
   save(`public/data/sites/${place.id}.json`, {
-    id: place.id, lat: place.lat, lon: place.lon, elevationM: place.elevationM, country: place.country, ground,
-    sites: place.sites.map(site => detailsOf(site, place)),
+    id: place.id, lat: place.lat, lon: place.lon, elevationM: place.elevationM, country: place.country, ground, ...(closeups.length > 0 && { closeups }),
+    sites: place.sites.map(site => ({ ...detailsOf(site, place), ...(closeups.includes(site.id) && originOf(site.id)) })),
   });
 }
 const rockets = loadRockets().map(({ id, name, maker, country, status, firstFlight, dims, stages, massAtLiftoffT, thrustAtLiftoffKN, payloadLeoKg, look, unverified, history, sources = [] }) =>

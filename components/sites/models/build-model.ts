@@ -2,9 +2,15 @@
 
 import * as THREE from 'three';
 import type { ModelSpec } from '@/lib/sites/site-data';
-import { buildDish, type SteerableModel } from './dish';
+import { buildChime } from './antennas/chime';
+import { buildFast } from './antennas/fast';
+import { buildFixedAntenna } from './antennas/fixed-antennas';
+import { buildGreenBank } from './antennas/green-bank';
+import { buildLovell } from './antennas/lovell';
+import { buildRatan } from './antennas/ratan';
+import { buildDish } from './dish';
 import { buildEnclosure } from './enclosure';
-import { buildChime, buildFast, buildGreenBank, buildLovell, buildRatan } from './landmarks';
+import type { SteerableModel } from './steerable';
 import { buildStructure } from './structures';
 
 export interface BuiltModel {
@@ -23,8 +29,9 @@ export type HeightAt = (east: number, north: number) => number;
 export function buildModel(spec: ModelSpec, heightAt: HeightAt): BuiltModel {
   switch (spec.type) {
     case 'dish': return buildDish(spec);
-    case 'enclosure': return { ...buildEnclosure(spec), height: spec.height, radius: spec.diameter / 2 };
+    case 'enclosure': return buildEnclosure(spec);
     case 'structure': return measured(buildStructure(spec));
+    case 'fixed-antenna': return measured(buildFixedAntenna(spec));
     case 'landmark':
       switch (spec.name) {
         case 'green-bank': return buildGreenBank();

@@ -1,9 +1,9 @@
 {
- "base": 2258,
+ "base": 2250,
  "far": {
-  "east": 298.5252332445188,
-  "north": -1835.8307746554583,
-  "size": 12787.304432754154,
+  "east": 398.4400932572147,
+  "north": -1860.7940701680668,
+  "size": 12811.433765164746,
   "photo": {
    "file": "las-campanas-magellan-far.webp",
    "credit": "Contains modified Copernicus Sentinel data 2026",
@@ -12,22 +12,32 @@
  },
  "near": [
   {
-   "east": 748.0789047085318,
-   "north": -3683.995868451957,
-   "size": 1498.5122382133775,
+   "east": 798.7973984186128,
+   "north": -3762.4912696847086,
+   "size": 1401.250568064894,
    "column": 61,
    "row": 38,
-   "cells": 15,
-   "photo": null
+   "cells": 14,
+   "photo": {
+    "file": "las-campanas-magellan-near-0.webp",
+    "kinds": "las-campanas-magellan-near-0-kinds.webp",
+    "credit": "CBERS-4A, INPE, CC BY 4.0",
+    "date": "2026-12-25"
+   }
   },
   {
-   "east": -51.12762233860212,
-   "north": 112.23513502193236,
-   "size": 1498.5122382133775,
+   "east": -1.9172119041841142,
+   "north": 40.90312934857502,
+   "size": 1401.250568064894,
    "column": 53,
    "row": 76,
-   "cells": 15,
-   "photo": null
+   "cells": 14,
+   "photo": {
+    "file": "las-campanas-magellan-near-1.webp",
+    "kinds": "las-campanas-magellan-near-1-kinds.webp",
+    "credit": "CBERS-4A, INPE, CC BY 4.0",
+    "date": "2026-12-25"
+   }
   }
  ]
 }

@@ -27,6 +27,9 @@
     "build-deep-sky": "node scripts/build-deep-sky.mjs",
     "build-deep-sky-3d": "node scripts/build-deep-sky-3d.mjs",
     "build-landing-ground": "vite-node --config vitest.config.ts scripts/build-landing-ground.mjs",
+    "build-antennas": "node scripts/build-antennas.mjs",
+    "build-rocket-models": "node scripts/build-rocket-models.mjs",
+    "build-ground-detail": "node scripts/build-ground-detail.mjs",
     "build-site-ground": "node scripts/build-site-ground.mjs",
     "build-sites": "node scripts/build-sites.mjs",
     "test": "vitest run"

@@ -1,0 +1,356 @@
+{
+ "dsn-goldstone": {
+  "name": "Mojave desert",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "dsn-madrid": {
+  "name": "Iberian sclerophyllous and semi-deciduous forests",
+  "biome": "Mediterranean Forests, Woodlands & Scrub"
+ },
+ "dsn-canberra": {
+  "name": "Eastern Australian temperate forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "esa-new-norcia": {
+  "name": "Southwest Australia woodlands",
+  "biome": "Mediterranean Forests, Woodlands & Scrub"
+ },
+ "esa-cebreros": {
+  "name": "Iberian sclerophyllous and semi-deciduous forests",
+  "biome": "Mediterranean Forests, Woodlands & Scrub"
+ },
+ "esa-malargue": {
+  "name": "Patagonian steppe",
+  "biome": "Temperate Grasslands, Savannas & Shrublands"
+ },
+ "isro-idsn-byalalu": {
+  "name": "South Deccan Plateau dry deciduous forests",
+  "biome": "Tropical & Subtropical Dry Broadleaf Forests"
+ },
+ "jaxa-usuda": {
+  "name": "Honshu alpine conifer forests",
+  "biome": "Temperate Conifer Forests"
+ },
+ "cn-jiamusi": {
+  "name": "Manchurian mixed forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "cn-kashgar": {
+  "name": "Taklimakan desert",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "cn-neuquen": {
+  "name": "Patagonian steppe",
+  "biome": "Temperate Grasslands, Savannas & Shrublands"
+ },
+ "ksat-svalsat": {
+  "name": "Russian Arctic desert",
+  "biome": "Tundra"
+ },
+ "esa-kiruna": {
+  "name": "Scandinavian and Russian taiga",
+  "biome": "Boreal Forests/Taiga"
+ },
+ "nasa-white-sands-complex": {
+  "name": "Chihuahuan desert",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "noaa-fairbanks-gilmore-creek": {
+  "name": "Interior Alaska-Yukon lowland taiga",
+  "biome": "Boreal Forests/Taiga"
+ },
+ "nasa-wallops-ground-station": {
+  "name": "Mid-Atlantic US coastal savannas",
+  "biome": "Temperate Grasslands, Savannas & Shrublands"
+ },
+ "ksat-trollsat": {
+  "name": "Rock and Ice",
+  "biome": "N/A"
+ },
+ "fast": {
+  "name": "Guizhou Plateau broadleaf and mixed forests",
+  "biome": "Tropical & Subtropical Moist Broadleaf Forests"
+ },
+ "arecibo": {
+  "name": "Puerto Rican moist forests",
+  "biome": "Tropical & Subtropical Moist Broadleaf Forests"
+ },
+ "effelsberg": {
+  "name": "Western European broadleaf forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "lovell-telescope": {
+  "name": "Celtic broadleaf forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "parkes-murriyang": {
+  "name": "Southeast Australia temperate forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "green-bank-telescope": {
+  "name": "Appalachian-Blue Ridge forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "vla": {
+  "name": "Colorado Plateau shrublands",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "gmrt": {
+  "name": "Deccan thorn scrub forests",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "meerkat-ska-mid": {
+  "name": "Gariep Karoo",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "ska-low": {
+  "name": "Western Australian Mulga shrublands",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "alma": {
+  "name": "Central Andean dry puna",
+  "biome": "Montane Grasslands & Shrublands"
+ },
+ "sardinia-radio-telescope": {
+  "name": "Tyrrhenian-Adriatic sclerophyllous and mixed forests",
+  "biome": "Mediterranean Forests, Woodlands & Scrub"
+ },
+ "ratan-600": {
+  "name": "Crimean Submediterranean forest complex",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "lofar-superterp": {
+  "name": "European Atlantic mixed forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "iram-30m": {
+  "name": "Iberian conifer forests",
+  "biome": "Mediterranean Forests, Woodlands & Scrub"
+ },
+ "tianma-65m": {
+  "name": "Changjiang Plain evergreen forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "nobeyama-45m": {
+  "name": "Taiheiyo montane deciduous forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "chime": {
+  "name": "Palouse prairie",
+  "biome": "Temperate Grasslands, Savannas & Shrublands"
+ },
+ "allen-telescope-array": {
+  "name": "Central-Southern Cascades Forests",
+  "biome": "Temperate Conifer Forests"
+ },
+ "ligo-hanford": {
+  "name": "Palouse prairie",
+  "biome": "Temperate Grasslands, Savannas & Shrublands"
+ },
+ "ligo-livingston": {
+  "name": "Southeast US conifer savannas",
+  "biome": "Temperate Grasslands, Savannas & Shrublands"
+ },
+ "virgo": {
+  "name": "Italian sclerophyllous and semi-deciduous forests",
+  "biome": "Mediterranean Forests, Woodlands & Scrub"
+ },
+ "kagra": {
+  "name": "Nihonkai montane deciduous forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "maunakea": {
+  "name": "Hawai'i tropical high shrublands",
+  "biome": "Tropical & Subtropical Grasslands, Savannas & Shrublands"
+ },
+ "paranal": {
+  "name": "Chilean Matorral",
+  "biome": "Mediterranean Forests, Woodlands & Scrub"
+ },
+ "eso-elt": {
+  "name": "Atacama desert",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "cerro-pachon": {
+  "name": "Chilean Matorral",
+  "biome": "Mediterranean Forests, Woodlands & Scrub"
+ },
+ "las-campanas-magellan": {
+  "name": "Chilean Matorral",
+  "biome": "Mediterranean Forests, Woodlands & Scrub"
+ },
+ "la-silla": {
+  "name": "Chilean Matorral",
+  "biome": "Mediterranean Forests, Woodlands & Scrub"
+ },
+ "roque-de-los-muchachos": {
+  "name": "Canary Islands dry woodlands and forests",
+  "biome": "Mediterranean Forests, Woodlands & Scrub"
+ },
+ "salt": {
+  "name": "Renosterveld shrubland",
+  "biome": "Mediterranean Forests, Woodlands & Scrub"
+ },
+ "palomar-hale": {
+  "name": "California montane chaparral and woodlands",
+  "biome": "Mediterranean Forests, Woodlands & Scrub"
+ },
+ "mcdonald-het": {
+  "name": "Sierra Madre Oriental pine-oak forests",
+  "biome": "Tropical & Subtropical Coniferous Forests"
+ },
+ "large-binocular-telescope": {
+  "name": "Sierra Madre Occidental pine-oak forests",
+  "biome": "Tropical & Subtropical Coniferous Forests"
+ },
+ "kitt-peak-mayall": {
+  "name": "Chihuahuan desert",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "siding-spring-aat": {
+  "name": "Brigalow tropical savanna",
+  "biome": "Tropical & Subtropical Grasslands, Savannas & Shrublands"
+ },
+ "bta-6": {
+  "name": "Caucasus mixed forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "lamost": {
+  "name": "Central China Loess Plateau mixed forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "iao-hanle": {
+  "name": "Karakoram-West Tibetan Plateau alpine steppe",
+  "biome": "Montane Grasslands & Shrublands"
+ },
+ "devasthal": {
+  "name": "Himalayan subtropical pine forests",
+  "biome": "Tropical & Subtropical Coniferous Forests"
+ },
+ "ksc-lc-39a": {
+  "name": "Bahamian-Antillean mangroves",
+  "biome": "Mangroves"
+ },
+ "ccsfs-lc-36": {
+  "name": "Southeast US conifer savannas",
+  "biome": "Temperate Grasslands, Savannas & Shrublands"
+ },
+ "vsfb-slc-4e": {
+  "name": "California interior chaparral and woodlands",
+  "biome": "Mediterranean Forests, Woodlands & Scrub"
+ },
+ "vsfb-slc-2w": {
+  "name": "California interior chaparral and woodlands",
+  "biome": "Mediterranean Forests, Woodlands & Scrub"
+ },
+ "starbase-pad-1": {
+  "name": "Western Gulf coastal grasslands",
+  "biome": "Tropical & Subtropical Grasslands, Savannas & Shrublands"
+ },
+ "mars-lp-0a": {
+  "name": "Mid-Atlantic US coastal savannas",
+  "biome": "Temperate Grasslands, Savannas & Shrublands"
+ },
+ "baikonur-31-6": {
+  "name": "Central Asian northern desert",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "baikonur-1-5": {
+  "name": "Central Asian northern desert",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "baikonur-81-24": {
+  "name": "Central Asian northern desert",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "baikonur-45-1": {
+  "name": "Central Asian northern desert",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "plesetsk-43-3": {
+  "name": "Scandinavian and Russian taiga",
+  "biome": "Boreal Forests/Taiga"
+ },
+ "vostochny-1s": {
+  "name": "Manchurian mixed forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "kourou-ela-4": {
+  "name": "Amazon-Orinoco-Southern Caribbean mangroves",
+  "biome": "Mangroves"
+ },
+ "sriharikota-flp": {
+  "name": "Godavari-Krishna mangroves",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "kulasekarapattinam": {
+  "name": "Deccan thorn scrub forests",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "jiuquan-91": {
+  "name": "Alashan Plateau semi-desert",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "jiuquan-130": {
+  "name": "Alashan Plateau semi-desert",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "jiuquan-tianlong-3": {
+  "name": "Alashan Plateau semi-desert",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "xichang-lc-2": {
+  "name": "Hengduan Mountains subalpine conifer forests",
+  "biome": "Temperate Conifer Forests"
+ },
+ "taiyuan-lc-9": {
+  "name": "Mongolian-Manchurian grassland",
+  "biome": "Temperate Grasslands, Savannas & Shrublands"
+ },
+ "wenchang-101": {
+  "name": "South China-Vietnam subtropical evergreen forests",
+  "biome": "Tropical & Subtropical Moist Broadleaf Forests"
+ },
+ "tanegashima-lp-2": null,
+ "uchinoura-mu": {
+  "name": "Taiheiyo evergreen forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "spaceport-kii": {
+  "name": "Taiheiyo evergreen forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "naro-lc-2": null,
+ "mahia-lc-1a": {
+  "name": "New Zealand North Island temperate forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "palmachim": {
+  "name": "Eastern Mediterranean conifer-broadleaf forests",
+  "biome": "Mediterranean Forests, Woodlands & Scrub"
+ },
+ "semnan-ikslc": {
+  "name": "Central Persian desert basins",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "shahrud": {
+  "name": "Central Persian desert basins",
+  "biome": "Deserts & Xeric Shrublands"
+ },
+ "sohae-lp-2": {
+  "name": "Manchurian mixed forests",
+  "biome": "Temperate Broadleaf & Mixed Forests"
+ },
+ "andoya-pad-a": {
+  "name": "Scandinavian coastal conifer forests",
+  "biome": "Temperate Conifer Forests"
+ },
+ "bowen": {
+  "name": "Brigalow tropical savanna",
+  "biome": "Tropical & Subtropical Grasslands, Savannas & Shrublands"
+ },
+ "alcantara-innospace": {
+  "name": "Amazon-Orinoco-Southern Caribbean mangroves",
+  "biome": "Mangroves"
+ }
+}

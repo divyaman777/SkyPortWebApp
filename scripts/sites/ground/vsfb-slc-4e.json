@@ -18,7 +18,12 @@
    "column": 59,
    "row": 79,
    "cells": 12,
-   "photo": null
+   "photo": {
+    "file": "vsfb-slc-4e-near-0.webp",
+    "kinds": "vsfb-slc-4e-near-0-kinds.webp",
+    "credit": "USDA NAIP",
+    "date": "2012-05-19"
+   }
   },
   {
    "east": 1981.843263089916,
@@ -27,7 +32,12 @@
    "column": 74,
    "row": 87,
    "cells": 12,
-   "photo": null
+   "photo": {
+    "file": "vsfb-slc-4e-near-1.webp",
+    "kinds": "vsfb-slc-4e-near-1-kinds.webp",
+    "credit": "USDA NAIP",
+    "date": "2012-05-19"
+   }
   },
   {
    "east": -1663.728401526917,
@@ -36,7 +46,12 @@
    "column": 45,
    "row": 32,
    "cells": 12,
-   "photo": null
+   "photo": {
+    "file": "vsfb-slc-4e-near-2.webp",
+    "kinds": "vsfb-slc-4e-near-2-kinds.webp",
+    "credit": "USDA NAIP",
+    "date": "2012-05-19"
+   }
   }
  ]
 }

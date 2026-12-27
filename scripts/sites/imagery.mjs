@@ -252,7 +252,7 @@ const DISPLAY = Uint8Array.from({ length: 65536 }, (_, dn) => display(dn));
 
 const [SHADOW, CLOUD, THICK_CLOUD, CIRRUS] = [3, 8, 9, 10]; // classes in ESA's scene map
 
-export async function sentinel(box, pixels, cacheDir, daysToSkip = []) {
+export async function sentinel(box, pixels, cacheDir, isGoodDay = () => true) {
   const bbox = [box.west, box.south, box.east, box.north].map(x => Number(x.toFixed(6)));
   const read = async (item, size, assets) => {
     const url = `${STAC}/data/v1/item/bbox/${bbox.join(',')}/${size}x${size}.npy?collection=sentinel-2-l2a&item=${item.id}`
@@ -295,7 +295,7 @@ export async function sentinel(box, pixels, cacheDir, daysToSkip = []) {
       query: { 'eo:cloud_cover': { lt: MAX_CLOUD_PERCENT } }, sortby: [{ field: 'eo:cloud_cover', direction: 'asc' }], limit: 60,
     };
     const { features } = JSON.parse(await fetchCached(cacheDir, `${STAC}/stac/v1/search`, JSON.stringify(query)));
-    const clear = features.filter(item => !daysToSkip.includes(item.properties.datetime.slice(0, 10)));
+    const clear = features.filter(item => isGoodDay(item.properties.datetime.slice(0, 10)));
     const days = Object.values(Object.groupBy(clear, item => item.properties.datetime.slice(0, 16)));
     for (const items of days.slice(0, CANDIDATES)) {
       const hidden = await hiddenShare(items);

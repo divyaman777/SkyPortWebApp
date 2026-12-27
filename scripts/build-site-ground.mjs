@@ -235,6 +235,9 @@ function encodeHeights(grids, base) {
 
 /** Days on which thin cloud slipped past the satellite's own cloud map; found by looking at the photos. */
 const HAZY_DAYS = { 'esa-kiruna': ['2026-08-13'] };
+/** Clear winter days there come with steep slopes that the satellite's processing made far too bright: this one has a high Sun. */
+const CHOSEN_DAYS = { 'xichang-lc-2': '2026-03-26' };
+const isGoodDay = ({ id }) => day => (CHOSEN_DAYS[id] ? day === CHOSEN_DAYS[id] : !HAZY_DAYS[id]?.includes(day));
 
 const [BARELY_BLANK, MOSTLY_BLANK] = [0.002, 0.7];
 const isBlank = (data, k) => data[k] + data[k + 1] + data[k + 2] === 0;
@@ -252,7 +255,7 @@ async function photograph(place, square, pixels, aerial) {
     if (blank < BARELY_BLANK) return photo;
     if (blank > MOSTLY_BLANK) photo = null;
   }
-  const { image, ...about } = await sentinel(box, pixels, cacheDir, HAZY_DAYS[place.id]);
+  const { image, ...about } = await sentinel(box, pixels, cacheDir, isGoodDay(place));
   const satellite = { ...about, data: await image.raw().toBuffer(), pixels, isAerial: false };
   if (!photo) return satellite;
   const { data } = photo;

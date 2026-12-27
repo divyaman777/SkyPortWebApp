@@ -12,81 +12,113 @@ const clean = spec => Object.fromEntries(Object.entries(spec).filter(([, value])
 
 // ─── Dishes ──────────────────────────────────────────────────
 
-const BWG = { mount: 'alidade', legs: 4, axisHeight: 20, focalRatio: 0.35 }; // NASA's 34 m beam waveguide antennas
-const HEF = { mount: 'alidade', legs: 4, feedCone: true, focalRatio: 0.347 };
-const HEAD = { mount: 'head', legs: 4 };
-const PEDESTAL = { mount: 'pedestal', legs: 4 };
-const XY = { mount: 'xy', legs: 4 };
-
-/** By site, then by the start of the hardware's name. '' matches the rest. */
+/** The antenna's design, by site, then by the start of the hardware's name. '' matches the rest. */
 const DISHES = {
-  'dsn-goldstone': { 'DSS-14': { mount: 'dsn70', legs: 4, feedCone: true, focalRatio: 0.423 }, 'DSS-13': { ...BWG, legs: 3 }, 'DSS-15': HEF, '': BWG },
-  'dsn-madrid': { 'DSS-63': { mount: 'dsn70', legs: 4, feedCone: true, focalRatio: 0.423 }, 'DSS-65': HEF, '': BWG },
-  'dsn-canberra': { 'DSS-43': { mount: 'dsn70', legs: 4, feedCone: true, focalRatio: 0.423 }, 'DSS-45': HEF, '': BWG },
-  'esa-new-norcia': { 'NNO-2': PEDESTAL, '': HEAD },
-  'esa-cebreros': { '': HEAD },
-  'esa-malargue': { '': HEAD },
-  'isro-idsn-byalalu': { 'IDSN-32': { mount: 'alidade', legs: 4 }, '': PEDESTAL },
-  'jaxa-usuda': { '': { mount: 'alidade', legs: 3 } },
-  'jaxa-misasa': { '': { mount: 'alidade', legs: 3, closedBack: true } },
-  'cn-jiamusi': { '': { mount: 'alidade', legs: 4 } },
-  'cn-kashgar': { '': HEAD },
-  'cn-neuquen': { '': HEAD },
-  'esa-kiruna': { '': PEDESTAL },
-  'nasa-white-sands-complex': { '': PEDESTAL },
-  'noaa-fairbanks-gilmore-creek': { '26 m': XY, '': PEDESTAL },
-  'nasa-wallops-ground-station': { '': PEDESTAL },
-  'noaa-wallops-cdas': { '26 m': XY, '': PEDESTAL },
-  effelsberg: { '': { mount: 'alidade', legs: 4, focalRatio: 0.3, axisHeight: 50 } },
-  'parkes-murriyang': { '': { mount: 'tower', legs: 3, focalRatio: 0.41, axisHeight: 22 } },
-  'sardinia-radio-telescope': { '': { mount: 'alidade', legs: 4, focalRatio: 0.33 } },
-  'tianma-65m': { '': { mount: 'alidade', legs: 4, focalRatio: 0.32 } },
-  'nobeyama-45m': { '': { mount: 'alidade', legs: 4, closedBack: true } },
-  'iram-30m': { '': { mount: 'pedestal', legs: 4, closedBack: true } },
-  vla: { 'VLA antenna': { mount: 'yoke', legs: 4, focalRatio: 0.36, isSimple: true } },
-  alma: { '12 m antenna': { mount: 'yoke', legs: 4, isSimple: true }, '7 m antenna': { mount: 'yoke', legs: 4, isSimple: true } },
-  gmrt: { '': { mount: 'pedestal', legs: 4, focalRatio: 0.412, isMesh: true, axisHeight: 19, isSimple: true } },
-  'meerkat-ska-mid': { 'MeerKAT dish': { mount: 'offset' } },
-  'allen-telescope-array': { '': { mount: 'offset' } },
+  'dsn-goldstone': { 'DSS-14': 'dsn-70m', 'DSS-13': 'beam-waveguide', 'DSS-15': 'dsn-hef', '': 'dsn-34m' },
+  'dsn-madrid': { 'DSS-63': 'dsn-70m', 'DSS-65': 'dsn-hef', '': 'dsn-34m' },
+  'dsn-canberra': { 'DSS-43': 'dsn-70m', 'DSS-45': 'dsn-hef', '': 'dsn-34m' },
+  'esa-new-norcia': { 'NNO-2': 'stub-pedestal', '': 'esa-35m' },
+  'esa-cebreros': { '': 'esa-35m' },
+  'esa-malargue': { '': 'esa-35m' },
+  'isro-idsn-byalalu': { 'IDSN-32': 'beam-waveguide', '': 'stout-pedestal' },
+  'jaxa-usuda': { '': 'usuda' },
+  'jaxa-misasa': { '': 'misasa' },
+  'cn-jiamusi': { '': 'jiamusi' },
+  'cn-kashgar': { '': 'turning-head-35m' },
+  'cn-neuquen': { '': 'turning-head-35m' },
+  'esa-kiruna': { '': 'tapered-tower' },
+  'nasa-white-sands-complex': { 'End-to-end': 'stub-pedestal', '': 'flared-cylinder' },
+  'noaa-fairbanks-gilmore-creek': { '26 m': 'crossed-axes', '21 m': 'round-tower', '13 m': 'slim-pedestal', '': 'stub-pedestal' },
+  'nasa-wallops-ground-station': { '': 'tapered-tower' },
+  'noaa-wallops-cdas': { '26 m': 'crossed-axes', '18 m': 'horn-fed', HR: 'stout-pedestal', '14.2 m': 'on-building', '13 m': 'slim-pedestal', '': 'stub-pedestal' },
+  effelsberg: { '': 'effelsberg' },
+  'parkes-murriyang': { '': 'parkes' },
+  'sardinia-radio-telescope': { '': 'sardinia' },
+  'tianma-65m': { '': 'tianma' },
+  'nobeyama-45m': { '': 'nobeyama' },
+  'iram-30m': { '': 'iram-30m' },
+  vla: { 'VLA antenna': 'vla' },
+  alma: { '12 m antenna': 'alma', '7 m antenna': 'alma' },
+  gmrt: { '': 'gmrt' },
+  'meerkat-ska-mid': { 'MeerKAT dish': 'meerkat' },
+  'allen-telescope-array': { '': 'ata' },
 };
 
 function dishSpec(site, { name, dims }) {
-  const kinds = DISHES[site.id];
-  const kind = kinds && kinds[Object.keys(kinds).find(start => name.startsWith(start))];
+  const designs = DISHES[site.id];
+  const design = designs?.[Object.keys(designs).find(start => name.startsWith(start))];
   const diameter = dims.dishDiameterM ?? dims.reflectorDiameterM ?? dims.apertureDiameterM;
-  if (!kind || !diameter) return null;
+  if (!design || !diameter) return null;
   return clean({
-    type: 'dish', ...kind, diameter,
-    overallHeight: dims.overallHeightM ?? dims.maxHeightM ?? dims.heightM,
+    type: 'dish', design, diameter,
+    focal: dims.focalLengthM ?? dims.focusHeightAboveDishCentreM,
     subreflector: dims.subreflectorDiameterM ?? dims.secondaryDiameterM,
+    axle: dims.elevationAxisHeightM ?? dims.elevationAxisAboveWeatherStationM ?? dims.pedestalAndYokeHeightM,
+    overallHeight: dims.overallHeightM ?? dims.maxHeightM,
     track: dims.azimuthTrackDiameterM ?? dims.trackDiameterM,
     gearRadius: dims.elevationGearRadiusM,
     towerHeight: dims.towerHeightM,
+    dishHeight: dims.dishCentreHeightM,
+    slewRing: dims.slewRingDiameterM,
+    // The one BWG antenna on three legs
+    legs: name === 'DSS-13' ? 3 : null,
   });
 }
 
 // ─── Telescope buildings ─────────────────────────────────────
 
-/** Where the fixed building ends and the turning part begins follows photographs; so does the skin. */
+/** The building's design. Sizes come from the fact sheets, except where a laser scan shows another height. */
 const ENCLOSURES = {
-  'Keck I': { shape: 'dome', diameter: 37, height: 33.9, base: 9 },
-  'Keck II': { shape: 'dome', diameter: 37, height: 33.9, base: 9 },
-  'Subaru Telescope': { shape: 'cylinder', diameter: 40, height: 43, base: 13, skin: 'silver' },
-  'Gemini North': { shape: 'dome', diameter: 36, height: 46, base: 15, slit: 10, skin: 'silver' },
-  'Gemini South': { shape: 'dome', diameter: 36, height: 46, base: 15, slit: 10, skin: 'silver' },
-  'VLT UT1 Antu': { shape: 'cylinder', diameter: 29, height: 28.5, base: 9, slit: 9.5, skin: 'silver' },
-  'VLT UT2 Kueyen': { shape: 'cylinder', diameter: 29, height: 28.5, base: 9, slit: 9.5, skin: 'silver' },
-  'VLT UT3 Melipal': { shape: 'cylinder', diameter: 29, height: 28.5, base: 9, slit: 9.5, skin: 'silver' },
-  'VLT UT4 Yepun': { shape: 'cylinder', diameter: 29, height: 28.5, base: 9, slit: 9.5, skin: 'silver' },
-  'ELT dome and telescope': { shape: 'dome', diameter: 93, height: 80, base: 11, slit: 41, skin: 'silver', ribs: 36 },
-  'ESO 3.6-metre telescope': { shape: 'dome', diameter: 31.1, height: 41.2, base: 26 },
-  'New Technology Telescope (NTT)': { shape: 'octagon', diameter: 17, height: 18, base: 4.5 },
-  'Gran Telescopio Canarias (GTC)': { shape: 'dome', diameter: 35, height: 41, base: 17, slit: 13, skin: 'silver', ribs: 24 },
-  'Hale Telescope (200-inch)': { shape: 'dome', diameter: 42, height: 41, base: 15 },
-  'Nicholas U. Mayall 4-metre Telescope': { shape: 'dome', diameter: 33, height: 56.2, base: 37, skin: 'silver', baseDiameter: 28 },
-  'Anglo-Australian Telescope (AAT)': { shape: 'dome', diameter: 36, height: 50, base: 30, slit: 6, ribs: 40, baseDiameter: 36.5 },
-  '3.6-metre Devasthal Optical Telescope (DOT)': { shape: 'cylinder', diameter: 16.5, height: 32, base: 19, slit: 4.2, skin: 'silver' },
+  'Keck I': { design: 'keck' },
+  'Keck II': { design: 'keck' },
+  'Subaru Telescope': { design: 'subaru' },
+  // 46 m is published; the USGS laser scan of 2017 shows its top 39.5 m above the ground beside it
+  'Gemini North': { design: 'gemini-north', height: 39.5 },
+  'Gemini South': { design: 'gemini', height: 39.5 },
+  'Canada-France-Hawaii Telescope (CFHT)': { design: 'cfht' },
+  'NASA Infrared Telescope Facility (IRTF)': { design: 'irtf' },
+  'United Kingdom Infrared Telescope (UKIRT)': { design: 'ukirt' },
+  'University of Hawaii 2.2-metre telescope (UH88)': { design: 'uh88' },
+  'James Clerk Maxwell Telescope (JCMT)': { design: 'jcmt' },
+  'VLT UT1 Antu': { design: 'vlt' },
+  'VLT UT2 Kueyen': { design: 'vlt' },
+  'VLT UT3 Melipal': { design: 'vlt' },
+  'VLT UT4 Yepun': { design: 'vlt' },
+  'ELT dome and telescope': { design: 'elt' },
+  'ESO 3.6-metre telescope': { design: 'eso36' },
+  'New Technology Telescope (NTT)': { design: 'ntt' },
+  'Gran Telescopio Canarias (GTC)': { design: 'gtc' },
+  'Hale Telescope (200-inch)': { design: 'hale' },
+  'Nicholas U. Mayall 4-metre Telescope': { design: 'mayall' },
+  'Anglo-Australian Telescope (AAT)': { design: 'aat' },
+  'Hobby-Eberly Telescope (HET)': { design: 'het' },
+  // 40 m is published for the turning part alone; the scan of 2016 shows its top 51.4 m above the ground
+  'Large Binocular Telescope': { design: 'lbt', height: 51.4 },
+  '3.6-metre Devasthal Optical Telescope (DOT)': { design: 'devasthal' },
+  // Its height is not published: measured in a photo against the published width of the dome
+  'SALT telescope and dome': { design: 'salt', height: 28.3 },
+  // 45.2 m by 53 m is published; the outline on the map is 49.6 m wide, and photos show 45.7 m above the ground
+  'BTA-6': { design: 'bta', diameter: 49.6, height: 45.7 },
+  // Nothing is published about these two buildings: measured on the map, in a satellite view and in photos
+  'Himalayan Chandra Telescope (HCT)': { design: 'hct', diameter: 11.2, height: 16.7 },
+  'GROWTH-India Telescope': { design: 'growth-india', diameter: 4.8, height: 8.6 },
+  // Nothing but its optics is published: the frame that its dome rolls on, and the top of the tall tower
+  LAMOST: { design: 'lamost', diameter: 41.6, height: 46, mirror: 5.72 },
+  // Measured in photos and a satellite view against the published 60 m between the two
+  'Walter Baade Telescope (Magellan I)': { design: 'baade', diameter: 22, height: 20.8 },
+  'Landon T. Clay Telescope (Magellan II)': { design: 'clay', diameter: 22, height: 20.8 },
 };
+
+function enclosureSpec({ name, dims }) {
+  return clean({
+    type: 'enclosure',
+    diameter: dims.enclosureDiameterM ?? dims.domeDiameterM ?? dims.enclosureBaseDiameterM ?? dims.carouselDiameterM ?? dims.enclosureDepthM,
+    height: dims.domeTopHeightM ?? dims.totalBuildingHeightM ?? dims.buildingHeightM ?? dims.enclosureHeightM ?? dims.domeHeightM ?? dims.carouselHeightM,
+    mirror: dims.primaryMirrorM ?? dims.dishDiameterM,
+    slit: dims.slitWidthM ?? dims.slitApertureM ?? dims.shutterWidthM,
+    ...ENCLOSURES[name],
+  });
+}
 
 const LANDMARKS = {
   'FAST main reflector': 'fast', 'Lovell Telescope (Mark IA)': 'lovell', 'Green Bank Telescope': 'green-bank',
@@ -95,8 +127,27 @@ const LANDMARKS = {
 
 function specOf(site, hardware) {
   if (LANDMARKS[hardware.name]) return { type: 'landmark', name: LANDMARKS[hardware.name] };
-  if (ENCLOSURES[hardware.name]) return { type: 'enclosure', ...ENCLOSURES[hardware.name] };
+  if (ENCLOSURES[hardware.name]) return enclosureSpec(hardware);
   return dishSpec(site, hardware);
+}
+
+// ─── Fields of antennas without a dish ───────────────────────
+
+const FIXED_ANTENNAS = {
+  'High-band antenna tiles (110 to 250 MHz)': { kind: 'lofar-tile', label: 'High-band tiles' },
+  'Low-band antennas (10 to 90 MHz)': { kind: 'lofar-dipole', label: 'Low-band antennas' },
+  'SKA-Low antenna (SKALA4 type)': { kind: 'skala', label: 'Station' },
+};
+
+/** One model for each field, since the fields are turned differently. */
+function fieldsOf({ name, antennaFields, antennaOffsetsM, fieldTileRotationDeg }, index, [east, north]) {
+  const { kind, label } = FIXED_ANTENNAS[name];
+  const perField = antennaOffsetsM.length / antennaFields.length;
+  return antennaFields.map((field, k) => ({
+    name: `${label} ${field}`, hardware: index,
+    spec: clean({ type: 'fixed-antenna', kind, heading: fieldTileRotationDeg?.[field] }),
+    positions: antennaOffsetsM.slice(k * perField, (k + 1) * perField).map(([e, n]) => [east + e, north + n].map(x => Number(x.toFixed(2)))),
+  }));
 }
 
 // ─── Everything at one site ──────────────────────────────────
@@ -105,6 +156,7 @@ function specOf(site, hardware) {
 export function modelsOf(site, place) {
   const inPlace = position => round(offsetFrom(place, position));
   const hardware = site.hardware.flatMap((item, index) => {
+    if (FIXED_ANTENNAS[item.name]) return fieldsOf(item, index, inPlace(item));
     const spec = specOf(site, item);
     if (!spec) return [];
     const { antennaPositions, antennaOffsetsM, lat, lon } = item;
@@ -116,8 +168,9 @@ export function modelsOf(site, place) {
     return [{ name: item.name, hardware: index, spec, positions }];
   });
   const [padEast, padNorth] = inPlace(site);
-  const structures = (STRUCTURES[site.id] ?? []).map(({ name, at, turn = 0, source, spec }) => ({
+  const structures = (STRUCTURES[site.id] ?? []).map(({ name, at, groundAt, turn = 0, source, spec }) => ({
     name, source, turn, spec: { type: 'structure', ...spec }, positions: [round([padEast + at[0], padNorth + at[1]])],
+    ...(groundAt && { groundAt: round([padEast + groundAt[0], padNorth + groundAt[1]]) }),
   }));
   return [...hardware, ...structures];
 }

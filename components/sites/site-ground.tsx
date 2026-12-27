@@ -2,34 +2,19 @@
 
 /** The real ground: satellite and aerial photos over measured heights. */
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import type { CloseGround } from '@/lib/sites/closeup';
 import { GRID, SIDE, type NearSquare, type Square, type Terrain } from '@/lib/sites/terrain';
+import { groundMaterial, loadGroundDetail, KINDS_VARIABLES, KINDS_VERTEX, PHOTO_EXPOSURE } from './ground-material';
+import { bandsBetween, rimOf, ringsBelow } from './ground-rim';
+import { Horizon } from './horizon';
 
 const PHOTO_FOLDER = '/textures/sites/';
-const BEYOND_M = 90_000;
-const NEUTRAL = '#8a8578';
-
-const GRAIN = { satellite: 0.5, aerial: 0.2 };
-
-/** Fine grain where the photo runs out of detail; it carries no information. */
-const GRAIN_VERTEX = '#include <common>\nvarying vec2 vGround;';
-const GRAIN_FRAGMENT = /* glsl */ `
-  #include <common>
-  varying vec2 vGround;
-  uniform float uGrain;
-  float hash21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
-  float grain(vec2 p) {
-    vec2 i = floor(p), f = fract(p);
-    f = f * f * (3.0 - 2.0 * f);
-    return mix(mix(hash21(i), hash21(i + vec2(1, 0)), f.x), mix(hash21(i + vec2(0, 1)), hash21(i + vec2(1, 1)), f.x), f.y) - 0.5;
-  }
-  // Each layer fades out before it gets finer than the pixels
-  float layer(float metres) {
-    vec2 p = vGround / metres;
-    return grain(p) * (1.0 - smoothstep(0.25, 0.9, max(fwidth(p.x), fwidth(p.y))));
-  }`;
+/** The rim of the wide ground goes down this far, into the coarser land beyond. */
+const RIM_DEPTH_M = 150;
+const NEAR_RIM_DEPTH_M = 6;
 
 /** Around its edge a sharper photo melts into the wide one below, so that no border shows. */
 const EDGE_VARIABLES = /* glsl */ `
@@ -38,23 +23,36 @@ const EDGE_VARIABLES = /* glsl */ `
   uniform vec3 uSharpSquare;
   uniform float uHasWide;`;
 const EDGE_BLEND = /* glsl */ `
-  vec2 fromCentre = abs(vGround - uSharpSquare.xy) * 2.0 / uSharpSquare.z;
-  float edge = smoothstep(0.8, 0.99, max(fromCentre.x, fromCentre.y)) * uHasWide;
-  vec2 wideUv = (vGround - uWideSquare.xy) / uWideSquare.z * vec2(1.0, -1.0) + 0.5;
-  diffuseColor.rgb = mix(diffuseColor.rgb, texture2D(uWide, wideUv).rgb, edge);`;
+  {
+    vec2 fromCentre = abs(vGround.xz - uSharpSquare.xy) * 2.0 / uSharpSquare.z;
+    float edge = smoothstep(0.8, 0.99, max(fromCentre.x, fromCentre.y)) * uHasWide;
+    vec2 wideUv = (vGround.xz - uWideSquare.xy) / uWideSquare.z * vec2(1.0, -1.0) + 0.5;
+    diffuseColor.rgb = mix(diffuseColor.rgb, texture2D(uWide, wideUv).rgb, edge);
+
+  }`;
+
+/** Where measured ground lies, the coarse one makes way. */
+const CUT_VARIABLES = 'uniform vec3 uCut;';
+const CUT = 'if (all(lessThan(abs(vGround.xz - uCut.xy), vec2(uCut.z * 0.5 - 0.6)))) discard;';
+const NO_CUT = new THREE.Vector3(0, 0, -1);
 
 const inScene = ({ east, north, size }: Square) => new THREE.Vector3(east, -north, size);
 
-/** `userData.setWide` hands it the wide photo once that has loaded. */
-function sharpGroundMaterial(square: Square, wideSquare: Square): THREE.MeshStandardMaterial {
+type Cut = THREE.IUniform<THREE.Vector3>;
+const wideGroundMaterial = (cut: Cut) => groundMaterial({ name: 'wide', defines: { PATCH_SIZES: '2' }, declare: CUT_VARIABLES, afterPhoto: CUT, uniforms: { uCut: cut } });
+
+/** `userData.setWide` hands it the wide photo once that has loaded, `setKinds` what the ground is made of. */
+function sharpGroundMaterial(square: Square, wideSquare: Square, cut: Cut): THREE.MeshStandardMaterial {
   const wide = { value: null as THREE.Texture | null };
   const hasWide = { value: 0 };
-  const material = groundMaterial(GRAIN.aerial, shader => {
-    Object.assign(shader.uniforms, { uWide: wide, uHasWide: hasWide, uWideSquare: { value: inScene(wideSquare) }, uSharpSquare: { value: inScene(square) } });
-    shader.fragmentShader = shader.fragmentShader.replace('uniform float uGrain;', `uniform float uGrain;${EDGE_VARIABLES}`)
-      .replace('#include <map_fragment>', `#include <map_fragment>${EDGE_BLEND}`);
+  const kinds = { value: null as THREE.Texture | null };
+  const hasKinds = Boolean(square.photo?.kinds);
+  const material = groundMaterial({
+    name: hasKinds ? 'sharp-kinds' : 'sharp', afterPhoto: CUT + EDGE_BLEND,
+    declare: CUT_VARIABLES + EDGE_VARIABLES + (hasKinds ? KINDS_VARIABLES : ''), ...(hasKinds ? { defines: { HAS_KINDS: '', PATCH_SIZES: '1' }, ...KINDS_VERTEX } : { defines: { PATCH_SIZES: '1' } }),
+    uniforms: { uKinds: kinds, uCut: cut, uWide: wide, uHasWide: hasWide, uWideSquare: { value: inScene(wideSquare) }, uSharpSquare: { value: inScene(square) } },
   });
-  material.customProgramCacheKey = () => 'sharp-ground';
+  material.userData.setKinds = (texture: THREE.Texture) => { kinds.value = texture; };
   material.userData.setWide = (texture: THREE.Texture) => {
     wide.value = texture;
     hasWide.value = 1;
@@ -62,21 +60,8 @@ function sharpGroundMaterial(square: Square, wideSquare: Square): THREE.MeshStan
   return material;
 }
 
-function groundMaterial(grain: number, extend?: (shader: THREE.WebGLProgramParametersWithUniforms) => void): THREE.MeshStandardMaterial {
-  const material = new THREE.MeshStandardMaterial({ color: NEUTRAL, roughness: 0.97, metalness: 0, envMapIntensity: 0.25 });
-  material.onBeforeCompile = shader => {
-    shader.uniforms.uGrain = { value: grain };
-    shader.vertexShader = shader.vertexShader.replace('#include <common>', GRAIN_VERTEX)
-      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGround = position.xz;');
-    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', GRAIN_FRAGMENT)
-      .replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb *= 1.0 + uGrain * (layer(0.35) + layer(1.7) * 0.9 + layer(7.0) * 0.7 + layer(29.0) * 0.4);');
-    extend?.(shader);
-  };
-  return material;
-}
-
 /** `isCovered` leaves out cells of the wide grid under a sharper one. `within` maps the photo of a larger square onto this one. */
-function gridGeometry(heights: Float32Array, square: Square, within: Square, isCovered: (row: number, column: number) => boolean = () => false): THREE.BufferGeometry {
+function gridGeometry(heights: Float32Array, square: Square, within: Square, isCovered: (row: number, column: number) => boolean = () => false, rimDepth = 0): THREE.BufferGeometry {
   const step = square.size / GRID;
   const [positions, uvs] = [new Float32Array(SIDE * SIDE * 3), new Float32Array(SIDE * SIDE * 2)];
   const indices: number[] = [];
@@ -95,6 +80,27 @@ function gridGeometry(heights: Float32Array, square: Square, within: Square, isC
   geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
+  return rimDepth > 0 ? withRim(geometry, rimDepth) : geometry;
+}
+
+/** A lip and walls down from the four edges. They take their colour and light from the edge, so that they do not stand out. */
+function withRim(grid: THREE.BufferGeometry, depth: number): THREE.BufferGeometry {
+  const rim = rimOf(SIDE);
+  const ringAt = (ring: number) => (k: number) => SIDE * SIDE + ring * rim.length + k;
+  const geometry = new THREE.BufferGeometry();
+  for (const name of ['position', 'normal', 'uv']) {
+    const { array, itemSize } = grid.getAttribute(name) as THREE.BufferAttribute;
+    const values = new Float32Array(array.length + 2 * rim.length * itemSize);
+    values.set(array);
+    rim.forEach(({ point, out }, k) => {
+      const own = [...array.slice(point * itemSize, (point + 1) * itemSize)];
+      const rings = name === 'position' ? ringsBelow(own, out, depth) : [own, own];
+      rings.forEach((ring, r) => values.set(ring, ringAt(r)(k) * itemSize));
+    });
+    geometry.setAttribute(name, new THREE.BufferAttribute(values, itemSize));
+  }
+  geometry.setIndex([...grid.getIndex()!.array, ...bandsBetween([k => rim[k].point, ringAt(0), ringAt(1)], rim.length)]);
+  grid.dispose();
   return geometry;
 }
 
@@ -119,28 +125,37 @@ function edgeColor(image: CanvasImageSource): THREE.Color {
     count++;
     for (let c = 0; c < 3; c++) sum[c] += data[k * 4 + c];
   }
-  return new THREE.Color().setRGB(sum[0] / count / 255, sum[1] / count / 255, sum[2] / count / 255, THREE.SRGBColorSpace);
+  return new THREE.Color().setRGB(sum[0] / count / 255, sum[1] / count / 255, sum[2] / count / 255, THREE.SRGBColorSpace).multiplyScalar(1 / PHOTO_EXPOSURE);
 }
 
 interface SiteGroundProps {
+  placeId: string;
   terrain: Terrain;
+  /** Ground drawn from closer up, which this one leaves out. */
+  close: CloseGround | null;
   /** Called once the wide photo is on the ground. */
   onReady: () => void;
 }
 
-export function SiteGround({ terrain, onReady }: SiteGroundProps) {
+export function SiteGround({ placeId, terrain, close, onReady }: SiteGroundProps) {
   const { gl } = useThree();
+  useEffect(loadGroundDetail, []);
   const { far, near } = terrain.notes;
-  const [beyond, setBeyond] = useState(() => new THREE.Color(NEUTRAL));
+  const beyondMaterial = useMemo(() => groundMaterial({ name: 'beyond' }), []);
+  useEffect(() => () => beyondMaterial.dispose(), [beyondMaterial]);
 
-  const farMaterial = useMemo(() => groundMaterial(GRAIN.satellite), []);
-  const nearMaterials = useMemo(() => near.map(square => (square.photo ? sharpGroundMaterial(square, far) : farMaterial)), [near, far, farMaterial]);
+  const cut = useMemo<Cut>(() => ({ value: NO_CUT }), []);
+  useEffect(() => {
+    cut.value = close ? new THREE.Vector3(close.notes.at[0], -close.notes.at[1], close.notes.size) : NO_CUT;
+  }, [cut, close]);
+  const farMaterial = useMemo(() => wideGroundMaterial(cut), [cut]);
+  const nearMaterials = useMemo(() => near.map(square => (square.photo ? sharpGroundMaterial(square, far, cut) : farMaterial)), [near, far, farMaterial, cut]);
   const farGeometry = useMemo(() => {
     const covered = near.map(covers);
-    return gridGeometry(terrain.far, far, far, (row, column) => covered.some(isIn => isIn(row, column)));
+    return gridGeometry(terrain.far, far, far, (row, column) => covered.some(isIn => isIn(row, column)), RIM_DEPTH_M);
   }, [terrain, far, near]);
   const nearGeometries = useMemo(
-    () => near.map((square, k) => gridGeometry(terrain.near[k], square, square.photo ? square : far)),
+    () => near.map((square, k) => gridGeometry(terrain.near[k], square, square.photo ? square : far, undefined, NEAR_RIM_DEPTH_M)),
     [terrain, near, far],
   );
 
@@ -166,10 +181,18 @@ export function SiteGround({ terrain, onReady }: SiteGroundProps) {
     const showAll = async () => {
       const wide = await show(far.photo.file, farMaterial);
       if (!wide) return;
-      setBeyond(edgeColor(wide.image as CanvasImageSource));
+      beyondMaterial.color.copy(edgeColor(wide.image as CanvasImageSource));
       onReady();
       nearMaterials.forEach(({ userData }) => userData.setWide?.(wide));
-      await Promise.all(near.map(({ photo }, k) => (photo ? show(photo.file, nearMaterials[k]) : null)));
+      await Promise.all(near.map(async ({ photo }, k) => {
+        if (!photo) return;
+        if (photo.kinds) {
+          const kinds = await loader.loadAsync(photo.kinds);
+          textures.push(kinds);
+          nearMaterials[k].userData.setKinds(kinds);
+        }
+        await show(photo.file, nearMaterials[k]);
+      }));
     };
     showAll().catch(error => {
       console.warn('[SKYPORT] Ground photo unavailable:', error);
@@ -179,23 +202,16 @@ export function SiteGround({ terrain, onReady }: SiteGroundProps) {
       isGone = true;
       textures.forEach(texture => texture.dispose());
     };
-  }, [gl, far, near, farMaterial, nearMaterials, onReady]);
+  }, [gl, far, near, farMaterial, nearMaterials, beyondMaterial, onReady]);
 
   useEffect(() => () => { [farGeometry, ...nearGeometries].forEach(geometry => geometry.dispose()); }, [farGeometry, nearGeometries]);
   useEffect(() => () => { [farMaterial, ...nearMaterials].forEach(material => material.dispose()); }, [farMaterial, nearMaterials]);
 
-  const lowestEdge = useMemo(() => Math.min(...Array.from({ length: SIDE }, (_, k) =>
-    Math.min(terrain.far[k], terrain.far[GRID * SIDE + k], terrain.far[k * SIDE], terrain.far[k * SIDE + GRID]))), [terrain]);
-
   return (
     <>
-      <mesh geometry={farGeometry} material={farMaterial} receiveShadow />
-      {nearGeometries.map((geometry, k) => <mesh key={k} geometry={geometry} material={nearMaterials[k]} receiveShadow />)}
-      {/* The land goes on into the haze */}
-      <mesh rotation-x={-Math.PI / 2} position={[far.east, lowestEdge - 4, -far.north]}>
-        <ringGeometry args={[far.size * 0.49, BEYOND_M, 64]} />
-        <meshStandardMaterial color={beyond} roughness={1} envMapIntensity={0.25} />
-      </mesh>
+      <mesh geometry={farGeometry} material={farMaterial} receiveShadow castShadow />
+      {nearGeometries.map((geometry, k) => <mesh key={k} geometry={geometry} material={nearMaterials[k]} receiveShadow castShadow />)}
+      <Horizon placeId={placeId} notes={terrain.notes} beyond={beyondMaterial} />
     </>
   );
 }

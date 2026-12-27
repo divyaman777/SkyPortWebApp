@@ -18,7 +18,12 @@
    "column": 53,
    "row": 53,
    "cells": 22,
-   "photo": null
+   "photo": {
+    "file": "cerro-pachon-near-0.webp",
+    "kinds": "cerro-pachon-near-0-kinds.webp",
+    "credit": "CBERS-4A, INPE, CC BY 4.0",
+    "date": "2026-12-25"
+   }
   }
  ]
 }

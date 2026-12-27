@@ -1,8 +1,8 @@
 {
- "base": 17,
+ "base": 18,
  "far": {
-  "east": 83.29463815485187,
-  "north": 4.0030228883741525,
+  "east": 96.33791037803297,
+  "north": -0.7783655616447677,
   "size": 12000,
   "photo": {
    "file": "tanegashima-lp-2-far.webp",
@@ -12,14 +12,15 @@
  },
  "near": [
   {
-   "east": 130.16963815485178,
-   "north": 50.87802288837429,
+   "east": 143.21291037803257,
+   "north": 46.09663443835507,
    "size": 1406.25,
    "column": 57,
    "row": 57,
    "cells": 15,
    "photo": {
     "file": "tanegashima-lp-2-near-0.webp",
+    "kinds": "tanegashima-lp-2-near-0-kinds.webp",
     "credit": "Geospatial Information Authority of Japan"
    }
   }

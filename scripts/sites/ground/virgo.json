@@ -18,7 +18,12 @@
    "column": 57,
    "row": 57,
    "cells": 15,
-   "photo": null
+   "photo": {
+    "file": "virgo-near-0.webp",
+    "kinds": "virgo-near-0-kinds.webp",
+    "credit": "Regione Toscana, CC BY 4.0",
+    "date": "2024"
+   }
   }
  ]
 }

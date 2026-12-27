@@ -45,11 +45,15 @@ npm run build-landing-ground -- <download-dir> [ids]   # photos and heights from
 # Space sites
 npm run build-site-ground -- <download-dir> [ids]   # ground photos and heights → public/textures/sites/, public/data/sites/*.heights
 npm run build-sites       # everything else about the sites, from scripts/sites/ → public/data/sites/, lib/sites/places.json
+npm run build-antennas    # NASA's 34 m and 70 m antennas → public/models/dsn-*.glb
+npm run build-rocket-models   # NASA's SLS → public/models/sls-block-1.glb
+npm run build-ground-detail -- <folder>   # what grass, soil, paving and rock look like close up → public/textures/sites/ground-*.webp
+# Sharp photos, laser scans and the land out to the horizon: Python, see scripts/sites/closeups/README.md
 ```
 
 `npm run lint` does not work: eslint is neither a dependency nor configured. `next.config.mjs` sets `typescript.ignoreBuildErrors: true`, so **a passing build does not mean the types are clean**.
 
-The tests cover positions, eclipses, clock, scale, the Artemis trajectory (all checked against JPL Horizons values in `tests/fixtures/`), the catalogue and its conversion, what is overhead, city search, shared links, the start page (who sees it, framing, day and night), the clouds at the date line, the solar system (against Horizons), nebula positions, spacecraft and landing places (orbits against Horizons, the Sun against the labels of photos), meteor showers and the space sites (rocket sizes against published ones). Nothing tests the UI or rendering; check those in a browser.
+The tests cover positions, eclipses, clock, scale, the Artemis trajectory (all checked against JPL Horizons values in `tests/fixtures/`), the catalogue and its conversion, what is overhead, city search, shared links, the start page (who sees it, framing, day and night), the clouds at the date line, the solar system (against Horizons), nebula positions, spacecraft and landing places (orbits against Horizons, the Sun against the labels of photos), meteor showers and the space sites (sizes against published ones, level pads, flame pits, that nothing mapped stands inside a rocket). Nothing tests the UI or rendering; check those in a browser.
 
 Never hand-edit the baked files; rerun the scripts. None of them runs as part of `npm run build`. The JWST file ends on 2029-01-01; after that the app falls back to the L2 point until it is refetched.
 
@@ -142,10 +146,18 @@ Today's clouds come from a daily NASA mosaic that begins and ends at the date li
 
 ### Space sites (`components/sites/`, `lib/sites/`)
 
-- `scripts/sites/facts/*.json` holds every fact with its source. Hardware gets a 3D model only if its size is published; otherwise it is a name on the photo. Keep it that way.
+- `scripts/sites/facts/*.json` holds every fact with its source. Hardware gets a 3D model only if its size is published or can be measured in a USGS laser scan (say which); otherwise it is a name on the photo. Keep it that way.
+- `scripts/sites/models.mjs` picks a design for each dish and telescope building; the designs are in `components/sites/models/antennas/` and `observatories/`, each drawn after photos of the real one. NASA's own 34 m and 70 m antennas come from `scripts/build-antennas.mjs`. `tests/telescopes.test.ts` checks sizes, pointing and that an open dome does not stand in its telescope's view.
 - Scene axes at a site: x = east, y = up, z = south, metres. Angles called azimuth run clockwise from north.
 - A rocket on a pad is there for size and is labelled "not live".
-- Worldwide heights come from radar, which also recorded launch towers and big dishes as hills (`STRUCTURES_IN_RADAR` removes them). Japan has its own bare-ground survey. Dishes that stand as models are painted out of the aerial photos (`clean-ground.mjs`).
+- Worldwide heights come from radar, which also recorded launch towers and big dishes as hills (`STRUCTURES_IN_RADAR` removes them). Japan has its own bare-ground survey. Dishes that stand as models are painted out of the aerial photos (`clean-ground.mjs`, `closeups/retouch.py`).
+- **Ground** comes in four layers, each cut out where the next finer one lies: the horizon (120 km square, Earth's curvature built in), the wide square (20 km, 10 m photos), the near squares (1.4 km, aerial photos) and around each site a close square (512 m). Where a laser scan exists, its buildings, tanks and trees are measured in it; elsewhere they are from the map (Overture Maps) and tree heights from a satellite map, and `mapped` in its notes says so. `ground-material.ts` shades them all and adds grain from photographed materials where the photos end.
+- **Photos hold reflectances, not looks.** All are matched to what Sentinel-2 measured and stored the same way (`PHOTO_EXPOSURE`), so that the light can be computed: `lib/sites/atmosphere.ts` gives sky and Sun for the height of the site, `light.ts` meters them like an eye, `tone-curve.ts` maps the result to the screen. Do not brighten a photo or a lamp to taste; find what is physically wrong.
+- **Shadows and shade.** All ground casts shadows, so hills shade a site when the Sun is low. How much skylight reaches each spot past walls, trees and dishes is computed beforehand (`<site>-shade.webp`).
+- **Ground under hardware** is levelled, because the radar heights are too coarse for a pad. Flame pits are cut to their published depth (`closeups/pits.py`), counted from the deck.
+- Launch pads get their towers, tables and masts from `scripts/sites/structures.mjs` (designs in `components/sites/models/structures/`). A table whose size nobody published is called "(typical)". LOFAR and SKA-Low stand at their surveyed antenna positions.
+- **The origin of a place is the position of its first site.** Changing that means building its ground, horizon, near and close squares again.
+- What the credits say about typical walls and trees, and about clear weather, must stay true.
 - These facts age: launch counts, next launches of a pad's rockets, what has been demolished. Status texts carry their date where it matters.
 
 ### Meteors (`lib/meteor-showers.ts`, `components/scene/meteors.tsx`)
