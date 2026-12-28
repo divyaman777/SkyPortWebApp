@@ -12,6 +12,11 @@
   -webkit-user-select: none;
 }
 
+/* A film covers everything else. Unless that is hidden, the browser goes on blurring its glass panels for every picture */
+.skyport:has(> .ride) > :not(.ride, .studio, .tonight-waiting) {
+  visibility: hidden;
+}
+
 .ride-picture {
   position: absolute;
   inset: 0;

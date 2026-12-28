@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react';
 import { Canvas, createPortal, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { sharpestPicture } from '@/lib/sharpest-picture';
 import { smoothSteps } from '@/lib/ride/curves';
 import { cloudPhotos } from '@/lib/ride/ground-loader';
 import { EARTH_RADIUS_KM } from '@/lib/space-scale';
@@ -345,7 +346,7 @@ function PaceKeeper({ player, onSlow }: { player: FlightPlayer; onSlow: (lowest:
 export function StarshipScene(props: StarshipSceneProps) {
   const { quality } = useView();
   const { studio, player } = props;
-  const sharpest = Math.min(window.devicePixelRatio, quality === 'high' ? 2 : 1.5, Math.max(1, Math.sqrt(MOST_PIXELS / (window.innerWidth * window.innerHeight))));
+  const sharpest = sharpestPicture(quality, MOST_PIXELS);
   const [sharpness, setSharpness] = useState(sharpest);
   // Fewer pixels, but a smooth flight
   const drawLess = useCallback((lowest: number) => setSharpness(now => Math.max(Math.min(now, lowest), now * BLURRIER)), []);

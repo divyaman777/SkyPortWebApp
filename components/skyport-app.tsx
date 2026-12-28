@@ -290,7 +290,7 @@ export function SkyportApp() {
   const hasPanel = selectedSatellite !== null || showArtemisDetail;
 
   return (
-    <div className="min-h-screen bg-[#0a0a0f] overflow-hidden relative">
+    <div className="skyport min-h-screen bg-[#0a0a0f] overflow-hidden relative">
       {!isWelcoming && (
         <div className="fade-in">
           {world !== 'site' && world !== 'ride' && world !== 'starship' && <div className="scanlines" />}

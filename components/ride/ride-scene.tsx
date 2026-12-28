@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Canvas, createPortal, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { sharpestPicture } from '@/lib/sharpest-picture';
 import { smoothSteps } from '@/lib/ride/curves';
 import { Director, type StationAt } from '@/lib/ride/director';
 import { FILM_SECONDS, startOf } from '@/lib/ride/film';
@@ -283,11 +284,13 @@ function PaceKeeper({ player, onSlow }: { player: RidePlayer; onSlow: () => void
 
 const BLURRIER = 0.8;
 const LOWEST_SHARPNESS = 0.75; // pixels per point
+/** Measured: an Apple M4 draws only 22 pictures per second with the 12 million of a window on a 5K screen. An 11-inch iPad has 4 million. */
+const MOST_PIXELS = 4e6;
 
 export function RideScene(props: RideSceneProps) {
   const { quality } = useView();
   const { studio, player } = props;
-  const sharpest = Math.min(window.devicePixelRatio, quality === 'high' ? 2 : 1.5);
+  const sharpest = sharpestPicture(quality, MOST_PIXELS);
   const [sharpness, setSharpness] = useState(sharpest);
   // Fewer pixels, but a smooth flight
   const drawLess = useCallback(() => setSharpness(now => Math.max(Math.min(now, LOWEST_SHARPNESS), now * BLURRIER)), []);
