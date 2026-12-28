@@ -1,6 +1,6 @@
 :HL["/_next/static/chunks/12opnp~d1l8px.css","style"]
 :HL["/_next/static/chunks/0vxuj3a~b6gb8.css","style"]
-:HL["/_next/static/chunks/052~08sqo9a2v.css","style"]
+:HL["/_next/static/chunks/0m2zg~2c1mia5.css","style"]
 :HL["/textures/earth-day-2k.jpg","image",{"crossOrigin":"anonymous","fetchPriority":"high"}]
 :HL["/textures/earth-masks-2k.jpg","image",{"crossOrigin":"anonymous","fetchPriority":"high"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"F3zR2fIOzNVwe2As6hS_t"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"/_not-found","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"r9jItZo52KiaJ0R0piwj5"}
