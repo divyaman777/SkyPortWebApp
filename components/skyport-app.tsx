@@ -35,6 +35,7 @@ import { getClockSnapshot, getSimDate, resetClockToNow, setClockPaused } from '@
 import { surveySky } from '@/lib/sky-watch';
 import { isStarlink } from '@/lib/starlink-links';
 import { openRide } from '@/lib/ride/ride-store';
+import { openStarship } from '@/lib/starship/starship-store';
 import { getStart, leaveStart, reportSatellites, useStart } from '@/lib/start/start-store';
 import { useTonightOpen } from '@/lib/tonight/tonight-store';
 import { getView, setView, useView } from '@/lib/view-store';
@@ -47,6 +48,7 @@ const SiteView = dynamic(() => import('@/components/worlds').then(worlds => worl
 const LandingView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadLandingView()), { ssr: false, loading: () => <WorldLoading /> });
 const SolarSystemView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadSolarSystemView()), { ssr: false, loading: () => <WorldLoading /> });
 const RideView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadRideView()), { ssr: false, loading: () => <WorldLoading /> });
+const StarshipView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadStarshipView()), { ssr: false, loading: () => <WorldLoading /> });
 const TonightView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadTonightView()), { ssr: false, loading: () => <WorldLoading /> });
 
 const ALL_CATEGORIES = Object.keys(categoryColors) as SatelliteCategory[];
@@ -195,6 +197,10 @@ export function SkyportApp() {
   }, []);
 
   const handleSimulationToggle = (id: string) => {
+    if (id === 'starship') {
+      openStarship(false);
+      return;
+    }
     openWorld('earth');
     const isActive = activeSimulations.includes(id);
     setActiveSimulations(previous => (isActive ? previous.filter(active => active !== id) : [...previous, id]));
@@ -287,7 +293,7 @@ export function SkyportApp() {
     <div className="min-h-screen bg-[#0a0a0f] overflow-hidden relative">
       {!isWelcoming && (
         <div className="fade-in">
-          {world !== 'site' && world !== 'ride' && <div className="scanlines" />}
+          {world !== 'site' && world !== 'ride' && world !== 'starship' && <div className="scanlines" />}
           <NavigationBar
             searchQuery={searchQuery}
             onSearchChange={handleSearchChange}
@@ -385,6 +391,7 @@ export function SkyportApp() {
       {world === 'site' && <SiteView />}
       {world === 'landing' && <LandingView />}
       {world === 'ride' && <RideView />}
+      {world === 'starship' && <StarshipView />}
       {isTonightOpen && <TonightView />}
 
       {hover && !isWelcoming && world === 'earth' && hover.satellite.id !== selectedSatellite?.id && (

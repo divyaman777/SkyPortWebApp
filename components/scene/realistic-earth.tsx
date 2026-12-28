@@ -126,7 +126,7 @@ export function EarthSurface() {
 }
 
 /** The glowing limb. Sits outside the rotating group: air has no features. */
-export function Atmosphere() {
+export function Atmosphere({ airglow = 1 }: { airglow?: number }) {
   const { quality } = useView();
   const mesh = useRef<THREE.Mesh>(null);
   const material = useMemo(() => new THREE.ShaderMaterial({
@@ -146,7 +146,7 @@ export function Atmosphere() {
   useFrame(({ camera }) => {
     const thickness = frameState.atmosphereThickness;
     material.uniforms.uThickness.value = thickness;
-    material.uniforms.uNightVision.value = nightVision(camera);
+    material.uniforms.uNightVision.value = nightVision(camera) * airglow;
     mesh.current?.scale.setScalar(2 + SHELL_HEIGHT * thickness);
   });
 

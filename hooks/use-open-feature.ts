@@ -1,15 +1,17 @@
 'use client';
 
-/** What lies over the globe: the ride to space, or the picture of tonight's sky. */
+/** What lies over the globe: the ride to space, the flight of Starship, or the picture of tonight's sky. */
 
 import { useSyncExternalStore } from 'react';
 import { openRide } from '@/lib/ride/ride-store';
 import type { Feature } from '@/lib/share-params';
+import { openStarship } from '@/lib/starship/starship-store';
 import { isTonightOpen, setTonightOpen, subscribeTonight } from '@/lib/tonight/tonight-store';
 import { getWorld, subscribeWorld } from '@/lib/world-store';
 
 export function getOpenFeature(): Feature | null {
-  if (getWorld() === 'ride') return 'ride';
+  const world = getWorld();
+  if (world === 'ride' || world === 'starship') return world;
   return isTonightOpen() ? 'tonight' : null;
 }
 
@@ -20,8 +22,9 @@ function subscribe(listener: () => void): () => void {
 
 export const useOpenFeature = (): Feature | null => useSyncExternalStore(subscribe, getOpenFeature, () => null);
 
-/** For someone who follows a link: the ride asks them first. */
+/** For someone who follows a link: the films ask them first. */
 export function openFeature(feature: Feature): void {
   if (feature === 'ride') openRide(false);
+  else if (feature === 'starship') openStarship(false);
   else setTonightOpen(true);
 }

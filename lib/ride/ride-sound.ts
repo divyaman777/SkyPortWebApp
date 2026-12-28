@@ -10,9 +10,11 @@
  */
 
 import { loadMusic } from '../share/music';
+import { announceSound, wantsSound } from '../sound-consent';
+
+export { rememberSound, wantsSound } from '../sound-consent';
 
 const MUSIC = '/audio/ride.m4a';
-const STORAGE_KEY = 'skyport_ride_sound';
 const FADE_SECONDS = 0.25; // a hard start or stop would click
 /** Only a jump to another part of the ride brings them so far apart, seconds. */
 const FARTHEST_APART = 1;
@@ -25,22 +27,6 @@ let music: AudioBuffer | null = null;
 let loading: Promise<void> | null = null;
 let playing: Playing | null = null;
 let isWaking = false;
-
-export function wantsSound(): boolean {
-  try {
-    return localStorage.getItem(STORAGE_KEY) !== 'off';
-  } catch {
-    return true;
-  }
-}
-
-export function rememberSound(isOn: boolean): void {
-  try {
-    localStorage.setItem(STORAGE_KEY, isOn ? 'on' : 'off');
-  } catch {
-    // private browsing: only for this visit
-  }
-}
 
 /** Unpacked as a whole beforehand, so that nothing the ride does can interrupt it. */
 export function prepareMusic(): void {
@@ -57,16 +43,10 @@ function wake(): void {
   context.resume().catch(() => {}).finally(() => { isWaking = false; }); // not allowed without a tap: the ride goes on in silence
 }
 
-/** iPhones play the sound of web pages only when their ring switch is on, unless a page says that it plays music. */
-function announce(type: 'playback' | 'auto'): void {
-  const { audioSession } = navigator as Navigator & { audioSession?: { type: string } };
-  if (audioSession) audioSession.type = type;
-}
-
 /** To be called from a tap. */
 export function allowSound(): void {
   if (!wantsSound() || typeof AudioContext === 'undefined') return;
-  announce('playback');
+  announceSound('playback');
   context ??= new AudioContext();
   wake();
   prepareMusic();
@@ -118,6 +98,6 @@ export function stopSound(): void {
   setTimeout(() => {
     if (playing) return; // another ride has begun
     void context?.suspend();
-    announce('auto');
+    announceSound('auto');
   }, FADE_SECONDS * 1000);
 }

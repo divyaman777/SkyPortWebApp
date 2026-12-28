@@ -11,7 +11,7 @@ import { buildTracks } from './models/tracks';
 import { buildTrees } from './models/trees';
 import { siteFrame } from './site-frame';
 
-export function CloseSurroundings({ ground }: { ground: Ground }) {
+export function CloseSurroundings({ ground, photoFile }: { ground: Ground; photoFile?: string }) {
   const [photo, setPhoto] = useState<THREE.Texture | null>(null);
   const onPhoto = useCallback((texture: THREE.Texture | null) => setPhoto(texture), []);
   const built = useMemo(() => [buildSurroundings(ground.notes, photo), buildTracks(ground), buildTrees(ground, photo)], [ground, photo]);
@@ -24,7 +24,7 @@ export function CloseSurroundings({ ground }: { ground: Ground }) {
   }, [built]);
   return (
     <>
-      <CloseGround ground={ground} onPhoto={onPhoto} />
+      <CloseGround ground={ground} photoFile={photoFile} onPhoto={onPhoto} />
       {built.map(({ object }) => <primitive key={object.uuid} object={object} />)}
     </>
   );

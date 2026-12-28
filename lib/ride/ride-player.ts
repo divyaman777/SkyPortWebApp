@@ -1,7 +1,7 @@
 /**
  * ride-player.ts
  *
- * The clock of the ride. While there is music, it follows what is heard. It
+ * The clock of a film that is drawn as it plays: the ride, or a rocket's flight. While there is music, it follows what is heard. It
  * waits by itself where the ride has not been downloaded that far yet, but
  * never for longer than a short while.
  */
@@ -24,11 +24,16 @@ const HASTE = 0.1;
 const LOST = 1; // seconds between picture and music after which it is not worth hurrying
 
 export class RidePlayer {
+  /** @param length of the film, seconds */
+  constructor(readonly length: number = FILM_SECONDS) {}
+
   time = 0;
   /** The ride is ready up to here. */
   readyUntil = 0;
   /** For people who prefer no movement: which moment to show in place of the one that is due. */
   viewAt: ((time: number) => number) | null = null;
+  /** After a jump, until the place where it landed is there. */
+  isLanding = false;
   private waited = 0;
   private state: PlayerState = { isPlaying: false, isWaiting: false, isOver: false };
   private readonly listeners = new Set<() => void>();
@@ -57,12 +62,14 @@ export class RidePlayer {
   }
 
   pause(): void {
+    this.isLanding = false;
     this.update({ isPlaying: false, isWaiting: false });
   }
 
   seek(time: number): void {
-    this.time = Math.min(FILM_SECONDS, Math.max(0, time));
+    this.time = Math.min(this.length, Math.max(0, time));
     this.waited = 0;
+    this.isLanding = this.state.isPlaying;
     this.readyUntil = Math.min(this.readyUntil, this.time); // what lies there may have been thrown away
     this.update({ isOver: false });
   }
@@ -75,7 +82,7 @@ export class RidePlayer {
 
   private isReadyFor(step: number): boolean {
     const until = this.time + (this.state.isWaiting ? RESUME_AHEAD : step);
-    return Math.min(FILM_SECONDS, until) <= this.readyUntil;
+    return Math.min(this.length, until) <= this.readyUntil;
   }
 
   /**
@@ -92,9 +99,10 @@ export class RidePlayer {
       this.update({ isWaiting: true });
       return;
     }
-    this.time = Math.min(FILM_SECONDS, this.time + step);
+    this.time = Math.min(this.length, this.time + step);
+    this.isLanding = false;
     this.update({ isWaiting: false });
-    if (this.time === FILM_SECONDS) this.update({ isPlaying: false, isOver: true });
+    if (this.time === this.length) this.update({ isPlaying: false, isOver: true });
   }
 }
 

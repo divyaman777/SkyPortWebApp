@@ -5,6 +5,7 @@ import { ARRIVAL_SCRIPT } from '@/lib/start/arrival'
 import { START_MAPS } from '@/lib/start/maps'
 import './globals.css'
 import './ride.css'
+import './starship.css'
 import './studio.css'
 
 const jetbrainsMono = JetBrains_Mono({ 

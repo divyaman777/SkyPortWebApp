@@ -156,6 +156,9 @@ const COLOUR = /* glsl */ `
     #else
       // At the height of the sea and not greener or redder than water
       wet = (1.0 - smoothstep(SEA_SLACK * 0.4, SEA_SLACK, vGround.y - uSea)) * smoothstep(-0.004, 0.006, max(diffuseColor.g, diffuseColor.b) - diffuseColor.r);
+      #ifdef KNOWS_WATER
+        wet = mix(wet, knownWater.x, knownWater.y);
+      #endif
     #endif
     float cliff = smoothstep(0.72, 0.5, n.y) * (1.0 - made.b);
     made = mix(made, vec4(0.0, 0.0, 0.0, 1.0), cliff);

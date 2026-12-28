@@ -7,6 +7,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import * as Astronomy from 'astronomy-engine';
 import { SKY_MAP_GLSL, type SkyMap } from '@/lib/sites/atmosphere';
+import type { Rgb } from '@/lib/sites/atmosphere';
 import type { SunPlace } from '@/lib/sites/daylight';
 import { lightAt } from '@/lib/sites/light';
 import { getView } from '@/lib/view-store';
@@ -77,15 +78,23 @@ function skyTurn(date: Date, lat: number, lon: number): THREE.Quaternion {
   ));
 }
 
-interface SiteSkyProps { date: Date; sun: SunPlace; lat: number; lon: number; elevationM: number }
+interface SiteSkyProps {
+  date: Date;
+  sun: SunPlace;
+  lat: number;
+  lon: number;
+  elevationM: number;
+  /** Share of the light that the ground sends back, if it is not like most ground. */
+  ground?: Rgb;
+}
 
-export function SiteSky({ date, sun, lat, lon, elevationM }: SiteSkyProps) {
+export function SiteSky({ date, sun, lat, lon, elevationM, ground }: SiteSkyProps) {
   const { gl, scene } = useThree();
   const pixelRatio = useThree(state => state.viewport.dpr);
   const { stars, material: starMaterial } = useStars(pixelRatio);
   const milkyWay = useMemo(() => ({ value: 0 }), []);
   const dome = useMemo(newDomeMaterial, []);
-  const light = useMemo(() => lightAt(sun.altitude, elevationM), [sun.altitude, elevationM]);
+  const light = useMemo(() => lightAt(sun.altitude, elevationM, ground), [sun.altitude, elevationM, ground]);
   const direction = useMemo(() => sunDirection(sun), [sun]);
   const turn = useMemo(() => skyTurn(date, lat, lon), [date, lat, lon]);
   const backdrop = useRef<THREE.Group>(null);

@@ -15,18 +15,16 @@ import { frameState } from '../scene/frame-state';
 import { Atmosphere, EarthSurface } from '../scene/realistic-earth';
 import { createGroundUniforms } from './ground-material';
 import { GroundPainter } from './ground-painter';
-import { rideFrame } from './ride-frame';
+import { CLOUDS_COME, rideFrame } from './ride-frame';
 
 /** Between these heights, km, the globe takes over from the squares. */
 const [GLOBE_FROM, GLOBE_ONLY] = [1100, 3200];
-/** The clouds are too coarse to be flown through; they come into view above them. */
-const [CLOUDS_FROM, CLOUDS_FULL] = [16, 95];
 const GAP_FILLER_SIZE = 0.9994;
 const AXIS = new THREE.Vector3(0, 1, 0);
 const backTurn = new THREE.Quaternion();
 
 /** How many screen pixels one pixel of the photos may fill. While the station is the subject, the land behind it may be softer. */
-const softness = (shot: Shot): number => (shot.station && !shot.cupola ? 2.6 : 1.7);
+const softness = (shot: Shot): number => (shot.station && !shot.cupola ? 2.6 : 1.7) * (shot.landSoftness ?? 1);
 const SHARPEST_PICTURE = 1100; // pixels high: beyond it, only the number of downloads grows
 
 export function groundView(shot: Shot, aspect: number, pixelHeight: number): GroundView {
@@ -41,7 +39,7 @@ export function groundView(shot: Shot, aspect: number, pixelHeight: number): Gro
 }
 
 export const showsGround = (altitudeKm: number): boolean => altitudeKm < GLOBE_ONLY;
-export const showsClouds = (altitudeKm: number): boolean => altitudeKm > CLOUDS_FROM;
+export const showsClouds = (altitudeKm: number): boolean => altitudeKm > CLOUDS_COME.from;
 
 /**
  * Made once per ride, so that it can load ahead of the picture.
@@ -51,7 +49,7 @@ export function useGroundPainter(pixelHeight: number): GroundPainter {
   const gl = useThree(state => state.gl);
   const { quality } = useView();
   const [painter, uniforms] = useMemo(() => {
-    const shared = createGroundUniforms(frameState.sunDirection);
+    const shared = createGroundUniforms(frameState.sunDirection, frameState.moonlight);
     return [new GroundPainter(gl, shared, quality), shared] as const;
   }, [gl, quality]);
   useEffect(() => {
@@ -64,17 +62,20 @@ export function useGroundPainter(pixelHeight: number): GroundPainter {
   }, [uniforms]);
   useEffect(() => () => painter.dispose(), [painter]);
   useFrame(({ size }) => {
-    const { shot, altitudeKm } = rideFrame;
+    const { shot, altitudeKm, seesNight, evenSea, cloudsCome } = rideFrame;
     if (!shot) return;
-    uniforms.uCloudShare.value = smoothSteps(altitudeKm, CLOUDS_FROM, CLOUDS_FULL);
+    uniforms.uCloudShare.value = smoothSteps(altitudeKm, cloudsCome.from, cloudsCome.to);
     uniforms.uOpacity.value = 1 - smoothSteps(altitudeKm, GLOBE_FROM, GLOBE_ONLY);
+    uniforms.uNight.value = Number(seesNight);
+    uniforms.uEvenSea.value = evenSea;
     painter.group.visible = showsGround(altitudeKm);
     if (painter.group.visible) painter.show(groundView(shot, size.width / size.height, pixelHeight));
   }, -40);
   return painter;
 }
 
-export function NearEarth({ painter }: { painter: GroundPainter }) {
+/** @param airglow how bright the green line over the night's horizon is, against the way the whole globe is shown */
+export function NearEarth({ painter, airglow }: { painter: GroundPainter; airglow?: number }) {
   const [turning, globe] = [useRef<THREE.Group>(null), useRef<THREE.Group>(null)];
   useFrame(() => {
     const { shot, altitudeKm } = rideFrame;
@@ -90,7 +91,7 @@ export function NearEarth({ painter }: { painter: GroundPainter }) {
         <group ref={globe} renderOrder={-1}><EarthSurface /></group>
         <primitive object={painter.group} dispose={null} />
       </group>
-      <Atmosphere />
+      <Atmosphere airglow={airglow} />
     </>
   );
 }

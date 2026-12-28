@@ -7,7 +7,7 @@
 
 import * as THREE from 'three';
 import { EARTH_RADIUS, EARTH_RADIUS_KM, UNITS_PER_KM } from '@/lib/space-scale';
-import { FIRST_CLOUD_ZOOM, GroundLoader, HEIGHT_ZOOMS_OUT, heightAt, LAST_CLOUD_ZOOM, LAST_HEIGHT_ZOOM, readHeights, type GroundPiece } from '@/lib/ride/ground-loader';
+import { FIRST_CLOUD_ZOOM, GroundLoader, HEIGHT_ZOOMS_OUT, heightAt, LAST_CLOUD_ZOOM, LAST_HEIGHT_ZOOM, LAST_LIGHTS_ZOOM, pieceKey, readHeights, type GroundPiece } from '@/lib/ride/ground-loader';
 import { chooseTiles, latitudeOf, longitudeOf, placeOnEarth, tileKey, tileKm, TILE_PIXELS, within, type GroundView, type Tile } from '@/lib/ride/ground-tiles';
 import { createGroundMaterial, type GroundUniforms } from './ground-material';
 
@@ -20,9 +20,20 @@ const KEEP_MS = 5000;
 const KEEP_FRAMES = 40;
 const UPLOADS_PER_FRAME = 3;
 
+const CHECK_COVERS_EVERY = 30; // frames
+
+interface SharedPicture {
+  coming: Promise<THREE.Texture | null>;
+  /** Once it has come. */
+  texture: THREE.Texture | null;
+  lastWanted: number;
+}
+
 interface Square {
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
-  hasClouds: boolean;
+  /** Which photos its clouds are from. */
+  clouds: string | null;
+  hasLights: boolean;
   lastSeen: number;
   /** By the clock on the wall, ms. */
   lastWanted: number;
@@ -30,12 +41,21 @@ interface Square {
 
 const heightTile = (tile: Tile): Tile => within(tile, Math.min(LAST_HEIGHT_ZOOM, Math.max(0, tile.z - HEIGHT_ZOOMS_OUT))).tile;
 
+/** What lies over the bare land. */
+export interface Cover {
+  /** Which photos of them: see `cloudPhotos`. */
+  clouds: string | null;
+  /** The lamps of the night. */
+  lights?: boolean;
+}
+
 /** All files that a square needs. */
-export function piecesOf(tile: Tile, withClouds: boolean): GroundPiece[] {
+export function piecesOf(tile: Tile, { clouds, lights }: Cover): GroundPiece[] {
   return [
     { layer: 'photo', tile },
     ...(tile.z >= FLAT_BELOW_ZOOM ? [{ layer: 'heights' as const, tile: heightTile(tile) }] : []),
-    ...(withClouds ? [{ layer: 'clouds' as const, tile: within(tile, LAST_CLOUD_ZOOM).tile }] : []),
+    ...(clouds ? [{ layer: 'clouds' as const, tile: within(tile, LAST_CLOUD_ZOOM).tile, photos: clouds }] : []),
+    ...(lights ? [{ layer: 'lights' as const, tile: within(tile, LAST_LIGHTS_ZOOM).tile }] : []),
   ];
 }
 
@@ -94,7 +114,8 @@ export class GroundPainter {
   private readonly squares = new Map<string, Square>();
   private readonly making = new Map<string, Promise<void>>();
   private readonly heights = new Map<string, Promise<Float32Array | null>>();
-  private readonly clouds = new Map<string, Promise<THREE.Texture | null>>();
+  /** Pictures that several squares share: clouds and lamps. */
+  private readonly covers = new Map<string, SharedPicture>();
   private readonly notUploaded: THREE.Texture[] = [];
   private frame = 0;
   private isDisposed = false;
@@ -111,22 +132,25 @@ export class GroundPainter {
     return heights;
   }
 
-  private readClouds(tile: Tile): Promise<THREE.Texture | null> {
-    const key = tileKey(tile);
-    let clouds = this.clouds.get(key);
-    if (!clouds) {
-      clouds = this.loader.file({ layer: 'clouds', tile }).then(async file => {
+  private readCover(piece: GroundPiece): Promise<THREE.Texture | null> {
+    const key = pieceKey(piece);
+    let cover = this.covers.get(key);
+    if (!cover) {
+      const coming = this.loader.file(piece).then(async file => {
         if (!file) return null;
         const texture = await readTexture(file);
         this.notUploaded.push(texture);
         return texture;
       }).catch(() => null);
-      this.clouds.set(key, clouds);
+      cover = { coming, texture: null, lastWanted: 0 };
+      this.covers.set(key, cover);
+      void coming.then(texture => { cover!.texture = texture; });
     }
-    return clouds;
+    cover.lastWanted = performance.now();
+    return cover.coming;
   }
 
-  private async make(tile: Tile, withClouds: boolean): Promise<void> {
+  private async make(tile: Tile, cover: Cover): Promise<void> {
     const key = tileKey(tile);
     if (!this.squares.has(key)) {
       const [file, heights] = await Promise.all([
@@ -143,20 +167,21 @@ export class GroundPainter {
       mesh.frustumCulled = false; // chosen by what is in view already
       this.group.add(mesh);
       this.notUploaded.push(photo);
-      this.squares.set(key, { mesh, hasClouds: false, lastSeen: this.frame, lastWanted: performance.now() });
+      this.squares.set(key, { mesh, clouds: null, hasLights: false, lastSeen: this.frame, lastWanted: performance.now() });
     }
-    if (withClouds) await this.addClouds(this.squares.get(key)!, tile);
+    const square = this.squares.get(key)!;
+    await Promise.all([cover.clouds && this.addClouds(square, tile, cover.clouds), cover.lights && this.addLights(square, tile)]);
   }
 
   /** The coarse clouds as soon as they are there, then the fine ones. */
-  private async addClouds(square: Square, tile: Tile): Promise<void> {
-    if (square.hasClouds) return;
-    square.hasClouds = true;
+  private async addClouds(square: Square, tile: Tile, photos: string): Promise<void> {
+    if (square.clouds === photos) return;
+    square.clouds = photos;
     let shown = -1;
     await Promise.all([FIRST_CLOUD_ZOOM, LAST_CLOUD_ZOOM].map(async zoom => {
       const { tile: wider, scale, left, top } = within(tile, zoom);
-      const clouds = await this.readClouds(wider);
-      if (!clouds || zoom < shown) return;
+      const clouds = await this.readCover({ layer: 'clouds', tile: wider, photos });
+      if (!clouds || zoom < shown || square.clouds !== photos) return;
       shown = zoom;
       const { uniforms } = square.mesh.material;
       uniforms.uClouds.value = clouds;
@@ -165,21 +190,32 @@ export class GroundPainter {
     }));
   }
 
+  private async addLights(square: Square, tile: Tile): Promise<void> {
+    if (square.hasLights) return;
+    square.hasLights = true;
+    const { tile: wider, scale, left, top } = within(tile, LAST_LIGHTS_ZOOM);
+    const lights = await this.readCover({ layer: 'lights', tile: wider });
+    if (!lights) return;
+    const { uniforms } = square.mesh.material;
+    uniforms.uLights.value = lights;
+    uniforms.uLightsPart.value.set(scale, left, top);
+  }
+
   /** Downloads everything that this view needs, for later. */
-  async fetch(view: GroundView, withClouds: boolean): Promise<void> {
-    await Promise.all(chooseTiles(view).flatMap(tile => piecesOf(tile, withClouds)).map(piece => this.loader.file(piece)));
+  async fetch(view: GroundView, cover: Cover): Promise<void> {
+    await Promise.all(chooseTiles(view).flatMap(tile => piecesOf(tile, cover)).map(piece => this.loader.file(piece)));
   }
 
   /** Makes everything that this view needs. Resolves when it is there. */
-  async prepare(view: GroundView, withClouds: boolean): Promise<void> {
+  async prepare(view: GroundView, cover: Cover): Promise<void> {
     await Promise.all(chooseTiles(view).map(tile => {
-      const key = `${tileKey(tile)}${withClouds ? '+' : ''}`;
+      const key = `${tileKey(tile)}+${cover.clouds ?? ''}${cover.lights ? '+lights' : ''}`;
       const square = this.squares.get(tileKey(tile));
       if (square) Object.assign(square, { lastSeen: this.frame, lastWanted: performance.now() });
-      if (square && (square.hasClouds || !withClouds)) return undefined;
+      if (square && (square.clouds === cover.clouds || !cover.clouds) && (square.hasLights || !cover.lights)) return undefined;
       let making = this.making.get(key);
       if (!making) {
-        making = this.make(tile, withClouds)
+        making = this.make(tile, cover)
           .catch(err => console.warn(`[SKYPORT] No ground for ${key}:`, err))
           .finally(() => this.making.delete(key));
         this.making.set(key, making);
@@ -219,6 +255,16 @@ export class GroundPainter {
       this.discard(square);
       this.squares.delete(key);
     }
+    if (this.frame % CHECK_COVERS_EVERY === 0) this.throwCoversAway(now);
+  }
+
+  private throwCoversAway(now: number): void {
+    const inUse = new Set([...this.squares.values()].flatMap(({ mesh: { material: { uniforms } } }) => [uniforms.uClouds.value, uniforms.uLights.value]));
+    for (const [key, { texture, lastWanted }] of this.covers) {
+      if (!texture || inUse.has(texture) || now - lastWanted <= KEEP_MS) continue;
+      texture.dispose();
+      this.covers.delete(key);
+    }
   }
 
   private discard({ mesh }: Square): void {
@@ -242,6 +288,6 @@ export class GroundPainter {
     this.loader.dispose();
     for (const square of this.squares.values()) this.discard(square);
     this.squares.clear();
-    for (const clouds of this.clouds.values()) void clouds.then(texture => texture?.dispose());
+    for (const { coming } of this.covers.values()) void coming.then(texture => texture?.dispose());
   }
 }

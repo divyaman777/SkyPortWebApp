@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { SlidersHorizontal, Coffee, Settings2, ChevronUp, ChevronDown, Check } from 'lucide-react';
+import { SlidersHorizontal, Coffee, Settings2, ChevronUp, ChevronDown, Check, Play } from 'lucide-react';
 import { SearchBox, type SearchPlace } from '@/components/search-box';
 import type { Satellite } from '@/lib/satellite-data';
 
@@ -10,10 +10,20 @@ interface SimulationOption {
   name: string;
   description: string;
   agency: string;
-  status: 'ACTIVE' | 'UPCOMING' | 'COMPLETED';
+  status: 'ACTIVE' | 'NEW' | 'UPCOMING' | 'COMPLETED';
+  /** Fills the screen, in place of being switched on over the globe. */
+  isFilm?: boolean;
 }
 
 const SIMULATIONS: SimulationOption[] = [
+  {
+    id: 'starship',
+    name: 'Starship Flight 16',
+    description: 'Launch, orbit and both catches in 3D, with cameras on board and on the tower',
+    agency: 'SpaceX',
+    status: 'NEW',
+    isFilm: true,
+  },
   {
     id: 'artemis-ii',
     name: 'Artemis II',
@@ -30,7 +40,7 @@ const SIMULATIONS: SimulationOption[] = [
   },
 ];
 
-export const SIMULATION_IDS = SIMULATIONS.map(simulation => simulation.id);
+export const SIMULATION_IDS = SIMULATIONS.filter(({ isFilm }) => !isFilm).map(({ id }) => id);
 
 interface NavigationBarProps {
   searchQuery: string;
@@ -149,7 +159,10 @@ export function NavigationBar({ searchQuery, onSearchChange, tracked, places, on
                     return (
                       <button
                         key={sim.id}
-                        onClick={() => onSimulationToggle?.(sim.id)}
+                        onClick={() => {
+                          if (sim.isFilm) setSimDropdownOpen(false);
+                          onSimulationToggle?.(sim.id);
+                        }}
                         className={`w-full flex items-start gap-3 p-3 rounded-lg transition-all text-left ${
                           isActive
                             ? 'bg-[rgba(0,212,255,0.08)] border border-[rgba(0,212,255,0.3)]'
@@ -163,15 +176,16 @@ export function NavigationBar({ searchQuery, onSearchChange, tracked, places, on
                             : 'border border-[rgba(255,255,255,0.2)]'
                         }`}>
                           {isActive && <Check className="w-3 h-3 text-[#0a0a0f]" strokeWidth={3} />}
+                          {sim.isFilm && <Play className="w-3 h-3 text-[#00FF41]" fill="currentColor" />}
                         </div>
 
                         {/* Info */}
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
                             <span className="text-[#00D4FF] font-bold text-sm">{sim.name}</span>
-                            {sim.status === 'ACTIVE' && (
+                            {(sim.status === 'ACTIVE' || sim.status === 'NEW') && (
                               <span className="text-[9px] bg-[rgba(0,255,65,0.15)] text-[#00FF41] px-1.5 py-0.5 rounded font-bold">
-                                ACTIVE
+                                {sim.status}
                               </span>
                             )}
                             {sim.status === 'COMPLETED' && (

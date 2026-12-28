@@ -9,7 +9,7 @@
 
 import * as THREE from 'three';
 import { FILM, type Look } from '@/components/cinema/darkroom';
-import { OVER_IT_ALL, type TitlePlace } from '@/components/cinema/lettering';
+import { HOOK_ROWS, OVER_IT_ALL, type TitlePlace } from '@/components/cinema/lettering';
 import { moonPhaseAt, MoonShot } from '@/components/cinema/moon-shot';
 import { NightEarth, type NightEarthOrder } from '@/components/cinema/night-earth';
 import { OrbitShot } from '@/components/cinema/orbit-shot';
@@ -218,7 +218,7 @@ async function filmMoon(set: Set, { at }: MoonView): Promise<Take> {
 
 /** In half widths of the picture: where the edge of the Earth lies, and how high the subject may stand. */
 const SKY_ROOM: Record<ShareFormat, { edge: number; highest: number }> = { story: { edge: -1.24, highest: 0.72 }, post: { edge: -0.7, highest: 0.62 } };
-const OVER_THE_EDGE: Record<ShareFormat, TitlePlace> = { story: { foot: 1330, largest: 330 }, post: { foot: 945, largest: 250 } };
+const OVER_THE_EDGE: Record<ShareFormat, TitlePlace> = { story: { foot: 1330, largest: 330, hook: HOOK_ROWS.story }, post: { foot: 945, largest: 250, hook: HOOK_ROWS.post } };
 const BACK_KM = 800;
 const HEIGHT_KM = 420;
 const EDGE_ELEVATION = -12.6; // degrees, from that far behind the city

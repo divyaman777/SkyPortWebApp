@@ -3,14 +3,15 @@
  *
  * Downloads the squares of ground that a ride passes over: photos without
  * clouds (Copernicus Sentinel-2, mosaic by EOX), measured heights (Terrain
- * Tiles on AWS), and yesterday's clouds (NASA GIBS). All three are asked for by
+ * Tiles on AWS), yesterday's clouds and the lamps of the night (NASA GIBS; Black
+ * Marble, from the Suomi NPP satellite, 2016). All are asked for by
  * the numbers of map squares around a listed city, never by a visitor's place.
  */
 
 import { daysAgo } from '@/lib/gibs';
 import { TILE_PIXELS, tileKey, type Tile } from './ground-tiles';
 
-export type GroundLayer = 'photo' | 'heights' | 'clouds';
+export type GroundLayer = 'photo' | 'heights' | 'clouds' | 'lights';
 
 /** Where most of the pictures come from: worth connecting to before the first one is known. */
 export const PHOTO_HOST = 'https://tiles.maps.eox.at';
@@ -18,6 +19,8 @@ export const PHOTO_HOST = 'https://tiles.maps.eox.at';
 export const LAST_CLOUD_ZOOM = 8;
 /** Clouds this coarse are loaded for every square first, and stand in for finer ones that are late. */
 export const FIRST_CLOUD_ZOOM = 4;
+/** The satellite sees 500 metres of the night in one pixel. */
+export const LAST_LIGHTS_ZOOM = 8;
 export const LAST_HEIGHT_ZOOM = 11;
 /** One square of heights serves the photos of three levels further in: 32 heights along each side. */
 export const HEIGHT_ZOOMS_OUT = 3;
@@ -25,34 +28,41 @@ export const HEIGHT_ZOOMS_OUT = 3;
 /** Pictures of the last day but one always cover the whole Earth; those of yesterday may still have gaps. */
 const CLOUD_DAYS_AGO = 2;
 export const cloudDate = (): string => daysAgo(CLOUD_DAYS_AGO);
+/** All photos that one satellite took of the sunlit Earth on a day, YYYY-MM-DD. */
+export const cloudPhotos = (date: string, satellite: 'NOAA20' | 'NOAA21' = 'NOAA20'): string => `VIIRS_${satellite}_CorrectedReflectance_TrueColor/default/${date}`;
 export const cloudDay = (): Date => new Date(`${cloudDate()}T12:00:00Z`);
 
-const ADDRESS: Record<GroundLayer, (tile: Tile) => string> = {
+const ADDRESS: Record<GroundLayer, (tile: Tile, photos?: string) => string> = {
   photo: ({ z, x, y }) => `${PHOTO_HOST}/wmts/1.0.0/s2cloudless_3857/default/g/${z}/${y}/${x}.jpg`,
   heights: ({ z, x, y }) => `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`,
-  clouds: ({ z, x, y }) => 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_NOAA20_CorrectedReflectance_TrueColor/default/'
-    + `${cloudDate()}/GoogleMapsCompatible_Level9/${z}/${y}/${x}.jpg`,
+  clouds: ({ z, x, y }, photos) => `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/${photos}/GoogleMapsCompatible_Level9/${z}/${y}/${x}.jpg`,
+  lights: ({ z, x, y }) => `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/${z}/${y}/${x}.png`,
 };
 
 /** Downloads at once. Each service has its own, so that the slow one with the heights holds nobody up. */
-const AT_ONCE: Record<GroundLayer, number> = { photo: 20, heights: 6, clouds: 20 };
+const AT_ONCE: Record<GroundLayer, number> = { photo: 20, heights: 6, clouds: 20, lights: 10 };
 const ATTEMPTS = 2;
 const PATIENCE_MS = 12_000;
 
-export interface GroundPiece { layer: GroundLayer; tile: Tile }
-const keyOf = ({ layer, tile }: GroundPiece): string => `${layer}/${tileKey(tile)}`;
+export interface GroundPiece {
+  layer: GroundLayer;
+  tile: Tile;
+  /** Which ones, if there is a choice: see `cloudPhotos`. */
+  photos?: string;
+}
+export const pieceKey = ({ layer, tile, photos = '' }: GroundPiece): string => `${layer}/${photos}/${tileKey(tile)}`;
 
 /** Holds the files as they came: a picture is only unpacked shortly before it is seen. */
 export class GroundLoader {
   private readonly files = new Map<string, Promise<Blob | null>>();
-  private readonly waiting: Record<GroundLayer, (() => void)[]> = { photo: [], heights: [], clouds: [] };
-  private readonly running: Record<GroundLayer, number> = { photo: 0, heights: 0, clouds: 0 };
+  private readonly waiting: Record<GroundLayer, (() => void)[]> = { photo: [], heights: [], clouds: [], lights: [] };
+  private readonly running: Record<GroundLayer, number> = { photo: 0, heights: 0, clouds: 0, lights: 0 };
   private readonly ending = new AbortController();
   failed = 0;
 
   /** Null if it cannot be had. Asking twice downloads once. */
   file(piece: GroundPiece): Promise<Blob | null> {
-    const key = keyOf(piece);
+    const key = pieceKey(piece);
     let file = this.files.get(key);
     if (!file) {
       file = this.download(piece);
@@ -61,8 +71,8 @@ export class GroundLoader {
     return file;
   }
 
-  private async download({ layer, tile }: GroundPiece): Promise<Blob | null> {
-    const url = ADDRESS[layer](tile);
+  private async download({ layer, tile, photos }: GroundPiece): Promise<Blob | null> {
+    const url = ADDRESS[layer](tile, photos);
     await this.turn(layer);
     try {
       for (let attempt = 1; attempt <= ATTEMPTS && !this.ending.signal.aborted; attempt++) {

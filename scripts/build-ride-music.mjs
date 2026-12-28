@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
  * Composes the music of the ride "Take me to space", of the short film made from
- * it, and of the short film of tonight's sky. Everything is worked out here, note
+ * it, and of the short films of tonight's sky and of the Starship flight. Everything is worked out here, note
  * by note, except for one thing: near Saturn one hears the planet's own radio
  * waves, recorded by the Cassini spacecraft and brought down to where ears can
  * hear them (University of Iowa, CC BY 3.0).
  *
  * The roar of the start fades with the air, because there is no sound without it.
  *
- * Output: public/audio/{ride,ride-short,tonight}.m4a      Needs macOS (afconvert).
- * Usage:  npm run build-ride-music -- <dir-with-SKR-03-324.wav>
+ * Output: public/audio/{ride,ride-short,tonight,starship-short}.m4a      Needs macOS (afconvert).
+ * Usage:  npm run build-ride-music -- <dir-with-SKR-03-324.wav> [--only=starship-short]
  *         (from https://space.physics.uiowa.edu/space-audio/cassini/SKR1/)
  */
 
@@ -17,7 +17,9 @@ import { execFileSync } from 'child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { resolve } from 'path';
-import { ACT_SECONDS, CUTS, startOf } from '../lib/ride/film';
+import { ACT_SECONDS, SCENES, startOf } from '../lib/ride/film';
+import { booms, crackle, hiss, roar as rumble } from '../lib/starship/noise';
+import { CUTS as FLIGHT_CUTS } from '../lib/starship/souvenir';
 
 const RATE = 48_000;
 /** As long as the films of "My sky tonight" (components/tonight/post-maker.ts). */
@@ -26,10 +28,12 @@ const ROOT = resolve(import.meta.dirname, '..');
 const OUT = resolve(ROOT, 'public/audio');
 const [downloads] = process.argv.slice(2).filter(arg => !arg.startsWith('--'));
 if (!downloads) throw new Error('Usage: npm run build-ride-music -- <dir-with-SKR-03-324.wav>');
+const only = process.argv.find(arg => arg.startsWith('--only='))?.slice('--only='.length);
 mkdirSync(OUT, { recursive: true });
 
 // The same every time it is built
-let seed = 20261227;
+const FIRST_SEED = 20261227;
+let seed = FIRST_SEED;
 const random = () => {
   seed = (seed * 1664525 + 1013904223) >>> 0;
   return seed / 2 ** 32;
@@ -136,6 +140,27 @@ function rise(track, peak, seconds, level) {
   });
 }
 
+/** One of the sounds of the Starship film (lib/starship/noise.ts), its high tones taken off at `cut` hertz. @param loudAt 0 to 1 for a share of its length */
+function noise(track, make, from, seconds, { level, cut, loudAt = () => 1, wet = 0.15 }) {
+  const keep = 1 - Math.exp((-2 * Math.PI * cut) / RATE);
+  for (const pan of [-0.8, 0.8]) {
+    const samples = new Float32Array(Math.ceil(seconds * RATE) + 1);
+    make(samples, RATE, random);
+    let [a, b] = [0, 0];
+    track.add(from, seconds, pan, 1, wet, t => {
+      a += (samples[Math.round(t * RATE)] - a) * keep;
+      b += (a - b) * keep;
+      const ends = soft(t / 0.04) * soft((seconds - t) / 0.12);
+      return b * level * loudAt(t / seconds) * ends;
+    });
+  }
+}
+
+/** A drum as deep as a heartbeat, on every cut of the film. */
+function strike(track, at, level) {
+  track.add(at, 1.6, 0, 1, 0.35, t => Math.sin(2 * Math.PI * (38 * t + 5 * (1 - Math.exp(-t * 14)))) * Math.exp(-t * 3.6) * Math.min(1, t / 0.004) * level * 0.5);
+}
+
 function readWav(file) {
   const bytes = readFileSync(file);
   let [offset, format, data] = [12, null, null];
@@ -228,6 +253,53 @@ const PARTS = {
     bass(track, 'D2', from + long * 0.45, long * 0.5, 0.8);
     pad(track, ['D3', 'A3', 'D4', 'E4', 'F#4'], from + long * 0.43, long * 0.52, { level: 1, attack: 1.3 });
     for (const [k, note] of ['D5', 'E5', 'F#5', 'A5', 'B5', 'D6'].entries()) bell(track, note, from + 0.5 + k * long * 0.105, 0.75);
+  },
+  /** The Starship film, cut by cut: loud where there is air, music where there is none. */
+  liftoff: (track, from, long) => {
+    noise(track, rumble, from, long, { level: 1.5, cut: 900, loudAt: share => 0.35 + 0.65 * soft(share / 0.45) });
+    noise(track, crackle, from, long, { level: 1.5, cut: 5200, loudAt: share => soft((share - 0.12) / 0.5) });
+    bass(track, 'D1', from, long + 1, 0.6);
+    pad(track, ['D3', 'A3', 'D4'], from, long + 1.4, { level: 0.8, attack: long * 0.7 });
+  },
+  climb: (track, from, long) => {
+    strike(track, from, 0.9);
+    noise(track, rumble, from, long, { level: 1.7, cut: 1200 });
+    noise(track, crackle, from, long, { level: 1.9, cut: 6500, loudAt: share => 1 - 0.45 * share });
+  },
+  staging: (track, from, long) => {
+    strike(track, from, 1);
+    noise(track, rumble, from, long, { level: 0.7, cut: 130, loudAt: share => 1 - 0.6 * share });
+    bass(track, 'Bb1', from, long, 0.8);
+    pad(track, ['Bb2', 'F3', 'A3', 'D4'], from, long, { level: 1, attack: 0.5, release: 1.4 });
+    bell(track, 'F5', from + long * 0.35, 0.8);
+    bell(track, 'A5', from + long * 0.65, 0.8);
+  },
+  catch: (track, from, long) => {
+    strike(track, from, 1);
+    noise(track, booms, from + 0.1, 1.2, { level: 0.7, cut: 700, wet: 0.5 });
+    noise(track, rumble, from, long, { level: 1.1, cut: 700, loudAt: share => 1 - 0.75 * soft((share - 0.6) / 0.4) });
+    noise(track, crackle, from, long, { level: 0.8, cut: 4200, loudAt: share => 1 - soft((share - 0.55) / 0.4) });
+    pad(track, ['G2', 'D3', 'B3'], from, long, { level: 0.9, attack: 0.6, release: 1.2 });
+  },
+  satellites: (track, from, long) => {
+    strike(track, from, 0.7);
+    bass(track, 'E1', from, long, 0.7);
+    pad(track, ['E3', 'B3', 'D4', 'G4'], from, long, { level: 1.05, attack: 0.4, release: 1.4 });
+    for (const [k, note] of ['B5', 'D6', 'E5'].entries()) bell(track, note, from + 0.15 + k * long * 0.28, 0.75);
+  },
+  're-entry': (track, from, long) => {
+    strike(track, from, 1);
+    noise(track, hiss, from, long, { level: 0.75, cut: 420, loudAt: share => 0.3 + 0.7 * soft(share / 0.8), wet: 0.3 });
+    bass(track, 'A1', from, long, 0.85);
+    pad(track, ['A2', 'E3', 'G3', 'C#4'], from, long, { level: 1.05, attack: 0.5, release: 0.9, brightness: 1.2 });
+  },
+  touchdown: (track, from, long) => {
+    strike(track, from, 1.1);
+    noise(track, rumble, from, long * 0.78, { level: 1, cut: 650, loudAt: share => 1 - soft((share - 0.6) / 0.4) });
+    noise(track, crackle, from, long * 0.74, { level: 0.65, cut: 4000, loudAt: share => 1 - soft((share - 0.4) / 0.6) });
+    bass(track, 'D2', from, long * 0.55, 0.85);
+    pad(track, ['D3', 'F#3', 'A3', 'D4', 'F#4'], from, long * 0.55, { level: 1.1, attack: 0.7, release: 1.8 });
+    for (const [k, note] of ['A4', 'D5', 'F#5'].entries()) bell(track, note, from + long * (0.36 + k * 0.1), 0.9);
   },
 };
 
@@ -322,6 +394,7 @@ function writeM4a(name, [left, right]) {
 }
 
 function compose(name, parts) {
+  if (only && only !== name) return;
   const track = new Track(parts.reduce((sum, [, seconds]) => sum + seconds, 0));
   let from = 0;
   for (const [part, seconds] of parts) {
@@ -340,7 +413,9 @@ function compose(name, parts) {
 }
 
 const acts = Object.keys(ACT_SECONDS);
-const actOfCut = cut => acts.findLast(act => cut.from >= startOf(act));
+const actOfScene = ({ takes: [{ from }] }) => acts.findLast(act => from >= startOf(act));
 compose('ride', Object.entries(ACT_SECONDS));
-compose('ride-short', acts.map(act => [act, CUTS.filter(cut => actOfCut(cut) === act).reduce((sum, cut) => sum + cut.seconds, 0)]));
+compose('ride-short', acts.map(act => [act, SCENES.filter(scene => actOfScene(scene) === act).reduce((sum, { seconds }) => sum + seconds, 0)]));
 compose('tonight', [['pass', TONIGHT_SECONDS]]);
+seed = FIRST_SEED + 1; // sounds the same when it is composed alone
+compose('starship-short', FLIGHT_CUTS.map(({ moment, seconds }) => [moment === 'home' ? 'touchdown' : moment, seconds]));

@@ -29,8 +29,13 @@ export function trackRide(step: 'open' | 'depart' | 'arrive') {
   trackEvent('ride', { event_category: 'ride', step });
 }
 
+/** How far people get on the flight of Starship. */
+export function trackStarship(step: 'open' | 'launch' | 'home') {
+  trackEvent('starship', { event_category: 'starship', step });
+}
+
 /** A picture or video that was made to be shared, and what became of it. */
-export function trackCreation(kind: 'ride' | 'tonight', medium: 'picture' | 'video', outcome: string) {
+export function trackCreation(kind: 'ride' | 'tonight' | 'starship', medium: 'picture' | 'video', outcome: string) {
   trackEvent('creation', { event_category: 'share', kind, medium, outcome });
 }
 

@@ -35,6 +35,9 @@
     "build-ride-moon": "node scripts/build-ride-moon.mjs",
     "build-near-side": "node scripts/build-near-side.mjs",
     "build-ride-music": "vite-node --config vitest.config.ts scripts/build-ride-music.mjs",
+    "build-starship-flight": "node scripts/build-starship-flight.mjs",
+    "build-starship-clouds": "node scripts/build-starship-clouds.mjs",
+    "build-starbase-pad": "node scripts/build-starbase-pad.mjs",
     "build-sky-figures": "node scripts/build-sky-figures.mjs",
     "build-star-distances": "node scripts/build-star-distances.mjs",
     "test": "vitest run"

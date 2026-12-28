@@ -52,15 +52,21 @@ npm run build-ground-detail -- <folder>   # what grass, soil, paving and rock lo
 
 # The ride to space and the picture of tonight's sky
 npm run build-ride-moon -- <download-dir> [east|west]   # the edges of the Moon, 0.6 GB of sources for each → public/textures/ride/, public/data/ride/
-npm run build-ride-music -- <dir>   # composes the music; macOS only → public/audio/*.m4a
+npm run build-ride-music -- <dir> [--only=starship-short]   # composes the music; macOS only → public/audio/*.m4a
 npm run build-near-side             # relief of the Moon for the posters → public/textures/cinema/moon-*.webp
 npm run build-sky-figures           # constellation lines → public/data/sky-figures.json
 npm run build-star-distances -- [saved-answer.csv]   # named stars by distance, ESA Hipparcos → public/data/star-distances.json
+
+# Starship Flight 16
+npm run build-starship-flight       # solves the flight for its published times, 4 s → public/data/starship-flight-16.json
+npm run build-starbase-pad -- <w3_pad.glb>   # Pad 2 with moving arms, from starship-blender → public/models/starbase-pad-2.glb
+npm run build-starship-clouds -- <work-dir> [launch|booster|ship] [--light-only]   # the steam at the pad as a flow, and the light in it; needs clang++, 4 GB and many minutes → public/data/starship-clouds/*.webp
+python scripts/starship/land.py <download-dir> [land] [near] [close] [water]   # photos of the land around the pads; needs numpy, scipy, Pillow, rasterio → public/textures/starship/land*.webp
 ```
 
 `npm run lint` does not work: eslint is neither a dependency nor configured. `next.config.mjs` sets `typescript.ignoreBuildErrors: true`, so **a passing build does not mean the types are clean**.
 
-The tests cover positions, eclipses, clock, scale, the Artemis trajectory (all checked against JPL Horizons values in `tests/fixtures/`), the catalogue and its conversion, what is overhead, city search, shared links, the start page (who sees it, framing, day and night), the clouds at the date line, the solar system (against Horizons), nebula positions, spacecraft and landing places (orbits against Horizons, the Sun against the labels of photos), meteor showers, the ride to space (that it never jumps, spins, or flies through the ground, however its film is cut), tonight's sky (against an almanac), local times, the music in videos and the space sites (sizes against published ones, level pads, flame pits, that nothing mapped stands inside a rocket). Nothing tests the UI or rendering; check those in a browser.
+The tests cover positions, eclipses, clock, scale, the Artemis trajectory (all checked against JPL Horizons values in `tests/fixtures/`), the catalogue and its conversion, what is overhead, city search, shared links, the start page (who sees it, framing, day and night), the clouds at the date line, the solar system (against Horizons), nebula positions, spacecraft and landing places (orbits against Horizons, the Sun against the labels of photos), meteor showers, the ride to space (that it never jumps, spins, or flies through the ground, however its film is cut), tonight's sky (against an almanac), Starship's flight (published times, stages that do not touch, a landing in the arms) and its film (cameras outside the hull and above the ground), local times, the music in videos and the space sites (sizes against published ones, level pads, flame pits, that nothing mapped stands inside a rocket). Nothing tests the UI or rendering; check those in a browser.
 
 Never hand-edit the baked files; rerun the scripts. None of them runs as part of `npm run build`. The JWST file ends on 2029-01-01; after that the app falls back to the L2 point until it is refetched.
 
@@ -145,13 +151,13 @@ Each post is a film poster: one real scene, one giant word that stands inside it
 
 - `darkroom.ts` develops every poster and film frame: the scene is drawn with its full range of brightness, then come glow, exposure, a film's curve, colours, vignette and grain. Scenes for it must give out linear light, without tone mapping. The ride is already tone-mapped, so `picture-light.ts` turns it back into light first, and calms white clouds where words will stand.
 - `night-earth.ts`, `station-shot.ts`, `planet-shot.ts`, `moon-shot.ts`, `orbit-shot.ts` and `swarm-shot.ts` are the sets. The Moon's shadows follow from measured heights (`scripts/build-near-side.mjs`).
-- `lettering.ts` sets the words in Jost. It spaces letters one by one, because Safari cannot space those of a canvas. Load the typeface with `loadPosterFont()` first: a canvas falls back to another one without a word.
+- `lettering.ts` sets the words in Jost. It spaces letters one by one, because Safari cannot space those of a canvas. Load the typeface with `loadPosterFont()` first: a canvas falls back to another one without a word. A name on two lines moves down, clear of the small line above it.
 - A texture lookup that wraps around the sky must choose its longitude in the same way in neighbouring pixels (`stars.ts`), or the graphics chip picks its blurriest copy there.
 - Each stage is a WebGL context of its own beside the globe's. Browsers allow only a few, so always `close()` it.
 
 ### Pictures and videos to share (`components/share/`, `lib/share/`)
 
-- Both features hand `ShareStudio` a `paint` and a `film` function. `movie.ts` packs the video on the visitor's own device (H.264, through mediabunny, which is loaded only then). Nothing is uploaded.
+- The ride, tonight's sky and Starship hand `ShareStudio` a `paint` and a `film` function. `movie.ts` packs the video on the visitor's own device (H.264, through mediabunny, which is loaded only then). Nothing is uploaded.
 - Many Android phones cannot make H.264 in its High profile, so `findEncoding` also asks for Main and Baseline.
 - Posts are painted by the processor (`lib/tonight/paper.ts`): on an Android test phone the graphics chip lost the stars when one canvas was drawn onto another.
 - The globe rests while the studio covers it (`frameloop` in `components/earth-scene.tsx`). Otherwise it slows the making of a video down many times over.
@@ -159,7 +165,7 @@ Each post is a film poster: one real scene, one giant word that stands inside it
 - Posts use only the app's own views and music. The licences of the land, the nebula photo and Saturn's radio sound ask for a credit on them (`creditAt` in `lib/ride/souvenir.ts`).
 - Phones get their own share sheet with **only the file** and an empty title: with words beside it, Instagram offers no stories or drops out of the list. No web page can hand Instagram a file in any other way.
 - The Instagram button is always there. Without a share sheet (computers, old browsers, plain http) it saves the file and shows the steps by hand (`instagram.ts`). On iPhones, downloads land in Files, where Instagram does not look, so the steps lead to Photos.
-- `/ride` and `/tonight` are pages for the sake of their link pictures (`public/share-ride.jpg`, `public/share-tonight.jpg`). A script in the head turns them into `/?open=ride` and `/?open=tonight` before anything is drawn.
+- `/ride`, `/tonight` and `/starship` are pages for the sake of their link pictures (`public/share-*.jpg`). A script in the head turns them into `/?open=ride` and so on before anything is drawn.
 - `navigator.share`, video encoding and the clipboard need https (or localhost). On a phone in the home network, test with the deployed site.
 
 ### Clouds on the globe
@@ -227,6 +233,26 @@ Today's clouds come from a daily NASA mosaic that begins and ends at the date li
 
 - **Artemis II** (`components/simulations/artemis-ii-simulation.tsx` + `lib/artemis-data.ts`): replays the flown mission on its JPL Horizons trajectory (J2000 km), driving the whole scene's date. The first ~3.4 h are reconstructed, because Horizons starts later. Distances quoted to the user are from Earth's surface.
 - **Starlink**: highlights the real Starlinks in the catalogue and draws *estimated* laser links between neighbours (`lib/starlink-links.ts`); SpaceX does not publish the real ones.
+- **Starship Flight 16** (`components/starship/`, `lib/starship/`): the first card in the menu, `?open=starship`, `/starship`. A film like the ride, so it is a world of its own (`lib/world-store.ts`) and not one of `SIMULATION_IDS`.
+
+### Starship Flight 16 (`components/starship/`, `lib/starship/`)
+
+Five minutes out of 22.5 hours. Like the ride, everything follows from the film time (`RidePlayer`, `Controls` and the globe's land are the ride's).
+
+- **What is real:** SpaceX published times, engines, propellant and the orbit, but no path and no weights. `scripts/starship/` looks for the flight that obeys the laws of motion and meets every published time; `facts.mjs` keeps what is known apart from what is assumed. Speeds and heights on screen are labelled as computed. Do not take numbers from live telemetry sites: the ones that have them forbid it.
+- `film.ts` has the running order, `director.ts` the cameras (the film's own, chase, on board, tower), in metres on **pad axes**: x east, y up, z south, from the launch mount. `flight.ts` gives the state of both stages at any moment.
+- There are two pictures, never both at once: near the ground the site itself (`site.tsx`, the Space Sites' ground, light and tone curve), above it the ride's globe with the rocket in front (`starship-scene.tsx`). `stage-frame.ts` moves the origin of the drawing close to what is looked at, because a graphics card cannot place a flap from a thousand km away.
+- The rocket is the Space Sites' model (`sites/models/rocket/starship.ts`), taken apart by `vehicles.ts`. The flames (`exhaust.ts`) and the glowing air (`plasma.ts`) are marched through in the shader. The steam at the pad was computed beforehand, moment by moment (`lib/starship/cloud-times.json`), so that it can be searched through as well: `cloud-volume.ts` lays the files out on the graphics card, `cloud-shader.ts` looks through them. Cold air and vented gas (`vents.ts`, `vapour.ts`) are drawn like the flames.
+- `film-camera.ts` takes the pictures. On the site: the scene in its full range of light, then the clouds at half the size, haze and the clouds' shadows, fire (everything on `FIRE_LAYER`), the clouds in front of it, glow, and the tone curve. In space `finishDrawing` only adds glow, contrast and grain. Pictures to keep get none of the last steps, because the darkroom adds its own.
+- Tiles and plasma glow by Planck's law at the temperature that the heat of re-entry gives them (`skin.ts`, `lib/starship/atmosphere.ts`).
+- The clouds seen from space are those of the two days of the flight, each from the satellite that has no seam in view (`cloudsOf`). At night the cities come from NASA's Black Marble (`lights` in `ground-loader.ts`). Along coasts the land's mosaic is glued together from many days, so `uEvenSea` takes the colour of the water from the photo of the day. The ride uses none of this.
+- **Flight data** (`telemetry.tsx`, `flight-data.tsx`, `flight-curve.tsx`, `flight-map.tsx`): `readouts.ts` works the numbers out of the computed path and the US Standard Atmosphere, `readout-words.ts` writes them. Whatever rests on an assumed weight or on a rule of thumb carries a "≈".
+- The land is made ready 4 seconds ahead and downloaded 25 seconds ahead. "around" circles the Earth in 14 seconds: there the land is six times softer (`landSoftnessOf`), or it would need thousands of files. Pictures to share are always sharp, and nothing is loaded for the night side.
+- With reduced motion, each take is one still view (`stillAt`), so draw at `player.shownTime`, never at `player.time`.
+- Every part is drawn once behind the curtain before the start (`REHEARSAL`), because its first time takes long. `PaceKeeper` draws fewer pixels on a device that cannot keep up.
+- The sound is made on the spot from noise (`flight-sound.ts`): loops play by themselves, and the picture only turns the volumes, so a slow picture cannot make it stutter. There is almost none where there is no air.
+- `souvenir.ts` has the moments, words and cuts to share, `flight-studio.ts` draws them. The pictures of the site have the Space Sites' tone curve, which `picture-light.ts` needs to know. "Caught" may only stand on a picture taken after the catch; a test watches over it.
+- The start pictures (`public/textures/starship/launch-*.webp`) and the link picture (`public/share-starship.jpg`) are drawn by the app's own scene.
 
 ### Lighting
 

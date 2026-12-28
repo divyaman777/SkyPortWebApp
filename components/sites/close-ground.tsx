@@ -78,7 +78,14 @@ function meshOf({ heights, notes }: Ground): THREE.BufferGeometry {
   return geometry;
 }
 
-export function CloseGround({ ground, onPhoto }: { ground: Ground; onPhoto: (photo: THREE.Texture | null) => void }) {
+interface CloseGroundProps {
+  ground: Ground;
+  /** Another photo than the square's own; a file in the public folder. */
+  photoFile?: string;
+  onPhoto: (photo: THREE.Texture | null) => void;
+}
+
+export function CloseGround({ ground, photoFile, onPhoto }: CloseGroundProps) {
   const { gl } = useThree();
   const geometry = useMemo(() => meshOf(ground), [ground]);
   const slopes = useMemo(() => slopesOf(ground), [ground]);
@@ -94,7 +101,7 @@ export function CloseGround({ ground, onPhoto }: { ground: Ground; onPhoto: (pho
     let isGone = false;
     const loader = new THREE.TextureLoader().setPath(FOLDER);
     const loaded: THREE.Texture[] = [];
-    Promise.all(['', '-kinds', '-shade'].map(part => loader.loadAsync(`${ground.siteId}${part}.webp`)))
+    Promise.all([photoFile ?? `${ground.siteId}.webp`, `${ground.siteId}-kinds.webp`, `${ground.siteId}-shade.webp`].map(file => loader.loadAsync(file)))
       .then(([photo, kindsMap, shadeMap]) => {
         loaded.push(photo, kindsMap, shadeMap);
         if (isGone) return loaded.forEach(texture => texture.dispose());
@@ -114,7 +121,7 @@ export function CloseGround({ ground, onPhoto }: { ground: Ground; onPhoto: (pho
       onPhoto(null);
       loaded.forEach(texture => texture.dispose());
     };
-  }, [gl, ground, kinds, shade, material, onPhoto]);
+  }, [gl, ground, photoFile, kinds, shade, material, onPhoto]);
   useEffect(() => () => geometry.dispose(), [geometry]);
   useEffect(() => () => { material.dispose(); slopes.dispose(); }, [material, slopes]);
 

@@ -10,6 +10,7 @@
  *   ?world=m42                      a nebula, a star cluster or another galaxy
  *   ?site=ksc-lc-39b                a space site on the ground
  *   ?open=ride                      the ride to space; ?open=tonight is the picture of tonight's sky
+ *   ?open=starship                  the flight of Starship
  *   ?landing=apollo-11              a landing place on the Moon or Mars, or a craft there (yutu)
  * Views that are the default for what is selected are left out.
  */
@@ -108,7 +109,7 @@ export function parseSharedView(query: string): SharedView {
 export const isDefaultView = (view: SharedView): boolean =>
   !view.place && !view.feature && !view.satellite && !view.cameraMode && view.simulations.length === 0 && !view.time;
 
-const FEATURE_NAMES: Record<Feature, string> = { ride: 'the ride to space', tonight: 'your sky tonight' };
+const FEATURE_NAMES: Record<Feature, string> = { ride: 'the ride to space', tonight: 'your sky tonight', starship: 'the flight of Starship' };
 
 /** What a link leads to, if that has a name we know without the catalogue. */
 export function nameOf({ place, feature, satellite }: SharedView): string | null {

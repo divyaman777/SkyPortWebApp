@@ -49,13 +49,28 @@ export interface CloseNotes {
   fences?: { line: Offset[]; height: number; isWall?: true }[];
 }
 
+/** Files hold the step from each height to the next, in centimetres. */
+function unpack(bytes: Uint8Array): Float32Array {
+  const steps = new Int16Array(bytes.buffer, bytes.byteOffset, bytes.byteLength / 2);
+  let centimetres = 0;
+  return Float32Array.from(steps, step => (centimetres += step) / 100);
+}
+
 export class CloseGround {
   readonly heights: Float32Array;
 
-  constructor(readonly siteId: string, readonly notes: CloseNotes, bytes: Uint8Array) {
-    const steps = new Int16Array(bytes.buffer, bytes.byteOffset, bytes.byteLength / 2);
-    let centimetres = 0;
-    this.heights = Float32Array.from(steps, step => (centimetres += step) / 100);
+  /** @param heights in metres, or packed as in the files */
+  constructor(readonly siteId: string, readonly notes: CloseNotes, heights: Uint8Array | Float32Array) {
+    this.heights = heights instanceof Float32Array ? heights : unpack(heights);
+  }
+
+  /** A copy with other heights: `change` gets offsets from the place's origin and the height there. */
+  reshaped(change: (east: number, north: number, height: number) => number, things: Thing[] = this.notes.things): CloseGround {
+    const { at, size } = this.notes;
+    const metres = size / (CLOSE_SIDE - 1);
+    const heights = this.heights.map((height, k) =>
+      change(at[0] - size / 2 + (k % CLOSE_SIDE) * metres, at[1] + size / 2 - Math.floor(k / CLOSE_SIDE) * metres, height));
+    return new CloseGround(this.siteId, { ...this.notes, things }, heights);
   }
 
   /** Offsets from the place's origin. */

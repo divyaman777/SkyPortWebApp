@@ -2,13 +2,14 @@
 
 /** The real ground: satellite and aerial photos over measured heights. */
 
-import { useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { CloseGround } from '@/lib/sites/closeup';
 import { GRID, SIDE, type NearSquare, type Square, type Terrain } from '@/lib/sites/terrain';
 import { groundMaterial, loadGroundDetail, KINDS_VARIABLES, KINDS_VERTEX, PHOTO_EXPOSURE } from './ground-material';
 import { bandsBetween, rimOf, ringsBelow } from './ground-rim';
+import { HORIZON_SIZE_M } from '@/lib/sites/horizon';
 import { Horizon } from './horizon';
 
 const PHOTO_FOLDER = '/textures/sites/';
@@ -40,6 +41,38 @@ const inScene = ({ east, north, size }: Square) => new THREE.Vector3(east, -nort
 
 type Cut = THREE.IUniform<THREE.Vector3>;
 const wideGroundMaterial = (cut: Cut) => groundMaterial({ name: 'wide', defines: { PATCH_SIZES: '2' }, declare: CUT_VARIABLES, afterPhoto: CUT, uniforms: { uCut: cut } });
+
+/** A sharper photo of the land around the place, for cameras that fly over it, and a map that is white where there is water: files in the public folder, and metres across. */
+export interface FlownOver { around: string; water: string; size: number; near: string }
+
+const AROUND_VARIABLES = 'uniform sampler2D uAround, uAroundWater;\nuniform float uAroundSize, uHasAround;\nvec2 knownWater; // how wet, and how sure that is';
+const AROUND = /* glsl */ `
+  {
+    vec2 aroundUv = vGround.xz / uAroundSize * vec2(1.0, -1.0) + 0.5;
+    vec2 aroundOff = abs(aroundUv - 0.5) * 2.0;
+    float isAround = (1.0 - smoothstep(0.9, 0.995, max(aroundOff.x, aroundOff.y))) * uHasAround;
+    diffuseColor.rgb = mix(diffuseColor.rgb, texture2D(uAround, aroundUv).rgb, isAround);
+    knownWater = vec2(texture2D(uAroundWater, aroundUv).r, isAround);
+  }`;
+
+/** The same, but towards its edge it melts into the photo of the land beyond, which `userData.setWide` hands it; `userData.setAround` takes the sharper photo and its water. */
+function meltingWideMaterial(square: Square, cut: Cut, size: number): THREE.MeshStandardMaterial {
+  const [beyond, hasBeyond, around, water, hasAround] = [{ value: null as THREE.Texture | null }, { value: 0 }, { value: null as THREE.Texture | null }, { value: null as THREE.Texture | null }, { value: 0 }];
+  const material = groundMaterial({
+    name: 'wide-melting', defines: { PATCH_SIZES: '2', KNOWS_WATER: '' }, declare: CUT_VARIABLES + EDGE_VARIABLES + AROUND_VARIABLES, afterPhoto: CUT + EDGE_BLEND + AROUND,
+    uniforms: { uAround: around, uAroundWater: water, uHasAround: hasAround, uAroundSize: { value: size }, uCut: cut, uWide: beyond, uHasWide: hasBeyond, uWideSquare: { value: new THREE.Vector3(0, 0, HORIZON_SIZE_M) }, uSharpSquare: { value: inScene(square) } },
+  });
+  material.userData.setWide = (texture: THREE.Texture) => {
+    beyond.value = texture;
+    hasBeyond.value = 1;
+  };
+  material.userData.setAround = (photo: THREE.Texture, waterMap: THREE.Texture) => {
+    around.value = photo;
+    water.value = waterMap;
+    hasAround.value = 1;
+  };
+  return material;
+}
 
 /** `userData.setWide` hands it the wide photo once that has loaded, `setKinds` what the ground is made of. */
 function sharpGroundMaterial(square: Square, wideSquare: Square, cut: Cut): THREE.MeshStandardMaterial {
@@ -135,9 +168,11 @@ interface SiteGroundProps {
   close: CloseGround | null;
   /** Called once the wide photo is on the ground. */
   onReady: () => void;
+  /** Set where the camera flies over the land: from high above, the edge of the wide photo would show. */
+  flownOver?: FlownOver;
 }
 
-export function SiteGround({ placeId, terrain, close, onReady }: SiteGroundProps) {
+export function SiteGround({ placeId, terrain, close, onReady, flownOver }: SiteGroundProps) {
   const { gl } = useThree();
   useEffect(loadGroundDetail, []);
   const { far, near } = terrain.notes;
@@ -148,7 +183,8 @@ export function SiteGround({ placeId, terrain, close, onReady }: SiteGroundProps
   useEffect(() => {
     cut.value = close ? new THREE.Vector3(close.notes.at[0], -close.notes.at[1], close.notes.size) : NO_CUT;
   }, [cut, close]);
-  const farMaterial = useMemo(() => wideGroundMaterial(cut), [cut]);
+  const farMaterial = useMemo(() => (flownOver ? meltingWideMaterial(far, cut, flownOver.size) : wideGroundMaterial(cut)), [far, cut, flownOver]);
+  const meltInto = useCallback((photo: THREE.Texture) => farMaterial.userData.setWide?.(photo), [farMaterial]);
   const nearMaterials = useMemo(() => near.map(square => (square.photo ? sharpGroundMaterial(square, far, cut) : farMaterial)), [near, far, farMaterial, cut]);
   const farGeometry = useMemo(() => {
     const covered = near.map(covers);
@@ -163,7 +199,7 @@ export function SiteGround({ placeId, terrain, close, onReady }: SiteGroundProps
     let isGone = false;
     const loader = new THREE.TextureLoader().setPath(PHOTO_FOLDER);
     const textures: THREE.Texture[] = [];
-    const show = async (file: string, material: THREE.MeshStandardMaterial): Promise<THREE.Texture | null> => {
+    const load = async (file: string): Promise<THREE.Texture | null> => {
       const texture = await loader.loadAsync(file);
       if (isGone) {
         texture.dispose();
@@ -173,6 +209,11 @@ export function SiteGround({ placeId, terrain, close, onReady }: SiteGroundProps
       texture.colorSpace = THREE.SRGBColorSpace;
       texture.anisotropy = gl.capabilities.getMaxAnisotropy();
       gl.initTexture(texture);
+      return texture;
+    };
+    const show = async (file: string, material: THREE.MeshStandardMaterial): Promise<THREE.Texture | null> => {
+      const texture = await load(file);
+      if (!texture) return null;
       material.map = texture;
       material.color.set('#ffffff');
       material.needsUpdate = true;
@@ -183,6 +224,8 @@ export function SiteGround({ placeId, terrain, close, onReady }: SiteGroundProps
       if (!wide) return;
       beyondMaterial.color.copy(edgeColor(wide.image as CanvasImageSource));
       onReady();
+      const [around, water] = flownOver ? await Promise.all([load(flownOver.around), load(flownOver.water)]) : [null, null];
+      if (around && water) farMaterial.userData.setAround(around, water);
       nearMaterials.forEach(({ userData }) => userData.setWide?.(wide));
       await Promise.all(near.map(async ({ photo }, k) => {
         if (!photo) return;
@@ -191,7 +234,7 @@ export function SiteGround({ placeId, terrain, close, onReady }: SiteGroundProps
           textures.push(kinds);
           nearMaterials[k].userData.setKinds(kinds);
         }
-        await show(photo.file, nearMaterials[k]);
+        await show(flownOver && k === 0 ? flownOver.near : photo.file, nearMaterials[k]);
       }));
     };
     showAll().catch(error => {
@@ -202,7 +245,7 @@ export function SiteGround({ placeId, terrain, close, onReady }: SiteGroundProps
       isGone = true;
       textures.forEach(texture => texture.dispose());
     };
-  }, [gl, far, near, farMaterial, nearMaterials, beyondMaterial, onReady]);
+  }, [gl, far, near, farMaterial, nearMaterials, beyondMaterial, onReady, flownOver]);
 
   useEffect(() => () => { [farGeometry, ...nearGeometries].forEach(geometry => geometry.dispose()); }, [farGeometry, nearGeometries]);
   useEffect(() => () => { [farMaterial, ...nearMaterials].forEach(material => material.dispose()); }, [farMaterial, nearMaterials]);
@@ -211,7 +254,7 @@ export function SiteGround({ placeId, terrain, close, onReady }: SiteGroundProps
     <>
       <mesh geometry={farGeometry} material={farMaterial} receiveShadow castShadow />
       {nearGeometries.map((geometry, k) => <mesh key={k} geometry={geometry} material={nearMaterials[k]} receiveShadow castShadow />)}
-      <Horizon placeId={placeId} notes={terrain.notes} beyond={beyondMaterial} />
+      <Horizon placeId={placeId} notes={terrain.notes} beyond={beyondMaterial} onPhoto={meltInto} />
     </>
   );
 }

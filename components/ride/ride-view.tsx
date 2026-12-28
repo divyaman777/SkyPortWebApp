@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { preconnect } from 'react-dom';
 import { Share2, X } from 'lucide-react';
 import { CitySearch } from '@/components/share/city-search';
+import { useStudio } from '@/components/share/use-studio';
 import { stationAt, useRidePlan } from '@/hooks/use-ride-plan';
 import { trackRide } from '@/lib/analytics';
 import { formatDistance, KM_PER_LIGHT_YEAR } from '@/lib/distance-words';
@@ -20,9 +21,8 @@ import { setTonightOpen } from '@/lib/tonight/tonight-store';
 import { useView } from '@/lib/view-store';
 import { openWorld } from '@/lib/world-store';
 import { Captions, Controls, DistanceFromHome, useEachFrame } from './ride-overlay';
-import { RideScene } from './ride-scene';
+import { RideScene, type RideStage } from './ride-scene';
 import { RideShare } from './ride-share';
-import { useStudio } from './ride-studio';
 
 const SKIP_SECONDS = 5;
 
@@ -74,7 +74,7 @@ export default function RideView() {
   const [progress, setProgress] = useState(0);
   const [director, setDirector] = useState<Director | null>(null);
   const [sharing, setSharing] = useState<{ snappedAt: number | null } | null>(null);
-  const { studio, onStage, openStage, closeStage } = useStudio();
+  const { studio, onStage, openStage, closeStage } = useStudio<RideStage>();
   const sound = useSound(player);
   const isReady = director !== null && director.plan === plan;
   const facts = useMemo(() => director && factsOf(director), [director]);

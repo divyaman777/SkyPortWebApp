@@ -31,6 +31,9 @@ export const stationCamera = newCamera();
 /** The station's own axes, metres from the round window of the Cupola. */
 export const cupolaCamera = newCamera();
 
+/** The clouds are too coarse to be flown through: between these heights, km, they come into view. */
+export const CLOUDS_COME = { from: 16, to: 95 };
+
 export const rideFrame = {
   shot: null as Shot | null,
   altitudeKm: 0,
@@ -40,6 +43,11 @@ export const rideFrame = {
   isEarthNear: true,
   /** The Earth stands behind the Moon and must be drawn first. */
   isMoonInFront: false,
+  /** The photographed ground gets lamps and moonlight where the Sun is down. */
+  seesNight: false,
+  cloudsCome: CLOUDS_COME,
+  /** 1 = the open sea is one even blue: the photos show it as a patchwork of different days. */
+  evenSea: 0,
 };
 
 const EARTH_IS_A_DOT_FROM_KM = 4e6;
@@ -116,7 +124,7 @@ export function applyShot(shot: Shot, { stage }: Director, aspect: number, heigh
 /** Gives the clock and the shared state back to the other worlds. */
 export function releaseFrame(): void {
   setSimTimeOverride(null);
-  rideFrame.shot = null;
+  Object.assign(rideFrame, { shot: null, seesNight: false, evenSea: 0, cloudsCome: CLOUDS_COME });
   telescope.away = 0;
   flight.share = 0;
 }

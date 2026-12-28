@@ -7,7 +7,7 @@ import { Camera, Pause, Play, Volume2, VolumeX, X } from 'lucide-react';
 import { formatDistance } from '@/lib/distance-words';
 import { actName, captionAt, captionStrength, type Caption } from '@/lib/ride/captions';
 import type { Director } from '@/lib/ride/director';
-import { ACTS, FILM_SECONDS } from '@/lib/ride/film';
+import { ACTS } from '@/lib/ride/film';
 import { usePlayer, type RidePlayer } from '@/lib/ride/ride-player';
 
 /** Calls back on every animation frame. */
@@ -52,18 +52,28 @@ export function DistanceFromHome({ director, player }: { director: Director; pla
   return <div className="ride-distance"><span ref={value} /><small>from {director.plan.city.name}</small></div>;
 }
 
-function Timeline({ player }: { player: RidePlayer }) {
+/** What the bar at the bottom knows about a film. */
+export interface FilmGuide {
+  /** For people who cannot see the bar. */
+  label: string;
+  /** Film times at which a new part begins. */
+  marks: readonly number[];
+  nameAt: (time: number) => string;
+}
+const RIDE_GUIDE: FilmGuide = { label: 'Place in the ride', marks: ACTS.slice(1).map(({ from }) => from), nameAt: actName };
+
+function Timeline({ player, guide }: { player: RidePlayer; guide: FilmGuide }) {
   const bar = useRef<HTMLDivElement>(null);
   const done = useRef<HTMLDivElement>(null);
   const isDragging = useRef(false);
   useEachFrame(() => {
-    if (done.current) done.current.style.transform = `scaleX(${player.time / FILM_SECONDS})`;
+    if (done.current) done.current.style.transform = `scaleX(${player.time / player.length})`;
     bar.current?.setAttribute('aria-valuenow', String(Math.round(player.time)));
-    bar.current?.setAttribute('aria-valuetext', actName(player.time));
+    bar.current?.setAttribute('aria-valuetext', guide.nameAt(player.time));
   });
   const seekTo = (e: PointerEvent) => {
     const { left, width } = bar.current!.getBoundingClientRect();
-    player.seek(((e.clientX - left) / width) * FILM_SECONDS);
+    player.seek(((e.clientX - left) / width) * player.length);
   };
   return (
     <div
@@ -71,16 +81,16 @@ function Timeline({ player }: { player: RidePlayer }) {
       className="ride-timeline"
       role="slider"
       tabIndex={0}
-      aria-label="Place in the ride"
+      aria-label={guide.label}
       aria-valuemin={0}
-      aria-valuemax={FILM_SECONDS}
+      aria-valuemax={Math.round(player.length)}
       onPointerDown={e => { isDragging.current = true; e.currentTarget.setPointerCapture(e.pointerId); seekTo(e); }}
       onPointerMove={e => { if (isDragging.current) seekTo(e); }}
       onPointerUp={() => { isDragging.current = false; }}
       onPointerCancel={() => { isDragging.current = false; }}
     >
       <div className="ride-timeline-track"><div ref={done} /></div>
-      {ACTS.slice(1).map(act => <i key={act.id} style={{ left: `${(act.from / FILM_SECONDS) * 100}%` }} />)}
+      {guide.marks.map(from => <i key={from} style={{ left: `${(from / player.length) * 100}%` }} />)}
     </div>
   );
 }
@@ -88,7 +98,7 @@ function Timeline({ player }: { player: RidePlayer }) {
 const QUIET_AFTER_MS = 2600;
 
 /** True while someone moves, touches or types, and always while the ride stands still. */
-function useIsAwake(isPlaying: boolean): boolean {
+export function useIsAwake(isPlaying: boolean): boolean {
   const [isAwake, setIsAwake] = useState(true);
   useEffect(() => {
     let timer = 0;
@@ -114,24 +124,27 @@ interface ControlsProps {
   onSoundToggle: () => void;
   onPhoto: () => void;
   onClose: () => void;
+  guide?: FilmGuide;
+  /** More buttons, between the sound and the camera. */
   children?: ReactNode;
 }
 
-export function Controls({ player, hasSound, onSoundToggle, onPhoto, onClose }: ControlsProps) {
+export function Controls({ player, hasSound, onSoundToggle, onPhoto, onClose, guide = RIDE_GUIDE, children }: ControlsProps) {
   const { isPlaying, isWaiting } = usePlayer(player);
   const isAwake = useIsAwake(isPlaying);
   return (
     <>
-      <button className="ride-round ride-close" onClick={onClose} aria-label="Leave the ride"><X /></button>
+      <button className="ride-round ride-close" onClick={onClose} aria-label="Back to the globe"><X /></button>
       {isWaiting && <p className="ride-waiting" role="status">Loading the view ahead…</p>}
       <div className={`ride-controls ${isAwake ? '' : 'is-quiet'}`}>
         <button className="ride-round" onClick={() => (isPlaying ? player.pause() : player.play())} aria-label={isPlaying ? 'Pause' : 'Go on'}>
           {isPlaying ? <Pause /> : <Play />}
         </button>
-        <Timeline player={player} />
+        <Timeline player={player} guide={guide} />
         <button className="ride-round" onClick={onSoundToggle} aria-label={hasSound ? 'Sound off' : 'Sound on'} aria-pressed={hasSound}>
           {hasSound ? <Volume2 /> : <VolumeX />}
         </button>
+        {children}
         <button className="ride-round" onClick={onPhoto} aria-label="Make a picture of this view"><Camera /></button>
       </div>
     </>

@@ -36,6 +36,7 @@ It runs entirely in the browser. No backend, no login, no ads. Just orbital mech
 
 - **Take me to space** — a 100-second ride from your own city, past the space station's window, over the edge of the Moon and behind Saturn into a nebula, on real land and at a moment when the station really passes
 - **My sky tonight** — a picture or video of what stands over you this evening, made for a story or a post: the space station over the real lights of your city, Saturn or the Moon close up, a constellation over the edge of the Earth, every satellite at once, or the star whose light is as old as you
+- **Starship Flight 16** — SpaceX's flight of 21 December 2026 as a five-minute film to look around in: launch, hot staging, both catches by the tower, satellites and re-entry, at the published times and on a computed path, with all flight data on screen and four cameras
 - **Live satellite positions** — SGP4 propagation from real TLE data (updated hourly from CelesTrak)
 - **10 hand-modelled 3D spacecraft** — ISS, Hubble, GOES, NOAA, Landsat 9, JWST, Tiangong, AO-91 CubeSat, Orion MPCV, and Starlink v2 Mini — built from primitives in React Three Fiber
 - **Live Artemis II tracking** — Real trajectory data straight from NASA's JPL Horizons system
@@ -253,6 +254,7 @@ Most models come from NASA; the ones NASA has none of are **built here in code**
 - **Space site terrain** — [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/) and the Geospatial Information Authority of Japan
 - **Space site positions** — facilities' own pages, © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors (ODbL), the FAA's obstacle file and [Launch Library 2](https://thespacedevs.com/llapi); each site lists its sources in the app
 - **Land below the ride** — [EOxCloudless](https://cloudless.eox.at) by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 & 2017, CC BY 4.0); heights from [Terrain Tiles on AWS](https://registry.opendata.aws/terrain-tiles/); clouds from NASA GIBS
+- **Starship Flight 16** — times, engines and propellant from [SpaceX](https://www.spacex.com/launches/starship-flight-16); the path, speeds and heights are computed, and weights, arms and flaps partly assumed. Land from USDA NAIP aerial photos and EOxCloudless; clouds of the two days from NOAA-20 and NOAA-21 (VIIRS) and city lights from NASA Black Marble, both through NASA GIBS. Launch pad from [starship-blender](https://github.com/CBL17/starship-blender), © 2026 CBL17 and contributors (MIT). Not connected with SpaceX
 - **City lights on the posters** — NASA Black Marble (Suomi NPP VIIRS), through NASA GIBS
 - **Milky Way** — [Deep Star Maps 2020](https://svs.gsfc.nasa.gov/4851), NASA/Goddard Space Flight Center Scientific Visualization Studio, Gaia DR2: ESA/Gaia/DPAC
 - **The Moon on the posters** — [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720), NASA's Scientific Visualization Studio, from LRO's camera and laser altimeter

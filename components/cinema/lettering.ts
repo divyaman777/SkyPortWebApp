@@ -27,6 +27,10 @@ const LINE_SPACING = 0.24;
 const LINE_SIZE = 30;
 const ROW_HEIGHT = 1.08;
 const WORD_WEIGHT = 300;
+const CAPITAL_HEIGHT = 0.72; // of the letters' size
+/** Of the largest letters, if a word takes two rows. */
+const SMALLER_IN_TWO = 0.7;
+const BELOW_HOOK = 36;
 
 const lettersOf = (text: string): string[] => [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map(({ segment }) => segment);
 export const capitals = (text: string): string => text.toLocaleUpperCase('en');
@@ -48,7 +52,7 @@ function setLine(ink: Ink, text: string, middle: number, base: number, spacing: 
 export function fitWord(ink: Ink, word: string, width: number, font: string, largest: number): { size: number; rows: string[] } {
   const sizeOf = (rows: string[]) => {
     ink.font = `${WORD_WEIGHT} 100px ${font}`;
-    return Math.min(largest, ...rows.map(row => (100 * width) / widthOf(ink, row, 100 * WORD_SPACING)));
+    return Math.min(rows.length === 1 ? largest : largest * SMALLER_IN_TWO, ...rows.map(row => (100 * width) / widthOf(ink, row, 100 * WORD_SPACING)));
   };
   const whole = { size: sizeOf([word]), rows: [word] };
   const parts = word.split(' ');
@@ -67,21 +71,33 @@ const TITLE_FRAGMENT = /* glsl */ `
   uniform sampler2D uWord;
   uniform float uPower;
   uniform float uShown;
+  uniform float uHasShade;
+  uniform sampler2D uSolid; // how deep the solid things of a scene lie
+  uniform float uDepth;     // and how deep the word stands among them, 0 = in front of everything
   varying vec2 vUv;
   void main() {
-    float cover = texture2D(uWord, vUv).a * uShown;
-    gl_FragColor = vec4(vec3(1.0, 0.985, 0.96) * uPower, cover);
+    vec4 word = texture2D(uWord, vUv);
+    float cover = word.a * uShown;
+    if (uDepth > 0.0) {
+      vec2 aside = 0.35 / vec2(textureSize(uSolid, 0));
+      vec4 depths = vec4(texture2D(uSolid, vUv + aside).r, texture2D(uSolid, vUv - aside).r, texture2D(uSolid, vUv + aside * vec2(1.0, -1.0)).r, texture2D(uSolid, vUv + aside * vec2(-1.0, 1.0)).r);
+      cover *= dot(step(uDepth, depths), vec4(0.25));
+    }
+    gl_FragColor = vec4(vec3(1.0, 0.985, 0.96) * uPower * mix(1.0, word.r, uHasShade), cover);
   }
 `;
 
-/** The row of the picture on which its last line of letters stands, and how large they may get. */
-export interface TitlePlace { foot: number; largest: number }
+/** The row of the picture on which its last line of letters stands, and how large they may get. Two lines of them move down, clear of the line above. */
+export interface TitlePlace { foot: number; largest: number; hook: number }
 
 /** At the head of the picture, and the line above it. */
-export const OVER_IT_ALL: Record<ShareFormat, TitlePlace> = { story: { foot: 520, largest: 240 }, post: { foot: 318, largest: 236 } };
 export const HOOK_ROWS: Record<ShareFormat, number> = { story: 310, post: 112 };
+export const OVER_IT_ALL: Record<ShareFormat, TitlePlace> = { story: { foot: 520, largest: 240, hook: HOOK_ROWS.story }, post: { foot: 318, largest: 236, hook: HOOK_ROWS.post } };
 
-/** The giant word as a part of the scene, somewhere behind what the picture is about. */
+const SHADE = { color: 'rgba(8, 14, 24, 0.75)', blur: 0.3 }; // of the letters' size
+const placeOnScreen = new THREE.Vector3();
+
+/** The giant word as a part of the scene, somewhere behind what the picture is about. A soft shade around the letters keeps them legible on white clouds. */
 export class Title {
   private readonly scene = new THREE.Scene();
   private readonly eye = new THREE.Camera();
@@ -91,7 +107,7 @@ export class Title {
   private readonly texture: THREE.CanvasTexture;
   private word = '';
 
-  constructor(private readonly gl: THREE.WebGLRenderer, private readonly sheet: Sheet, private readonly font: string, private readonly place: TitlePlace) {
+  constructor(private readonly gl: THREE.WebGLRenderer, private readonly sheet: Sheet, private readonly font: string, private readonly place: TitlePlace, private readonly hasShade = false) {
     const [canvas, ink] = newPaper(sheet);
     this.ink = ink;
     this.texture = new THREE.CanvasTexture(canvas);
@@ -99,7 +115,7 @@ export class Title {
     this.texture.minFilter = THREE.LinearFilter;
     this.material = new THREE.ShaderMaterial({
       vertexShader: TITLE_VERTEX, fragmentShader: TITLE_FRAGMENT, transparent: true, depthTest: false, depthWrite: false,
-      uniforms: { uWord: { value: this.texture }, uPower: { value: 1 }, uShown: { value: 1 }, uRise: { value: 0 } },
+      uniforms: { uWord: { value: this.texture }, uPower: { value: 1 }, uShown: { value: 1 }, uRise: { value: 0 }, uHasShade: { value: Number(hasShade) }, uSolid: { value: null }, uDepth: { value: 0 } },
     });
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.material);
     this.quad.frustumCulled = false;
@@ -109,13 +125,15 @@ export class Title {
   write(word: string): void {
     if (word === this.word) return;
     this.word = word;
-    const { ink, font, place: { foot, largest }, sheet: { width, height, side } } = this;
+    const { ink, font, place: { foot, largest, hook }, sheet: { width, height, side } } = this;
     ink.clearRect(0, 0, width, height);
     const { size, rows } = fitWord(ink, capitals(word), width - 2 * side, font, largest);
     ink.font = `${WORD_WEIGHT} ${size}px ${font}`;
     ink.fillStyle = '#ffffff';
     ink.textBaseline = 'alphabetic';
-    rows.forEach((row, k) => setLine(ink, row, width / 2, foot - (rows.length - 1 - k) * size * ROW_HEIGHT, size * WORD_SPACING));
+    Object.assign(ink, this.hasShade ? { shadowColor: SHADE.color, shadowBlur: size * SHADE.blur } : { shadowColor: 'transparent', shadowBlur: 0 });
+    const first = Math.max(foot - (rows.length - 1) * size * ROW_HEIGHT, hook + BELOW_HOOK + size * CAPITAL_HEIGHT);
+    rows.forEach((row, k) => setLine(ink, row, width / 2, first + k * size * ROW_HEIGHT, size * WORD_SPACING));
     this.texture.needsUpdate = true;
   }
 
@@ -127,6 +145,18 @@ export class Title {
     uShown.value = shown;
     uRise.value = rise;
     this.gl.render(this.scene, this.eye);
+  }
+
+  /**
+   * Stands in a scene that has been drawn: in front of its clouds, and behind solid things that are closer.
+   * @param distance in the units of the scene; @param solid how deep its solid things lie
+   */
+  drawAt(distance: number, { projectionMatrix }: THREE.Camera, solid: THREE.Texture, power: number, shown = 1): void {
+    const { uSolid, uDepth } = this.material.uniforms;
+    uSolid.value = solid;
+    uDepth.value = placeOnScreen.set(0, 0, -distance).applyMatrix4(projectionMatrix).z * 0.5 + 0.5;
+    this.draw(power, shown);
+    uDepth.value = 0;
   }
 
   close(): void {

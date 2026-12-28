@@ -65,9 +65,10 @@ interface HorizonProps {
   notes: GroundNotes;
   /** Colour of the land at the edge of the photos. */
   beyond: THREE.MeshStandardMaterial;
+  onPhoto?: (photo: THREE.Texture) => void;
 }
 
-export function Horizon({ placeId, notes: { base, far }, beyond }: HorizonProps) {
+export function Horizon({ placeId, notes: { base, far }, beyond, onPhoto }: HorizonProps) {
   const { gl } = useThree();
   const [heights, setHeights] = useState<Float32Array | null>(null);
   const material = useMemo(() => {
@@ -93,6 +94,7 @@ export function Horizon({ placeId, notes: { base, far }, beyond }: HorizonProps)
         material.color.set('#ffffff');
         material.needsUpdate = true;
         setHeights(loaded);
+        onPhoto?.(texture);
       })
       .catch(error => console.warn('[SKYPORT] No land beyond the site:', error));
     return () => {
@@ -100,7 +102,7 @@ export function Horizon({ placeId, notes: { base, far }, beyond }: HorizonProps)
       photo?.dispose();
       setHeights(null);
     };
-  }, [gl, material, placeId]);
+  }, [gl, material, placeId, onPhoto]);
 
   const geometries = useMemo(() => {
     const drop = dropFrom(far.size / 2);

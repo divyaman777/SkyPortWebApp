@@ -5,18 +5,21 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Canvas, createPortal, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
-import { curve, smoothSteps, type Key } from '@/lib/ride/curves';
+import { smoothSteps } from '@/lib/ride/curves';
 import { Director, type StationAt } from '@/lib/ride/director';
 import { FILM_SECONDS, startOf } from '@/lib/ride/film';
+import { cloudDate, cloudPhotos } from '@/lib/ride/ground-loader';
 import type { RidePlan } from '@/lib/ride/plan';
 import type { RidePlayer } from '@/lib/ride/ride-player';
 import type { InsideDepth } from '@/lib/ride/souvenir';
 import { heardTime } from '@/lib/ride/ride-sound';
 import { useView } from '@/lib/view-store';
+import type { StudioSize } from '../share/use-studio';
 import { Cupola, sunShareInCupola } from './cupola';
 import { flight } from '../solar/deep-sky-3d/flight';
 import { SunGlare } from '../solar/sun';
 import { telescope } from '../solar/telescope';
+import { earthExposure } from './exposure';
 import type { GroundPainter } from './ground-painter';
 import { groundView, NearEarth, showsClouds, showsGround, useGroundPainter } from './near-earth';
 import { applyShot, cupolaCamera, earthCamera, releaseFrame, rideFrame, spaceCamera, stationCamera } from './ride-frame';
@@ -37,21 +40,6 @@ const createLayers = (): Layers => ({
 
 function Layer({ layers, name, children }: { layers: Layers; name: LayerName; children: ReactNode }) {
   return <>{createPortal(children, layers[name], { camera: CAMERAS[name] })}</>;
-}
-
-/** By the sine of the Sun's height. */
-const LOW_FLIGHT_EXPOSURE: Key[] = [[-0.05, 3.6], [0.08, 2.7], [0.2, 1.6], [0.4, 0.9], [0.8, 0.62]];
-const ORBIT_EXPOSURE: Key[] = [[-0.05, 1.3], [0.15, 1], [0.45, 0.5]];
-
-/** Like a camera's: stop down over the sunlit land, open up where the light is low. */
-function earthExposure(): number {
-  const { shot, altitudeKm } = rideFrame;
-  if (!shot) return 1;
-  const sunHeight = shot.eye.dot(shot.sun) / shot.eye.length();
-  const overLand = curve(LOW_FLIGHT_EXPOSURE, sunHeight);
-  const inOrbit = curve(ORBIT_EXPOSURE, sunHeight);
-  const near = THREE.MathUtils.lerp(overLand, inOrbit, smoothSteps(altitudeKm, 30, 260));
-  return THREE.MathUtils.lerp(near, 0.8, smoothSteps(altitudeKm, 1500, 30_000));
 }
 
 /** The Moon is as dark as an old road; next to the bright Earth a camera shows it grey, not white. */
@@ -114,13 +102,13 @@ interface Ahead { director: Director; painter: GroundPainter; aspect: number; pi
 async function prepareGround({ director, painter, aspect, pixelHeight }: Ahead, time: number): Promise<void> {
   const shot = director.at(time);
   const altitude = shot.eye.length() - 6371;
-  if (showsGround(altitude)) await painter.prepare(groundView(shot, aspect, pixelHeight), showsClouds(altitude));
+  if (showsGround(altitude)) await painter.prepare(groundView(shot, aspect, pixelHeight), { clouds: showsClouds(altitude) ? cloudPhotos(cloudDate()) : null });
 }
 
 async function fetchGround({ director, painter, aspect, pixelHeight }: Ahead, time: number): Promise<void> {
   const shot = director.at(time);
   const altitude = shot.eye.length() - 6371;
-  if (showsGround(altitude)) await painter.fetch(groundView(shot, aspect, pixelHeight), showsClouds(altitude));
+  if (showsGround(altitude)) await painter.fetch(groundView(shot, aspect, pixelHeight), { clouds: showsClouds(altitude) ? cloudPhotos(cloudDate()) : null });
 }
 
 /** Hands out finished pictures of single moments, at the size that the scene has just then. */
@@ -138,7 +126,6 @@ export interface RideStage {
 }
 
 /** Size of a picture that is made to be shared, in place of the size of the screen. */
-export interface StudioSize { width: number; height: number; pixelRatio: number }
 
 export interface RideSceneProps {
   plan: RidePlan;

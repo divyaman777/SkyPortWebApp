@@ -57,6 +57,8 @@ export interface Shot {
   nebula: NebulaView | null;
   /** Longitude side of the Moon that is flown over. */
   moonSide: 1 | -1;
+  /** How many times softer than usual the land may be, where it rushes by. */
+  landSoftness?: number;
 }
 
 interface Pose { eye: THREE.Vector3; turn: THREE.Quaternion; fov: number }

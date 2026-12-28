@@ -112,7 +112,7 @@
   transition: opacity 0.4s;
 }
 
-.ride-controls.is-quiet:not(:focus-within) {
+.ride-controls.is-quiet:not(:focus-within, :has([aria-expanded='true'])) {
   opacity: 0;
 }
 

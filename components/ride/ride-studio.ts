@@ -5,7 +5,6 @@
  * already, at the size of a story or a post in place of the size of the screen.
  */
 
-import { useCallback, useRef, useState } from 'react';
 import { Dice } from '@/lib/dice';
 import type { RideFacts } from '@/lib/ride/captions';
 import { actAt, cutFilm, shortFilmAt, SHORT_FILM_SECONDS, startOf, type Cut } from '@/lib/ride/film';
@@ -15,39 +14,9 @@ import { loadPosterFont, SHEETS, type ShareFormat } from '@/lib/share/formats';
 import type { MovieScript } from '@/lib/share/movie';
 import { fetchMusic } from '@/lib/share/music';
 import { newPaper } from '@/lib/tonight/paper';
-import { getView } from '@/lib/view-store';
 import { OVER_IT_ALL } from '../cinema/lettering';
 import { RideFinish } from './ride-finish';
-import type { RideStage, StudioSize } from './ride-scene';
-
-const WEAK_DEVICE_RATIO = 2 / 3;
-
-/** Asks the scene for another size, and answers once it has it. */
-export function useStudio() {
-  const [studio, setStudio] = useState<StudioSize | null>(null);
-  const latest = useRef<RideStage | null>(null);
-  const waiting = useRef<{ size: StudioSize; resolve: (stage: RideStage) => void } | null>(null);
-
-  const onStage = useCallback((stage: RideStage) => {
-    latest.current = stage;
-    const wish = waiting.current;
-    if (!wish || wish.size.width !== stage.width || wish.size.height !== stage.height) return;
-    waiting.current = null;
-    wish.resolve(stage);
-  }, []);
-
-  const openStage = useCallback((format: ShareFormat): Promise<RideStage> => {
-    const { width, height } = SHEETS[format];
-    const stage = latest.current;
-    if (stage?.width === width && stage.height === height) return Promise.resolve(stage);
-    const size = { width, height, pixelRatio: getView().quality === 'high' ? 1 : WEAK_DEVICE_RATIO };
-    setStudio(size);
-    return new Promise(resolve => { waiting.current = { size, resolve }; });
-  }, []);
-
-  const closeStage = useCallback(() => setStudio(null), []);
-  return { studio, onStage, openStage, closeStage };
-}
+import type { RideStage } from './ride-scene';
 
 export interface SouvenirOrder {
   facts: RideFacts;

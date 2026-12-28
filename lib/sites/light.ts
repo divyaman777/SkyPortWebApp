@@ -25,8 +25,8 @@ const AVERAGE_GROUND: Rgb = [0.24, 0.22, 0.17];
 const brightness = ([r, g, b]: Rgb) => 0.2126 * r + 0.7152 * g + 0.0722 * b;
 const scaled = ([r, g, b]: Rgb, by: number): Rgb => [r * by, g * by, b * by];
 
-/** `sunAltitude` in degrees, the eye's height above the sea in metres. */
-export function lightAt(sunAltitude: number, elevationM: number): Light {
+/** `sunAltitude` in degrees, the eye's height above the sea in metres, and the share of the light that the ground sends back. */
+export function lightAt(sunAltitude: number, elevationM: number, ground: Rgb = AVERAGE_GROUND): Light {
   const altitude = Math.max(DARKEST_SUN, sunAltitude) * DEGREE;
   const heightKm = Math.max(0, elevationM) / 1000;
   const sky = mapSky(heightKm, altitude);
@@ -37,7 +37,7 @@ export function lightAt(sunAltitude: number, elevationM: number): Light {
   return {
     sky: { ...sky, data: sky.data.map((value, k) => (k % 4 === 3 ? value : value * opening)), irradiance: scaled(sky.irradiance, opening) },
     sun: scaled(sun, opening),
-    fromGround: [0, 1, 2].map(c => (AVERAGE_GROUND[c] * arriving[c] * opening) / Math.PI) as unknown as Rgb,
+    fromGround: [0, 1, 2].map(c => (ground[c] * arriving[c] * opening) / Math.PI) as unknown as Rgb,
     darkness: Math.min(1, Math.max(0, (sunAltitude - FIRST_STARS) / (FULL_NIGHT - FIRST_STARS))),
   };
 }
