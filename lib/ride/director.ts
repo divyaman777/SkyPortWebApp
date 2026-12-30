@@ -76,6 +76,12 @@ export function lookAlong(ahead: THREE.Vector3, up: THREE.Vector3): THREE.Quater
 
 const scene = (v: Vec3): THREE.Vector3 => new THREE.Vector3(...eciToSceneAxes(v));
 const slerp = (a: THREE.Quaternion, b: THREE.Quaternion, share: number): THREE.Quaternion => a.clone().slerp(b, share);
+/** From one place to another without going through the Earth: a station may be met thousands of kilometres away. */
+function overTheCurve(from: THREE.Vector3, to: THREE.Vector3, share: number): THREE.Vector3 {
+  const [a, b] = [from.length(), to.length()];
+  return turnTowards(from.clone().divideScalar(a), to.clone().divideScalar(b), share, new THREE.Vector3()).multiplyScalar(lerp(a, b, share));
+}
+
 /**
  * From one place to another around the Earth, covering equal shares of the distance in equal times.
  * `via` is a direction to pass on the way: between opposite places there is no shortest way.
@@ -195,7 +201,7 @@ export class Director {
       const launch = this.launch(t);
       const share = ease(t, STATION - 6, STATION - 0.6);
       return {
-        eye: launch.eye.clone().lerp(near.eye, share),
+        eye: overTheCurve(launch.eye, near.eye, share),
         turn: slerp(launch.turn, near.turn, ease(t, STATION - 2.6, STATION + 2)),
         fov: lerp(launch.fov, near.fov, share),
       };

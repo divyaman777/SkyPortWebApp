@@ -81,6 +81,17 @@ describe('the flight', () => {
     }
   });
 
+  it('goes around the Earth, not through it, to a station that is met far away', () => {
+    const london = CITIES[1];
+    const farthest = Array.from({ length: 12 }, (_, day) => planRide(london, new Date(NOW.getTime() + day * 86_400_000), stationAt)!)
+      .reduce((far, plan) => (plan.meeting.awayKm > far.meeting.awayKm ? plan : far));
+    expect(farthest.meeting.awayKm).toBeGreaterThan(4000);
+    const director = new Director(farthest, stationAt, 0.46);
+    for (let time = 0; time <= startOf('station') + 6; time += 0.1) {
+      expect(director.at(time).eye.length() - EARTH_RADIUS_KM, `second ${time.toFixed(1)}`).toBeGreaterThan(1);
+    }
+  });
+
   it('starts over the city and passes close to the station', () => {
     for (const { name, director } of directors) {
       expect(director.distanceFromHome(0), name).toBeLessThan(9);
