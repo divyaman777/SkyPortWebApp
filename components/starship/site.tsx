@@ -57,7 +57,10 @@ function landAroundPad({ place, pad }: SiteParts) {
 const paper = ([r, g, b]: readonly [number, number, number]) => new THREE.Vector3(r, g, b).divideScalar(Math.PI);
 
 /** scripts/starship/land.py */
-const LAND: FlownOver = { around: '../starship/land.webp', water: '../starship/land-water.webp', size: 6000, near: '../starship/land-near.webp' };
+const LAND: FlownOver = {
+  around: '../starship/land.webp', water: '../starship/land-water.webp', size: 6000, near: '../starship/land-near.webp',
+  beyond: { photo: '../starship/land-beyond.webp', water: '../starship/land-beyond-water.webp', size: 40_000 },
+};
 const LAND_CLOSE = '../../starship/land-close.webp';
 /** Share of the light that this land and sea send back, measured in the photo, with a little of the lit air above them. */
 const COAST = [0.115, 0.125, 0.115] as const;

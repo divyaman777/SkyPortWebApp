@@ -9,6 +9,7 @@ import { curvatureDrop, HORIZON_SIDE, HORIZON_SIZE_M, loadHorizon } from '@/lib/
 import type { GroundNotes } from '@/lib/sites/terrain';
 import { triangulate } from '@/lib/sites/triangulate';
 import { groundMaterial } from './ground-material';
+import { BEYOND_VARIABLES, type Beyond } from './land-beyond';
 
 const FOLDER = '/textures/sites/horizon/';
 const MOST_OFF_M = 5;
@@ -64,21 +65,23 @@ interface HorizonProps {
   placeId: string;
   notes: GroundNotes;
   /** Colour of the land at the edge of the photos. */
-  beyond: THREE.MeshStandardMaterial;
-  onPhoto?: (photo: THREE.Texture) => void;
+  farther: THREE.MeshStandardMaterial;
+  /** Set where a camera flies over the land: a sharper photo for the nearer part of it. */
+  beyond?: Beyond;
 }
 
-export function Horizon({ placeId, notes: { base, far }, beyond, onPhoto }: HorizonProps) {
+export function Horizon({ placeId, notes: { base, far }, farther, beyond }: HorizonProps) {
   const { gl } = useThree();
   const [heights, setHeights] = useState<Float32Array | null>(null);
   const material = useMemo(() => {
     const hole = new THREE.Vector3(far.east, -far.north, far.size - 2 * OVERLAP_M);
     return groundMaterial({
       // The mesh of a bent sea lies up to MOST_OFF_M above it
-      name: 'horizon', defines: { SEA_SLACK: (MOST_OFF_M * 2).toFixed(1) }, uniforms: { uCut: { value: hole } }, declare: 'uniform vec3 uCut;',
-      afterPhoto: 'if (all(lessThan(abs(vGround.xz - uCut.xy), vec2(uCut.z * 0.5)))) discard;',
+      name: beyond ? 'horizon-flown-over' : 'horizon', defines: { SEA_SLACK: (MOST_OFF_M * 2).toFixed(1), ...(beyond && { KNOWS_WATER: '' }) },
+      uniforms: { uCut: { value: hole }, ...beyond }, declare: `uniform vec3 uCut;${beyond ? BEYOND_VARIABLES : ''}`,
+      afterPhoto: `if (all(lessThan(abs(vGround.xz - uCut.xy), vec2(uCut.z * 0.5)))) discard;${beyond ? '\naddBeyond(1.0, diffuseColor.rgb);' : ''}`,
     });
-  }, [far]);
+  }, [far, beyond]);
   useEffect(() => () => material.dispose(), [material]);
 
   useEffect(() => {
@@ -94,7 +97,6 @@ export function Horizon({ placeId, notes: { base, far }, beyond, onPhoto }: Hori
         material.color.set('#ffffff');
         material.needsUpdate = true;
         setHeights(loaded);
-        onPhoto?.(texture);
       })
       .catch(error => console.warn('[SKYPORT] No land beyond the site:', error));
     return () => {
@@ -102,7 +104,7 @@ export function Horizon({ placeId, notes: { base, far }, beyond, onPhoto }: Hori
       photo?.dispose();
       setHeights(null);
     };
-  }, [gl, material, placeId, onPhoto]);
+  }, [gl, material, placeId]);
 
   const geometries = useMemo(() => {
     const drop = dropFrom(far.size / 2);
@@ -115,7 +117,7 @@ export function Horizon({ placeId, notes: { base, far }, beyond, onPhoto }: Hori
   return geometries && (
     <>
       <mesh geometry={geometries.land} material={material} />
-      <mesh geometry={geometries.ring} material={beyond} />
+      <mesh geometry={geometries.ring} material={farther} />
     </>
   );
 }

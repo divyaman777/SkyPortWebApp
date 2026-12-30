@@ -202,6 +202,33 @@ describe('the squares of the land', () => {
     for (const { material } of shown(painter)) expect(material.uniforms.uHasClouds.value).toBe(1);
   });
 
+  it('keep their own clouds while a scene with other ones is made ready', async () => {
+    const painter = newPainter();
+    await painter.prepare(view, cover);
+    await look(painter, view);
+    const cloudsShown = () => shown(painter).map(({ material }) => material.uniforms.uClouds.value);
+    const before = cloudsShown();
+    await painter.prepare(viewFrom(2.5), { clouds: 'VIIRS/default/2026-12-27' });
+    await look(painter, view, 60);
+    expect(cloudsShown()).toEqual(before);
+  });
+
+  it('get one picture out of the photos of two satellites where these change over', async () => {
+    const drawn: string[] = [];
+    vi.stubGlobal('document', { createElement: () => {
+      const context = { drawImage: () => { drawn.push('picture'); }, createLinearGradient: () => ({ addColorStop: () => {} }), fillRect: () => {} };
+      return { getContext: () => context };
+    } });
+    const painter = newPainter();
+    const between = [-5, 5] as const; // below the camera: longitude 0.3 is 17° east
+    await painter.prepare(view, { clouds: { west: 'WEST', east: 'EAST', between } });
+    await look(painter, view);
+    expect(askedFor('/WEST/')).toBeGreaterThan(0);
+    expect(askedFor('/EAST/')).toBeGreaterThan(askedFor('/WEST/'));
+    expect(drawn.length).toBeGreaterThan(0);
+    expect(shown(painter).every(({ material }) => material.uniforms.uHasClouds.value === 1)).toBe(true);
+  });
+
   it('are not a patchwork after a jump: the globe alone, until there is land everywhere', async () => {
     const painter = newPainter();
     await painter.prepare(view, cover);

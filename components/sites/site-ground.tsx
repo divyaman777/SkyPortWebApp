@@ -2,15 +2,15 @@
 
 /** The real ground: satellite and aerial photos over measured heights. */
 
-import { useCallback, useEffect, useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { CloseGround } from '@/lib/sites/closeup';
 import { GRID, SIDE, type NearSquare, type Square, type Terrain } from '@/lib/sites/terrain';
 import { groundMaterial, loadGroundDetail, KINDS_VARIABLES, KINDS_VERTEX, PHOTO_EXPOSURE } from './ground-material';
 import { bandsBetween, rimOf, ringsBelow } from './ground-rim';
-import { HORIZON_SIZE_M } from '@/lib/sites/horizon';
 import { Horizon } from './horizon';
+import { BEYOND_VARIABLES, createBeyond, showBeyond, type Beyond, type BeyondPhoto } from './land-beyond';
 
 const PHOTO_FOLDER = '/textures/sites/';
 /** The rim of the wide ground goes down this far, into the coarser land beyond. */
@@ -43,29 +43,32 @@ type Cut = THREE.IUniform<THREE.Vector3>;
 const wideGroundMaterial = (cut: Cut) => groundMaterial({ name: 'wide', defines: { PATCH_SIZES: '2' }, declare: CUT_VARIABLES, afterPhoto: CUT, uniforms: { uCut: cut } });
 
 /** A sharper photo of the land around the place, for cameras that fly over it, and a map that is white where there is water: files in the public folder, and metres across. */
-export interface FlownOver { around: string; water: string; size: number; near: string }
+export interface FlownOver { around: string; water: string; size: number; near: string; beyond: BeyondPhoto }
 
-const AROUND_VARIABLES = 'uniform sampler2D uAround, uAroundWater;\nuniform float uAroundSize, uHasAround;\nvec2 knownWater; // how wet, and how sure that is';
+/** Done before the land beyond begins, which reaches a little way under this ground and here and there above it. */
+const MELTING = /* glsl */ `
+  {
+    vec2 fromCentre = abs(vGround.xz - uOwnSquare.xy) * 2.0 / uOwnSquare.z;
+    addBeyond(smoothstep(0.62, 0.9, max(fromCentre.x, fromCentre.y)), diffuseColor.rgb);
+  }`;
+
+const AROUND_VARIABLES = 'uniform vec3 uOwnSquare;\nuniform sampler2D uAround, uAroundWater;\nuniform float uAroundSize, uHasAround;';
 const AROUND = /* glsl */ `
   {
     vec2 aroundUv = vGround.xz / uAroundSize * vec2(1.0, -1.0) + 0.5;
     vec2 aroundOff = abs(aroundUv - 0.5) * 2.0;
     float isAround = (1.0 - smoothstep(0.9, 0.995, max(aroundOff.x, aroundOff.y))) * uHasAround;
     diffuseColor.rgb = mix(diffuseColor.rgb, texture2D(uAround, aroundUv).rgb, isAround);
-    knownWater = vec2(texture2D(uAroundWater, aroundUv).r, isAround);
+    knownWater = mix(knownWater, vec2(texture2D(uAroundWater, aroundUv).r, 1.0), isAround);
   }`;
 
-/** The same, but towards its edge it melts into the photo of the land beyond, which `userData.setWide` hands it; `userData.setAround` takes the sharper photo and its water. */
-function meltingWideMaterial(square: Square, cut: Cut, size: number): THREE.MeshStandardMaterial {
-  const [beyond, hasBeyond, around, water, hasAround] = [{ value: null as THREE.Texture | null }, { value: 0 }, { value: null as THREE.Texture | null }, { value: null as THREE.Texture | null }, { value: 0 }];
+/** The same, but towards its edge it melts into the photo of the land beyond; `userData.setAround` takes the sharper photo and its water. */
+function meltingWideMaterial(square: Square, cut: Cut, size: number, beyond: Beyond): THREE.MeshStandardMaterial {
+  const [around, water, hasAround] = [{ value: null as THREE.Texture | null }, { value: null as THREE.Texture | null }, { value: 0 }];
   const material = groundMaterial({
-    name: 'wide-melting', defines: { PATCH_SIZES: '2', KNOWS_WATER: '' }, declare: CUT_VARIABLES + EDGE_VARIABLES + AROUND_VARIABLES, afterPhoto: CUT + EDGE_BLEND + AROUND,
-    uniforms: { uAround: around, uAroundWater: water, uHasAround: hasAround, uAroundSize: { value: size }, uCut: cut, uWide: beyond, uHasWide: hasBeyond, uWideSquare: { value: new THREE.Vector3(0, 0, HORIZON_SIZE_M) }, uSharpSquare: { value: inScene(square) } },
+    name: 'wide-melting', defines: { PATCH_SIZES: '2', KNOWS_WATER: '' }, declare: CUT_VARIABLES + BEYOND_VARIABLES + AROUND_VARIABLES, afterPhoto: CUT + MELTING + AROUND,
+    uniforms: { ...beyond, uAround: around, uAroundWater: water, uHasAround: hasAround, uAroundSize: { value: size }, uCut: cut, uOwnSquare: { value: inScene(square) } },
   });
-  material.userData.setWide = (texture: THREE.Texture) => {
-    beyond.value = texture;
-    hasBeyond.value = 1;
-  };
   material.userData.setAround = (photo: THREE.Texture, waterMap: THREE.Texture) => {
     around.value = photo;
     water.value = waterMap;
@@ -183,8 +186,8 @@ export function SiteGround({ placeId, terrain, close, onReady, flownOver }: Site
   useEffect(() => {
     cut.value = close ? new THREE.Vector3(close.notes.at[0], -close.notes.at[1], close.notes.size) : NO_CUT;
   }, [cut, close]);
-  const farMaterial = useMemo(() => (flownOver ? meltingWideMaterial(far, cut, flownOver.size) : wideGroundMaterial(cut)), [far, cut, flownOver]);
-  const meltInto = useCallback((photo: THREE.Texture) => farMaterial.userData.setWide?.(photo), [farMaterial]);
+  const beyond = useMemo(() => (flownOver ? createBeyond(flownOver.beyond.size) : undefined), [flownOver]);
+  const farMaterial = useMemo(() => (flownOver && beyond ? meltingWideMaterial(far, cut, flownOver.size, beyond) : wideGroundMaterial(cut)), [far, cut, flownOver, beyond]);
   const nearMaterials = useMemo(() => near.map(square => (square.photo ? sharpGroundMaterial(square, far, cut) : farMaterial)), [near, far, farMaterial, cut]);
   const farGeometry = useMemo(() => {
     const covered = near.map(covers);
@@ -236,6 +239,9 @@ export function SiteGround({ placeId, terrain, close, onReady, flownOver }: Site
         }
         await show(flownOver && k === 0 ? flownOver.near : photo.file, nearMaterials[k]);
       }));
+      if (!flownOver || !beyond) return;
+      const [photo, itsWater] = await Promise.all([load(flownOver.beyond.photo), load(flownOver.beyond.water)]);
+      if (photo && itsWater) showBeyond(beyond, photo, itsWater);
     };
     showAll().catch(error => {
       console.warn('[SKYPORT] Ground photo unavailable:', error);
@@ -245,7 +251,7 @@ export function SiteGround({ placeId, terrain, close, onReady, flownOver }: Site
       isGone = true;
       textures.forEach(texture => texture.dispose());
     };
-  }, [gl, far, near, farMaterial, nearMaterials, beyondMaterial, onReady, flownOver]);
+  }, [gl, far, near, farMaterial, nearMaterials, beyondMaterial, onReady, flownOver, beyond]);
 
   useEffect(() => () => { [farGeometry, ...nearGeometries].forEach(geometry => geometry.dispose()); }, [farGeometry, nearGeometries]);
   useEffect(() => () => { [farMaterial, ...nearMaterials].forEach(material => material.dispose()); }, [farMaterial, nearMaterials]);
@@ -254,7 +260,7 @@ export function SiteGround({ placeId, terrain, close, onReady, flownOver }: Site
     <>
       <mesh geometry={farGeometry} material={farMaterial} receiveShadow castShadow />
       {nearGeometries.map((geometry, k) => <mesh key={k} geometry={geometry} material={nearMaterials[k]} receiveShadow castShadow />)}
-      <Horizon placeId={placeId} notes={terrain.notes} beyond={beyondMaterial} onPhoto={meltInto} />
+      <Horizon placeId={placeId} notes={terrain.notes} farther={beyondMaterial} beyond={beyond} />
     </>
   );
 }

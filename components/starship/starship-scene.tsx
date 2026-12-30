@@ -7,7 +7,7 @@ import { Canvas, createPortal, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { sharpestPicture } from '@/lib/sharpest-picture';
 import { smoothSteps } from '@/lib/ride/curves';
-import { cloudPhotos } from '@/lib/ride/ground-loader';
+import { cloudPhotos, type Clouds } from '@/lib/ride/cloud-photos';
 import { EARTH_RADIUS_KM } from '@/lib/space-scale';
 import { Director, type CameraChoice, type Look, type Shot } from '@/lib/starship/director';
 import { FILM_SECONDS, TAKES } from '@/lib/starship/film';
@@ -69,12 +69,15 @@ function Stars() {
 
 const DAY = 86_400; // seconds
 /** Clouds of the day of the launch, and of the next day for the way home. Never both in one scene, or they would jump at midnight. */
-function cloudsOf({ date, mission }: Shot): string {
+function cloudsOf({ date, mission, take }: Shot): Clouds {
   const liftoff = date.getTime() / 1000 - mission;
   const isWayHome = mission > DAY / 2;
   const day = new Date((liftoff + (isWayHome ? DAY : 0)) * 1000).toISOString().slice(0, 10);
-  // Between two orbits of a satellite the clouds do not fit together: these two saw what the film shows without such a seam
-  return cloudPhotos(day, isWayHome ? 'NOAA20' : 'NOAA21');
+  // Each scene has the satellite whose photos have no cut in what it shows
+  if (isWayHome) return cloudPhotos(day, 'NOAA20');
+  const clouds = cloudPhotos(day, 'NOAA21');
+  // This one flies over the cut near 148° east; the other satellite's is near 137°
+  return take.id === 'satellites' ? { west: clouds, east: cloudPhotos(day, 'NOAA20'), between: [141, 144] } : clouds;
 }
 
 const SPACECRAFT_EXPOSURE = 1.35;
@@ -285,6 +288,7 @@ function Flying({ flight, site, player, pilot, onReady, studio, onStage, onShot,
     const { readyUntil } = player;
     const from = Math.max(player.time, Math.min(readyUntil, player.time + LOOK_AHEAD));
     const steps = Array.from({ length: STEPS_AT_ONCE }, (_, k) => from + (k + 1) * LOOK_STEP);
+    if (readyUntil <= player.time) steps.unshift(player.time); // after a jump: whoever stops there would look into a hole
     await Promise.all(steps.map(time => shotAt(player.viewAt?.(time) ?? time)).map(shot => loadLand(ahead, shot, 'prepareNearly', landSoftnessOf(shot))));
     if (player.readyUntil === readyUntil) player.readyUntil = steps.at(-1)!; // unless somebody has jumped elsewhere
     isLooking.current = false;

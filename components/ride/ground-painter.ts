@@ -7,6 +7,7 @@
 
 import * as THREE from 'three';
 import { EARTH_RADIUS, EARTH_RADIUS_KM, UNITS_PER_KM } from '@/lib/space-scale';
+import { cloudKey, cloudsOver, fadePhotos, type Clouds } from '@/lib/ride/cloud-photos';
 import { FIRST_CLOUD_ZOOM, GroundLoader, HEIGHT_ZOOMS_OUT, heightAt, LAST_CLOUD_ZOOM, LAST_HEIGHT_ZOOM, LAST_LIGHTS_ZOOM, pieceKey, readHeights, type GroundPiece } from '@/lib/ride/ground-loader';
 import { chooseTiles, latitudeOf, longitudeOf, placeOnEarth, tileKey, tileKm, TILE_PIXELS, within, type GroundView, type Tile } from '@/lib/ride/ground-tiles';
 import { createGroundMaterial, type GroundUniforms } from './ground-material';
@@ -52,7 +53,7 @@ interface Square {
   ownPhoto: THREE.Texture | null;
   /** Its heights have not come yet. */
   isFlat: boolean;
-  /** Which photos its clouds are from. */
+  /** Which photos its clouds are from: see `cloudKey`. */
   clouds: string | null;
   /** -1 = none of those photos yet. */
   cloudZoom: number;
@@ -66,8 +67,7 @@ const heightTile = (tile: Tile): Tile => within(tile, Math.min(LAST_HEIGHT_ZOOM,
 
 /** What lies over the bare land. */
 export interface Cover {
-  /** Which photos of them: see `cloudPhotos`. */
-  clouds: string | null;
+  clouds: Clouds | null;
   /** The lamps of the night. */
   lights?: boolean;
 }
@@ -75,12 +75,17 @@ export interface Cover {
 const widerZooms = ({ z }: Tile): number[] => WIDE_ZOOMS_OUT.map(out => Math.max(0, z - out));
 const isHilly = ({ z }: Tile): boolean => z >= FLAT_BELOW_ZOOM;
 
+const cloudPieces = (tile: Tile, zoom: number, clouds: Clouds): GroundPiece[] => {
+  const { tile: wider } = within(tile, zoom);
+  return cloudsOver(wider, clouds).photos.map(photos => ({ layer: 'clouds', tile: wider, photos }));
+};
+
 /** The few files that many squares share. They are enough to have no holes anywhere. */
 export function simplePiecesOf(tile: Tile, { clouds }: Cover): GroundPiece[] {
   return [
     { layer: 'photo', tile: within(tile, widerZooms(tile)[0]).tile },
     ...(isHilly(tile) ? [{ layer: 'heights' as const, tile: heightTile(tile) }] : []),
-    ...(clouds ? [{ layer: 'clouds' as const, tile: within(tile, FIRST_CLOUD_ZOOM).tile, photos: clouds }] : []),
+    ...(clouds ? cloudPieces(tile, FIRST_CLOUD_ZOOM, clouds) : []),
   ];
 }
 
@@ -90,15 +95,15 @@ export function piecesOf(tile: Tile, cover: Cover): GroundPiece[] {
   return [
     ...simplePiecesOf(tile, cover),
     { layer: 'photo', tile },
-    ...(clouds ? [{ layer: 'clouds' as const, tile: within(tile, LAST_CLOUD_ZOOM).tile, photos: clouds }] : []),
+    ...(clouds ? cloudPieces(tile, LAST_CLOUD_ZOOM, clouds) : []),
     ...(lights ? [{ layer: 'lights' as const, tile: within(tile, LAST_LIGHTS_ZOOM).tile }] : []),
   ];
 }
 
 const nothingAfter = (ms: number): Promise<null> => new Promise(resolve => setTimeout(() => resolve(null), ms));
 
-async function readTexture(file: Blob): Promise<THREE.Texture> {
-  const texture = new THREE.Texture(await createImageBitmap(file));
+async function readTexture(picture: Blob | HTMLCanvasElement): Promise<THREE.Texture> {
+  const texture = new THREE.Texture(await createImageBitmap(picture));
   texture.flipY = false;
   texture.colorSpace = THREE.SRGBColorSpace;
   texture.anisotropy = 8;
@@ -155,11 +160,10 @@ export class GroundPainter {
   /** Pictures that several squares share: wide photos, clouds and lamps. */
   private readonly shared = new Map<string, SharedPicture>();
   private readonly notUploaded: THREE.Texture[] = [];
-  /** Every square that was ever to be made. Others are not missed: while a rocket stands on its site, nobody sees the land. */
-  private readonly asked = new Set<string>();
+  /** Every square that was ever to be made, and what was to lie over it. Others are not missed: while a rocket stands on its site, nobody sees the land. */
+  private readonly asked = new Map<string, Cover>();
   /** Squares of views that are being prepared, and of how many. */
   private readonly held = new Map<string, number>();
-  private latestCover: Cover = { clouds: null };
   private readonly lastEye = new THREE.Vector3();
   /** When the camera last jumped, ms; null once the land there has been complete. */
   private jumpedAt: number | null = null;
@@ -179,14 +183,15 @@ export class GroundPainter {
     return heights;
   }
 
-  /** Null if it cannot be had just now: worth asking again later. */
-  private readShared(piece: GroundPiece): Promise<THREE.Texture | null> {
-    const key = pieceKey(piece);
+  /** Null if it cannot be had just now: worth asking again later. @param join makes one picture out of several files */
+  private readShared(pieces: GroundPiece[], join?: (files: Blob[]) => Promise<HTMLCanvasElement>): Promise<THREE.Texture | null> {
+    const key = pieces.map(pieceKey).join(' ');
     let shared = this.shared.get(key);
     if (!shared) {
-      const coming = this.loader.file(piece, true).then(async file => {
-        if (!file) return null;
-        const texture = await readTexture(file);
+      const coming = Promise.all(pieces.map(piece => this.loader.file(piece, true))).then(async answers => {
+        const files = answers.filter(file => file !== null);
+        if (files.length < pieces.length) return null;
+        const texture = await readTexture(join ? await join(files) : files[0]);
         this.notUploaded.push(texture);
         return texture;
       }).catch(() => null);
@@ -251,7 +256,7 @@ export class GroundPainter {
     for (const zoom of widerZooms(tile)) {
       const { tile: wider, scale, left, top } = within(tile, zoom);
       if (square.photoZoom >= wider.z) return;
-      const coming = this.readShared({ layer: 'photo', tile: wider });
+      const coming = this.readShared([{ layer: 'photo', tile: wider }]);
       const photo = await Promise.race([coming, nothingAfter(WIDE_PATIENCE_MS)]);
       if (!photo) continue; // if it still comes, mending finds it
       if (square.photoZoom >= wider.z) return;
@@ -278,16 +283,18 @@ export class GroundPainter {
   }
 
   /** The coarse clouds as soon as they are there, then the fine ones. */
-  private async addClouds(square: Square, tile: Tile, photos: string): Promise<void> {
-    if (square.clouds !== photos) Object.assign(square, { clouds: photos, cloudZoom: -1 });
+  private async addClouds(square: Square, tile: Tile, clouds: Clouds): Promise<void> {
+    const key = cloudKey(clouds);
+    if (square.clouds !== key) Object.assign(square, { clouds: key, cloudZoom: -1 });
     await Promise.all([FIRST_CLOUD_ZOOM, LAST_CLOUD_ZOOM].map(async zoom => {
       const { tile: wider, scale, left, top } = within(tile, zoom);
       if (wider.z <= square.cloudZoom) return;
-      const clouds = await this.readShared({ layer: 'clouds', tile: wider, photos });
-      if (!clouds || wider.z <= square.cloudZoom || square.clouds !== photos) return;
+      const pieces = cloudPieces(tile, zoom, clouds);
+      const picture = await this.readShared(pieces, pieces.length > 1 ? files => fadePhotos(files, cloudsOver(wider, clouds).fade) : undefined);
+      if (!picture || wider.z <= square.cloudZoom || square.clouds !== key) return;
       square.cloudZoom = wider.z;
       const { uniforms } = square.mesh.material;
-      uniforms.uClouds.value = clouds;
+      uniforms.uClouds.value = picture;
       uniforms.uCloudPart.value.set(scale, left, top);
       uniforms.uHasClouds.value = 1;
     }));
@@ -296,7 +303,7 @@ export class GroundPainter {
   private async addLights(square: Square, tile: Tile): Promise<void> {
     if (square.hasLights) return;
     const { tile: wider, scale, left, top } = within(tile, LAST_LIGHTS_ZOOM);
-    const lights = await this.readShared({ layer: 'lights', tile: wider });
+    const lights = await this.readShared([{ layer: 'lights', tile: wider }]);
     if (!lights) return;
     square.hasLights = true;
     const { uniforms } = square.mesh.material;
@@ -307,7 +314,7 @@ export class GroundPainter {
   private isFinished(tile: Tile, { clouds, lights }: Cover): boolean {
     const square = this.squares.get(tileKey(tile));
     return square !== undefined && square.ownPhoto !== null && !square.isFlat
-      && (!clouds || (square.clouds === clouds && square.cloudZoom === Math.min(tile.z, LAST_CLOUD_ZOOM))) && (!lights || square.hasLights);
+      && (!clouds || (square.clouds === cloudKey(clouds) && square.cloudZoom === Math.min(tile.z, LAST_CLOUD_ZOOM))) && (!lights || square.hasLights);
   }
 
   /** Downloads everything that this view needs, for later. */
@@ -322,18 +329,16 @@ export class GroundPainter {
 
   /** Makes everything that this view needs. Resolves when it is there, or cannot be had just now. */
   async prepare(view: GroundView, cover: Cover): Promise<void> {
-    this.latestCover = cover;
     const tiles = chooseTiles(view);
-    await this.hold(tiles, this.finish(tiles, cover));
+    await this.hold(tiles, this.finish(tiles, () => cover));
   }
 
   /** The same, but resolves as soon as the view has no holes and nearly all of it is sharp, or cannot get sharper for now. */
   async prepareNearly(view: GroundView, cover: Cover): Promise<void> {
-    this.latestCover = cover;
     const tiles = chooseTiles(view);
-    const everything = this.finish(tiles, cover).then(() => true);
+    const everything = this.finish(tiles, () => cover).then(() => true);
     const isSharp = () => tiles.filter(tile => !this.isFinished(tile, cover)).length <= tiles.length * MAY_BE_LATE;
-    const isGood = () => tiles.every(tile => this.isCovered(tile, cover.clouds)) && (this.loader.isInTrouble || isSharp());
+    const isGood = () => tiles.every(tile => this.isCovered(tile, cover.clouds !== null)) && (this.loader.isInTrouble || isSharp());
     const untilGood = async () => {
       while (!isGood() && !(await Promise.race([everything, nothingAfter(LOOK_AGAIN_MS)])));
     };
@@ -354,17 +359,18 @@ export class GroundPainter {
     }
   }
 
-  private async finish(tiles: Tile[], cover: Cover): Promise<void> {
+  private async finish(tiles: Tile[], coverOf: (tile: Tile) => Cover): Promise<void> {
     for (const tile of tiles) {
-      this.asked.add(tileKey(tile));
+      this.asked.set(tileKey(tile), coverOf(tile));
       const square = this.squares.get(tileKey(tile));
       if (square) Object.assign(square, { lastSeen: this.frame, lastWanted: performance.now() });
     }
-    const unfinished = tiles.filter(tile => !this.isFinished(tile, cover));
+    const unfinished = tiles.filter(tile => !this.isFinished(tile, coverOf(tile)));
     // What closes the holes stands in line before what makes them sharp
-    for (const piece of unfinished.flatMap(tile => simplePiecesOf(tile, cover))) void this.loader.file(piece, true);
+    for (const piece of unfinished.flatMap(tile => simplePiecesOf(tile, coverOf(tile)))) void this.loader.file(piece, true);
     await Promise.all(unfinished.map(tile => {
-      const key = `${tileKey(tile)}+${cover.clouds ?? ''}${cover.lights ? '+lights' : ''}`;
+      const cover = coverOf(tile);
+      const key = `${tileKey(tile)}+${cover.clouds ? cloudKey(cover.clouds) : ''}${cover.lights ? '+lights' : ''}`;
       let making = this.making.get(key);
       if (!making) {
         making = this.make(tile, cover)
@@ -400,9 +406,9 @@ export class GroundPainter {
   }
 
   /** No hole there, neither in the land nor in the clouds. */
-  private isCovered(tile: Tile, clouds: string | null): boolean {
+  private isCovered(tile: Tile, hasClouds: boolean): boolean {
     const square = this.showable(tile)?.square;
-    return square !== undefined && (!clouds || square.cloudZoom >= 0);
+    return square !== undefined && (!hasClouds || square.cloudZoom >= 0);
   }
 
   /** True after a jump, as long as the land there would be a patchwork. */
@@ -410,7 +416,7 @@ export class GroundPainter {
     if (eye.distanceTo(this.lastEye) > JUMP * (eye.length() - EARTH_RADIUS_KM)) this.jumpedAt = performance.now();
     this.lastEye.copy(eye);
     if (this.jumpedAt === null) return false;
-    const isWhole = tiles.every(tile => this.isCovered(tile, this.showable(tile)?.square.clouds ?? null));
+    const isWhole = tiles.every(tile => this.isCovered(tile, Boolean(this.showable(tile)?.square.clouds)));
     if (isWhole || performance.now() - this.jumpedAt > LONGEST_ARRIVAL_MS) this.jumpedAt = null;
     return this.jumpedAt !== null;
   }
@@ -434,7 +440,8 @@ export class GroundPainter {
     }
     // A picture's way to the graphics chip takes time: a few in each frame, before they are seen
     for (const texture of this.notUploaded.splice(0, UPLOADS_PER_FRAME)) this.gl.initTexture(texture);
-    if (this.frame % MEND_EVERY === 0) void this.finish(tiles.filter(tile => this.asked.has(tileKey(tile))), this.latestCover);
+    // Each gets what it was made for: the next scene, which is being made ready already, may have other clouds
+    if (this.frame % MEND_EVERY === 0) void this.finish(tiles.filter(tile => this.asked.has(tileKey(tile))), tile => this.asked.get(tileKey(tile))!);
     this.throwAway();
   }
 

@@ -29,8 +29,6 @@ export const HEIGHT_ZOOMS_OUT = 3;
 /** Pictures of the last day but one always cover the whole Earth; those of yesterday may still have gaps. */
 const CLOUD_DAYS_AGO = 2;
 export const cloudDate = (): string => daysAgo(CLOUD_DAYS_AGO);
-/** All photos that one satellite took of the sunlit Earth on a day, YYYY-MM-DD. */
-export const cloudPhotos = (date: string, satellite: 'NOAA20' | 'NOAA21' = 'NOAA20'): string => `VIIRS_${satellite}_CorrectedReflectance_TrueColor/default/${date}`;
 export const cloudDay = (): Date => new Date(`${cloudDate()}T12:00:00Z`);
 
 const ADDRESS: Record<GroundLayer, (tile: Tile, photos?: string) => string> = {

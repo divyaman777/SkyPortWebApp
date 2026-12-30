@@ -9,7 +9,8 @@ import { sharpestPicture } from '@/lib/sharpest-picture';
 import { smoothSteps } from '@/lib/ride/curves';
 import { Director, type StationAt } from '@/lib/ride/director';
 import { FILM_SECONDS, startOf } from '@/lib/ride/film';
-import { cloudDate, cloudPhotos } from '@/lib/ride/ground-loader';
+import { cloudPhotos } from '@/lib/ride/cloud-photos';
+import { cloudDate } from '@/lib/ride/ground-loader';
 import type { RidePlan } from '@/lib/ride/plan';
 import type { RidePlayer } from '@/lib/ride/ride-player';
 import type { InsideDepth } from '@/lib/ride/souvenir';
@@ -231,6 +232,7 @@ function Ride({ plan, stationAt, player, onProgress, onReady, studio, onStage, s
     const { readyUntil } = player;
     const from = Math.max(player.time, Math.min(readyUntil, player.time + LOOK_AHEAD));
     const steps = Array.from({ length: STEPS_AT_ONCE }, (_, k) => from + (k + 1) * LOOK_STEP);
+    if (readyUntil <= player.time) steps.unshift(player.time); // after a jump: whoever stops there would look into a hole
     await Promise.all(steps.map(time => loadGround(ahead, player.viewAt?.(time) ?? time, 'prepareNearly')));
     if (player.readyUntil === readyUntil) player.readyUntil = steps.at(-1)!; // unless somebody has jumped elsewhere
     looking.current = false;
