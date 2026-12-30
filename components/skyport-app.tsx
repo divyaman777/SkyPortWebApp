@@ -27,7 +27,7 @@ import { TimeBar } from '@/components/time-bar';
 import { CameraControls, DisplayOptions } from '@/components/view-controls';
 import { useShareableView } from '@/hooks/use-shareable-view';
 import { trackAboveMe, trackFilterPanelToggle, trackFilterToggle, trackMoonClick, trackSatelliteClick, trackSearch } from '@/lib/analytics';
-import { isCatalogSatellite, isCatalogUsable, loadCatalog, useCatalog } from '@/lib/catalog';
+import { isCatalogSatellite, isCatalogUsable, loadCatalog, toSatellite, useCatalog } from '@/lib/catalog';
 import { loadFirstOrbits } from '@/lib/first-orbits';
 import { createRegistrySatellites, withLivePosition } from '@/lib/live-satellites';
 import { getObserver, getObserverLocation, useObserver } from '@/lib/observer-location';
@@ -51,6 +51,7 @@ const LandingView = dynamic(() => import('@/components/worlds').then(worlds => w
 const SolarSystemView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadSolarSystemView()), { ssr: false, loading: () => <WorldLoading /> });
 const RideView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadRideView()), { ssr: false, loading: () => <WorldLoading /> });
 const StarshipView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadStarshipView()), { ssr: false, loading: () => <WorldLoading /> });
+const PointView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadPointView()), { ssr: false, loading: () => <WorldLoading /> });
 const TonightView = dynamic(() => import('@/components/worlds').then(worlds => worlds.loadTonightView()), { ssr: false, loading: () => <WorldLoading /> });
 
 const ALL_CATEGORIES = Object.keys(categoryColors) as SatelliteCategory[];
@@ -179,6 +180,13 @@ export function SkyportApp() {
     else if (getView().cameraMode === 'globe') deselect(); // up close, it would send the user back home
   }, [selectedSatellite?.id, select, deselect]);
 
+  /** For the sky finder, which knows satellites by their catalogue number. */
+  const showByNumber = (noradId: number) => {
+    const entry = catalog?.entries.find(other => other.noradId === noradId);
+    const satellite = tracked.find(other => other.noradId === noradId) ?? (entry && toSatellite(entry));
+    if (satellite) select(satellite);
+  };
+
   const handleMoonClick = () => {
     const moon = tracked.find(satellite => satellite.special === 'MOON');
     if (moon) handleSatelliteClick(moon);
@@ -298,7 +306,7 @@ export function SkyportApp() {
     <div className="skyport min-h-screen bg-[#0a0a0f] overflow-hidden relative">
       {hasBars && (
         <div className="fade-in">
-          {world !== 'site' && world !== 'ride' && world !== 'starship' && <div className="scanlines" />}
+          {world !== 'site' && world !== 'ride' && world !== 'starship' && world !== 'point' && <div className="scanlines" />}
           <NavigationBar
             searchQuery={searchQuery}
             onSearchChange={handleSearchChange}
@@ -420,6 +428,7 @@ export function SkyportApp() {
       {world === 'landing' && <LandingView />}
       {world === 'ride' && <RideView />}
       {world === 'starship' && <StarshipView />}
+      {world === 'point' && <PointView onShowSatellite={showByNumber} />}
       {isTonightOpen && <TonightView />}
 
       {hover && hasBars && world === 'earth' && hover.satellite.id !== selectedSatellite?.id && (

@@ -8,6 +8,7 @@ import { visitLanding } from '@/lib/landing/landing-store';
 import { closeOverlay, openOverlay } from '@/lib/phone/phone-store';
 import { countOnline, subscribePresence, type ActiveUser } from '@/lib/presence';
 import { pushSupport, togglePassAlerts, usePassAlerts, type PushSupport } from '@/lib/push-alerts';
+import { openPoint } from '@/lib/point/point-store';
 import { viewDeepSky } from '@/lib/solar/solar-store';
 import { fetchUpcomingLaunches, formatCountdown, type SpaceLaunch } from '@/lib/space-events';
 import { fetchKpIndex } from '@/lib/space-weather';
@@ -98,6 +99,7 @@ export function ExploreSheet({ activeSimulations, onSimulationToggle, onSupport 
 
   const isStarlinkOn = activeSimulations.includes('starlink');
   const cards: Card[] = [
+    { name: 'Point your phone at the sky', note: 'The name of every star, planet and satellite', picture: 'point', isWide: true, open: openPoint },
     { name: 'Starship Flight 16', note: 'Launch, orbit and both catches', picture: 'starship', isWide: true, open: () => onSimulationToggle('starship') },
     { name: 'Space sites', note: 'Real launch pads and telescopes', picture: 'sites', open: () => openWorld('site') },
     { name: 'Stand on the Moon', note: 'Where Apollo 11 landed', picture: 'moon', open: () => { visitLanding('apollo-11'); openWorld('landing'); } },

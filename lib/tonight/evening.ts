@@ -26,7 +26,7 @@ export interface TrackPoint extends SkySpot {
   magnitude: number | null;
 }
 
-interface Craft {
+export interface Craft {
   noradId: number;
   name: string;
   /** "The space station" in the middle of a sentence. */
@@ -37,7 +37,7 @@ interface Craft {
   appeal: number;
 }
 
-const CRAFTS: Craft[] = [
+export const CRAFTS: Craft[] = [
   { noradId: 25544, name: 'Space station', the: 'the space station', standardMagnitude: -1.8, appeal: 0.35 },
   { noradId: 48274, name: 'China’s space station', the: 'China’s space station', standardMagnitude: null, appeal: 0.1 },
   { noradId: 20580, name: 'Hubble', the: 'the Hubble telescope', standardMagnitude: null, appeal: 0 },
@@ -130,8 +130,8 @@ export interface SkyBody extends SkySpot {
 
 /** Directions of the sky at one place and moment. */
 export class LocalSky {
-  private readonly north: Vec3;
-  private readonly east: Vec3;
+  readonly north: Vec3;
+  readonly east: Vec3;
   readonly up: Vec3;
   /** From the middle of the Earth to here, km. */
   readonly origin: Vec3;

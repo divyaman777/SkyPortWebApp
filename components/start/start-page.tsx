@@ -100,7 +100,7 @@ function Welcome() {
         <a href="?view=sky" onClick={chooseInstead('sky')} className="border border-white/30 bg-[#03050a]/40 text-[#e8eef5] hover:bg-white/10">What&rsquo;s above me?</a>
         <a href={GLOBE_HASH} onClick={chooseInstead('globe')} className="border border-white/30 bg-[#03050a]/40 text-[#e8eef5] hover:bg-white/10">Explore Earth</a>
       </div>
-      <p className="start-free">Free. No sign-up.</p>
+      <p className="start-free">Free. No sign-up. <a href="/iss">Space station over your city</a></p>
     </div>
   );
 }

@@ -15,7 +15,8 @@ import { CROWD_MINUTES, gatherCrowd } from '@/lib/tonight/crowd';
 import { bestPasses, darkHours, LocalSky, moonIn, planetsIn, starDirection, sunElevation, sunIn, type Figure } from '@/lib/tonight/evening';
 import type { SkyFigures } from '@/lib/tonight/sky-things';
 import type { Ink } from '@/lib/tonight/paper';
-import { directionWords, moonPhaseWords, writeEvening, type WordOrder } from '@/lib/tonight/words';
+import { directionWords, moonPhaseWords } from '@/lib/sky-words';
+import { writeEvening, type WordOrder } from '@/lib/tonight/words';
 
 const read = (file: string) => JSON.parse(readFileSync(new URL(`../public/data/${file}`, import.meta.url), 'utf8'));
 const catalog = read('catalog.json');

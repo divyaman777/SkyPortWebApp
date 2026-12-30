@@ -1,0 +1,449 @@
+/* "Point your phone at the sky" (components/point/) */
+.point {
+  --point-top: env(safe-area-inset-top, 0px); /* for sky-ink.ts */
+  font-family: var(--font-jost), sans-serif;
+  touch-action: none;
+}
+
+.point-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.point-picture canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* On a phone the words of the start page need the room, so the names in the sky wait */
+@media (max-width: 767px), (max-height: 500px) {
+  .point-picture canvas:last-of-type {
+    transition: opacity 0.6s;
+  }
+
+  .point:has(.point-boarding) .point-picture canvas:last-of-type {
+    opacity: 0;
+  }
+}
+
+/* Red light spares eyes that have got used to the dark */
+.point-red {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: #ff2a12;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.is-red .point-red {
+  opacity: 1;
+}
+
+.is-red :is(.point-tools, .point-chips) [aria-pressed='true'],
+.is-red .point-buttons .is-main {
+  background: #fff;
+  color: #000;
+}
+
+.is-red :is(.point-title button, .point-guide b, .point-follow, .point-notice button) {
+  color: #fff;
+}
+
+/* ── Start ── */
+.point-boarding {
+  background: linear-gradient(90deg, rgba(3, 5, 10, 0.82), rgba(3, 5, 10, 0.42) 55%, transparent);
+}
+
+.point-place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin-top: 26px;
+  max-width: 52ch;
+  font-size: 17px;
+  color: #cfdae5;
+}
+
+.point-place strong {
+  font-weight: 500;
+  color: #fff;
+}
+
+.point-place > button {
+  min-height: 44px;
+  color: #5fe0ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.point-place .ride-city-search {
+  margin-top: 8px;
+}
+
+.point-ways {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  width: 100%;
+}
+
+.point-ways .ride-start {
+  margin-top: 22px;
+}
+
+.point-ways .ride-start:disabled {
+  opacity: 0.45;
+}
+
+.point-ways img {
+  order: -1;
+  padding: 10px;
+  border-radius: 12px;
+  background: #fff;
+}
+
+/* ── While it looks ── */
+.point-tools {
+  position: absolute;
+  z-index: 3;
+  top: calc(12px + env(safe-area-inset-top));
+  right: calc(12px + env(safe-area-inset-right));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.point-tools [aria-pressed='true'] {
+  background: rgba(95, 224, 255, 0.92);
+  color: #04131a;
+}
+
+.point-guide,
+.point-notice,
+.point-follow {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(6, 12, 22, 0.72);
+  backdrop-filter: blur(12px);
+}
+
+.point-guide {
+  top: calc(50% + 104px);
+  padding: 8px 18px;
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.point-guide b {
+  margin-right: 4px;
+  font-weight: 500;
+  color: #5fe0ff;
+}
+
+.point-notice {
+  top: calc(78px + env(safe-area-inset-top));
+  left: 16px;
+  max-width: min(420px, calc(100% - 92px));
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.4;
+  transform: none;
+}
+
+.point-notice button {
+  margin-left: 6px;
+  color: #5fe0ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.point-follow {
+  top: calc(78px + env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding-inline: 18px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #5fe0ff;
+}
+
+.point-follow svg,
+.point-title svg {
+  width: 18px;
+  height: 18px;
+}
+
+.point-heading {
+  position: absolute;
+  z-index: 2;
+  top: calc(20px + env(safe-area-inset-top));
+  left: calc(20px + env(safe-area-inset-left));
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 500;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+.point-heading::first-letter {
+  text-transform: uppercase;
+}
+
+.point-heading span {
+  display: block;
+  font-size: 16px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: #d3deea;
+}
+
+/* A phone that lies down like a map */
+.point-flat {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 34px;
+  padding: 0 40px 120px;
+  background: rgba(3, 6, 12, 0.66);
+  font-size: 21px;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+.point-flat p {
+  max-width: 17em;
+}
+
+.point-flat i {
+  width: 66px;
+  height: 120px;
+  border: 3px solid #5fe0ff;
+  border-radius: 14px;
+  animation: point-lie-down 2.6s ease-in-out infinite;
+}
+
+@keyframes point-lie-down {
+  0%,
+  15% {
+    transform: perspective(420px) rotateX(0);
+  }
+
+  55%,
+  85% {
+    transform: perspective(420px) rotateX(64deg);
+  }
+}
+
+.point-foot {
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 12px calc(14px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.point-foot > * {
+  pointer-events: auto;
+}
+
+.point-card {
+  align-self: center;
+  width: min(460px, 100%);
+  padding: 13px 18px 14px;
+  border-radius: 20px;
+  background: rgba(7, 13, 24, 0.78);
+  backdrop-filter: blur(18px);
+  font-size: 16px;
+  line-height: 1.4;
+  color: #d3deea;
+}
+
+.point-card h2 {
+  font-size: 25px;
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.point-kind {
+  font-size: 15px;
+  color: #a9bccf;
+}
+
+.point-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.point-eye {
+  position: relative;
+  margin-top: 6px;
+  padding-left: 20px;
+}
+
+.point-eye::before {
+  content: '';
+  position: absolute;
+  top: 0.45em;
+  left: 2px;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid #a9bccf;
+  border-radius: 50%;
+}
+
+.point-eye.is-visible {
+  color: #8dffab;
+}
+
+.point-eye.is-visible::before {
+  border-color: #35ff6b;
+  background: #35ff6b;
+}
+
+.point-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.point-title button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  margin: -3px -6px 0 0;
+  padding-inline: 15px;
+  border-radius: 999px;
+  background: rgba(95, 224, 255, 0.14);
+  font-weight: 500;
+  color: #8debff;
+}
+
+.point-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.point-buttons button {
+  min-height: 48px;
+  padding-inline: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.point-buttons .is-main {
+  border-color: transparent;
+  background: #5fe0ff;
+  color: #04131a;
+}
+
+.point-chips {
+  display: flex;
+  gap: 8px;
+  margin-inline: -12px;
+  padding-inline: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.point-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.point-chips button {
+  flex: none;
+  min-height: 44px;
+  padding-inline: 17px;
+  border-radius: 999px;
+  background: rgba(7, 13, 24, 0.78);
+  font-size: 16px;
+  color: #eaf2fa;
+}
+
+.point-chips button:first-child {
+  margin-left: auto;
+}
+
+.point-chips button:last-child {
+  margin-right: auto;
+}
+
+.point-chips [data-down='true'] {
+  color: #93a5b8;
+}
+
+.point-chips [aria-pressed='true'] {
+  background: #5fe0ff;
+  color: #04131a;
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .point-boarding {
+    background: linear-gradient(0deg, rgba(3, 5, 10, 0.92) 22%, rgba(3, 5, 10, 0.5) 62%, transparent);
+  }
+
+  .point-ways {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* A phone on its side: the words stand at the left, clear of the middle */
+@media (max-height: 480px) {
+  .point-card {
+    align-self: flex-start;
+    width: min(330px, 42%);
+  }
+
+  .point-tools {
+    flex-flow: column wrap-reverse;
+    max-height: 170px;
+  }
+
+  .point-guide {
+    top: auto;
+    bottom: calc(72px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .point-flat i {
+    animation: none;
+    transform: perspective(420px) rotateX(64deg);
+  }
+}

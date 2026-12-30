@@ -114,6 +114,9 @@ async function fetchApproximate(): Promise<ObserverLocation | null> {
   }
 }
 
+/** What is known without asking anyone: the place that the user chose, or the approximate one of an earlier page. */
+export const recallObserver = (): ObserverLocation | null => getObserver() ?? getCached<ObserverLocation>(CACHE_KEY);
+
 export function getObserverLocation(): Promise<ObserverLocation | null> {
   locationPromise ??= fetchApproximate().then(location => {
     approximate = location;

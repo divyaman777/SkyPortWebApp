@@ -86,7 +86,7 @@ All app state lives in `components/skyport-app.tsx` via `useState` (no state lib
 
 ### Start page (`components/start/`, `lib/start/`)
 
-`app/page.tsx` holds the start page and, loaded separately, the app. The words are in the HTML, so they show before any script runs.
+`app/(app)/page.tsx` holds the start page and, loaded separately, the app. The words are in the HTML, so they show before any script runs.
 
 - `lib/start/arrival.ts` decides who sees it: first visits do; returning visitors and shared links go straight on. It runs as a script in the head, before the first paint, so that nothing flashes. **`/#start` always shows the start page**, which is how to look at it again.
 - `start-earth.ts` draws the Earth in plain WebGL 2 long before Three.js has loaded. The 3D globe then takes its place without a visible change. That only works while both use the same shaders (`components/scene/earth-glsl.ts`) and the same framing (`lib/start/framing.ts`): change those, never one side alone.
@@ -104,7 +104,7 @@ Up to 767 px wide, or held sideways, the bars and panels give way to a search bu
 - **Sheets** (`sheet.tsx`) rest at three heights; `detents.ts` decides where one goes when it is let go. The head holds what matters most, because it is all that shows at first. Call `revealView()` when a choice is answered in the view, so that a full sheet makes way.
 - Panels are written once. Their contents are shared, and inside `.phone-ui` the same class names get larger letters, the phone's typeface and plain surfaces. Write headings as "Next passes" with the class `caps`: they are capitals on computers only. Use `text-pico` to `text-tiny` instead of sizes in pixels.
 - Component classes in `phone.css` are in `@layer components`; otherwise they would beat Tailwind's utilities.
-- **Pictures on the Explore cards** (`public/phone/`): photos of the views themselves, with everything but the canvas hidden, 540×459 (Starship 1062×531).
+- **Pictures on the Explore cards** (`public/phone/`): photos of the views themselves, with everything but the canvas hidden, 540×459 (Starship and the sky finder 1062×531).
 
 ### Coordinate system (the part that's easy to get wrong)
 
@@ -159,6 +159,29 @@ Each post is a film poster: one real scene, one giant word that stands inside it
 - The stations hang over the real lights of the city, where they really are at that moment; the Moon has its real phase and tilt as seen from the place; constellations and the birthday star stand over the edge of the Earth in their real direction and height. The planets are seen from space, from the side that shows them best, and nothing in the words may claim otherwise.
 - Times are always those of the city in the picture (`lib/clock-words.ts`), and days are named as people there would name them.
 - City lights (NASA Black Marble, through GIBS) are asked for the nearest listed city, **never for the visitor's own place**, and not at all when the visitor hides the city. If they do not arrive, the coarse map in the repo is used. A year of birth and the visitor's own words stay on the device.
+
+### The sky finder (`components/point/`, `lib/point/`)
+
+"Point your phone at the sky" (`/point`) names whatever a phone is held up to. Everything is worked out on the device; neither the camera's picture nor the sensors' readings leave it.
+
+- `phone-pose.ts` turns the sensors' angles into a turn on ground axes (x east, y up, z south). Safari and Android differ in where north comes from, and both give the **magnetic** one: `magnetic-field.ts` corrects it, tested against NOAA's own values. The model ends with 2029.
+- Phone compasses are often off by 10 degrees or more, and nothing in the browser can better that. So the visitor can line the ring up with the Moon or a bright star, never the Sun, and `PhoneSensors.correction` keeps the difference. A compass is only believed while the phone is not held steeply (`northFromCompass`).
+- `finder.ts` is the engine and draws outside React: `sky-stage.ts` (three.js) paints the sky, stars and satellites, `sky-ink.ts` a 2D canvas of names, lines, ring and arrow over it. React only hears of what is in the ring, the goal and the state of the compass (`FinderNews`).
+- `overhead.ts` has the catalogue worker of its own, because the globe's one belongs to the globe's clock.
+- `daylight.ts` works out the colour of the sky for the height of the Sun, and `eye.ts` what one can see at that brightness. Never call something visible without asking it.
+- Constellations are named by their official borders (`constellations.ts`), not by the nearest figure.
+- Sensors and the camera need https. To try it on a phone, serve `out/` with a certificate; `localhost` is not enough there.
+
+### Pages for cities (`app/iss/`, `components/city-sky/`, `lib/city-sky/`)
+
+`/iss/pune` tells when and where to see the space station from Pune. These pages are for people who search the web, so they are plain HTML that is complete without scripts, and **they must never load the app**: `app/layout.tsx` only holds what every page needs, and what belongs to the app is in `app/(app)/layout.tsx`.
+
+- `big-cities.ts` lists the cities; their places and time zones come from `public/data/cities.json`. To add one, add its name there. A name that is not in the data stops the build.
+- `forecast.ts` works out passes, planets, Moon and darkness, first in the build and again in the browser from the moment the page is opened. `words.ts`, `shapes.ts` and `sky-words.ts` stay free of the astronomy library, which only loads once the page stands.
+- Times are those of the city, written as people there write them. The build does not know when a page will be read, so it writes dates; "tonight" only appears in the browser.
+- When nothing can be seen for ten days, the page says so. That is common away from the equator and not a fault.
+- `/calendar/pune.ics` can be followed by any calendar. It only stays true because the site is built anew every day (`schedule` in `deploy.yml`), with the newest orbits. If that ever stops, the pages ask for `stations.json` on the `catalog-data` branch, and say how old the orbits are if they get none.
+- Clouds come from Open-Meteo in the visitor's browser, for the city's coordinates. The credit in the footer has to stay.
 
 ### The film studio (`components/cinema/`)
 
@@ -283,4 +306,4 @@ Five minutes out of 22.5 hours. Like the ride, everything follows from the film 
 
 ### Deploy
 
-Push to `main` → GitHub Actions (`.github/workflows/deploy.yml`) → `npm run build` → publish `./out` to GitHub Pages with CNAME skyport.space. Because of `output: 'export'`, nothing server-side will ever run here — don't add API routes, server actions, or middleware.
+Push to `main`, and every morning by itself → GitHub Actions (`.github/workflows/deploy.yml`) → newest orbits → `npm run build` → publish `./out` to GitHub Pages with CNAME skyport.space. Because of `output: 'export'`, nothing server-side will ever run here — don't add API routes, server actions, or middleware.

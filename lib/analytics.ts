@@ -34,6 +34,16 @@ export function trackStarship(step: 'open' | 'launch' | 'home') {
   trackEvent('starship', { event_category: 'starship', step });
 }
 
+/** How far people get when they point their phone at the sky. */
+export function trackPoint(step: 'open' | 'start' | 'camera' | 'found') {
+  trackEvent('point', { event_category: 'point', step });
+}
+
+/** What people do on the page of a city. */
+export function trackCity(step: 'calendar' | 'google' | 'follow', city: string) {
+  trackEvent('city_page', { event_category: 'city', step, city });
+}
+
 /** A picture or video that was made to be shared, and what became of it. */
 export function trackCreation(kind: 'ride' | 'tonight' | 'starship', medium: 'picture' | 'video', outcome: string) {
   trackEvent('creation', { event_category: 'share', kind, medium, outcome });

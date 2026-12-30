@@ -3,13 +3,14 @@
 /** Companion to the "My Sky" view: what is above you, and what passes over next. */
 
 import { useMemo, useSyncExternalStore } from 'react';
-import { Image as ImageIcon, X } from 'lucide-react';
+import { Image as ImageIcon, Telescope, X } from 'lucide-react';
 import { LocationPicker } from '@/components/location-picker';
 import { MeteorShowers } from '@/components/meteor-showers';
 import { PassAlerts } from '@/components/pass-alerts';
 import { ShareButton } from '@/components/share-button';
 import { useObserver, type ObserverLocation } from '@/lib/observer-location';
 import { revealView } from '@/lib/phone/phone-store';
+import { openPoint } from '@/lib/point/point-store';
 import type { Satellite } from '@/lib/satellite-data';
 import { isSkyDark, MIN_VIEWING_ELEVATION } from '@/lib/satellite-engine';
 import { getClockSnapshot, getSimDate, seekClock, subscribeClock } from '@/lib/sim-clock';
@@ -58,6 +59,12 @@ export function MySkyPanel({ survey, onSatelliteSelect, getLink }: MySkyPanelPro
         className="flex items-center justify-center gap-2 w-full mt-3 px-3 py-2 rounded bg-[#00FF41] hover:bg-[#5cff85] text-[12px] font-bold text-[#021206] transition-colors"
       >
         <ImageIcon className="w-4 h-4" aria-hidden /> Picture of my sky tonight
+      </button>
+      <button
+        onClick={openPoint}
+        className="flex items-center justify-center gap-2 w-full mt-2 px-3 py-2 rounded border border-[rgba(0,212,255,0.55)] hover:bg-[rgba(0,212,255,0.12)] text-[12px] font-bold text-[#5fe0ff] transition-colors"
+      >
+        <Telescope className="w-4 h-4" aria-hidden /> Point your phone at the sky
       </button>
 
       {observer && (
@@ -181,6 +188,7 @@ export function Passes({ observer }: { observer: ObserverLocation }) {
         ★ The satellite is sunlit while your sky is dark, so you can see it without a telescope if it is clear.
         A fist at arm&apos;s length covers about 10°. Tap a pass to jump to it.
       </p>
+      <a href="/iss" className="inline-block mt-2 py-1 phone:py-2.5 text-[#5fe0ff] underline underline-offset-2">The space station over your city: 10 days ahead</a>
     </>
   );
 }

@@ -2,8 +2,9 @@
 
 /** The sky over the visitor: how much is up there, what can be seen next, and when. */
 
-import { Image as ImageIcon, MapPin, Star } from 'lucide-react';
+import { Image as ImageIcon, MapPin, Star, Telescope } from 'lucide-react';
 import { useObserver } from '@/lib/observer-location';
+import { openPoint } from '@/lib/point/point-store';
 import type { Satellite } from '@/lib/satellite-data';
 import type { SkySurvey } from '@/lib/sky-watch';
 import { setTonightOpen } from '@/lib/tonight/tonight-store';
@@ -59,7 +60,8 @@ export function MySkySheet({ survey, onSatelliteSelect, getLink }: MySkySheetPro
         </>
       }
     >
-      <button onClick={() => setTonightOpen(true)} className="phone-main-button"><ImageIcon className="w-5 h-5" aria-hidden /> Picture of my sky tonight</button>
+      <button onClick={openPoint} className="phone-main-button"><Telescope className="w-5 h-5" aria-hidden /> Point your phone at the sky</button>
+      <button onClick={() => setTonightOpen(true)} className="phone-main-button mt-2.5" data-quiet><ImageIcon className="w-5 h-5" aria-hidden /> Picture of my sky tonight</button>
       <div className="mt-4 text-[14px]"><LocationPicker /></div>
       {survey && (
         <>

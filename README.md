@@ -36,6 +36,8 @@ It runs entirely in the browser. No backend, no login, no ads. Just orbital mech
 
 - **Take me to space** — a 100-second ride from your own city, past the space station's window, over the edge of the Moon and behind Saturn into a nebula, on real land and at a moment when the station really passes
 - **My sky tonight** — a picture or video of what stands over you this evening, made for a story or a post: the space station over the real lights of your city, Saturn or the Moon close up, a constellation over the edge of the Earth, every satellite at once, or the star whose light is as old as you
+- **Point your phone at the sky** — hold up your phone and read the name of the star, planet or satellite in front of you, over a computed sky or your camera's picture; an arrow leads to the space station, and lining it up with the Moon or a bright star corrects the compass
+- **The space station over your city** — a light page for each of 129 cities ([skyport.space/iss](https://skyport.space/iss)): every pass you can see in the next ten days, with a chart of the sky, clouds, reminders and a calendar to follow
 - **Starship Flight 16** — SpaceX's flight of 21 December 2026 as a five-minute film to look around in: launch, hot staging, both catches by the tower, satellites and re-entry, at the published times and on a computed path, with all flight data on screen and four cameras
 - **Live satellite positions** — SGP4 propagation from real TLE data (updated hourly from CelesTrak)
 - **10 hand-modelled 3D spacecraft** — ISS, Hubble, GOES, NOAA, Landsat 9, JWST, Tiangong, AO-91 CubeSat, Orion MPCV, and Starlink v2 Mini — built from primitives in React Three Fiber
@@ -263,6 +265,9 @@ Most models come from NASA; the ones NASA has none of are **built here in code**
 - **Star distances** — ESA's Hipparcos catalogue in its new reduction (van Leeuwen, 2007), with the star names of the [IAU](https://www.iau.org/public/themes/naming_stars/)
 - **Cities and time zones** — [GeoNames](https://www.geonames.org/) (CC BY 4.0)
 - **Constellation lines** — [d3-celestial](https://github.com/ofrohn/d3-celestial) by Olaf Frohn (BSD 3-Clause)
+- **Compass correction** — World Magnetic Model 2025, [NOAA NCEI and the British Geological Survey](https://www.ncei.noaa.gov/products/world-magnetic-model)
+- **Daylight in the sky finder** — computed after Hillaire, "A Scalable and Production Ready Sky and Atmosphere Rendering Technique" (2020)
+- **Clouds over cities** — [Weather data by Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0)
 - **Videos** — packed with [mediabunny](https://mediabunny.dev) (MPL 2.0)
 - **Meteor showers** — [International Meteor Organization](https://www.imo.net/resources/calendar/) and the [IAU Meteor Data Center](https://www.ta3.sk/IAUC22DB/)
 

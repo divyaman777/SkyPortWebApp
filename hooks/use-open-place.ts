@@ -28,7 +28,8 @@ function snapshot(): string {
     case 'landing': return `landing/${landingId()}`;
     case 'earth':
     case 'ride':
-    case 'starship': return EARTH;
+    case 'starship':
+    case 'point': return EARTH;
   }
 }
 

@@ -62,7 +62,7 @@ function InstagramSteps({ medium, format }: { medium: Medium; format: ShareForma
 const COPIED_MS = 2500;
 
 export interface ShareStudioProps {
-  kind: Feature;
+  kind: Exclude<Feature, 'point'>;
   heading: string;
   /** Choices of its own, such as the city. */
   children: (medium: Medium) => ReactNode;
