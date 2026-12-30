@@ -2,6 +2,14 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # The pages of the cities (/iss) list the passes of the next ten days, so they
+  # are written anew every day, half an hour after update-catalog.yml
+  schedule:
+    - cron: '47 4 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
 
 jobs:
   deploy:
@@ -14,12 +22,24 @@ jobs:
         with:
           node-version: 20
       - run: npm install
+      - name: Take the newest orbits
+        # Without them, the site is built with the bundled ones
+        run: |
+          new="$RUNNER_TEMP/catalog.json"
+          curl --fail --silent --show-error --max-time 60 -o "$new" "$CATALOG_URL" &&
+            node scripts/pick-stations.mjs "$new" public/data/stations.json ||
+            echo "::warning::The newest orbits did not arrive"
+        env:
+          CATALOG_URL: https://raw.githubusercontent.com/${{ github.repository }}/catalog-data/catalog.json
       - run: npm run build
         env:
           # Kept fresh by update-catalog.yml; the bundled copy is the fallback
           NEXT_PUBLIC_CATALOG_URL: https://raw.githubusercontent.com/${{ github.repository }}/catalog-data/catalog.json
           # Kept fresh by update-paths.yml, in the same way
           NEXT_PUBLIC_PATHS_URL: https://raw.githubusercontent.com/${{ github.repository }}/spacecraft-paths/paths.json
+      # Written for moving between pages without loading them anew, which these pages
+      # do not do. They would only make every daily deployment twice as large
+      - run: find out/iss -name '*.txt' -delete
       - uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

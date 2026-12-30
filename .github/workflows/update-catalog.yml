@@ -24,10 +24,11 @@ jobs:
         run: |
           mkdir "$RUNNER_TEMP/publish"
           cp public/data/catalog.json "$RUNNER_TEMP/publish/"
+          node scripts/pick-stations.mjs public/data/catalog.json "$RUNNER_TEMP/publish/stations.json"
           git restore . # git refuses to leave a branch with changed files
           git switch --orphan catalog-data
-          cp "$RUNNER_TEMP/publish/catalog.json" .
-          git add catalog.json
+          cp "$RUNNER_TEMP/publish/catalog.json" "$RUNNER_TEMP/publish/stations.json" .
+          git add catalog.json stations.json
           git -c user.name='github-actions[bot]' \
               -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               commit --quiet -m 'Update satellite catalogue'
