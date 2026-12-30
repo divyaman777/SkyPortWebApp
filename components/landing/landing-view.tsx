@@ -9,12 +9,17 @@ import { LANDED_MODELS } from '@/lib/landing/landed-models';
 import { loadLanding, type LandingDetails } from '@/lib/landing/landing-data';
 import { getLandingView, setLandingView, useLandingView, visitLanding } from '@/lib/landing/landing-store';
 import { getLandingPlace, LANDING_PLACES, type LandingPlace } from '@/lib/landing/places';
+import { usePhone } from '@/lib/phone/phone';
+import { closeOverlay, openOverlay, useOverlay } from '@/lib/phone/phone-store';
 import { getBody } from '@/lib/solar/bodies';
 import { formatDate, formatNumber } from '@/lib/solar/format';
 import { visitBody } from '@/lib/solar/solar-store';
 import { openWorld } from '@/lib/world-store';
+import { Leaving } from '../phone/leaving';
+import { PlaceBar, PlacesSheet } from '../phone/place-bar';
 import { LandedPanel } from '../solar/landed-panel';
 import { TOOLBAR_BUTTON, ToolbarMenu } from '../solar/toolbar-menu';
+import { worldFrame } from '../world-frame';
 import { buildLandedStage } from './landed-stage';
 import { LandingLabels, newLandingLabelBoard } from './landing-labels';
 import { LandingScene } from './landing-scene';
@@ -35,7 +40,7 @@ function PlacePicker({ onPicked }: { onPicked: () => void }) {
     <div className="overflow-y-auto p-2 space-y-3">
       {worlds.map(({ world, places }) => (
         <section key={world}>
-          <h3 className="text-[10px] px-1 mb-1 text-[#7dffb0]">ON {WORLD_NAMES[world].toUpperCase()}</h3>
+          <h3 className="text-micro px-1 mb-1 text-[#7dffb0] caps">On {WORLD_NAMES[world]}</h3>
           {places.map(({ id, name }) => (
             <button
               key={id}
@@ -52,13 +57,10 @@ function PlacePicker({ onPicked }: { onPicked: () => void }) {
   );
 }
 
-function LightNote({ photo: { takenAt }, earth }: LandingDetails) {
+function describeLight({ photo: { takenAt }, earth }: LandingDetails): string {
+  if (!takenAt) return 'The real ground, photographed from orbit.';
   const sky = earth ? 'The Sun and Earth stand where they stood that day.' : 'The Sun stands where it stood that day.';
-  return (
-    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 glass-panel rounded px-3 py-2 max-sm:py-1.5 font-mono text-[11px] max-sm:text-[10px] w-max max-w-[calc(100%-1rem)] text-center text-muted-foreground">
-      {takenAt ? `The real ground, photographed from orbit on ${formatDate(takenAt)}. ${sky}` : 'The real ground, photographed from orbit.'}
-    </div>
-  );
+  return `The real ground, photographed from orbit on ${formatDate(takenAt)}. ${sky}`;
 }
 
 function modelNote(craftId: string): string {
@@ -87,7 +89,7 @@ function GroundNotes({ craftId, details }: { craftId: string; details: LandingDe
         {world === 'moon' && ' There are no stars because the sunlit ground outshines them, as in the astronauts’ photos.'}
         {world === 'mars' && ' The photos are black and white: ground and sky have the colours that the camera of Mars Pathfinder measured.'}
       </p>
-      <p className="text-[10px] text-muted-foreground">
+      <p className="text-micro text-muted-foreground">
         Photo:{' '}
         <a href={photo.page} target="_blank" rel="noopener noreferrer" className="text-[#00D4FF] hover:underline">{photo.credit} <ExternalLink className="w-3 h-3 inline" /></a>
         <br />Heights: {heightsCredit}
@@ -105,6 +107,8 @@ export default function LandingView() {
   const [readyId, setReadyId] = useState<string | null>(null);
   const markReady = useCallback(() => setReadyId(placeId), [placeId]);
   const [isPicking, setIsPicking] = useState(false);
+  const isPhone = usePhone();
+  const overlay = useOverlay();
   const isReady = readyId === placeId;
   const hasFlownHome = place.craft.some(id => LANDED_MODELS[id]?.leftBehind);
 
@@ -121,7 +125,7 @@ export default function LandingView() {
 
   return (
     <>
-      <div className={`fixed inset-0 pt-14 pb-10 z-[36] bg-black transition-[padding] duration-300 ${isPanelOpen ? 'md:pr-[380px] max-md:pb-[calc(45dvh_+_2.5rem)]' : ''}`}>
+      <div className={worldFrame(isPanelOpen)}>
         <div className="relative w-full h-full overflow-hidden">
           {landing && <LandingScene key={placeId} landing={landing} items={items} board={board} onReady={markReady} />}
           {landing && <LandingLabels board={board} items={items} />}
@@ -130,37 +134,63 @@ export default function LandingView() {
               ? <span className="text-[#FFB300] px-6 text-center">This place could not be loaded. Check your connection and try again.</span>
               : !isReady && <span className="animate-pulse">Landing on {WORLD_NAMES[place.world]}...</span>}
           </div>
-          {isPicking && <div className="absolute inset-0 z-[34]" onClick={() => setIsPicking(false)} />}
-          <div className="absolute top-3 left-3 right-3 z-[35] font-mono text-[11px] flex flex-wrap items-start gap-2 pointer-events-none [&>*]:pointer-events-auto">
-            <button onClick={leaveToSpace} className={`${TOOLBAR_BUTTON} !text-[#7fb4ff]`} title="Back to space">
-              <Orbit className="w-3.5 h-3.5" /> TAKE OFF
-            </button>
-            <ToolbarMenu label="GO TO" icon={<Compass className="w-3.5 h-3.5 text-[#FFB300]" />} isOpen={isPicking} onToggle={() => setIsPicking(open => !open)} width="sm:w-96">
-              <PlacePicker onPicked={() => setIsPicking(false)} />
-            </ToolbarMenu>
-            <button onClick={() => setLandingView({ showLabels: !showLabels })} aria-pressed={showLabels} className={`${TOOLBAR_BUTTON} ${showLabels ? '!text-foreground' : ''}`}>
-              <Tag className="w-3.5 h-3.5 text-[#00D4FF]" /> NAMES
-            </button>
-            {hasFlownHome && (
-              <button
-                onClick={() => setLandingView({ isLandingDay: !isLandingDay })}
-                className={TOOLBAR_BUTTON}
-                title={isLandingDay ? 'Show what stands there today: the upper half flew the crew back to orbit' : 'Show the whole lander, with the crew’s cabin on top'}
-              >
-                <Rocket className="w-3.5 h-3.5 text-[#d39bff]" /> {isLandingDay ? 'AS IT IS TODAY' : 'AS ON LANDING DAY'}
-              </button>
-            )}
-            {!isPanelOpen && (
-              <button onClick={() => setLandingView({ isPanelOpen: true })} className={TOOLBAR_BUTTON}>
-                <Info className="w-3.5 h-3.5 text-[#6dffa8]" /> ABOUT
-              </button>
-            )}
-          </div>
-          {landing && <LightNote {...landing.details} />}
+          {!isPhone && (
+            <>
+              {isPicking && <div className="absolute inset-0 z-[34]" onClick={() => setIsPicking(false)} />}
+              <div className="absolute top-3 left-3 right-3 z-[35] font-mono text-tiny flex flex-wrap items-start gap-2 pointer-events-none [&>*]:pointer-events-auto">
+                <button onClick={leaveToSpace} className={`${TOOLBAR_BUTTON} !text-[#7fb4ff]`} title="Back to space">
+                  <Orbit className="w-3.5 h-3.5" /> TAKE OFF
+                </button>
+                <ToolbarMenu label="GO TO" icon={<Compass className="w-3.5 h-3.5 text-[#FFB300]" />} isOpen={isPicking} onToggle={() => setIsPicking(open => !open)} width="sm:w-96">
+                  <PlacePicker onPicked={() => setIsPicking(false)} />
+                </ToolbarMenu>
+                <button onClick={() => setLandingView({ showLabels: !showLabels })} aria-pressed={showLabels} className={`${TOOLBAR_BUTTON} ${showLabels ? '!text-foreground' : ''}`}>
+                  <Tag className="w-3.5 h-3.5 text-[#00D4FF]" /> NAMES
+                </button>
+                {hasFlownHome && (
+                  <button
+                    onClick={() => setLandingView({ isLandingDay: !isLandingDay })}
+                    className={TOOLBAR_BUTTON}
+                    title={isLandingDay ? 'Show what stands there today: the upper half flew the crew back to orbit' : 'Show the whole lander, with the crew’s cabin on top'}
+                  >
+                    <Rocket className="w-3.5 h-3.5 text-[#d39bff]" /> {isLandingDay ? 'AS IT IS TODAY' : 'AS ON LANDING DAY'}
+                  </button>
+                )}
+                {!isPanelOpen && (
+                  <button onClick={() => setLandingView({ isPanelOpen: true })} className={TOOLBAR_BUTTON}>
+                    <Info className="w-3.5 h-3.5 text-[#6dffa8]" /> ABOUT
+                  </button>
+                )}
+              </div>
+              {landing && (
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 glass-panel rounded px-3 py-2 font-mono text-tiny w-max max-w-[calc(100%-1rem)] text-center text-muted-foreground">
+                  {describeLight(landing.details)}
+                </div>
+              )}
+            </>
+          )}
         </div>
       </div>
-      {isPanelOpen && landing && (
-        <LandedPanel key={craftId} body={getBody(craftId)!} onClose={() => setLandingView({ isPanelOpen: false })}>
+      {isPhone && (
+        <PlaceBar back="Take off" onBack={leaveToSpace}>
+          <button onClick={() => setLandingView({ showLabels: !showLabels })} aria-pressed={showLabels} aria-label="Names" className="phone-float"><Tag className={`w-[19px] h-[19px] ${showLabels ? 'text-[#00D4FF]' : ''}`} /></button>
+          <button onClick={() => openOverlay('places')} className="phone-float px-4"><Compass className="w-[19px] h-[19px]" /> Other places</button>
+        </PlaceBar>
+      )}
+      {isPhone && <Leaving>{overlay === 'places' && <PlacesSheet title="Landing places"><PlacePicker onPicked={closeOverlay} /></PlacesSheet>}</Leaving>}
+      {(isPanelOpen || isPhone) && landing && (
+        <LandedPanel
+          key={isPhone ? 'sheet' : craftId} body={getBody(craftId)!} onClose={() => setLandingView({ isPanelOpen: false })}
+          phone={{
+            isAlwaysThere: true,
+            caption: describeLight(landing.details),
+            floats: hasFlownHome && (
+              <button onClick={() => setLandingView({ isLandingDay: !isLandingDay })} className="phone-float px-4">
+                <Rocket className="w-[18px] h-[18px] text-[#d39bff]" /> {isLandingDay ? 'As it is today' : 'As on landing day'}
+              </button>
+            ),
+          }}
+        >
           <GroundNotes craftId={craftId} details={landing.details} />
         </LandedPanel>
       )}

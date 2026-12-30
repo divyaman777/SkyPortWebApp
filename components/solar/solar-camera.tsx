@@ -7,6 +7,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Vec3 } from '@/lib/frames';
 import { listenForOrbitGestures } from '@/lib/orbit-gestures';
+import { advanceRoom, aimAtRoom, isCovered, roomIn } from '@/lib/phone/room';
 import { framingRadiusKm, getBody, radiusKm } from '@/lib/solar/bodies';
 import { arrival, AU_KM, dateOfDays, distanceKm, nearbyWorld, terrestrialDays } from '@/lib/solar/ephemeris';
 import { outwardAt } from '@/lib/solar/orientation';
@@ -21,6 +22,7 @@ import { Telescope, WIDE_FOV } from './telescope';
 const OVERVIEW_KM = 5.4 * AU_KM;
 const FARTHEST_KM = 400 * AU_KM;
 const FILL = 0.42; // share of the view's half height that a world's radius fills on arrival
+const PHONE_FILL = 0.78; // a small screen has less room to spare
 const GROUND_FILL = 0.62; // closer, where a place on the ground is looked at
 const LOW_ORBIT = 2; // radii from the centre of its world
 const ABOVE_HORIZON = 0.16;
@@ -75,14 +77,20 @@ export function SolarCamera() {
   const flight = useRef<Flight | null>(null);
   const shown = useRef({ focusId: 'sun', framedId: 'sun', flight: getSolarView().flight });
   const lens = useRef(new Telescope());
+  /**
+   * On phones, the width of the view as a share of its height, 1 at most. Poses are for a square view there and
+   * seen from that much farther away, so that a world keeps its size while a sheet slides over the view.
+   */
+  const narrowness = useRef<number | null>(null);
   const lastTarget = useRef<Vec3>([0, 0, 0]);
   const lastOverhead = useRef<{ id: string; azimuth: number; elevation: number } | null>(null);
 
   /** A view from the sunlit side, a little to the side so that the shape shows. */
   const arrivalPose = (id: string, position: Vec3): Pose => {
-    const lens = camera as THREE.PerspectiveCamera;
-    const halfHeight = HALF_TANGENT * Math.min(1, lens.aspect);
-    if (id === 'sun' && getSolarView().selectedId !== 'sun') return { azimuth: pose.current.azimuth, elevation: 0.5, distance: OVERVIEW_KM / Math.min(1, lens.aspect) };
+    const share = isCovered() ? 1 : Math.min(1, (camera as THREE.PerspectiveCamera).aspect);
+    const halfHeight = HALF_TANGENT * share;
+    const fill = isCovered() ? PHONE_FILL : FILL;
+    if (id === 'sun' && getSolarView().selectedId !== 'sun') return { azimuth: pose.current.azimuth, elevation: 0.5, distance: OVERVIEW_KM / share };
     const framed = framedId(id);
     const tail = TAILED_KINDS.includes(getBody(framed)!.kind) ? tailLengthKm(position) * 0.3 : 0;
     const radius = framed === 'saturn' ? RING_RADIUS_KM : Math.max(tail, framingRadiusKm(getBody(framed)!));
@@ -92,7 +100,7 @@ export function SolarCamera() {
     const isInLowOrbit = backdrop && Math.hypot(...position.map((x, k) => x - backdrop[k])) < LOW_ORBIT * worldRadius(framed);
     const hasShape = getBody(framed)!.model !== undefined;
     if (isInLowOrbit && hasShape) {
-      return { ...besideHorizon(position, backdrop, worldRadius(framed)), distance: radius / (halfHeight * FILL) };
+      return { ...besideHorizon(position, backdrop, worldRadius(framed)), distance: radius / (halfHeight * fill) };
     }
     if (backdrop) {
       // A spacecraft at a planet is seen with the planet behind it, a little to the side
@@ -101,12 +109,12 @@ export function SolarCamera() {
         azimuth: Math.atan2(away[1], away[0]) + 0.28,
         elevation: Math.asin(away[2] / Math.hypot(...away)) + 0.1,
         // A mere dot is lost against the ground, so its whole world comes into view
-        distance: (hasShape ? radius : worldRadius(framed)) / (halfHeight * FILL),
+        distance: (hasShape ? radius : worldRadius(framed)) / (halfHeight * fill),
       };
     }
     const sunward = framed === 'sun' ? pose.current.azimuth - 0.7 : Math.atan2(-position[1], -position[0]);
     // A tail is seen from the side, everything else from its sunny one
-    return { azimuth: sunward + (tail > 0 ? 1.3 : 0.7), elevation: id === 'saturn' ? 0.36 : 0.18, distance: radius / (halfHeight * FILL) };
+    return { azimuth: sunward + (tail > 0 ? 1.3 : 0.7), elevation: id === 'saturn' ? 0.36 : 0.18, distance: radius / (halfHeight * fill) };
   };
 
   const startFlight = (id: string) => {
@@ -150,12 +158,17 @@ export function SolarCamera() {
       // Zooming acts on the height above the ground, so the last steps down stay gentle
       const nearest = nearestKm(shown.current.focusId);
       const ground = nearest / 1.12;
-      goal.current.distance = THREE.MathUtils.clamp(ground + (goal.current.distance - ground) * factor, nearest, FARTHEST_KM);
+      const share = narrowness.current ?? 1;
+      goal.current.distance = share * THREE.MathUtils.clamp(ground + (goal.current.distance / share - ground) * factor, nearest, FARTHEST_KM);
     },
   }), [gl]);
 
   useFrame((_, delta) => {
     const step = Math.min(delta, 0.1);
+    advanceRoom(narrowness.current === null ? undefined : step);
+    const room = roomIn(size);
+    aimAtRoom(camera as THREE.PerspectiveCamera, size, room);
+    narrowness.current = isCovered() ? Math.min(1, room.width / room.height) : 1;
     solarFrame.days = terrestrialDays(new Date(getSolarTime()));
     const wanted = getSolarView();
     // A craft that reaches its world, or whose path has just loaded, is framed anew
@@ -188,11 +201,13 @@ export function SolarCamera() {
     }
 
     lastTarget.current = target;
-    const { azimuth, elevation, distance } = current;
+    const { azimuth, elevation } = current;
+    const seenFrom = current.distance / narrowness.current;
+    const distance = flying ? seenFrom : Math.max(seenFrom, nearestKm(shown.current.focusId)); // the view may have become wider
     const outward: Vec3 = [Math.cos(elevation) * Math.cos(azimuth), Math.cos(elevation) * Math.sin(azimuth), Math.sin(elevation)];
     solarFrame.eye = target.map((x, i) => x + outward[i] * distance) as Vec3;
     solarFrame.unitsPerKm = 1 / distance;
-    solarFrame.pixelsPerTangent = size.height / 2 / HALF_TANGENT;
+    solarFrame.pixelsPerTangent = room.height / 2 / HALF_TANGENT;
     camera.position.set(0, 0, 0);
     camera.up.set(0, 1, 0);
     camera.lookAt(toScene(target, lookAt));

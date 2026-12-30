@@ -2,11 +2,9 @@
 
 /** What the telescope is turned to, and whose photo it is. */
 
-import { ExternalLink, X } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { FactTable } from '@/components/fact-table';
-import { ShareButton } from '@/components/share-button';
-import { SidePanel } from '@/components/side-panel';
-import { getPlaceLink } from '@/hooks/use-open-place';
+import { PlacePanel, type PhoneExtras } from '@/components/place-panel';
 import { DEPTH_BASIS, shapeOf } from '@/lib/solar/clouds';
 import { DEEP_SKY, DEEP_SKY_KINDS, type DeepSkyObject } from '@/lib/solar/deep-sky';
 import { formatLightYears, formatSkyWidth } from '@/lib/solar/format';
@@ -45,28 +43,20 @@ function Viewpoints({ color }: { color: string }) {
   );
 }
 
-export function DeepSkyPanel({ object }: { object: DeepSkyObject }) {
+function ViewpointChips() {
+  const { deepSkyFrom } = useSolarView();
+  return VIEWPOINTS.map(({ from, label }) => (
+    <button key={from} aria-pressed={from === deepSkyFrom} onClick={() => setSolarView({ deepSkyFrom: from })} className="phone-chip">{label}</button>
+  ));
+}
+
+export function DeepSkyPanel({ object, phone }: { object: DeepSkyObject; phone: PhoneExtras }) {
   const { name: kind, color } = DEEP_SKY_KINDS[object.kind];
   const shape = shapeOf(object.id);
   const others = DEEP_SKY.filter(({ kind: other, id }) => other === object.kind && id !== object.id);
   return (
-    <SidePanel label={object.name} borderColor={color}>
-      <header className="flex items-start justify-between gap-3 p-4 border-b border-white/10">
-        <div>
-          <div className="text-[10px] font-mono" style={{ color }}>{kind.toUpperCase()}</div>
-          <h2 className="font-vt323 text-3xl leading-none mt-1 text-foreground">{object.name}</h2>
-          <div className="text-[11px] font-mono text-muted-foreground mt-1">{object.catalogue}</div>
-        </div>
-        <div className="flex items-center gap-2 font-mono text-[11px]">
-          <ShareButton title={object.name} getLink={getPlaceLink} className="p-1.5" />
-          <button onClick={() => setSolarView({ deepSkyId: null })} aria-label="Close" className="p-2 -m-1 text-muted-foreground hover:text-foreground">
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-      </header>
-
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 font-mono">
-        {shape && <Viewpoints color={color} />}
+    <PlacePanel name={object.name} kind={kind} note={object.catalogue} color={color} onClose={() => setSolarView({ deepSkyId: null })} {...phone} chips={shape && <ViewpointChips />}>
+        {shape && <div className="phone:hidden"><Viewpoints color={color} /></div>}
         <p className="text-[13px] leading-relaxed text-foreground/90 font-sans">{object.about}</p>
         <FactTable
           rows={[
@@ -78,7 +68,7 @@ export function DeepSkyPanel({ object }: { object: DeepSkyObject }) {
         <p className="text-xs leading-relaxed text-muted-foreground font-sans">{object.note}</p>
         {shape && (
           <section className="rounded border border-white/10 p-3 space-y-1.5">
-            <h3 className="text-[11px]" style={{ color }}>{DEPTH_BASIS[shape.basis].toUpperCase()}</h3>
+            <h3 className="text-tiny caps" style={{ color }}>{DEPTH_BASIS[shape.basis]}</h3>
             <p className="text-xs leading-relaxed text-muted-foreground font-sans">
               Seen from Earth it matches the photo. {shape.why} <SourceLink href={shape.source}>Source</SourceLink>
             </p>
@@ -86,7 +76,7 @@ export function DeepSkyPanel({ object }: { object: DeepSkyObject }) {
         )}
 
         <section>
-          <h3 className="text-[11px] text-[#00D4FF] mb-2">MORE LIKE THIS</h3>
+          <h3 className="text-tiny text-[#00D4FF] mb-2 caps">More like this</h3>
           <div className="flex flex-wrap gap-1.5">
             {others.map(other => (
               <button
@@ -101,11 +91,10 @@ export function DeepSkyPanel({ object }: { object: DeepSkyObject }) {
           </div>
         </section>
 
-        <footer className="text-[10px] text-muted-foreground leading-relaxed space-y-1 pt-1">
+        <footer className="text-micro text-muted-foreground leading-relaxed space-y-1 pt-1">
           <p>Photo: {object.credit}. CC BY 4.0, cropped, background darkened. <SourceLink href={object.page}>Original</SourceLink></p>
           <p>Its place in the sky is measured from the stars in the photo, against ESA’s Gaia catalogue. <SourceLink href={object.facts}>Distance</SourceLink></p>
         </footer>
-      </div>
-    </SidePanel>
+    </PlacePanel>
   );
 }

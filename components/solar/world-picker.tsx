@@ -34,22 +34,22 @@ const groundPlaces: Choice[] = LANDING_PLACES.map(({ id, name, world }) => ({
 }));
 
 const GROUPS: Group[] = [
-  { title: 'SUN AND PLANETS', choices: ofKind('star', 'planet') },
-  { title: 'MOONS', choices: ofKind('moon') },
-  { title: 'STAND ON THE REAL GROUND', choices: groundPlaces },
-  { title: 'SPACECRAFT ON THEIR WAY', choices: choicesFrom(craft(isTravelling)) },
-  { title: 'SPACECRAFT AROUND OTHER WORLDS', choices: craft(body => !!body.inOrbit && !isOver(body)).flatMap(body => choicesFrom([body], getBody(body.inOrbit!.world)!.name)) },
+  { title: 'Sun and planets', choices: ofKind('star', 'planet') },
+  { title: 'Moons', choices: ofKind('moon') },
+  { title: 'Stand on the real ground', choices: groundPlaces },
+  { title: 'Spacecraft on their way', choices: choicesFrom(craft(isTravelling)) },
+  { title: 'Spacecraft around other worlds', choices: craft(body => !!body.inOrbit && !isOver(body)).flatMap(body => choicesFrom([body], getBody(body.inOrbit!.world)!.name)) },
   ...GROUND.map(id => {
     const choices = choicesFrom([...landedOn(id)].sort(byName), getBody(id)!.name);
-    return { title: `ON THE GROUND: ${id === 'moon' ? 'THE MOON' : getBody(id)!.name.toUpperCase()}`, choices, isLong: choices.length > 14 };
+    return { title: `On the ground: ${id === 'moon' ? 'the Moon' : getBody(id)!.name}`, choices, isLong: choices.length > 14 };
   }),
-  { title: 'FAMOUS MISSIONS OF THE PAST', choices: choicesFrom(craft(isOver)) },
-  { title: 'STILL OUT THERE, WITHOUT A KNOWN PLACE', choices: choicesFrom(craft(({ untracked }) => untracked !== undefined && untracked !== 'gone')), isLong: true },
-  { title: 'COMETS', choices: ofKind('comet', 'interstellar') },
-  { title: 'DWARF PLANETS', choices: ofKind('dwarf') },
-  { title: 'ASTEROIDS', choices: ofKind('asteroid') },
+  { title: 'Famous missions of the past', choices: choicesFrom(craft(isOver)) },
+  { title: 'Still out there, without a known place', choices: choicesFrom(craft(({ untracked }) => untracked !== undefined && untracked !== 'gone')), isLong: true },
+  { title: 'Comets', choices: ofKind('comet', 'interstellar') },
+  { title: 'Dwarf planets', choices: ofKind('dwarf') },
+  { title: 'Asteroids', choices: ofKind('asteroid') },
   {
-    title: 'NEBULAE, STAR CLUSTERS AND GALAXIES, IN 3D',
+    title: 'Nebulae, star clusters and galaxies, in 3D',
     choices: DEEP_SKY.map(({ id, name, catalogue, kind }) => ({
       id, name, color: DEEP_SKY_KINDS[kind].color, words: `${name} ${catalogue} ${DEEP_SKY_KINDS[kind].name}`, open: () => viewDeepSky(id),
     })),
@@ -81,7 +81,7 @@ export function WorldPicker({ onPicked }: { onPicked: () => void }) {
       <div className="overflow-y-auto p-2 space-y-3">
         {groups.map(({ title, choices, isLong }) => (
           <details key={`${title} ${isLong}`} open={!isLong}>
-            <summary className="text-[10px] text-muted-foreground px-1 py-1 mb-1 cursor-pointer hover:text-foreground">{title} ({choices.length})</summary>
+            <summary className="text-micro text-muted-foreground px-1 py-1 mb-1 cursor-pointer hover:text-foreground caps">{title} ({choices.length})</summary>
             <div className="flex flex-wrap gap-1">
               {choices.map(({ id, name, color, open }) => (
                 <button

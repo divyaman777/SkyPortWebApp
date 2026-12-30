@@ -9,7 +9,7 @@ import { getSimDate } from '@/lib/sim-clock';
 import { setView, useView, type CameraMode, type ViewState } from '@/lib/view-store';
 import { openWorld } from '@/lib/world-store';
 
-interface CameraOption {
+export interface CameraOption {
   mode: CameraMode;
   label: string;
   hint: string;
@@ -17,31 +17,32 @@ interface CameraOption {
 }
 
 const CAMERA_OPTIONS: CameraOption[] = [
-  { mode: 'globe', label: 'GLOBE', hint: 'Step back to see the whole Earth', icon: Globe },
-  { mode: 'orbit', label: 'CLOSE-UP', hint: 'Fly around it: drag to look, scroll to zoom', icon: Orbit },
-  { mode: 'ride', label: 'RIDE ALONG', hint: 'Fly just behind it', icon: Plane },
-  { mode: 'earth', label: 'LOOK AT EARTH', hint: 'See Earth from there', icon: Eye },
+  { mode: 'globe', label: 'Globe', hint: 'Step back to see the whole Earth', icon: Globe },
+  { mode: 'orbit', label: 'Close-up', hint: 'Fly around it: drag to look, scroll to zoom', icon: Orbit },
+  { mode: 'ride', label: 'Ride along', hint: 'Fly just behind it', icon: Plane },
+  { mode: 'earth', label: 'Look at Earth', hint: 'See Earth from there', icon: Eye },
 ];
 const CUPOLA_OPTION: CameraOption = {
-  mode: 'cupola', label: 'CUPOLA', hint: "Through the ISS's seven-window observation module", icon: Binoculars,
+  mode: 'cupola', label: 'Cupola', hint: "Through the ISS's seven-window observation module", icon: Binoculars,
 };
 const MISSION_OPTION: CameraOption = {
-  mode: 'mission', label: 'MISSION', hint: 'Earth, the Moon and the whole flight path', icon: Orbit,
+  mode: 'mission', label: 'Mission', hint: 'Earth, the Moon and the whole flight path', icon: Orbit,
 };
+
+export const cameraOptions = ({ isIss, isMission }: { isIss: boolean; isMission: boolean }): CameraOption[] => [
+  ...(isMission ? [MISSION_OPTION] : []),
+  ...CAMERA_OPTIONS,
+  ...(isIss ? [CUPOLA_OPTION] : []),
+];
 
 /** Camera views for whatever is selected, with room for an action on it. */
 export function CameraControls({ isIss, isMission, children }: { isIss: boolean; isMission: boolean; children?: ReactNode }) {
   const { cameraMode } = useView();
-  const options = [
-    ...(isMission ? [MISSION_OPTION] : []),
-    ...CAMERA_OPTIONS,
-    ...(isIss ? [CUPOLA_OPTION] : []),
-  ];
   return (
     // Up beside the other buttons only where the panels leave room for them all
     <div className="absolute top-14 @min-[90rem]:top-3 left-1/2 -translate-x-1/2 z-20 flex gap-2 max-w-[calc(100%-1rem)] font-mono text-[11px]">
       <div role="group" aria-label="Camera view" className="flex min-w-0 overflow-x-auto glass-panel rounded">
-        {options.map(({ mode, label, hint, icon: Icon }) => (
+        {cameraOptions({ isIss, isMission }).map(({ mode, label, hint, icon: Icon }) => (
           <button
             key={mode}
             onClick={() => setView({ cameraMode: mode })}
@@ -55,7 +56,7 @@ export function CameraControls({ isIss, isMission, children }: { isIss: boolean;
             }`}
           >
             <Icon className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">{label}</span>
+            <span className="hidden sm:inline uppercase">{label}</span>
           </button>
         ))}
       </div>

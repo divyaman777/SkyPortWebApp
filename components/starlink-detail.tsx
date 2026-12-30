@@ -22,7 +22,7 @@ function InfoRow({ label, value, valueClass }: { label: string; value: string | 
   );
 }
 
-const FIRST_V2_YEAR = 2023;
+export const FIRST_V2_YEAR = 2023;
 
 export function StarlinkDetail({ satellite, onClose }: StarlinkDetailProps) {
   const catalog = useCatalog();

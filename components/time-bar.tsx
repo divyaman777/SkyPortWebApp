@@ -9,10 +9,10 @@ import {
 } from '@/lib/sim-clock';
 
 const REFRESH_MS = 200;
-const SCRUB_HOURS = 24;
+export const SCRUB_HOURS = 24;
 const MINUTE_MS = 60000;
 
-function describeOffset(minutes: number): string {
+export function describeOffset(minutes: number): string {
   const total = Math.abs(Math.round(minutes));
   if (total === 0) return 'NOW';
   const sign = minutes < 0 ? '−' : '+';

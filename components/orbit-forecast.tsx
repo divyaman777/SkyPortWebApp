@@ -20,14 +20,7 @@ function formatDuration(ms: number): string {
   return hours < 48 ? `${hours} h ${minutes % 60} min` : `${Math.round(hours / 24)} days`;
 }
 
-function Row({ label, value, color = 'text-foreground' }: { label: string; value: string; color?: string }) {
-  return (
-    <div className="flex justify-between gap-3">
-      <span className="text-muted-foreground whitespace-nowrap">{label}:</span>
-      <span className={`${color} text-right`}>{value}</span>
-    </div>
-  );
-}
+interface ForecastRow { label: string; value: string; color?: string }
 
 function usePassText(satellite: Satellite, now: Date): string | null {
   const observer = useObserver();
@@ -46,8 +39,8 @@ function usePassText(satellite: Satellite, now: Date): string | null {
   return `in ${formatDuration(pass.start.getTime() - now.getTime())}, up to ${Math.round(pass.maxElevation)}°`;
 }
 
-/** Re-rendered by the page every second, so it follows the simulation clock. */
-export function OrbitForecast({ satellite }: { satellite: Satellite }) {
+/** Its user is rendered every second, so this follows the simulation clock. */
+export function useOrbitForecast(satellite: Satellite): ForecastRow[] {
   const now = getSimDate();
   const eclipse = satellite.special === 'MOON' ? null : forecastEclipse(satellite, now);
   const passText = usePassText(satellite, now);
@@ -55,19 +48,21 @@ export function OrbitForecast({ satellite }: { satellite: Satellite }) {
   const isLit = eclipse !== null && eclipse.sunlit > 0.5;
   const untilChange = eclipse?.nextChange && formatDuration(eclipse.nextChange.getTime() - now.getTime());
 
-  return (
-    <>
-      {eclipse && (
-        <Row
-          label="SUNLIGHT"
-          color={isLit ? 'text-[#FFB300]' : 'text-[#7FB0FF]'}
-          value={isLit
-            ? `in sunlight${untilChange ? `, shadow in ${untilChange}` : ''}`
-            : `in Earth's shadow${untilChange ? `, sunrise in ${untilChange}` : ''}`}
-        />
-      )}
-      {passText && <Row label="OVER_YOU" value={passText} />}
-      {tle && <Row label="ORBIT_DATA" value={`${formatDuration(Math.abs(Date.now() - tle.epoch.getTime()))} old`} />}
-    </>
-  );
+  const sunlight = isLit
+    ? `in sunlight${untilChange ? `, shadow in ${untilChange}` : ''}`
+    : `in Earth's shadow${untilChange ? `, sunrise in ${untilChange}` : ''}`;
+  return [
+    ...(eclipse ? [{ label: 'SUNLIGHT', value: sunlight, color: isLit ? 'text-[#FFB300]' : 'text-[#7FB0FF]' }] : []),
+    ...(passText ? [{ label: 'OVER_YOU', value: passText }] : []),
+    ...(tle ? [{ label: 'ORBIT_DATA', value: `${formatDuration(Math.abs(Date.now() - tle.epoch.getTime()))} old` }] : []),
+  ];
+}
+
+export function OrbitForecast({ satellite }: { satellite: Satellite }) {
+  return useOrbitForecast(satellite).map(({ label, value, color = 'text-foreground' }) => (
+    <div key={label} className="flex justify-between gap-3">
+      <span className="text-muted-foreground whitespace-nowrap">{label}:</span>
+      <span className={`${color} text-right`}>{value}</span>
+    </div>
+  ));
 }

@@ -131,8 +131,8 @@ function LocationForm({ onDone, canCancel }: { onDone: () => void; canCancel: bo
           </ul>
         ) : <p className="text-muted-foreground">No city found. Try the nearest bigger one.</p>
       )}
-      {message && <p role="status" className="text-[#FFB300] text-[10px]">{message}</p>}
-      <p className="flex justify-between gap-2 text-[10px] text-muted-foreground">
+      {message && <p role="status" className="text-[#FFB300] text-micro">{message}</p>}
+      <p className="flex justify-between gap-2 text-micro text-muted-foreground">
         <span>A location you set here stays on this device. Cities: GeoNames</span>
         {canCancel && <button onClick={onDone} className="text-[#00D4FF] hover:text-white underline underline-offset-2">cancel</button>}
       </p>

@@ -3,17 +3,15 @@
 /** What stands or lies on another world: a rover, a lander or a wreck. */
 
 import type { ReactNode } from 'react';
-import { ExternalLink, X } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { FactTable, type FactRow } from '@/components/fact-table';
-import { ShareButton } from '@/components/share-button';
-import { SidePanel } from '@/components/side-panel';
-import { getPlaceLink } from '@/hooks/use-open-place';
+import { PlacePanel, type PhoneExtras } from '@/components/place-panel';
 import { getBody, type SolarBody } from '@/lib/solar/bodies';
 import { useCraftDetails, type CraftDetails } from '@/lib/solar/craft-details';
 import { formatCoordinates, formatDate, formatKilograms, formatNumber } from '@/lib/solar/format';
 
 const WHAT: Record<NonNullable<CraftDetails['what']>, string> = {
-  lander: 'LANDER', rover: 'ROVER', impact: 'CRASHED ON PURPOSE', 'orbiter-crash': 'CRASH SITE', 'rocket-stage': 'ROCKET STAGE', probe: 'PROBE', aircraft: 'HELICOPTER', balloon: 'BALLOON',
+  lander: 'Lander', rover: 'Rover', impact: 'Crashed on purpose', 'orbiter-crash': 'Crash site', 'rocket-stage': 'Rocket stage', probe: 'Probe', aircraft: 'Helicopter', balloon: 'Balloon',
 };
 const SURE_WITHIN_M = 100;
 
@@ -42,34 +40,26 @@ interface LandedPanelProps {
   onClose: () => void;
   /** Between the facts and the sources. */
   children: ReactNode;
+  phone: PhoneExtras;
 }
 
 function titleOf(details: CraftDetails | null): string {
-  if (details?.stillThere === false) return 'CAME DOWN HERE ON';
-  return `${details?.what ? WHAT[details.what] : 'SPACECRAFT'} ON`;
+  if (details?.stillThere === false) return 'Came down here on';
+  return `${details?.what ? WHAT[details.what] : 'Spacecraft'} on`;
 }
 
-export function LandedPanel({ body, onClose, children }: LandedPanelProps) {
+export function LandedPanel({ body, onClose, children, phone }: LandedPanelProps) {
   const details = useCraftDetails(body.id);
   const world = getBody(body.parent!)!;
   return (
-    <SidePanel label={body.name} borderColor={body.color}>
-      <header className="flex items-start justify-between gap-3 p-4 border-b border-white/10">
-        <div>
-          <div className="text-[10px] font-mono" style={{ color: body.color }}>
-            {titleOf(details)} {world.id === 'moon' ? 'THE MOON' : world.name.toUpperCase()}
-          </div>
-          <h2 className="font-vt323 text-3xl leading-none mt-1 text-foreground">{details?.fullName?.replace(/"([^"]+)"/g, '“$1”') ?? body.name}</h2>
-        </div>
-        <div className="flex items-center gap-2 font-mono text-[11px]">
-          <ShareButton title={body.name} getLink={getPlaceLink} className="p-1.5" />
-          <button onClick={onClose} aria-label="Close" className="p-2 -m-1 text-muted-foreground hover:text-foreground">
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-      </header>
-
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 font-mono">
+    <PlacePanel
+      name={body.name}
+      fullName={details?.fullName?.replace(/"([^"]+)"/g, '“$1”')}
+      kind={`${titleOf(details)} ${world.id === 'moon' ? 'the Moon' : world.name}`}
+      color={body.color}
+      onClose={onClose}
+      {...phone}
+    >
         {details && (
           <>
             <p className="text-[13px] leading-relaxed text-foreground/90 font-sans">{details.about}</p>
@@ -80,7 +70,7 @@ export function LandedPanel({ body, onClose, children }: LandedPanelProps) {
         )}
         {children}
         {details && (
-          <footer className="text-[10px] text-muted-foreground leading-relaxed space-y-1 pt-1">
+          <footer className="text-micro text-muted-foreground leading-relaxed space-y-1 pt-1">
             {details.sources.map(({ name, url }) => (
               <p key={url}>
                 <a href={url} target="_blank" rel="noopener noreferrer" className="text-[#00D4FF] hover:underline">{name} <ExternalLink className="w-3 h-3 inline" /></a>
@@ -88,7 +78,6 @@ export function LandedPanel({ body, onClose, children }: LandedPanelProps) {
             ))}
           </footer>
         )}
-      </div>
-    </SidePanel>
+    </PlacePanel>
   );
 }

@@ -3,20 +3,29 @@
 /** The Earth as it is lit now, standing in for the globe until the 3D code has loaded. */
 
 import { useEffect, useRef, useState } from 'react';
-import { frameEarth, focalLength, globeArea, GLOBE_DISTANCE, GLOBE_PITCH, startYaw, type CanvasArea } from '@/lib/start/framing';
+import { isPhone } from '@/lib/phone/phone';
+import { isCovered, nextRoomIn } from '@/lib/phone/room';
+import {
+  frameEarth, focalLength, globeArea, GLOBE_DISTANCE, GLOBE_PITCH, phoneGlobeArea, phoneGlobeDistance, startYaw, type CanvasArea,
+} from '@/lib/start/framing';
 import { getStart, getWelcomeShare, reportLoaded, subscribeStart } from '@/lib/start/start-store';
 import { getView } from '@/lib/view-store';
 import { createStartEarth, type EarthView, type StartEarth } from './start-earth';
 
 const MAX_PIXEL_RATIO = 2;
 
+/** Where the globe will be once the start page has gone. */
+function areaOfGlobe(screen: { width: number; height: number }): CanvasArea {
+  if (!isPhone()) return globeArea(screen.width, screen.height);
+  return isCovered() ? nextRoomIn(screen) : phoneGlobeArea(screen.width, screen.height); // the bars may still be loading
+}
+
 /** What the 3D camera shows, or will show, at this moment. */
 function currentView(): EarthView {
   const screen = { width: window.innerWidth, height: window.innerHeight };
-  const canvas: CanvasArea = getStart().isWelcoming
-    ? { left: 0, top: 0, ...screen }
-    : globeArea(screen.width, screen.height);
-  const { distance, shiftX, shiftY } = frameEarth(canvas, screen, getWelcomeShare(), GLOBE_DISTANCE);
+  const canvas = getStart().isWelcoming ? { left: 0, top: 0, ...screen } : areaOfGlobe(screen);
+  const globeDistance = isPhone() ? phoneGlobeDistance(canvas) : GLOBE_DISTANCE;
+  const { distance, shiftX, shiftY } = frameEarth(canvas, screen, getWelcomeShare(), globeDistance);
   const ratio = Math.min(window.devicePixelRatio, MAX_PIXEL_RATIO);
   return {
     yaw: startYaw(),

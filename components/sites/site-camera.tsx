@@ -2,10 +2,11 @@
 
 /** Circles what is in focus, close to the real ground but never below it. */
 
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { listenForOrbitGestures } from '@/lib/orbit-gestures';
+import { advanceRoom, aimAtRoom, roomIn } from '@/lib/phone/room';
 import type { SunPlace } from '@/lib/sites/daylight';
 import { getView } from '@/lib/view-store';
 import { arrivalAzimuth } from './arrival-view';
@@ -97,17 +98,20 @@ export function SiteCamera({ framing, flightNumber, sun, heightAt, topAt = heigh
     flight.current = { from: copyPose(from), seconds, elapsed: 0, lift: isArrival ? 0 : apart * 0.32 };
   };
 
-  // Closing the panel makes an upright screen taller: step back, so that the same things stay in view
+  // Closing the panel makes an upright view taller: step back, so that the same things stay in it
   const shownShare = useRef(1);
-  useLayoutEffect(() => {
-    const share = Math.min(1, screen.width / screen.height);
+  const fitToView = (step: number) => {
+    advanceRoom(shownFlight.current === null ? undefined : step);
+    const room = roomIn(screen);
+    aimAtRoom(camera as THREE.PerspectiveCamera, screen, room);
+    const share = Math.min(1, room.width / room.height);
     const factor = shownShare.current / share;
     shownShare.current = share;
     if (shownFlight.current === null || factor === 1) return;
     for (const { current } of [pose, goal]) current.distance *= factor;
     if (flight.current) flight.current.from.distance *= factor;
     widest.current *= factor;
-  }, [screen.width, screen.height]);
+  };
 
   useEffect(() => listenForOrbitGestures(gl.domElement, {
     turn(dx, dy) {
@@ -131,6 +135,7 @@ export function SiteCamera({ framing, flightNumber, sun, heightAt, topAt = heigh
 
   useFrame((_, delta) => {
     const step = Math.min(delta, 0.1);
+    fitToView(step);
     if (flightNumber !== shownFlight.current) {
       startFlight();
       shownFlight.current = flightNumber;

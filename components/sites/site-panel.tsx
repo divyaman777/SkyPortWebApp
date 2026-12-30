@@ -3,12 +3,11 @@
 /** What a site is, what stands there, what it is doing now, and where the facts come from. */
 
 import { useEffect, useState } from 'react';
-import { Crosshair, X } from 'lucide-react';
+import { Crosshair } from 'lucide-react';
 import { FactTable, type FactRow as Row } from '@/components/fact-table';
-import { ShareButton } from '@/components/share-button';
-import { SidePanel } from '@/components/side-panel';
-import { getPlaceLink } from '@/hooks/use-open-place';
+import { PlacePanel, type PhoneExtras } from '@/components/place-panel';
 import { formatDataRate, type DsnDish } from '@/lib/dsn';
+import { revealView } from '@/lib/phone/phone-store';
 import { describeSize, rocketRows } from '@/lib/sites/describe';
 import { SITE_KINDS } from '@/lib/sites/places';
 import { hasRocketModel, ROCKET_SHAPES } from '@/lib/sites/rocket-shapes';
@@ -17,8 +16,13 @@ import { lookAt, setSiteView, useSiteView, visitSite } from '@/lib/sites/site-st
 import { fetchNextLaunchFrom, formatCountdown, type SpaceLaunch } from '@/lib/space-events';
 import type { StageItem } from './stage';
 
+function show(name: string): void {
+  lookAt(name);
+  revealView();
+}
+
 function Heading({ children }: { children: string }) {
-  return <h3 className="text-[11px] text-[#00D4FF] mb-2">{children}</h3>;
+  return <h3 className="text-tiny text-[#00D4FF] mb-2 caps">{children}</h3>;
 }
 
 // ─── Live ────────────────────────────────────────────────────
@@ -53,7 +57,7 @@ function NextLaunch({ launch }: { launch: SpaceLaunch }) {
     : `${date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', ...(launch.precision === 'Day' && { day: 'numeric' }) })}, time not fixed yet`;
   return (
     <section className="rounded border border-[#ff9a4d]/40 bg-[#ff9a4d]/10 p-2.5 text-xs leading-relaxed">
-      <div className="text-[10px] text-[#ff9a4d]">NEXT LAUNCH FROM THIS PAD</div>
+      <div className="text-micro text-[#ff9a4d] caps">Next launch from this pad</div>
       <div className="text-foreground mt-0.5">{launch.name.replace(' | ', ': ')}</div>
       <div className="text-muted-foreground">{when}{isExact && <span className="text-[#ff9a4d] ml-2 tabular-nums">{formatCountdown(launch.net)}</span>}</div>
     </section>
@@ -65,13 +69,13 @@ function Antennas({ names, dishes }: { names: string[]; dishes: ReadonlyMap<stri
   if (own.length === 0) return null;
   return (
     <section>
-      <Heading>RIGHT NOW</Heading>
+      <Heading>Right now</Heading>
       <ul className="space-y-1.5 text-xs">
         {own.map(({ dish, links, azimuth, elevation, activity }) => (
           <li key={dish} className="flex gap-2">
             <span className={`mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0 ${links.length > 0 ? 'bg-[#6dffa8] animate-pulse' : 'bg-white/25'}`} />
             <span>
-              <button onClick={() => lookAt(dish.replace('DSS', 'DSS-'))} className="text-foreground hover:underline">{dish.replace('DSS', 'DSS-')}</button>
+              <button onClick={() => show(dish.replace('DSS', 'DSS-'))} className="text-foreground hover:underline">{dish.replace('DSS', 'DSS-')}</button>
               {links.length > 0
                 ? <span className="text-[#a9ffcb]"> talking to {links.map(({ spacecraft, dataRateBps }) => `${spacecraft}${dataRateBps ? ` (${formatDataRate(dataRateBps)})` : ''}`).join(' and ')}</span>
                 : <span className="text-muted-foreground"> {activity ? activity.toLowerCase() : 'not in use'}</span>}
@@ -80,7 +84,7 @@ function Antennas({ names, dishes }: { names: string[]; dishes: ReadonlyMap<stri
           </li>
         ))}
       </ul>
-      <p className="text-[10px] text-muted-foreground mt-1.5">Live from NASA’s Deep Space Network. The dishes in the 3D view point the same way.</p>
+      <p className="text-micro text-muted-foreground mt-1.5">Live from NASA’s Deep Space Network. The dishes in the 3D view point the same way.</p>
     </section>
   );
 }
@@ -102,7 +106,9 @@ function Rockets({ site, rockets, shownId }: RocketsProps) {
         aria-pressed={isShown}
         onClick={() => {
           setReadId(id);
-          if (hasRocketModel(id)) setSiteView({ rocketId: id });
+          if (!hasRocketModel(id)) return;
+          setSiteView({ rocketId: id });
+          revealView();
         }}
         className={`text-xs px-2.5 py-1.5 rounded border transition-colors ${isShown ? 'border-[#ff9a4d] text-[#ffb77d] bg-[#ff9a4d]/10' : 'border-white/15 text-foreground hover:border-white/50'}`}
       >
@@ -112,18 +118,18 @@ function Rockets({ site, rockets, shownId }: RocketsProps) {
   };
   return (
     <section className="space-y-2.5">
-      {current.length > 0 && <div><Heading>ROCKETS THAT FLY FROM HERE</Heading><div className="flex flex-wrap gap-1.5">{current.map(chip)}</div></div>}
-      {past.length > 0 && <div><Heading>ROCKETS THAT FLEW FROM HERE</Heading><div className="flex flex-wrap gap-1.5">{past.map(chip)}</div></div>}
+      {current.length > 0 && <div><Heading>Rockets that fly from here</Heading><div className="flex flex-wrap gap-1.5">{current.map(chip)}</div></div>}
+      {past.length > 0 && <div><Heading>Rockets that flew from here</Heading><div className="flex flex-wrap gap-1.5">{past.map(chip)}</div></div>}
       {rocket && (
         <div>
           {rocket.look && <p className="text-xs leading-relaxed text-foreground/85 font-sans">{rocket.look}</p>}
           {!hasRocketModel(rocket.id) && <p className="text-xs text-[#FFB300] mt-1.5">Not shown in 3D: {rocket.dims.heightM ? 'no clear photo of it is published' : 'its height is not published'}.</p>}
           <FactTable rows={rocketRows(rocket)} />
-          {ROCKET_SHAPES[rocket.id]?.jointsFromPhotos && <p className="text-[10px] text-muted-foreground mt-1.5">Height and widths as published. Where one stage meets the next was read from photos.</p>}
+          {ROCKET_SHAPES[rocket.id]?.jointsFromPhotos && <p className="text-micro text-muted-foreground mt-1.5">Height and widths as published. Where one stage meets the next was read from photos.</p>}
         </div>
       )}
       {shownId !== null && (
-        <button onClick={() => setSiteView({ rocketId: null })} className="text-[11px] text-muted-foreground hover:text-foreground underline underline-offset-2">Empty the pad</button>
+        <button onClick={() => setSiteView({ rocketId: null })} className="text-tiny text-muted-foreground hover:text-foreground underline underline-offset-2">Empty the pad</button>
       )}
     </section>
   );
@@ -142,20 +148,20 @@ function HardwareList({ site, items }: { site: SiteDetails; items: readonly Stag
   ];
   return (
     <section>
-      <Heading>WHAT STANDS HERE</Heading>
+      <Heading>What stands here</Heading>
       <ul className="space-y-2.5 text-xs">
         {lines.map(({ name, look, size, item }) => (
           <li key={name} className={focus === name ? 'border-l-2 border-[#00D4FF] pl-2' : ''}>
             <div className="flex items-start justify-between gap-2">
               <span className="text-foreground">{name}{size && <span className="text-muted-foreground">: {size}</span>}</span>
               {item && (
-                <button onClick={() => lookAt(name)} aria-label={`Look at ${name}`} title="Look at it" className="p-1 -m-1 text-[#00D4FF] hover:text-white flex-shrink-0">
+                <button onClick={() => show(name)} aria-label={`Look at ${name}`} title="Look at it" className="p-1 -m-1 text-[#00D4FF] hover:text-white flex-shrink-0">
                   <Crosshair className="w-4 h-4" />
                 </button>
               )}
             </div>
             {look && <p className="text-muted-foreground font-sans leading-relaxed mt-0.5">{look}</p>}
-            {item && !item.object && <p className="text-[10px] text-[#FFB300]/80">Marked by its name only: not enough of its sizes are published for a true model.</p>}
+            {item && !item.object && <p className="text-micro text-[#FFB300]/80">Marked by its name only: not enough of its sizes are published for a true model.</p>}
           </li>
         ))}
       </ul>
@@ -172,7 +178,7 @@ function Credits({ site, place }: { site: SiteDetails; place: PlaceDetails }) {
   const credits = [...new Set(photos.map(({ credit, date }) => (date ? `${credit} (${date})` : credit)))];
   const mappers = [...new Set(site.models.flatMap(({ source }) => source ?? []))];
   return (
-    <footer className="text-[10px] text-muted-foreground leading-relaxed space-y-1.5 pt-1">
+    <footer className="text-micro text-muted-foreground leading-relaxed space-y-1.5 pt-1">
       <p>Models are simplified and built to published sizes. Where none are published, sizes are measured in photos, maps and scans, and details inside domes are typical. Which way a dish or dome faces is live only for NASA’s Deep Space Network.</p>
       {site.scan && (
         <p>Within 250 m: ground, buildings, tanks and trees where a laser scan of {site.scan.year} ({site.scan.by}) found them and the newer photo still shows them. What walls and trees look like, nobody recorded: those are typical ones, and the trees are those of the region’s natural forest (RESOLVE Ecoregions 2017).</p>
@@ -207,28 +213,23 @@ interface SitePanelProps {
   dishes: ReadonlyMap<string, DsnDish>;
   rockets: ReadonlyMap<string, Rocket>;
   shownRocketId: string | null;
+  phone: PhoneExtras;
 }
 
-export function SitePanel({ site, place, items, dishes, rockets, shownRocketId }: SitePanelProps) {
+export function SitePanel({ site, place, items, dishes, rockets, shownRocketId, phone }: SitePanelProps) {
   const { one, color } = SITE_KINDS[site.kind];
   const nextLaunch = useNextLaunch(site.launchLibraryPadIds);
   const neighbours = place.sites.filter(({ id }) => id !== site.id);
   return (
-    <SidePanel label={site.name} borderColor={color}>
-      <header className="flex items-start justify-between gap-3 p-4 border-b border-white/10">
-        <div>
-          <div className="text-[10px] font-mono" style={{ color }}>{one.toUpperCase()}</div>
-          <h2 className="font-vt323 text-2xl leading-none mt-1 text-foreground">{site.name}</h2>
-          <div className="text-xs text-muted-foreground mt-1.5">{site.town}{site.town.includes(site.country) ? '' : `, ${site.country}`}</div>
-        </div>
-        <div className="flex items-center gap-2 font-mono text-[11px]">
-          <ShareButton title={site.name} getLink={getPlaceLink} className="p-1.5" />
-          <button onClick={() => setSiteView({ isPanelOpen: false })} aria-label="Close" className="p-2 -m-1 text-muted-foreground hover:text-foreground">
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-      </header>
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 font-mono">
+    <PlacePanel
+      name={site.name}
+      isNameLong
+      kind={one}
+      note={`${site.town}${site.town.includes(site.country) ? '' : `, ${site.country}`}`}
+      color={color}
+      onClose={() => setSiteView({ isPanelOpen: false })}
+      {...phone}
+    >
         <p className="text-[13px] leading-relaxed text-foreground/90 font-sans">{site.summary}</p>
         {site.shownAs && <p className="text-xs text-muted-foreground leading-relaxed">{site.shownAs}</p>}
         {site.arms && <p className="text-xs text-[#ff8a80]">The red lines show where the laser light runs{site.arms.isUnderground ? ', deep below the surface' : ', inside long tubes on the ground'}.</p>}
@@ -245,7 +246,7 @@ export function SitePanel({ site, place, items, dishes, rockets, shownRocketId }
         <HardwareList site={site} items={items} />
         {neighbours.length > 0 && (
           <section>
-            <Heading>NEARBY</Heading>
+            <Heading>Nearby</Heading>
             <div className="flex flex-wrap gap-1.5">
               {neighbours.map(({ id, name, kind }) => (
                 <button key={id} onClick={() => visitSite(id)} className="text-xs px-2.5 py-1.5 rounded border border-white/15 hover:border-white/50 transition-colors text-left" style={{ color: SITE_KINDS[kind].color }}>
@@ -256,7 +257,6 @@ export function SitePanel({ site, place, items, dishes, rockets, shownRocketId }
           </section>
         )}
         <Credits site={site} place={place} />
-      </div>
-    </SidePanel>
+    </PlacePanel>
   );
 }

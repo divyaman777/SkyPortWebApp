@@ -93,14 +93,14 @@ function OrbitDataFeed({ satellite }: { satellite: Satellite }) {
         </div>
         {tle ? (
           <>
-            <pre className="text-[#00D4FF] text-[10px] whitespace-pre-wrap break-all leading-relaxed">{tle.line1}{'\n'}{tle.line2}</pre>
-            <p className="text-[10px] text-muted-foreground mt-2">
+            <pre className="text-[#00D4FF] text-micro whitespace-pre-wrap break-all leading-relaxed">{tle.line1}{'\n'}{tle.line2}</pre>
+            <p className="text-micro text-muted-foreground mt-2">
               Measured {tle.epoch.toISOString().slice(0, 16).replace('T', ' ')} UTC by the US Space Force, via CelesTrak.
               Everything shown here is computed from these two lines.
             </p>
           </>
         ) : (
-          <p className="text-[#FFB300]">[SIGNAL_LOST] No orbit data right now</p>
+          <p className="text-[#FFB300]"><span className="phone:hidden">[SIGNAL_LOST] </span>No orbit data right now</p>
         )}
       </div>
       <SatNOGSLink noradId={satellite.noradId} />
@@ -232,7 +232,7 @@ function AudioStream({ satellite }: { satellite: Satellite }) {
           <span className="status-dot active" style={{ background: '#00D4FF', boxShadow: '0 0 6px #00D4FF' }} />
           <span className="text-xs font-mono">RADIO_SOUND</span>
         </div>
-        <div className="text-[10px] font-mono text-[#FFB300]">SIMULATED</div>
+        <div className="text-micro font-mono text-[#FFB300]">SIMULATED</div>
       </div>
 
       {/* Audio visualizer bars */}
@@ -267,7 +267,7 @@ function AudioStream({ satellite }: { satellite: Satellite }) {
         )}
       </button>
 
-      <p className="mt-3 text-[10px] font-mono text-muted-foreground leading-relaxed">
+      <p className="mt-3 text-micro font-mono text-muted-foreground leading-relaxed">
         A sound effect of what a {frequency} MHz downlink is like. For real recordings, see SatNOGS below.
       </p>
     </div>
@@ -309,30 +309,30 @@ function IssPacketsFeed() {
           <span className="status-dot active" />
           <span>HEARD VIA ISS — 145.825 MHz</span>
         </div>
-        <span className="text-[10px] font-mono text-muted-foreground">APRS-IS</span>
+        <span className="text-micro font-mono text-muted-foreground">APRS-IS</span>
       </div>
 
       {packets.length > 0 ? (
         <div className="space-y-1.5 max-h-44 overflow-y-auto">
           {packets.slice(0, 12).map((p, i) => (
-            <div key={`${p.ts}-${i}`} className="text-[10px] font-mono leading-snug">
+            <div key={`${p.ts}-${i}`} className="text-micro font-mono leading-snug">
               <div className="flex items-center justify-between">
                 <span className="text-[#00D4FF] font-bold">{p.source}</span>
-                <span className="text-muted-foreground text-[10px]">{timeAgo(p.ts)}</span>
+                <span className="text-muted-foreground text-micro">{timeAgo(p.ts)}</span>
               </div>
               <div className="text-foreground/80 truncate">{p.info}</div>
             </div>
           ))}
         </div>
       ) : (
-        <div className="text-[10px] font-mono text-muted-foreground leading-relaxed">
+        <div className="text-micro font-mono text-muted-foreground leading-relaxed">
           {loaded
             ? 'Digipeater quiet right now — packets appear when hams bounce signals off the station (it is also powered down during EVAs and dockings).'
             : 'Checking the APRS-IS backbone...'}
         </div>
       )}
 
-      <div className="text-[10px] text-muted-foreground mt-2">
+      <div className="text-micro text-muted-foreground mt-2">
         Real amateur-radio packets digipeated through the ISS, heard by ground stations worldwide
       </div>
     </div>
@@ -387,7 +387,7 @@ function IssListenLive() {
           />
           <span className={inRange ? 'text-[#00FF41]' : 'text-[#00D4FF]'}>REAL RADIO — GOONHILLY UK</span>
         </div>
-        <span className="text-[10px] font-mono text-muted-foreground">WebSDR</span>
+        <span className="text-micro font-mono text-muted-foreground">WebSDR</span>
       </div>
 
       {inRange ? (
@@ -401,7 +401,7 @@ function IssListenLive() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackDataFeedConnect('ISS WebSDR 145.800', 'live', 'iss')}
-              className="text-center py-2 px-2 text-[10px] font-mono font-bold rounded bg-[rgba(0,255,65,0.15)] border border-[#00FF41] text-[#00FF41] hover:bg-[rgba(0,255,65,0.25)] transition-colors"
+              className="text-center py-2 px-2 text-micro font-mono font-bold rounded bg-[rgba(0,255,65,0.15)] border border-[#00FF41] text-[#00FF41] hover:bg-[rgba(0,255,65,0.25)] transition-colors"
             >
               ▶ 145.800 VOICE/SSTV
             </a>
@@ -410,7 +410,7 @@ function IssListenLive() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackDataFeedConnect('ISS WebSDR 145.825', 'live', 'iss')}
-              className="text-center py-2 px-2 text-[10px] font-mono font-bold rounded bg-[rgba(0,212,255,0.12)] border border-[rgba(0,212,255,0.5)] text-[#00D4FF] hover:bg-[rgba(0,212,255,0.22)] transition-colors"
+              className="text-center py-2 px-2 text-micro font-mono font-bold rounded bg-[rgba(0,212,255,0.12)] border border-[rgba(0,212,255,0.5)] text-[#00D4FF] hover:bg-[rgba(0,212,255,0.22)] transition-colors"
             >
               ▶ 145.825 APRS
             </a>
@@ -418,7 +418,7 @@ function IssListenLive() {
         </>
       ) : (
         <>
-          <div className="text-[10px] font-mono text-muted-foreground mb-1.5 leading-relaxed">
+          <div className="text-micro font-mono text-muted-foreground mb-1.5 leading-relaxed">
             Listen to the real ISS with your own ears — live radio from a public
             receiver in Cornwall, UK, when the station passes overhead.
           </div>
@@ -432,14 +432,14 @@ function IssListenLive() {
             href={`${GOONHILLY_WEBSDR}?tune=145800fm`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[10px] font-mono text-[#00D4FF] hover:text-[#4DE8FF] transition-colors"
+            className="inline-flex items-center gap-1.5 text-micro font-mono text-[#00D4FF] hover:text-[#4DE8FF] transition-colors"
           >
             <ExternalLink className="w-2.5 h-2.5" />
             OPEN RECEIVER ANYWAY
           </a>
         </>
       )}
-      <div className="text-[10px] text-muted-foreground mt-2">
+      <div className="text-micro text-muted-foreground mt-2">
         SSTV image broadcasts only during scheduled ARISS events · APRS packets most days
       </div>
     </div>
@@ -493,7 +493,7 @@ function ISSDataFeed({ satellite }: { satellite: Satellite }) {
           <Tv className="w-3 h-3" />
           <span>NASA HD LIVE STREAM</span>
           <span className="ml-auto inline-block w-2 h-2 bg-[#FF4444] rounded-full animate-pulse" />
-          <span className="text-[#FF4444] text-[10px]">LIVE</span>
+          <span className="text-[#FF4444] text-micro">LIVE</span>
         </div>
         {!showFallback ? (
           <div className="aspect-video">
@@ -507,7 +507,7 @@ function ISSDataFeed({ satellite }: { satellite: Satellite }) {
           </div>
         ) : (
           <div className="aspect-video flex items-center justify-center p-4 text-center text-xs font-mono text-[#FFB300]">
-            [SIGNAL_LOST] None of NASA&apos;s streams would play here. NASA LIVE below has the current one.
+            <span className="phone:hidden">[SIGNAL_LOST] </span>None of NASA&apos;s streams would play here. NASA LIVE below has the current one.
           </div>
         )}
         {/* Controls below video */}
@@ -515,7 +515,7 @@ function ISSDataFeed({ satellite }: { satellite: Satellite }) {
           {!showFallback && (
             <button
               onClick={tryNextStream}
-              className="text-[10px] font-mono text-[#FFB300] hover:text-[#FFD54F] transition-colors"
+              className="text-micro font-mono text-[#FFB300] hover:text-[#FFD54F] transition-colors"
             >
               VIDEO UNAVAILABLE? TRY NEXT →
             </button>
@@ -524,7 +524,7 @@ function ISSDataFeed({ satellite }: { satellite: Satellite }) {
             href="https://www.nasa.gov/live/"
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-auto text-[10px] font-mono text-[#00D4FF] hover:text-[#4DE8FF] flex items-center gap-1 transition-colors"
+            className="ml-auto text-micro font-mono text-[#00D4FF] hover:text-[#4DE8FF] flex items-center gap-1 transition-colors"
           >
             <ExternalLink className="w-2.5 h-2.5" />
             NASA LIVE
@@ -539,7 +539,7 @@ function ISSDataFeed({ satellite }: { satellite: Satellite }) {
           CREW MANIFEST ({crew.length})
         </div>
         {crewError ? (
-          <div className="text-xs text-[#FFB300]">[SIGNAL_LOST] Crew data unavailable</div>
+          <div className="text-xs text-[#FFB300]"><span className="phone:hidden">[SIGNAL_LOST] </span>Crew data unavailable</div>
         ) : crew.length > 0 ? (
           <div className="space-y-1">
             {crew.map((person, i) => (
@@ -630,7 +630,7 @@ function GOESDataFeed({ satellite }: { satellite: Satellite }) {
         </div>
         {imageError ? (
           <div className="aspect-video flex items-center justify-center text-xs text-[#FFB300]">
-            [SIGNAL_LOST] Image unavailable — Retrying...
+            <span className="phone:hidden">[SIGNAL_LOST] </span>Image unavailable — Retrying...
           </div>
         ) : (
           <img
@@ -642,7 +642,7 @@ function GOESDataFeed({ satellite }: { satellite: Satellite }) {
             loading="lazy"
           />
         )}
-        <div className="px-3 py-1 text-[10px] text-muted-foreground">
+        <div className="px-3 py-1 text-micro text-muted-foreground">
           Updates every 10 minutes | Source: NOAA NESDIS
         </div>
       </div>
@@ -680,7 +680,7 @@ function NASAImagesFeed({ query, label }: { query: string; label: string }) {
   }, [query]);
 
   if (loading) return <div className="text-xs text-muted-foreground animate-pulse p-3">Loading {label} images...</div>;
-  if (error || images.length === 0) return <div className="text-xs text-[#FFB300] p-3">[SIGNAL_LOST] {label} images unavailable</div>;
+  if (error || images.length === 0) return <div className="text-xs text-[#FFB300] p-3"><span className="phone:hidden">[SIGNAL_LOST] </span>{label} images unavailable</div>;
 
   const img = images[currentIndex];
 
@@ -702,9 +702,9 @@ function NASAImagesFeed({ query, label }: { query: string; label: string }) {
         />
         <div className="px-3 py-2 space-y-1">
           <div className="text-xs text-foreground font-bold">{img.title}</div>
-          <div className="text-[10px] text-muted-foreground">{img.date}</div>
+          <div className="text-micro text-muted-foreground">{img.date}</div>
           {img.description && (
-            <div className="text-[10px] text-muted-foreground leading-relaxed">{img.description}...</div>
+            <div className="text-micro text-muted-foreground leading-relaxed">{img.description}...</div>
           )}
         </div>
       </div>
@@ -783,11 +783,11 @@ function GroundPhoto({ satellite }: { satellite: Satellite }) {
         </button>
       </div>
       {failed ? (
-        <div className="aspect-square flex items-center justify-center text-xs text-[#FFB300]">[SIGNAL_LOST] Photo unavailable</div>
+        <div className="aspect-square flex items-center justify-center text-xs text-[#FFB300]"><span className="phone:hidden">[SIGNAL_LOST] </span>Photo unavailable</div>
       ) : (
         <img src={url} alt={`Satellite photo around ${lat.toFixed(1)}, ${lon.toFixed(1)}`} className="w-full aspect-square bg-black" onError={() => setFailed(true)} />
       )}
-      <p className="px-3 py-1.5 text-[10px] text-muted-foreground">
+      <p className="px-3 py-1.5 text-micro text-muted-foreground">
         {Math.abs(lat).toFixed(1)}°{lat >= 0 ? 'N' : 'S'} {Math.abs(lon).toFixed(1)}°{lon >= 0 ? 'E' : 'W'}, photographed {date} by
         NOAA-20, not Landsat. Source: NASA GIBS.
       </p>
@@ -888,7 +888,7 @@ function MoonDataFeed({ satellite }: { satellite: Satellite }) {
 }
 
 // Connect button with real data display
-function ConnectButton({ satellite }: { satellite: Satellite }) {
+export function ConnectButton({ satellite }: { satellite: Satellite }) {
   const [connected, setConnected] = useState(false);
   const [connecting, setConnecting] = useState(false);
 
@@ -942,7 +942,7 @@ function ConnectButton({ satellite }: { satellite: Satellite }) {
           className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded text-sm font-bold transition-all bg-[rgba(0,212,255,0.15)] border border-[#00D4FF] text-[#00D4FF] hover:bg-[rgba(0,212,255,0.25)]"
         >
           <Wifi className="w-5 h-5" />
-          <span>CONNECT TO SATELLITE</span>
+          <span className="caps">Connect to satellite</span>
         </button>
       )}
 
@@ -952,7 +952,7 @@ function ConnectButton({ satellite }: { satellite: Satellite }) {
           className="w-full flex items-center justify-center gap-3 py-3 px-4 rounded text-sm font-bold bg-[rgba(255,179,0,0.2)] border border-[#FFB300] text-[#FFB300] cursor-wait"
         >
           <Wifi className="w-5 h-5 animate-pulse" />
-          <span>ESTABLISHING LINK...</span>
+          <span className="caps">Establishing link...</span>
         </button>
       )}
 
@@ -962,10 +962,10 @@ function ConnectButton({ satellite }: { satellite: Satellite }) {
           <div className="flex items-center justify-between px-3 py-2 bg-[rgba(0,255,65,0.1)] border border-[#00FF41] rounded">
             <div className="flex items-center gap-2">
               <span className="status-dot active" />
-              <span className="text-[#00FF41] text-sm font-mono">CONNECTED</span>
+              <span className="text-[#00FF41] text-sm font-mono caps">Connected</span>
             </div>
-            <span className="text-xs text-muted-foreground font-mono">
-              {registryEntry ? 'LIVE DATA' : 'ORBIT DATA'}
+            <span className="text-xs text-muted-foreground font-mono caps">
+              {registryEntry ? 'Live data' : 'Orbit data'}
             </span>
           </div>
 
@@ -978,7 +978,7 @@ function ConnectButton({ satellite }: { satellite: Satellite }) {
             className="w-full flex items-center justify-center gap-3 py-2 px-4 rounded text-sm font-bold transition-all bg-[rgba(255,68,68,0.15)] border border-[#FF4444] text-[#FF4444] hover:bg-[rgba(255,68,68,0.25)]"
           >
             <X className="w-4 h-4" />
-            <span>DISCONNECT</span>
+            <span className="caps">Disconnect</span>
           </button>
         </>
       )}
@@ -986,7 +986,7 @@ function ConnectButton({ satellite }: { satellite: Satellite }) {
   );
 }
 
-const formatPosition = ({ latitude, longitude }: Satellite) =>
+export const formatPosition = ({ latitude, longitude }: Satellite) =>
   `${Math.abs(latitude).toFixed(1)}°${latitude >= 0 ? 'N' : 'S'} ${Math.abs(longitude).toFixed(1)}°${longitude >= 0 ? 'E' : 'W'}`;
 
 const LONG_PERIOD_MINUTES = 2 * 1440;

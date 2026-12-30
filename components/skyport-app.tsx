@@ -14,6 +14,7 @@ import { MySkyPanel } from '@/components/my-sky-panel';
 import { NavigationBar, SIMULATION_IDS } from '@/components/navigation-bar';
 import { Notice } from '@/components/notice';
 import { OnlineCount } from '@/components/online-count';
+import { PhoneChrome } from '@/components/phone/phone-chrome';
 import { RideButton } from '@/components/ride-button';
 import { SatelliteDetail } from '@/components/satellite-detail';
 import { SatelliteTooltip } from '@/components/satellite-tooltip';
@@ -30,6 +31,7 @@ import { isCatalogSatellite, isCatalogUsable, loadCatalog, useCatalog } from '@/
 import { loadFirstOrbits } from '@/lib/first-orbits';
 import { createRegistrySatellites, withLivePosition } from '@/lib/live-satellites';
 import { getObserver, getObserverLocation, useObserver } from '@/lib/observer-location';
+import { usePhone } from '@/lib/phone/phone';
 import { categoryColors, getCategoryCounts, matchesAlias, type Satellite, type SatelliteCategory } from '@/lib/satellite-data';
 import { getClockSnapshot, getSimDate, resetClockToNow, setClockPaused } from '@/lib/sim-clock';
 import { surveySky } from '@/lib/sky-watch';
@@ -77,6 +79,7 @@ export function SkyportApp() {
   const world = useWorld();
   const isTonightOpen = useTonightOpen();
   const { isWelcoming, choice, loaded } = useStart();
+  const isPhone = usePhone();
 
   const isArtemisActive = activeSimulations.includes('artemis-ii');
   const isStarlinkActive = activeSimulations.includes('starlink');
@@ -288,10 +291,12 @@ export function SkyportApp() {
 
   const isStarlinkSelected = selectedSatellite !== null && isCatalogSatellite(selectedSatellite) && isStarlink(selectedSatellite.name);
   const hasPanel = selectedSatellite !== null || showArtemisDetail;
+  /** The layout for computers and tablets. Phones have a chrome of their own. */
+  const hasBars = !isWelcoming && !isPhone;
 
   return (
     <div className="skyport min-h-screen bg-[#0a0a0f] overflow-hidden relative">
-      {!isWelcoming && (
+      {hasBars && (
         <div className="fade-in">
           {world !== 'site' && world !== 'ride' && world !== 'starship' && <div className="scanlines" />}
           <NavigationBar
@@ -316,9 +321,7 @@ export function SkyportApp() {
 
       <main
         inert={!isEarthOpen} // still there for a quick return, but covered: no use to the keyboard or a screen reader
-        className={`fixed inset-0 pt-14 pb-10 transition-all duration-300 ${filterPanelOpen ? 'md:pl-72' : ''} ${
-          hasPanel ? 'md:pr-[380px] max-md:pb-[calc(45dvh_+_2.5rem)]' : ''
-        }`}
+        className={`fixed inset-0 pt-14 pb-10 transition-all duration-300 ${filterPanelOpen ? 'pl-72' : ''} ${hasPanel ? 'pr-[380px]' : ''} phone:!p-0`}
       >
         {/* The start page has no bars, so there the globe has the whole window */}
         <div
@@ -343,9 +346,10 @@ export function SkyportApp() {
             isPlayback={isArtemisPlayback}
             isStarlinkActive={isStarlinkActive}
           />
-          {!isWelcoming && (
+          {!isWelcoming && cameraMode === 'cupola' && <CupolaFrame />}
+          {!isWelcoming && notice && <Notice text={notice} onDismiss={dismissNotice} />}
+          {hasBars && (
             <div className="fade-in">
-              {cameraMode === 'cupola' && <CupolaFrame />}
               <DisplayOptions trackedCount={satellites.length} />
               <OnlineCount />
               {hasPanel && cameraMode !== 'sky' && (
@@ -361,31 +365,55 @@ export function SkyportApp() {
                   <RideButton />
                 </div>
               )}
-              {notice && <Notice text={notice} onDismiss={dismissNotice} />}
               <TimeBar />
             </div>
           )}
         </div>
       </main>
 
-      <FilterPanel
-        isOpen={filterPanelOpen}
-        filters={filters}
-        categoryCounts={categoryCounts}
-        onFilterChange={handleFilterChange}
-      />
-
-      {world === 'earth' && (isStarlinkSelected
-        ? <StarlinkDetail satellite={selectedSatellite} onClose={deselect} />
-        : <SatelliteDetail satellite={selectedSatellite} onClose={deselect} />)}
-
-      <ArtemisDetail
-        isOpen={showArtemisDetail && world === 'earth'}
-        onClose={closeArtemisPanel}
-        elapsedHours={simElapsedHours}
-        isPlayback={isArtemisPlayback}
-        onPlaybackToggle={handlePlaybackToggle}
-      />
+      {isPhone ? (
+        !isWelcoming && (
+          <PhoneChrome
+            tracked={tracked}
+            places={SEARCH_PLACES}
+            searchQuery={searchQuery}
+            onSearchChange={handleSearchChange}
+            selected={selectedSatellite}
+            onSelect={select}
+            onDeselect={deselect}
+            survey={survey}
+            overheadCount={overheadCount}
+            onSky={showWhatIsAbove}
+            filters={filters}
+            categoryCounts={categoryCounts}
+            onFilterChange={handleFilterChange}
+            activeSimulations={activeSimulations}
+            onSimulationToggle={handleSimulationToggle}
+            onSupport={() => setShowSupportModal(true)}
+            getLink={getLink}
+            artemis={{ isOpen: showArtemisDetail, elapsedHours: simElapsedHours, isPlayback: isArtemisPlayback, onPlaybackToggle: handlePlaybackToggle, onClose: closeArtemisPanel }}
+          />
+        )
+      ) : (
+        <>
+          <FilterPanel
+            isOpen={filterPanelOpen}
+            filters={filters}
+            categoryCounts={categoryCounts}
+            onFilterChange={handleFilterChange}
+          />
+          {world === 'earth' && (isStarlinkSelected
+            ? <StarlinkDetail satellite={selectedSatellite} onClose={deselect} />
+            : <SatelliteDetail satellite={selectedSatellite} onClose={deselect} />)}
+          <ArtemisDetail
+            isOpen={showArtemisDetail && world === 'earth'}
+            onClose={closeArtemisPanel}
+            elapsedHours={simElapsedHours}
+            isPlayback={isArtemisPlayback}
+            onPlaybackToggle={handlePlaybackToggle}
+          />
+        </>
+      )}
 
       {world === 'solar' && <SolarSystemView />}
       {world === 'site' && <SiteView />}
@@ -394,11 +422,11 @@ export function SkyportApp() {
       {world === 'starship' && <StarshipView />}
       {isTonightOpen && <TonightView />}
 
-      {hover && !isWelcoming && world === 'earth' && hover.satellite.id !== selectedSatellite?.id && (
+      {hover && hasBars && world === 'earth' && hover.satellite.id !== selectedSatellite?.id && (
         <SatelliteTooltip satellite={hover.satellite} x={hover.x} y={hover.y} />
       )}
 
-      {!isWelcoming && (
+      {hasBars && (
         <div className="fade-in">
           <StatusBar
             overheadCount={overheadCount}
@@ -413,7 +441,7 @@ export function SkyportApp() {
       )}
 
       {/* Space Events Panel — launches, EVAs, conjunctions, live DSN */}
-      <SpaceEventsPanel isOpen={eventsPanelOpen} onClose={() => setEventsPanelOpen(false)} />
+      {eventsPanelOpen && !isPhone && <SpaceEventsPanel onClose={() => setEventsPanelOpen(false)} />}
 
       {showSupportModal && <SupportModal onClose={() => setShowSupportModal(false)} />}
     </div>

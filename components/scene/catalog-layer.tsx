@@ -15,6 +15,7 @@ import { isCatalogUsable, type Catalog, type CatalogEntry } from '@/lib/catalog'
 import { publishKeyframes, readPositions, type KeyframePair } from '@/lib/catalog-positions';
 import type { CatalogKeyframe, CatalogRequest } from '@/lib/catalog.worker';
 import type { Vec3 } from '@/lib/frames';
+import { roomIn } from '@/lib/phone/room';
 import { categoryColors, type SatelliteCategory } from '@/lib/satellite-data';
 import { getClockSnapshot, getFrameDate } from '@/lib/sim-clock';
 import { EARTH_RADIUS, getScaleBlend, SCALE_GLSL, sceneRadius } from '@/lib/space-scale';
@@ -390,7 +391,7 @@ export function CatalogLayer({ catalog, filters, isStarlinkMode, matches, isAnyS
     }
     // In a daytime sky they are really invisible; leave just a hint of them
     const halfHeight = Math.tan(THREE.MathUtils.degToRad((camera as THREE.PerspectiveCamera).fov / 2));
-    const earthPx = (EARTH_RADIUS / camera.position.length() / halfHeight) * (size.height / 2);
+    const earthPx = (EARTH_RADIUS / camera.position.length() / halfHeight) * (roomIn(size).height / 2);
     const uncrowded = Math.min(1, earthPx / CROWDED_BELOW_PX) ** 1.6;
     points.material.uniforms.uOpacity.value = opacity * THREE.MathUtils.lerp(0.35, 1, frameState.skyDarkness) * uncrowded;
 

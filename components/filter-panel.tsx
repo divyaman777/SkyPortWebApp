@@ -9,7 +9,7 @@ interface FilterPanelProps {
   onFilterChange: (category: SatelliteCategory, enabled: boolean) => void;
 }
 
-const categories: SatelliteCategory[] = [
+export const categories: SatelliteCategory[] = [
   'WEATHER_SAT',
   'SPACE_STATION',
   'AMATEUR_RADIO',
@@ -27,9 +27,7 @@ export function FilterPanel({ isOpen, filters, categoryCounts, onFilterChange }:
   if (!isOpen) return null;
 
   return (
-    <>
-      {/* Desktop sidebar */}
-      <aside className="hidden md:block fixed left-0 top-14 bottom-10 w-72 glass-panel border-r border-[rgba(0,255,65,0.2)] z-40 scan-reveal overflow-hidden">
+      <aside className="fixed left-0 top-14 bottom-10 w-72 glass-panel border-r border-[rgba(0,255,65,0.2)] z-40 scan-reveal overflow-hidden">
       <div className="p-4 h-full flex flex-col">
         {/* Title */}
         <div className="text-muted-foreground text-sm mb-4">
@@ -117,59 +115,5 @@ export function FilterPanel({ isOpen, filters, categoryCounts, onFilterChange }:
         </div>
       </div>
     </aside>
-    
-    {/* Mobile bottom sheet */}
-    <aside className="md:hidden fixed left-0 right-0 bottom-10 max-h-[50vh] glass-panel border-t border-[rgba(0,255,65,0.2)] z-[55] scan-reveal overflow-auto">
-      <div className="p-4">
-        {/* Title */}
-        <div className="text-muted-foreground text-sm mb-3">
-          <span className="text-[#00FF41]">/*</span> FILTERS <span className="text-[#00FF41]">*/</span>
-        </div>
-
-        {/* Filter toggles - compact grid */}
-        <div className="grid grid-cols-2 gap-2">
-          {categories.map(category => {
-            const enabled = filters[category];
-            const count = categoryCounts[category] || 0;
-            const color = categoryColors[category];
-            
-            return (
-              <button
-                key={`mobile-${category}`}
-                onClick={() => onFilterChange(category, !enabled)}
-                role="switch"
-                aria-checked={enabled}
-                className="flex items-center gap-2 p-2 glass-panel rounded text-xs"
-              >
-                <span className="text-[#00FF41] font-mono flex-shrink-0 inline-flex items-center">
-                  <span>[</span>
-                  <span className="w-2 text-center">{enabled ? 'x' : '\u00A0'}</span>
-                  <span>]</span>
-                </span>
-                <span 
-                  className="w-2 h-2 rounded-full flex-shrink-0"
-                  style={{ 
-                    backgroundColor: color,
-                    boxShadow: enabled ? `0 0 6px ${color}` : 'none',
-                    opacity: enabled ? 1 : 0.4
-                  }}
-                />
-                <span className={`truncate flex-1 ${enabled ? 'text-foreground' : 'text-muted-foreground'}`}>
-                  {categoryLabels[category].split(' ')[0]}
-                </span>
-                <span className="text-muted-foreground text-right flex-shrink-0">{count.toLocaleString('en-US')}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Total */}
-        <div className="flex items-center justify-between text-sm mt-3 pt-3 border-t border-[rgba(0,255,65,0.2)]">
-          <span className="text-[#00D4FF]">TOTAL:</span>
-          <span className="text-[#00FF41] font-vt323 text-lg glow-green">{totalActive.toLocaleString('en-US')}</span>
-        </div>
-      </div>
-    </aside>
-    </>
   );
 }

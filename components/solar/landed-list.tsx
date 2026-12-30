@@ -9,7 +9,7 @@ function Choices({ title, bodies }: { title: string; bodies: SolarBody[] }) {
   if (bodies.length === 0) return null;
   return (
     <section>
-      <h3 className="text-[11px] text-[#00D4FF] mb-2">{title}</h3>
+      <h3 className="text-tiny text-[#00D4FF] mb-2 caps">{title}</h3>
       <div className="flex flex-wrap gap-1.5">
         {bodies.map(({ id, name, color }) => (
           <button
@@ -29,13 +29,13 @@ function Choices({ title, bodies }: { title: string; bodies: SolarBody[] }) {
 const byName = (a: SolarBody, b: SolarBody) => a.name.localeCompare(b.name, 'en', { numeric: true });
 
 export function LandedList({ world, except }: { world: SolarBody; except?: string }) {
-  const place = world.id === 'moon' ? 'THE MOON' : world.name.toUpperCase();
+  const place = world.id === 'moon' ? 'the Moon' : world.name;
   const others = (bodies: SolarBody[]) => bodies.filter(({ id }) => id !== except).sort(byName);
   const lost = unplacedOn(world.id);
   return (
     <>
-      <Choices title={`SPACECRAFT AROUND ${place}`} bodies={others(orbitersOf(world.id))} />
-      <Choices title={`ON THE GROUND OF ${place}`} bodies={others(landedOn(world.id))} />
+      <Choices title={`Spacecraft around ${place}`} bodies={others(orbitersOf(world.id))} />
+      <Choices title={`On the ground of ${place}`} bodies={others(landedOn(world.id))} />
       {lost.length > 0 && <p className="text-xs leading-relaxed text-muted-foreground">Also came down, nobody knows exactly where: {lost.join(', ')}.</p>}
     </>
   );

@@ -5,6 +5,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
+import { roomIn } from '@/lib/phone/room';
 import { telescope } from '../telescope';
 import { flight } from './flight';
 import { CLOUD_LOOKUP } from './gas-material';
@@ -112,7 +113,7 @@ export function PhotoStars({ geometry, cloud, eye }: { geometry: THREE.BufferGeo
     const tangent = Math.tan(THREE.MathUtils.degToRad((camera as THREE.PerspectiveCamera).fov / 2));
     uniforms.uDistance.value = flight.distance;
     uniforms.uEarth.value = flight.earthDistance;
-    uniforms.uPhotoPx.value = size.height / (tangent * flight.distance) / PHOTO_PX;
+    uniforms.uPhotoPx.value = roomIn(size).height / (tangent * flight.distance) / PHOTO_PX;
     uniforms.uPixelRatio.value = viewport.dpr;
     uniforms.uOpacity.value = telescope.away;
   });

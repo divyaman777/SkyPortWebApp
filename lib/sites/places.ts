@@ -33,12 +33,12 @@ export const getSite = (id: string): SiteEntry | undefined => siteById.get(id);
 export const placeOf = (siteId: string): Place | undefined => placeBySite.get(siteId);
 
 export const SITE_KINDS: Record<SiteKind, { one: string; many: string; color: string }> = {
-  'launch-pad': { one: 'Launch pad', many: 'LAUNCH PADS', color: '#ff9a4d' },
-  observatory: { one: 'Observatory', many: 'OBSERVATORIES', color: '#c9a6ff' },
-  'radio-telescope': { one: 'Radio telescope', many: 'RADIO TELESCOPES', color: '#5fd4ff' },
-  'deep-space-antenna': { one: 'Deep-space antennas', many: 'DEEP-SPACE ANTENNAS', color: '#6dffa8' },
-  'ground-station': { one: 'Satellite ground station', many: 'SATELLITE GROUND STATIONS', color: '#a7e36a' },
-  'gravitational-wave': { one: 'Gravitational-wave detector', many: 'GRAVITATIONAL-WAVE DETECTORS', color: '#ff8fc7' },
+  'launch-pad': { one: 'Launch pad', many: 'Launch pads', color: '#ff9a4d' },
+  observatory: { one: 'Observatory', many: 'Observatories', color: '#c9a6ff' },
+  'radio-telescope': { one: 'Radio telescope', many: 'Radio telescopes', color: '#5fd4ff' },
+  'deep-space-antenna': { one: 'Deep-space antennas', many: 'Deep-space antennas', color: '#6dffa8' },
+  'ground-station': { one: 'Satellite ground station', many: 'Satellite ground stations', color: '#a7e36a' },
+  'gravitational-wave': { one: 'Gravitational-wave detector', many: 'Gravitational-wave detectors', color: '#ff8fc7' },
 };
 
 /** Some of these no longer work, or do not work yet: their markers are dimmed. */

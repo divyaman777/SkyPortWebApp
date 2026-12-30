@@ -15,10 +15,11 @@ import { getTrajectory, MISSION_START } from '@/lib/artemis-data';
 import { earthPointing } from '@/lib/attitude';
 import { eciToSceneAxes, sunPosition, type StateVector, type Vec3 } from '@/lib/frames';
 import { getObserver } from '@/lib/observer-location';
+import { advanceRoom, aimAtRoom, isCovered, roomIn, type Area } from '@/lib/phone/room';
 import { observerEci } from '@/lib/satellite-engine';
 import { getFrameDate } from '@/lib/sim-clock';
 import { EARTH_RADIUS, getScaleBlend, MOON_RADIUS } from '@/lib/space-scale';
-import { frameEarth, GLOBE_DISTANCE, GLOBE_FOV, GLOBE_PITCH, startYaw } from '@/lib/start/framing';
+import { frameEarth, GLOBE_DISTANCE, GLOBE_FOV, GLOBE_PITCH, phoneGlobeDistance, startYaw } from '@/lib/start/framing';
 import { ease, getWelcomeShare } from '@/lib/start/start-store';
 import { getView, isOverview, type CameraMode } from '@/lib/view-store';
 import { frameState, toScene } from './frame-state';
@@ -28,6 +29,8 @@ export interface CameraFocus {
   kind: 'satellite' | 'moon' | 'deep-space';
   /** Length of a spacecraft's model close up, scene units. */
   size: number;
+  /** Wider than it is long or high, as a space station is with its solar panels. */
+  isWide?: boolean;
   getState: (date: Date) => StateVector | null;
 }
 
@@ -218,6 +221,16 @@ function placeFrame(mode: CameraMode, focus: CameraFocus | null): boolean {
   return true;
 }
 
+/** Close-ups are made for a wide or square picture; in a narrow one they step back until the whole craft is in it. */
+const CLOSE_UP_ASPECT = 1.05;
+const WIDE_CLOSE_UP_ASPECT = 1.35;
+/** How much farther away the camera is than its aim says, so that things fit into the room on a phone. */
+function phoneStepBack(mode: CameraMode, room: Area, isWide = false): number {
+  if (!isCovered()) return 1;
+  if (mode === 'globe') return phoneGlobeDistance(room) / GLOBE_DISTANCE;
+  return mode === 'mission' ? 1 : Math.max(1, (isWide ? WIDE_CLOSE_UP_ASPECT : CLOSE_UP_ASPECT) / viewAspect);
+}
+
 const VIEWPOINT_REACH = 0.3; // how far ahead a viewpoint "looks at"
 
 function computePose(mode: CameraMode, aim: Aim, out: Pose): void {
@@ -376,7 +389,10 @@ export function CameraRig({ focus }: { focus: CameraFocus | null }) {
 
   // ── Every frame, after the clock and before anything reads the camera ──
   useFrame(({ size }, delta) => {
-    viewAspect = size.width / size.height;
+    // While the start page fades, its picture is already where the globe will be
+    advanceRoom(getWelcomeShare() > 0 ? undefined : delta);
+    const room = roomIn(size);
+    viewAspect = room.width / room.height;
     const view = getView();
     let mode = view.cameraMode;
     if (!placeFrame(mode, latestFocus.current)) {
@@ -400,8 +416,10 @@ export function CameraRig({ focus }: { focus: CameraFocus | null }) {
     current.distance *= Math.pow(goal.distance / Math.max(current.distance, 1e-6), catchUp) || 0;
 
     const screen = { width: window.innerWidth, height: window.innerHeight };
-    const { distance, shiftX, shiftY } = frameEarth(size, screen, getWelcomeShare(), current.distance);
-    computePose(mode, mode === 'globe' ? { ...current, distance } : current, pose.current);
+    const canvas = { ...room, left: size.left + room.left, top: size.top + room.top };
+    const wanted = Math.max(limits.distance[0], current.distance * phoneStepBack(mode, room, focus?.isWide));
+    const { distance, shiftX, shiftY } = frameEarth(canvas, screen, getWelcomeShare(), wanted);
+    computePose(mode, { ...current, distance: mode === 'globe' ? distance : wanted }, pose.current);
     if (flight.current) {
       flight.current.elapsed += Math.min(delta, 0.05); // a slow frame must not skip the flight
       const t = flight.current.elapsed / FLIGHT_SECONDS;
@@ -409,8 +427,7 @@ export function CameraRig({ focus }: { focus: CameraFocus | null }) {
       else blendPoses(flight.current.from, copyPose(pose.current), t, pose.current);
     }
     // Moves the picture sideways without turning the camera, so the Earth stays round
-    if (shiftX || shiftY) (camera as THREE.PerspectiveCamera).setViewOffset(size.width, size.height, -shiftX, -shiftY, size.width, size.height);
-    else (camera as THREE.PerspectiveCamera).clearViewOffset();
+    aimAtRoom(camera as THREE.PerspectiveCamera, size, room, shiftX, shiftY);
     applyPose(mode, modeFocus);
   }, -50);
 

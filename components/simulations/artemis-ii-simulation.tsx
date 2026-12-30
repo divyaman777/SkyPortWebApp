@@ -27,6 +27,7 @@ import {
   type TrajectoryPoint,
 } from '@/lib/artemis-data';
 import { moonPosition, sunlitFraction, type Vec3 } from '@/lib/frames';
+import { usePhone } from '@/lib/phone/phone';
 import { setSimTimeOverride } from '@/lib/sim-clock';
 import { getScaleBlend } from '@/lib/space-scale';
 import { isOverview, useView } from '@/lib/view-store';
@@ -62,6 +63,7 @@ function OrionSpacecraft({ trajectory, elapsed, isSelected, onClick, status }: {
   const sunlit = useRef<SunlitUniform>({ value: 1 });
   const [hovered, setHovered] = useState(false);
   const { cameraMode } = useView();
+  const isPhone = usePhone();
   const spacecraft = useSpacecraft('orion', { lite: false, detailed: true }, sunlit.current);
 
   useFrame(({ camera }) => {
@@ -117,13 +119,18 @@ function OrionSpacecraft({ trajectory, elapsed, isSelected, onClick, status }: {
       )}
       {/* Parked at the end of the flight, it would cover the splashdown marker */}
       {isSelected && cameraMode !== 'earth' && !(status === 'COMPLETE' && isOverview(cameraMode)) && (
-        <OrionLabel elapsed={elapsed} status={status} />
+        isPhone ? isOverview(cameraMode) && <OrionName /> : <OrionLabel elapsed={elapsed} status={status} />
       )}
     </group>
   );
 }
 
 const LABEL_REFRESH_MS = 200;
+
+/** On a phone, the sheet says the rest. */
+function OrionName() {
+  return <SceneLabel position={[0, 0.35, 0]}><span className="font-sans text-[12px] font-semibold text-[#8db8ff] [text-shadow:0_0_4px_#000,0_0_8px_#000]">Orion</span></SceneLabel>;
+}
 
 function OrionLabel({ elapsed, status }: { elapsed: { current: number }; status: MissionStatus }) {
   const [hours, setHours] = useState(elapsed.current);
@@ -252,6 +259,7 @@ export function ArtemisSimulation({ onElapsedUpdate, onOrionClick, isOrionSelect
   }, -200);
 
   const { trueScale } = useView();
+  const isPhone = usePhone();
   const farthest = useMemo(
     () => trajectory?.reduce((best, point) => (Math.hypot(...point.r) > Math.hypot(...best.r) ? point : best)),
     [trajectory],
@@ -268,10 +276,10 @@ export function ArtemisSimulation({ onElapsedUpdate, onOrionClick, isOrionSelect
         onClick={onOrionClick}
         status={isPlayback ? 'REPLAY' : 'COMPLETE'}
       />
-      {/* At true distances, launch and splashdown are the same few pixels */}
-      {!trueScale && <WaypointMarker point={trajectory[0]} label="DEPART" sublabel="KSC LC-39B" color="#00FF41" />}
+      {/* At true distances, and on a phone, launch and splashdown are the same few pixels */}
+      {!trueScale && !isPhone && <WaypointMarker point={trajectory[0]} label="DEPART" sublabel="KSC LC-39B" color="#00FF41" />}
       <WaypointMarker point={farthest} label="LUNAR FLYBY" sublabel={`${PERILUNE_KM.toLocaleString('en-US')} km`} color="#FFFFFF" />
-      <WaypointMarker point={trajectory[trajectory.length - 1]} label="SPLASHDOWN" sublabel="Pacific Ocean" color="#00D4FF" />
+      {!isPhone && <WaypointMarker point={trajectory[trajectory.length - 1]} label="SPLASHDOWN" sublabel="Pacific Ocean" color="#00D4FF" />}
     </>
   );
 }

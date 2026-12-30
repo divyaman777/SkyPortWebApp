@@ -6,6 +6,7 @@
  */
 
 import * as THREE from 'three';
+import { isPhone } from '@/lib/phone/phone';
 import { BODIES, framingRadiusKm, LANDED, getBody, radiusKm, type SolarBody } from '@/lib/solar/bodies';
 import { DEEP_SKY, DEEP_SKY_KINDS, photoAxes } from '@/lib/solar/deep-sky';
 import { arrival, hostOf } from '@/lib/solar/ephemeris';
@@ -17,14 +18,21 @@ const PRIORITY: Record<SolarBody['kind'], number> = { star: 0, planet: 1, dwarf:
 const LABEL_HEIGHT = 16;
 const CHARACTER_WIDTH = 6.6;
 const MOON_APART_PX = 16;
+/** On a phone, names of small things keep this far from others. */
+const PHONE_CLEARANCE = [34, 20];
+const LEFTWARD_SHIFT = 31; // px: puts the dot of a name turned to the left where it was
 const GROUND_FROM_PX = 90; // radius of a globe on which single places can be told apart
 const DECLUTTER_EVERY = 5; // frames
 const NAMED = [...BODIES, ...LANDED];
+const LARGE = new Set(NAMED.filter(({ kind }) => PRIORITY[kind] <= PRIORITY.moon).map(({ id }) => id));
 const BY_PRIORITY = [...NAMED].sort((a, b) => PRIORITY[a.kind] - PRIORITY[b.kind]);
+/** Where there is room for few names, home is always one of them. */
+const PHONE_PRIORITY = [getBody('earth')!, ...BY_PRIORITY.filter(({ id }) => id !== 'earth')];
 
 const HIDDEN_BEYOND = 0.3; // of the turn to the telescope
 
 interface Placed { x: number; y: number; distance: number; discPx: number }
+type Box = [x0: number, y0: number, x1: number, y1: number];
 
 /** What a name needs to be placed: worlds and what lies far behind them. */
 interface Named { id: string; name: string }
@@ -50,6 +58,8 @@ function isWanted(body: SolarBody, placed: Map<string, Placed>): boolean {
 export class LabelBoard {
   private readonly elements = new Map<string, HTMLButtonElement>();
   private readonly shown = new Set<string>();
+  /** Names that stand left of their dot, because something is in the way on the right. */
+  private readonly leftward = new Set<string>();
   private frame = 0;
 
   register = (id: string) => (element: HTMLButtonElement | null) => {
@@ -92,9 +102,12 @@ export class LabelBoard {
       const isShown = !!place && this.shown.has(id);
       element.style.visibility = isShown ? 'visible' : 'hidden';
       if (!isShown) continue;
-      element.style.transform = `translate3d(${place.x.toFixed(1)}px, ${place.y.toFixed(1)}px, 0)`;
       // Once a world is a globe, its name moves below it and the dot goes
       const isGlobe = place.discPx > 3;
+      const isLeft = !isGlobe && this.leftward.has(id);
+      const x = isLeft ? `calc(${(place.x + LEFTWARD_SHIFT).toFixed(1)}px - 100%)` : `${place.x.toFixed(1)}px`;
+      element.style.transform = `translate3d(${x}, ${place.y.toFixed(1)}px, 0)`;
+      element.dataset.left = String(isLeft);
       element.dataset.globe = String(isGlobe);
       element.style.setProperty('--below', `${isGlobe ? Math.min(place.discPx, height * 0.4) + 12 : 0}px`);
     }
@@ -102,11 +115,12 @@ export class LabelBoard {
 
   private declutter(placed: Map<string, Placed>): void {
     const { focusId, selectedId, showLabels } = getSolarView();
+    const isNarrow = isPhone();
     const important = [selectedId, focusId].flatMap(id => (id ? [getBody(id)!] : []));
     const discs = [...placed.entries()].filter(([, { discPx }]) => discPx > 4);
-    const taken: [number, number, number, number][] = [];
+    const taken: Box[] = [];
     this.shown.clear();
-    const wanted: Named[] = [...[...important, ...BY_PRIORITY].filter(body => isWanted(body, placed)), ...DEEP_SKY];
+    const wanted: Named[] = [...[...important, ...(isNarrow ? PHONE_PRIORITY : BY_PRIORITY)].filter(body => isWanted(body, placed)), ...DEEP_SKY];
     for (const body of wanted) {
       const place = placed.get(body.id);
       if (!place || this.shown.has(body.id)) continue;
@@ -114,10 +128,18 @@ export class LabelBoard {
       const isHidden = discs.some(([id, disc]) => id !== body.id && disc.distance < place.distance && Math.hypot(disc.x - place.x, disc.y - place.y) < disc.discPx);
       if (isHidden) continue;
       const width = showLabels ? body.name.length * CHARACTER_WIDTH + 16 : 8;
-      const box: [number, number, number, number] = [place.x - 6, place.y - LABEL_HEIGHT / 2, place.x + width, place.y + LABEL_HEIGHT / 2];
-      const collides = taken.some(([x0, y0, x1, y1]) => box[0] < x1 && box[2] > x0 && box[1] < y1 && box[3] > y0);
-      if (collides && body.id !== focusId && body.id !== selectedId) continue;
-      taken.push(box);
+      const [top, bottom] = [place.y - LABEL_HEIGHT / 2, place.y + LABEL_HEIGHT / 2];
+      const right: Box = [place.x - 6, top, place.x + width, bottom];
+      const left: Box = [place.x - width + 8, top, place.x + 14, bottom];
+      const isLarge = LARGE.has(body.id);
+      const [apartX, apartY] = isNarrow && !isLarge ? PHONE_CLEARANCE : [0, 0];
+      const isFree = (box: Box) => !taken.some(([x0, y0, x1, y1]) => box[0] - apartX < x1 && box[2] + apartX > x0 && box[1] - apartY < y1 && box[3] + apartY > y0);
+      const sides = !isNarrow || !isLarge ? [right] : this.leftward.has(body.id) ? [left, right] : [right, left]; // where it was, if it can
+      const free = sides.find(isFree);
+      if (!free && body.id !== focusId && body.id !== selectedId) continue;
+      if (free === left) this.leftward.add(body.id);
+      else this.leftward.delete(body.id);
+      taken.push(free ?? right);
       this.shown.add(body.id);
     }
   }
@@ -137,7 +159,7 @@ export function SolarLabels({ board }: { board: LabelBoard }) {
           onClick={() => visitBody(body.id)}
           title={`Fly to ${body.name}`}
           style={{ visibility: 'hidden', color: body.color }}
-          className="group solar-label [text-shadow:0_0_4px_#000,0_0_8px_#000] absolute left-0 top-0 h-8 -mt-4 -ml-4 pl-4 pr-2 flex items-center gap-2 pointer-events-auto whitespace-nowrap text-[11px] will-change-transform"
+          className="group solar-label [text-shadow:0_0_4px_#000,0_0_8px_#000] absolute left-0 top-0 h-8 -mt-4 -ml-4 pl-4 pr-2 flex items-center gap-2 data-[left=true]:flex-row-reverse pointer-events-auto whitespace-nowrap text-[11px] will-change-transform"
         >
           <span
             className={`group-data-[globe=true]:hidden rounded-full flex-shrink-0 ${body.kind === 'planet' || body.kind === 'star' ? 'w-[7px] h-[7px]' : 'w-[5px] h-[5px]'} ${body.kind === 'craft' || body.kind === 'landed' ? 'rotate-45 !rounded-none' : ''} ${selectedId === body.id ? 'ring-2 ring-white/70' : ''}`}

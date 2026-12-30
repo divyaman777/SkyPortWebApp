@@ -7,6 +7,7 @@ import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { computeAttitude, sunTrackingAngle } from '@/lib/attitude';
 import { sunlitFraction, type Vec3 } from '@/lib/frames';
+import { usePhone } from '@/lib/phone/phone';
 import { categoryColors, type Satellite, type SatelliteCategory } from '@/lib/satellite-data';
 import { getOrbitPath, getStateVector } from '@/lib/satellite-engine';
 import { getFrameDate, getSimDate } from '@/lib/sim-clock';
@@ -60,6 +61,7 @@ function SatelliteMarker({ satellite, isSelected, onClick, onHover }: MarkerProp
   const sunlit = useRef<SunlitUniform>({ value: 1 });
   const [hovered, setHovered] = useState(false);
   const { cameraMode } = useView();
+  const isPhone = usePhone();
 
   const color = categoryColors[satellite.category];
   const model = useMemo(() => getSpacecraftModel(satellite), [satellite.id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -91,7 +93,9 @@ function SatelliteMarker({ satellite, isSelected, onClick, onHover }: MarkerProp
   // Reset the cursor if this marker unmounts mid-hover (e.g. selection hides others)
   useEffect(() => () => { document.body.style.cursor = 'auto'; }, []);
 
-  const showLabel = (isSelected && !isOnBoard) || cameraMode === 'sky';
+  // On a phone, the sheet names the satellite, and close up the name would cover it
+  const isNamedBySheet = isPhone && !isOverview(cameraMode);
+  const showLabel = (isSelected && !isOnBoard && !isNamedBySheet) || cameraMode === 'sky';
   return (
     <group ref={marker} visible={false}>
       <group

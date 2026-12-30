@@ -6,7 +6,7 @@ import { toSatellite, useCatalog, type CatalogEntry } from '@/lib/catalog';
 import { categoryColors, categoryLabels, matchesAlias, type Satellite, type SatelliteCategory } from '@/lib/satellite-data';
 
 const MAX_RESULTS = 8;
-const MIN_QUERY = 2;
+export const MIN_QUERY = 2;
 
 /** Somewhere to go that is not a satellite: a planet, a comet, a telescope. */
 export interface SearchPlace {
@@ -20,7 +20,7 @@ export interface SearchPlace {
   open: () => void;
 }
 
-interface Result {
+export interface Result {
   key: string;
   name: string;
   label: string;
@@ -30,8 +30,8 @@ interface Result {
 }
 
 /** Best matches first: the very name, names that start with the query, then places with a word that does, then any other match. */
-function findResults(
-  query: string, tracked: Satellite[], places: SearchPlace[], entries: CatalogEntry[], onSelect: (satellite: Satellite) => void,
+export function findResults(
+  query: string, tracked: Satellite[], places: SearchPlace[], entries: CatalogEntry[], onSelect: (satellite: Satellite) => void, most = MAX_RESULTS,
 ): { results: Result[]; total: number; satellites: number } {
   const text = query.trim().toUpperCase();
   if (text.length < MIN_QUERY) return { results: [], total: 0, satellites: 0 };
@@ -60,7 +60,7 @@ function findResults(
   const isExact = ({ name }: Result) => name.toUpperCase() === text;
   const results = [...starting.filter(isExact), ...starting.filter(result => !isExact(result)), ...withWord, ...containing];
   const total = results.length;
-  return { results: results.slice(0, MAX_RESULTS), total, satellites: total - placeCount };
+  return { results: results.slice(0, most), total, satellites: total - placeCount };
 }
 
 interface SearchBoxProps {

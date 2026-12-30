@@ -38,15 +38,15 @@ function DsnLiveCard() {
   return (
     <div className="glass-panel p-2 rounded">
       <div className="flex items-center justify-between mb-1.5">
-        <span className="text-foreground font-bold text-[10px]">Deep Space Network</span>
-        <span className="flex items-center gap-1 text-[10px] text-[#00D4FF]">
+        <span className="text-foreground font-bold text-micro">Deep Space Network</span>
+        <span className="flex items-center gap-1 text-micro text-[#00D4FF]">
           <span className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] animate-pulse" />
           LIVE
         </span>
       </div>
       <div className="space-y-0.5">
         {links.slice(0, 4).map((l, i) => (
-          <div key={`${l.dish}-${l.spacecraftCode}-${i}`} className="flex items-center justify-between text-[10px] font-mono">
+          <div key={`${l.dish}-${l.spacecraftCode}-${i}`} className="flex items-center justify-between text-micro font-mono">
             <span className="text-muted-foreground">{l.station} {l.dish}</span>
             <span className="text-[#00D4FF] truncate mx-1">
               {l.direction === 'up' ? '↑' : l.direction === 'both' ? '⇅' : '↓'} {l.spacecraft}
@@ -55,13 +55,13 @@ function DsnLiveCard() {
           </div>
         ))}
         {loaded && links.length === 0 && (
-          <div className="text-[10px] text-muted-foreground font-mono">No active links right now</div>
+          <div className="text-micro text-muted-foreground font-mono">No active links right now</div>
         )}
         {!loaded && (
-          <div className="text-[10px] text-muted-foreground font-mono animate-pulse">Querying DSN...</div>
+          <div className="text-micro text-muted-foreground font-mono animate-pulse">Querying DSN...</div>
         )}
       </div>
-      <p className="text-muted-foreground text-[10px] mt-1">Real antenna activity — Goldstone · Madrid · Canberra</p>
+      <p className="text-muted-foreground text-micro mt-1">Real antenna activity — Goldstone · Madrid · Canberra</p>
     </div>
   );
 }
@@ -119,11 +119,11 @@ function TelemetryStream({ elapsedHours }: { elapsedHours: number }) {
   }, [lines]);
 
   return (
-    <div ref={scrollRef} className="bg-[rgba(0,0,0,0.5)] border border-[rgba(68,138,255,0.25)] rounded p-3 font-mono text-[10px] max-h-40 overflow-y-auto">
+    <div ref={scrollRef} className="bg-[rgba(0,0,0,0.5)] border border-[rgba(68,138,255,0.25)] rounded p-3 font-mono text-micro max-h-40 overflow-y-auto">
       <div className="flex items-center gap-2 mb-2">
         <span className="w-1.5 h-1.5 rounded-full bg-[#448AFF] animate-pulse" />
-        <span className="text-[#448AFF] text-[10px]">ORION_TELEMETRY</span>
-        <span className="text-[#FFB300] text-[10px] ml-auto">SIMULATED</span>
+        <span className="text-[#448AFF] text-micro">ORION_TELEMETRY</span>
+        <span className="text-[#FFB300] text-micro ml-auto">SIMULATED</span>
       </div>
       {lines.map((line, i) => (
         <div key={i} className="text-[#00D4FF] opacity-80 leading-relaxed">
@@ -155,7 +155,7 @@ function PhaseTimeline({ elapsedHours }: { elapsedHours: number }) {
           : isComplete ? 100 : 0;
 
         return (
-          <div key={phase.id} className={`flex items-center gap-2 text-[10px] py-1 px-2 rounded transition-all ${isCurrent ? 'bg-[rgba(68,138,255,0.08)] border border-[rgba(68,138,255,0.25)]' : ''}`}>
+          <div key={phase.id} className={`flex items-center gap-2 text-micro py-1 px-2 rounded transition-all ${isCurrent ? 'bg-[rgba(68,138,255,0.08)] border border-[rgba(68,138,255,0.25)]' : ''}`}>
             <div
               className="w-1.5 h-1.5 rounded-full flex-shrink-0"
               style={{
@@ -184,12 +184,10 @@ function PhaseTimeline({ elapsedHours }: { elapsedHours: number }) {
 
 // ─── Main Component ─────────────────────────────────────────
 
-const RECONSTRUCTED_UNTIL_HOUR = 3.42;
-const LIGHT_SPEED_KM_S = 299792.458;
+export const RECONSTRUCTED_UNTIL_HOUR = 3.42;
+export const LIGHT_SPEED_KM_S = 299792.458;
 
 export function ArtemisDetail({ isOpen, onClose, elapsedHours, isPlayback, onPlaybackToggle }: ArtemisDetailProps) {
-  const [activeTab, setActiveTab] = useState<'overview' | 'telemetry' | 'crew' | 'vehicle'>('overview');
-
   if (!isOpen) return null;
 
   const phase = getCurrentPhase(elapsedHours);
@@ -212,12 +210,12 @@ export function ArtemisDetail({ isOpen, onClose, elapsedHours, isPlayback, onPla
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-sm font-bold text-foreground">ARTEMIS II</h2>
-                <span className="flex items-center gap-1 text-[10px] bg-[rgba(68,138,255,0.12)] text-[#448AFF] px-1.5 py-0.5 rounded">
+                <span className="flex items-center gap-1 text-micro bg-[rgba(68,138,255,0.12)] text-[#448AFF] px-1.5 py-0.5 rounded">
                   <span className={`w-1.5 h-1.5 rounded-full bg-[#448AFF] ${isPlayback ? 'animate-pulse' : ''}`} />
                   {statusLabel}
                 </span>
               </div>
-              <p className="text-[10px] text-muted-foreground">First crew to the Moon since Apollo 17 (1972)</p>
+              <p className="text-micro text-muted-foreground">First crew to the Moon since Apollo 17 (1972)</p>
             </div>
           </div>
           <button onClick={onClose} aria-label="Close" className="text-muted-foreground hover:text-foreground transition-colors">
@@ -228,25 +226,25 @@ export function ArtemisDetail({ isOpen, onClose, elapsedHours, isPlayback, onPla
         {/* MET Timer */}
         <div className="glass-panel p-3 rounded mb-3 border-[rgba(68,138,255,0.15)]">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] text-muted-foreground flex items-center gap-1">
+            <span className="text-micro text-muted-foreground flex items-center gap-1">
               <Clock className="w-3 h-3" /> MISSION ELAPSED TIME
             </span>
-            <span className="text-[10px] text-muted-foreground">Launch: {launchDate}</span>
+            <span className="text-micro text-muted-foreground">Launch: {launchDate}</span>
           </div>
           <div className="text-2xl font-bold font-vt323 text-[#448AFF]" style={{ textShadow: '0 0 10px rgba(68,138,255,0.4)' }}>
             {met}
           </div>
           <div className="mt-1.5 flex items-center gap-2">
-            <span className="text-[10px] text-muted-foreground">PHASE:</span>
-            <span className="text-[10px] text-[#448AFF] font-bold">{phase.name}</span>
+            <span className="text-micro text-muted-foreground">PHASE:</span>
+            <span className="text-micro text-[#448AFF] font-bold">{phase.name}</span>
           </div>
-          <div className="mt-2 flex items-center gap-1.5 text-[10px]">
+          <div className="mt-2 flex items-center gap-1.5 text-micro">
             <span className="w-1.5 h-1.5 rounded-full bg-[#00FF41]" />
             <span className="text-[#00FF41]">RECORDED TRAJECTORY</span>
             <span className="text-muted-foreground">JPL Horizons</span>
           </div>
           {elapsedHours < RECONSTRUCTED_UNTIL_HOUR && (
-            <p className="mt-1 text-[10px] text-[#FFB300]">
+            <p className="mt-1 text-micro text-[#FFB300]">
               JPL&apos;s data starts at T+3:25. The path before that is our reconstruction.
             </p>
           )}
@@ -254,7 +252,7 @@ export function ArtemisDetail({ isOpen, onClose, elapsedHours, isPlayback, onPla
 
         {/* Progress Bar */}
         <div className="mb-3">
-          <div className="flex items-center justify-between text-[10px] mb-1">
+          <div className="flex items-center justify-between text-micro mb-1">
             <span className="text-muted-foreground">MISSION PROGRESS</span>
             <span className="text-[#448AFF]">{progress.toFixed(1)}%</span>
           </div>
@@ -292,7 +290,7 @@ export function ArtemisDetail({ isOpen, onClose, elapsedHours, isPlayback, onPla
           )}
         </button>
         {isPlayback && (
-          <p className="text-[10px] text-muted-foreground text-center -mt-2 mb-3">
+          <p className="text-micro text-muted-foreground text-center -mt-2 mb-3">
             Two mission hours per second. Earth, Moon and Sun are where they really were.
           </p>
         )}
@@ -300,7 +298,7 @@ export function ArtemisDetail({ isOpen, onClose, elapsedHours, isPlayback, onPla
         {/* Key Stats Grid */}
         <div className="grid grid-cols-3 gap-2 mb-4">
           <div className="glass-panel p-2 rounded text-center">
-            <div className="text-[10px] text-muted-foreground flex items-center justify-center gap-1">
+            <div className="text-micro text-muted-foreground flex items-center justify-center gap-1">
               <MapPin className="w-2.5 h-2.5" /> RANGE
             </div>
             <div className="text-xs font-vt323 text-foreground mt-0.5">
@@ -308,32 +306,46 @@ export function ArtemisDetail({ isOpen, onClose, elapsedHours, isPlayback, onPla
             </div>
           </div>
           <div className="glass-panel p-2 rounded text-center">
-            <div className="text-[10px] text-muted-foreground flex items-center justify-center gap-1">
+            <div className="text-micro text-muted-foreground flex items-center justify-center gap-1">
               <Gauge className="w-2.5 h-2.5" /> VELOCITY
             </div>
             <div className="text-xs font-vt323 text-foreground mt-0.5">{velocity.toFixed(1)} km/s</div>
           </div>
           <div className="glass-panel p-2 rounded text-center">
-            <div className="text-[10px] text-muted-foreground flex items-center justify-center gap-1">
+            <div className="text-micro text-muted-foreground flex items-center justify-center gap-1">
               <Antenna className="w-2.5 h-2.5" /> SIGNAL DELAY
             </div>
             <div className="text-xs font-vt323 text-[#00FF41] mt-0.5">{(distance / LIGHT_SPEED_KM_S).toFixed(2)} s</div>
           </div>
         </div>
 
-        {/* Tabs */}
+        <ArtemisTabs elapsedHours={elapsedHours} />
+      </div>
+    </SidePanel>
+  );
+}
+
+const TABS = ['overview', 'telemetry', 'crew', 'vehicle'] as const;
+
+/** Everything about the mission besides where it is now. */
+export function ArtemisTabs({ elapsedHours }: { elapsedHours: number }) {
+  const [activeTab, setActiveTab] = useState<(typeof TABS)[number]>('overview');
+  const phase = getCurrentPhase(elapsedHours);
+
+  return (
+      <div>
         <div className="flex gap-1 mb-3 border-b border-[rgba(68,138,255,0.12)] pb-2">
-          {(['overview', 'telemetry', 'crew', 'vehicle'] as const).map(tab => (
+          {TABS.map(tab => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`text-[10px] px-2.5 py-1 rounded transition-all ${
+              className={`text-micro px-2.5 py-1 phone:text-xs phone:px-3 phone:py-2.5 rounded transition-all caps ${
                 activeTab === tab
                   ? 'bg-[rgba(68,138,255,0.12)] text-[#448AFF] border border-[rgba(68,138,255,0.25)]'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              {tab.toUpperCase()}
+              {tab.charAt(0).toUpperCase() + tab.slice(1)}
             </button>
           ))}
         </div>
@@ -342,18 +354,18 @@ export function ArtemisDetail({ isOpen, onClose, elapsedHours, isPlayback, onPla
         {activeTab === 'overview' && (
           <div className="space-y-4">
             <div>
-              <h3 className="text-[10px] text-muted-foreground mb-1">CURRENT PHASE</h3>
-              <p className="text-[11px] text-foreground leading-relaxed">{phase.description}</p>
+              <h3 className="text-micro text-muted-foreground mb-1">CURRENT PHASE</h3>
+              <p className="text-tiny text-foreground leading-relaxed">{phase.description}</p>
             </div>
 
             <div>
-              <h3 className="text-[10px] text-muted-foreground mb-2">MISSION TIMELINE</h3>
+              <h3 className="text-micro text-muted-foreground mb-2">MISSION TIMELINE</h3>
               <PhaseTimeline elapsedHours={elapsedHours} />
             </div>
 
             <div>
-              <h3 className="text-[10px] text-muted-foreground mb-1.5">MISSION FACTS</h3>
-              <div className="space-y-1 text-[10px]">
+              <h3 className="text-micro text-muted-foreground mb-1.5">MISSION FACTS</h3>
+              <div className="space-y-1 text-micro">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Duration:</span>
                   <span className="text-foreground">~9 days (217 hours)</span>
@@ -387,7 +399,7 @@ export function ArtemisDetail({ isOpen, onClose, elapsedHours, isPlayback, onPla
 
             {/* Live data links */}
             <div>
-              <h3 className="text-[10px] text-muted-foreground mb-1.5">MORE FROM NASA</h3>
+              <h3 className="text-micro text-muted-foreground mb-1.5">MORE FROM NASA</h3>
               <div className="space-y-1.5">
                 {[
                   { label: 'NASA Artemis Blog', url: 'https://www.nasa.gov/blogs/missions/', icon: Tv },
@@ -399,7 +411,7 @@ export function ArtemisDetail({ isOpen, onClose, elapsedHours, isPlayback, onPla
                     href={link.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-[10px] text-[#00D4FF] hover:text-[#6EA8FF] transition-colors group"
+                    className="flex items-center gap-2 text-micro text-[#00D4FF] hover:text-[#6EA8FF] transition-colors group"
                   >
                     <link.icon className="w-3 h-3" />
                     <span>{link.label}</span>
@@ -417,19 +429,19 @@ export function ArtemisDetail({ isOpen, onClose, elapsedHours, isPlayback, onPla
             <TelemetryStream elapsedHours={elapsedHours} />
 
             <div>
-              <h3 className="text-[10px] text-muted-foreground mb-1.5">COMMUNICATION LINKS</h3>
-              <div className="space-y-2 text-[10px]">
+              <h3 className="text-micro text-muted-foreground mb-1.5">COMMUNICATION LINKS</h3>
+              <div className="space-y-2 text-micro">
                 <div className="glass-panel p-2 rounded">
                   <div className="flex items-center justify-between">
                     <span className="text-foreground font-bold">S-band (uplink/downlink)</span>
-                    <span className="text-muted-foreground text-[10px]">USED IN FLIGHT</span>
+                    <span className="text-muted-foreground text-micro">USED IN FLIGHT</span>
                   </div>
                   <p className="text-muted-foreground mt-0.5">Voice, commands, low-rate telemetry — 2.2 GHz</p>
                 </div>
                 <div className="glass-panel p-2 rounded">
                   <div className="flex items-center justify-between">
                     <span className="text-foreground font-bold">Ka-band (downlink)</span>
-                    <span className="text-muted-foreground text-[10px]">USED IN FLIGHT</span>
+                    <span className="text-muted-foreground text-micro">USED IN FLIGHT</span>
                   </div>
                   <p className="text-muted-foreground mt-0.5">High-rate data, HD video — 26 GHz</p>
                 </div>
@@ -444,24 +456,24 @@ export function ArtemisDetail({ isOpen, onClose, elapsedHours, isPlayback, onPla
           <div className="space-y-3">
             <div className="flex items-center gap-2 mb-1">
               <Users className="w-4 h-4 text-[#448AFF]" />
-              <span className="text-[10px] text-muted-foreground">4 CREW — FIRST HUMANS BEYOND LEO SINCE 1972</span>
+              <span className="text-micro text-muted-foreground">4 CREW — FIRST HUMANS BEYOND LEO SINCE 1972</span>
             </div>
             {ARTEMIS_CREW.map((member) => (
               <div key={member.name} className="glass-panel p-3 rounded">
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="text-sm text-foreground font-bold">{member.name}</div>
-                    <div className="text-[10px] text-[#448AFF]">{member.role}</div>
+                    <div className="text-micro text-[#448AFF]">{member.role}</div>
                   </div>
-                  <span className="text-[10px] text-muted-foreground bg-[rgba(255,255,255,0.05)] px-2 py-0.5 rounded">
+                  <span className="text-micro text-muted-foreground bg-[rgba(255,255,255,0.05)] px-2 py-0.5 rounded">
                     {member.agency}
                   </span>
                 </div>
               </div>
             ))}
             <div className="glass-panel p-3 rounded mt-2">
-              <h4 className="text-[10px] text-muted-foreground mb-1">HISTORIC SIGNIFICANCE</h4>
-              <p className="text-[10px] text-foreground leading-relaxed">
+              <h4 className="text-micro text-muted-foreground mb-1">HISTORIC SIGNIFICANCE</h4>
+              <p className="text-micro text-foreground leading-relaxed">
                 This crew travelled farther from Earth than any humans before them: {MAX_DISTANCE_KM.toLocaleString('en-US')} km, beating the {APOLLO_13_RECORD_KM.toLocaleString('en-US')} km record Apollo 13 set in 1970. Jeremy Hansen became the first non-American to fly to the Moon.
               </p>
             </div>
@@ -475,12 +487,12 @@ export function ArtemisDetail({ isOpen, onClose, elapsedHours, isPlayback, onPla
               <div className="flex items-center gap-2 mb-1.5">
                 <ChevronRight className="w-3 h-3 text-[#448AFF]" />
                 <span className="text-sm text-foreground font-bold">SLS Block 1</span>
-                <span className="text-[10px] text-muted-foreground">Launch Vehicle</span>
+                <span className="text-micro text-muted-foreground">Launch Vehicle</span>
               </div>
-              <p className="text-[10px] text-muted-foreground leading-relaxed mb-2">
+              <p className="text-micro text-muted-foreground leading-relaxed mb-2">
                 Most powerful rocket ever flown. Two 5-segment SRBs + four RS-25 engines on the core stage.
               </p>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[10px]">
+              <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-micro">
                 <div><span className="text-muted-foreground">Height:</span> <span className="text-foreground">98.1 m</span></div>
                 <div><span className="text-muted-foreground">Thrust:</span> <span className="text-foreground">39.1 MN</span></div>
                 <div><span className="text-muted-foreground">Payload LEO:</span> <span className="text-foreground">95,000 kg</span></div>
@@ -492,12 +504,12 @@ export function ArtemisDetail({ isOpen, onClose, elapsedHours, isPlayback, onPla
               <div className="flex items-center gap-2 mb-1.5">
                 <ChevronRight className="w-3 h-3 text-[#448AFF]" />
                 <span className="text-sm text-foreground font-bold">Orion MPCV</span>
-                <span className="text-[10px] text-muted-foreground">Crew Module</span>
+                <span className="text-micro text-muted-foreground">Crew Module</span>
               </div>
-              <p className="text-[10px] text-muted-foreground leading-relaxed mb-2">
+              <p className="text-micro text-muted-foreground leading-relaxed mb-2">
                 Deep-space crew capsule by Lockheed Martin. Designed for up to 21-day missions beyond LEO.
               </p>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[10px]">
+              <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-micro">
                 <div><span className="text-muted-foreground">Diameter:</span> <span className="text-foreground">5.02 m</span></div>
                 <div><span className="text-muted-foreground">Height:</span> <span className="text-foreground">3.3 m</span></div>
                 <div><span className="text-muted-foreground">Crew:</span> <span className="text-foreground">4</span></div>
@@ -511,12 +523,12 @@ export function ArtemisDetail({ isOpen, onClose, elapsedHours, isPlayback, onPla
               <div className="flex items-center gap-2 mb-1.5">
                 <ChevronRight className="w-3 h-3 text-[#448AFF]" />
                 <span className="text-sm text-foreground font-bold">European Service Module</span>
-                <span className="text-[10px] text-muted-foreground">ESM — Airbus/ESA</span>
+                <span className="text-micro text-muted-foreground">ESM — Airbus/ESA</span>
               </div>
-              <p className="text-[10px] text-muted-foreground leading-relaxed mb-2">
+              <p className="text-micro text-muted-foreground leading-relaxed mb-2">
                 Provides propulsion, power, thermal control, and consumables. Four X-config solar arrays.
               </p>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-[10px]">
+              <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-micro">
                 <div><span className="text-muted-foreground">Diameter:</span> <span className="text-foreground">4.5 m</span></div>
                 <div><span className="text-muted-foreground">Solar span:</span> <span className="text-foreground">19 m</span></div>
                 <div><span className="text-muted-foreground">Power:</span> <span className="text-foreground">11.1 kW</span></div>
@@ -532,15 +544,14 @@ export function ArtemisDetail({ isOpen, onClose, elapsedHours, isPlayback, onPla
               <div className="flex items-center gap-2 mb-1.5">
                 <ChevronRight className="w-3 h-3 text-[#448AFF]" />
                 <span className="text-sm text-foreground font-bold">ICPS</span>
-                <span className="text-[10px] text-muted-foreground">Upper Stage</span>
+                <span className="text-micro text-muted-foreground">Upper Stage</span>
               </div>
-              <p className="text-[10px] text-muted-foreground leading-relaxed">
+              <p className="text-micro text-muted-foreground leading-relaxed">
                 Interim Cryogenic Propulsion Stage (Delta IV-derived). Its single RL-10 engine lifted Orion into a high Earth orbit, then separated. Orion&apos;s own engine did the burn to the Moon.
               </p>
             </div>
           </div>
         )}
       </div>
-    </SidePanel>
   );
 }

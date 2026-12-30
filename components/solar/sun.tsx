@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Vec3 } from '@/lib/frames';
+import { roomIn } from '@/lib/phone/room';
 import { BODIES, radiusKm } from '@/lib/solar/bodies';
 import { positionOf } from '@/lib/solar/ephemeris';
 import { getSolarView } from '@/lib/solar/solar-store';
@@ -130,7 +131,7 @@ export function SunGlare({ shareSeen = () => 1 }: { shareSeen?: () => number }) 
     const discPx = (solarFrame.pixelsPerTangent * SUN_RADIUS_KM * solarFrame.unitsPerKm) / position.length();
     // Calmer when the Sun itself is what is being looked at
     const isSubject = getSolarView().focusId === 'sun';
-    const reach = Math.max(size.height * (isSubject ? 0.1 : 0.42), discPx * 2.2);
+    const reach = Math.max(roomIn(size).height * (isSubject ? 0.1 : 0.42), discPx * 2.2);
     glare.uniforms.uCentre.value.set(projected.x, projected.y);
     glare.uniforms.uSize.value.set((reach * 4) / size.width, (reach * 4) / size.height);
     glare.uniforms.uDisc.value = discPx / reach;

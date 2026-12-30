@@ -6,13 +6,18 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Compass, Globe, Info, Moon, Sun, Tag } from 'lucide-react';
 import { useDsnDishes } from '@/hooks/use-dsn-dishes';
 import { useLoaded } from '@/hooks/use-loaded';
+import { usePhone } from '@/lib/phone/phone';
+import { closeOverlay, openOverlay, useOverlay } from '@/lib/phone/phone-store';
 import { daylightAt, isDaylight, sunAt } from '@/lib/sites/daylight';
 import { placeOf } from '@/lib/sites/places';
 import { hasRocketModel, rocketHeight } from '@/lib/sites/rocket-shapes';
 import { loadPlace, loadRockets, type Rocket } from '@/lib/sites/site-data';
 import { getSiteView, setSiteView, useSiteView } from '@/lib/sites/site-store';
 import { openWorld } from '@/lib/world-store';
+import { Leaving } from '../phone/leaving';
+import { PlaceBar, PlacesSheet } from '../phone/place-bar';
 import { TOOLBAR_BUTTON, ToolbarMenu } from '../solar/toolbar-menu';
+import { worldFrame } from '../world-frame';
 import { disposeGeometry } from './models/build-model';
 import { newSiteLabelBoard, SiteLabels } from './site-labels';
 import { SitePanel } from './site-panel';
@@ -54,20 +59,27 @@ function useLight(lat: number, lon: number, wantsNow: boolean) {
   }, [now, lat, lon, wantsNow]);
 }
 
-function LightBar({ light, rocketNote }: { light: ReturnType<typeof useLight>; rocketNote: string | null }) {
+type Light = ReturnType<typeof useLight>;
+
+function describeLight({ isDark, borrowed, sun }: Light): string {
+  if (borrowed) return `Dark there now. Shown in ${borrowed.isToday ? 'this morning’s light' : 'midsummer light, as the Sun does not rise there today'}.`;
+  return isDark ? 'The real sky there now, brightened so that you can see the site.' : `Lit by the Sun as it stands there now, ${Math.round(sun.altitude)}° up.`;
+}
+
+function LightSwitch({ className }: { className: string }) {
   const { isLightNow } = useSiteView();
-  const { isDark, borrowed, sun } = light;
-  const text = borrowed
-    ? `Dark there now. Shown in ${borrowed.isToday ? 'this morning’s light' : 'midsummer light, as the Sun does not rise there today'}.`
-    : isDark ? 'The real sky there now, brightened so that you can see the site.' : `Lit by the Sun as it stands there now, ${Math.round(sun.altitude)}° up.`;
   return (
-    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 glass-panel rounded px-3 py-2 max-sm:py-1.5 font-mono text-[11px] max-sm:text-[10px] w-max max-w-[calc(100%-1rem)] flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
-      <span className="text-muted-foreground">{text}</span>
-      {isDark && (
-        <button onClick={() => setSiteView({ isLightNow: !isLightNow })} className="flex items-center gap-1.5 text-[#FFB300] hover:text-white whitespace-nowrap">
-          {isLightNow ? <><Sun className="w-3.5 h-3.5" /> SHOW DAYLIGHT</> : <><Moon className="w-3.5 h-3.5" /> SHOW THE NIGHT</>}
-        </button>
-      )}
+    <button onClick={() => setSiteView({ isLightNow: !isLightNow })} className={className}>
+      {isLightNow ? <><Sun className="w-3.5 h-3.5" /> <span className="caps">Show daylight</span></> : <><Moon className="w-3.5 h-3.5" /> <span className="caps">Show the night</span></>}
+    </button>
+  );
+}
+
+function LightBar({ light, rocketNote }: { light: Light; rocketNote: string | null }) {
+  return (
+    <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 glass-panel rounded px-3 py-2 font-mono text-[11px] w-max max-w-[calc(100%-1rem)] flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center">
+      <span className="text-muted-foreground">{describeLight(light)}</span>
+      {light.isDark && <LightSwitch className="flex items-center gap-1.5 text-[#FFB300] hover:text-white whitespace-nowrap" />}
       {rocketNote && <span className="text-[#ffb77d]">{rocketNote}</span>}
     </div>
   );
@@ -88,6 +100,8 @@ export default function SiteView() {
   const [readyId, setReadyId] = useState<string | null>(null);
   const markReady = useCallback(() => setReadyId(entry.id), [entry.id]);
   const [isPicking, setIsPicking] = useState(false);
+  const isPhone = usePhone();
+  const overlay = useOverlay();
 
   const site = place?.details.sites.find(({ id }) => id === siteId);
   const shownRocketId = rocketId !== undefined ? rocketId : site?.rockets?.find(hasRocketModel) ?? null;
@@ -107,7 +121,7 @@ export default function SiteView() {
 
   return (
     <>
-      <div className={`fixed inset-0 pt-14 pb-10 z-[36] bg-black transition-[padding] duration-300 ${isPanelOpen ? 'md:pr-[380px] max-md:pb-[calc(45dvh_+_2.5rem)]' : ''}`}>
+      <div className={worldFrame(isPanelOpen)}>
         <div className="relative w-full h-full overflow-hidden">
           {place && (
             <SiteScene
@@ -121,29 +135,47 @@ export default function SiteView() {
               ? <span className="text-[#FFB300] px-6 text-center">This place could not be loaded. Check your connection and try again.</span>
               : readyId !== entry.id && <span className="animate-pulse">Coming down to the ground...</span>}
           </div>
-          {isPicking && <div className="absolute inset-0 z-[34]" onClick={() => setIsPicking(false)} />}
-          <div className="absolute top-3 left-3 right-3 z-[35] font-mono text-[11px] flex flex-wrap items-start gap-2 pointer-events-none [&>*]:pointer-events-auto">
-            <button onClick={() => openWorld('earth')} className={`${TOOLBAR_BUTTON} !text-[#7fb4ff]`} title="Back to Earth and its satellites">
-              <Globe className="w-3.5 h-3.5" /> EARTH<span className="max-sm:sr-only"> VIEW</span>
-            </button>
-            <ToolbarMenu label="GO TO" icon={<Compass className="w-3.5 h-3.5 text-[#FFB300]" />} isOpen={isPicking} onToggle={() => setIsPicking(open => !open)} width="sm:w-96">
-              <SitePicker onPicked={() => setIsPicking(false)} />
-            </ToolbarMenu>
-            <button onClick={() => setSiteView({ showLabels: !showLabels })} aria-pressed={showLabels} className={`${TOOLBAR_BUTTON} ${showLabels ? '!text-foreground' : ''}`}>
-              <Tag className="w-3.5 h-3.5 text-[#00D4FF]" /> NAMES
-            </button>
-            {!isPanelOpen && (
-              <button onClick={() => setSiteView({ isPanelOpen: true })} className={TOOLBAR_BUTTON}>
-                <Info className="w-3.5 h-3.5 text-[#6dffa8]" /> ABOUT
-              </button>
-            )}
-          </div>
-          <LightBar light={light} rocketNote={rocketNote} />
+          {!isPhone && (
+            <>
+              {isPicking && <div className="absolute inset-0 z-[34]" onClick={() => setIsPicking(false)} />}
+              <div className="absolute top-3 left-3 right-3 z-[35] font-mono text-[11px] flex flex-wrap items-start gap-2 pointer-events-none [&>*]:pointer-events-auto">
+                <button onClick={() => openWorld('earth')} className={`${TOOLBAR_BUTTON} !text-[#7fb4ff]`} title="Back to Earth and its satellites">
+                  <Globe className="w-3.5 h-3.5" /> EARTH VIEW
+                </button>
+                <ToolbarMenu label="GO TO" icon={<Compass className="w-3.5 h-3.5 text-[#FFB300]" />} isOpen={isPicking} onToggle={() => setIsPicking(open => !open)} width="sm:w-96">
+                  <SitePicker onPicked={() => setIsPicking(false)} />
+                </ToolbarMenu>
+                <button onClick={() => setSiteView({ showLabels: !showLabels })} aria-pressed={showLabels} className={`${TOOLBAR_BUTTON} ${showLabels ? '!text-foreground' : ''}`}>
+                  <Tag className="w-3.5 h-3.5 text-[#00D4FF]" /> NAMES
+                </button>
+                {!isPanelOpen && (
+                  <button onClick={() => setSiteView({ isPanelOpen: true })} className={TOOLBAR_BUTTON}>
+                    <Info className="w-3.5 h-3.5 text-[#6dffa8]" /> ABOUT
+                  </button>
+                )}
+              </div>
+              <LightBar light={light} rocketNote={rocketNote} />
+            </>
+          )}
         </div>
       </div>
-      {isPanelOpen && site && place && (
-        <SitePanel key={site.id} site={site} place={place.details} items={items} dishes={dishes} rockets={rockets} shownRocketId={shownRocketId} />
+      {isPhone && (
+        <PlaceBar back="Earth" onBack={() => openWorld('earth')}>
+          <button onClick={() => setSiteView({ showLabels: !showLabels })} aria-pressed={showLabels} aria-label="Names" className="phone-float"><Tag className={`w-[19px] h-[19px] ${showLabels ? 'text-[#00D4FF]' : ''}`} /></button>
+          <button onClick={() => openOverlay('places')} className="phone-float px-4"><Compass className="w-[19px] h-[19px]" /> Other sites</button>
+        </PlaceBar>
       )}
+      {(isPanelOpen || isPhone) && site && place && (
+        <SitePanel
+          key={isPhone ? 'sheet' : site.id} site={site} place={place.details} items={items} dishes={dishes} rockets={rockets} shownRocketId={shownRocketId}
+          phone={{
+            isAlwaysThere: true,
+            caption: [describeLight(light), rocketNote].filter(Boolean).join(' '),
+            floats: light.isDark && <LightSwitch className="phone-float px-4 [&_svg]:w-[18px] [&_svg]:h-[18px] [&_svg]:text-[#FFB300]" />,
+          }}
+        />
+      )}
+      {isPhone && <Leaving>{overlay === 'places' && <PlacesSheet title="Space sites"><SitePicker onPicked={closeOverlay} /></PlacesSheet>}</Leaving>}
     </>
   );
 }

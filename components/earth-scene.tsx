@@ -121,6 +121,9 @@ const HOVER_INTERVAL_MS = 90;
 const HOVER_RADIUS_PX = 7;
 const CLICK_RADIUS_PX = 12;
 const SITE_RADIUS_PX = 8;
+const TOUCH_CLICK_RADIUS_PX = 16;
+const TOUCH_SITE_RADIUS_PX = 15;
+const isTouchScreen = () => window.matchMedia('(pointer: coarse)').matches;
 
 function CatalogHover({ picker, sitePicker, onHover }: {
   picker: { current: CatalogPicker | null };
@@ -178,13 +181,14 @@ export function EarthScene({
   }, [catalog, searchQuery]);
 
   const handleBackground = useCallback((x: number, y: number) => {
-    const place = sitePicker.current?.pick(x, y, SITE_RADIUS_PX);
+    const isTouch = isTouchScreen();
+    const place = sitePicker.current?.pick(x, y, isTouch ? TOUCH_SITE_RADIUS_PX : SITE_RADIUS_PX);
     if (place) {
       visitSite(place.sites[0].id);
       openWorld('site');
       return;
     }
-    const entry = picker.current?.pick(x, y, CLICK_RADIUS_PX);
+    const entry = picker.current?.pick(x, y, isTouch ? TOUCH_CLICK_RADIUS_PX : CLICK_RADIUS_PX);
     if (entry && catalogId(entry.noradId) !== selectedSatellite?.id) onSatelliteClick(toSatellite(entry));
     else onBackgroundClick();
   }, [selectedSatellite, onSatelliteClick, onBackgroundClick]);
@@ -194,7 +198,8 @@ export function EarthScene({
     if (!selectedSatellite) return null;
     const { id, noradId, special } = selectedSatellite;
     const kind = special === 'MOON' ? 'moon' : special === 'L2_POINT' ? 'deep-space' : 'satellite';
-    return { id, kind, size: closeUpSize(selectedSatellite), getState: date => getStateVector({ noradId, special }, date) };
+    const isWide = selectedSatellite.category === 'SPACE_STATION';
+    return { id, kind, size: closeUpSize(selectedSatellite), isWide, getState: date => getStateVector({ noradId, special }, date) };
   }, [isOrionSelected, selectedSatellite?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (

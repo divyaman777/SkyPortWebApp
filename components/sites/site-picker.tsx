@@ -31,7 +31,7 @@ export function SitePicker({ onPicked }: { onPicked: () => void }) {
       <div className="overflow-y-auto p-2 space-y-3">
         {groups.map(({ kind, sites }) => (
           <section key={kind}>
-            <h3 className="text-[10px] px-1 mb-1" style={{ color: SITE_KINDS[kind].color }}>{SITE_KINDS[kind].many}</h3>
+            <h3 className="text-micro px-1 mb-1 caps" style={{ color: SITE_KINDS[kind].color }}>{SITE_KINDS[kind].many}</h3>
             {sites.map(site => (
               <button
                 key={site.id}

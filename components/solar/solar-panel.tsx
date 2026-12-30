@@ -3,12 +3,13 @@
 /** What is known about the chosen world, comet or spacecraft, and where it is now. */
 
 import { useEffect, useState } from 'react';
-import { ExternalLink, X } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { FactTable, type FactRow as Row } from '@/components/fact-table';
-import { ShareButton } from '@/components/share-button';
-import { SidePanel } from '@/components/side-panel';
-import { getPlaceLink } from '@/hooks/use-open-place';
+import type { Stat } from '@/components/phone/controls';
+import { PlacePanel, type PhoneExtras } from '@/components/place-panel';
 import { seePastMission } from '@/hooks/use-past-mission';
+import { usePhone } from '@/lib/phone/phone';
+import { revealView } from '@/lib/phone/phone-store';
 import { getBody, moonsOf, radiusKm, type SolarBody } from '@/lib/solar/bodies';
 import { useCraftDetails } from '@/lib/solar/craft-details';
 import { useDeepSpaceLinks } from '@/lib/solar/deep-space-links';
@@ -22,7 +23,7 @@ import { shownPosition, solarFrame } from './solar-frame';
 
 const REFRESH_MS = 500;
 const KIND_NAMES: Record<SolarBody['kind'], string> = {
-  star: 'STAR', planet: 'PLANET', dwarf: 'DWARF PLANET', moon: 'MOON', asteroid: 'ASTEROID', comet: 'COMET', interstellar: 'FROM ANOTHER STAR', craft: 'SPACECRAFT', landed: 'ON THE GROUND',
+  star: 'Star', planet: 'Planet', dwarf: 'Dwarf planet', moon: 'Moon', asteroid: 'Asteroid', comet: 'Comet', interstellar: 'From another star', craft: 'Spacecraft', landed: 'On the ground',
 };
 const WHY_UNTRACKED: Record<NonNullable<SolarBody['untracked']>, string> = {
   silent: 'It still circles the Sun, but nobody follows it any more, so it has no place on this map.',
@@ -96,17 +97,17 @@ const SUN_PICTURES = [
 function SunNow() {
   return (
     <section>
-      <h3 className="text-[11px] text-[#FFB300] mb-2">THE SUN RIGHT NOW</h3>
+      <h3 className="text-tiny text-[#FFB300] mb-2 caps">The Sun right now</h3>
       <div className="grid grid-cols-2 gap-2">
         {SUN_PICTURES.map(({ url, label }) => (
           <figure key={url}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={url} alt={`The Sun now. ${label}`} loading="lazy" className="w-full rounded bg-black aspect-square" />
-            <figcaption className="text-[10px] text-muted-foreground mt-1">{label}</figcaption>
+            <figcaption className="text-micro text-muted-foreground mt-1">{label}</figcaption>
           </figure>
         ))}
       </div>
-      <p className="text-[10px] text-muted-foreground mt-1">NASA Solar Dynamics Observatory, live pictures.</p>
+      <p className="text-micro text-muted-foreground mt-1">NASA Solar Dynamics Observatory, live pictures.</p>
     </section>
   );
 }
@@ -128,13 +129,33 @@ function SeeItThen({ body, day }: { body: SolarBody; day: string }) {
   );
 }
 
-export function SolarPanel({ body }: { body: SolarBody }) {
+const MOST_STATS = 3;
+
+/** For a phone: the first few of these that are known. */
+function quickFacts(body: SolarBody, liveRows: Row[]): Stat[] {
+  const live = new Map(liveRows);
+  const radius = body.kind === 'craft' ? null : radiusKm(body);
+  const known: [string, string | undefined | null | false][] = [
+    ['From Earth', live.get('From Earth')],
+    ['Light takes', live.get('Light and radio take')],
+    ['Diameter', radius !== null && formatKm(radius * 2)],
+    ['Speed', liveRows.find(([label]) => label.startsWith('Speed'))?.[1]],
+    ['From the Sun', live.get('From the Sun')?.split(' (')[0]],
+  ];
+  return known.filter((fact): fact is [string, string] => !!fact[1]).slice(0, MOST_STATS);
+}
+
+export function SolarPanel({ body, phone }: { body: SolarBody; phone: PhoneExtras }) {
   const details = useCraftDetails(body.id);
   const { live } = useSolarClock();
   const { underClouds } = useSolarView();
   const link = useDeepSpaceLinks().get(body.id);
   const currentRows = useLiveRows(body);
   const liveRows = currentRows ?? [];
+  const isPhone = usePhone();
+  const stats = quickFacts(body, liveRows);
+  /** On a phone the first facts stand above, and need not be repeated. */
+  const unlessAbove = (rows: Row[]) => (isPhone ? rows.filter(([, value]) => !stats.some(([, shown]) => shown === value)) : rows);
   const radius = radiusKm(body);
   const moons = moonsOf(body.id);
   const parent = body.parent ? getBody(body.parent) : undefined;
@@ -144,23 +165,14 @@ export function SolarPanel({ body }: { body: SolarBody }) {
   const isGone = body.seenOn !== undefined && liveRows.length === 0;
 
   return (
-    <SidePanel label={body.name} borderColor={body.color}>
-      <header className="flex items-start justify-between gap-3 p-4 border-b border-white/10">
-        <div>
-          <div className="text-[10px] font-mono" style={{ color: body.color }}>
-            {LIKELY_DWARFS.includes(body.id) ? 'LIKELY DWARF PLANET' : KIND_NAMES[body.kind]}{parent ? ` OF ${parent.name.toUpperCase()}` : ''}
-          </div>
-          <h2 className="font-vt323 text-3xl leading-none mt-1 text-foreground">{body.name}</h2>
-        </div>
-        <div className="flex items-center gap-2 font-mono text-[11px]">
-          <ShareButton title={body.name} getLink={getPlaceLink} className="p-1.5" />
-          <button onClick={() => setSolarView({ selectedId: null })} aria-label="Close" className="p-2 -m-1 text-muted-foreground hover:text-foreground">
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-      </header>
-
-      <div className="flex-1 overflow-y-auto p-4 space-y-4 font-mono">
+    <PlacePanel
+      name={body.name}
+      kind={`${LIKELY_DWARFS.includes(body.id) ? 'Likely dwarf planet' : KIND_NAMES[body.kind]}${parent ? ` of ${parent.name}` : ''}`}
+      color={body.color}
+      stats={stats}
+      onClose={() => setSolarView({ selectedId: null })}
+      {...phone}
+    >
         <p className="text-[13px] leading-relaxed text-foreground/90 font-sans">{details?.about ?? body.about}</p>
         {details?.status && (
           <p className="text-xs leading-relaxed">
@@ -187,11 +199,11 @@ export function SolarPanel({ body }: { body: SolarBody }) {
           </p>
         )}
 
-        {liveRows.length > 0 && <FactTable rows={liveRows} />}
+        {liveRows.length > 0 && <FactTable rows={unlessAbove(liveRows)} />}
 
         {body.hiddenMap && (
           <button
-            onClick={() => setSolarView({ underClouds: !underClouds })}
+            onClick={() => { setSolarView({ underClouds: !underClouds }); revealView(); }}
             aria-pressed={underClouds}
             className={`w-full text-xs rounded border px-3 py-2.5 transition-colors ${underClouds ? 'border-[#FFB300] text-[#FFB300] bg-[#FFB300]/10' : 'border-white/20 text-foreground hover:border-white/50'}`}
           >
@@ -202,7 +214,7 @@ export function SolarPanel({ body }: { body: SolarBody }) {
         {body.id === 'sun' && <SunNow />}
         <FactTable
           rows={[
-            ...factRows(body, body.kind === 'craft' ? null : radius),
+            ...unlessAbove(factRows(body, body.kind === 'craft' ? null : radius)),
             ...(details ? [['Built by', details.agency] as Row] : []),
             ...(details?.massKg ? [['Mass at launch', formatKilograms(details.massKg)] as Row] : []),
           ]}
@@ -210,7 +222,7 @@ export function SolarPanel({ body }: { body: SolarBody }) {
 
         {(moons.length > 0 || parent) && (
           <section>
-            <h3 className="text-[11px] text-[#00D4FF] mb-2">{moons.length > 0 ? 'FLY TO A MOON' : 'NEARBY'}</h3>
+            <h3 className="text-tiny text-[#00D4FF] mb-2 caps">{moons.length > 0 ? 'Fly to a moon' : 'Nearby'}</h3>
             <div className="flex flex-wrap gap-1.5">
               {[...(parent ? [parent, ...moonsOf(parent.id).filter(({ id }) => id !== body.id)] : moons)].map(other => (
                 <button
@@ -228,7 +240,7 @@ export function SolarPanel({ body }: { body: SolarBody }) {
 
         <LandedList world={body.inOrbit ? getBody(body.inOrbit.world)! : body} except={body.id} />
 
-        <footer className="text-[10px] text-muted-foreground leading-relaxed space-y-1 pt-1">
+        <footer className="text-micro text-muted-foreground leading-relaxed space-y-1 pt-1">
           {body.picture && <p>{body.picture}</p>}
           {body.model && <p>{body.model.by ? `Simplified 3D model by ${body.model.by} (CC BY 4.0), at its true size.` : '3D model by NASA, at its true size.'}</p>}
           {body.kind === 'craft' && !body.model && !arrived && <p>Shown as a dot, without a 3D model.</p>}
@@ -244,7 +256,6 @@ export function SolarPanel({ body }: { body: SolarBody }) {
             )}
           </p>}
         </footer>
-      </div>
-    </SidePanel>
+    </PlacePanel>
   );
 }

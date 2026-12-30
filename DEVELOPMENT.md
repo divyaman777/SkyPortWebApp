@@ -95,6 +95,17 @@ All app state lives in `components/skyport-app.tsx` via `useState` (no state lib
 - Borders, orbit rings and site markers are hidden there and fade in when the visitor enters.
 - **Share picture** (`public/share-earth.jpg`, 1200×630): a photo of `/#start` with the satellites loaded, the buttons hidden and the location lookup blocked, so that no "YOU" marker is in it. Give a new picture a new file name, because other sites keep the old one for its address.
 
+### On a phone (`components/phone/`, `lib/phone/`, `app/phone.css`)
+
+Up to 767 px wide, or held sideways, the bars and panels give way to a search button, five tabs and one sheet at a time. `usePhone()` and the `phone:` variant in `app/globals.css` use the same query: change both. Tablets and computers keep the bars, and nothing here may change how they look.
+
+- `phone-chrome.tsx` puts it together. The 3D views themselves are the same ones and are never mounted twice.
+- **The room** (`lib/phone/room.ts`): the canvas fills the screen, and whatever lies over it says so with `useCover`. The cameras take the uncovered part as their picture (`aimAtRoom`), so the subject stays in the middle of it while a sheet moves. A new bar or sheet has to report what it covers, and a new camera has to ask for the room.
+- **Sheets** (`sheet.tsx`) rest at three heights; `detents.ts` decides where one goes when it is let go. The head holds what matters most, because it is all that shows at first. Call `revealView()` when a choice is answered in the view, so that a full sheet makes way.
+- Panels are written once. Their contents are shared, and inside `.phone-ui` the same class names get larger letters, the phone's typeface and plain surfaces. Write headings as "Next passes" with the class `caps`: they are capitals on computers only. Use `text-pico` to `text-tiny` instead of sizes in pixels.
+- Component classes in `phone.css` are in `@layer components`; otherwise they would beat Tailwind's utilities.
+- **Pictures on the Explore cards** (`public/phone/`): photos of the views themselves, with everything but the canvas hidden, 540×459 (Starship 1062×531).
+
 ### Coordinate system (the part that's easy to get wrong)
 
 - `lib/frames.ts` defines the one inertial frame, "ECI": the true equator **of date**, in km. SGP4 already outputs it. Anything in J2000 (astronomy-engine vectors, star catalogues, Horizons data) must go through `j2000ToEci()`.

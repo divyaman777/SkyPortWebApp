@@ -27,9 +27,11 @@ interface ShareButtonProps {
   title: string;
   getLink: () => string;
   className?: string;
+  /** Only the picture, for places where every other button is one, too. */
+  isRound?: boolean;
 }
 
-export function ShareButton({ title, getLink, className = '' }: ShareButtonProps) {
+export function ShareButton({ title, getLink, className = '', isRound = false }: ShareButtonProps) {
   const [isCopied, setIsCopied] = useState(false);
   const [linkToCopy, setLinkToCopy] = useState<string | null>(null); // shown when it cannot be copied for the user
   const field = useRef<HTMLInputElement>(null);
@@ -56,13 +58,13 @@ export function ShareButton({ title, getLink, className = '' }: ShareButtonProps
         onClick={share}
         aria-label={`Share a link to ${title}`}
         title="Share a link to exactly this view"
-        className={`flex items-center gap-1.5 whitespace-nowrap transition-colors ${isCopied ? 'text-[#00FF41]' : 'text-muted-foreground hover:text-foreground'} ${className}`}
+        className={isRound ? 'phone-round' : `flex items-center gap-1.5 whitespace-nowrap transition-colors ${isCopied ? 'text-[#00FF41]' : 'text-muted-foreground hover:text-foreground'} ${className}`}
       >
-        {isCopied ? <Check className="w-3.5 h-3.5" /> : <Share2 className="w-3.5 h-3.5 text-[#00D4FF]" />}
-        <span role="status">{isCopied ? 'LINK COPIED' : 'SHARE'}</span>
+        {isCopied ? <Check className={`w-3.5 h-3.5 ${isRound ? 'text-[#00FF41]' : ''}`} /> : <Share2 className={`w-3.5 h-3.5 ${isRound ? '' : 'text-[#00D4FF]'}`} />}
+        <span role="status" className={isRound ? 'sr-only' : ''}>{isCopied ? 'LINK COPIED' : 'SHARE'}</span>
       </button>
       {linkToCopy && (
-        <div className="absolute right-0 top-full mt-2 z-40 w-64 glass-panel !bg-[rgba(10,10,15,0.96)] rounded p-2 font-mono text-[11px]">
+        <div className="absolute right-0 top-full mt-2 z-40 w-64 glass-panel !bg-[rgba(10,10,15,0.96)] rounded p-2 font-mono text-tiny">
           <div className="flex justify-between mb-1.5">
             <label htmlFor="share-link" className="text-muted-foreground">Copy this link:</label>
             <button onClick={() => setLinkToCopy(null)} aria-label="Close" className="text-muted-foreground hover:text-foreground">

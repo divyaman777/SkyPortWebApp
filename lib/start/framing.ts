@@ -6,6 +6,7 @@
  * where the picture was.
  */
 
+import { areaWithin } from '@/lib/phone/room';
 import { EARTH_RADIUS } from '@/lib/space-scale';
 import { skyNow } from './sky-now';
 
@@ -30,6 +31,10 @@ const STATUS_BAR = 40;
 export const globeArea = (width: number, height: number): CanvasArea =>
   ({ left: 0, top: NAVIGATION_BAR, width, height: height - NAVIGATION_BAR - STATUS_BAR });
 
+/** On phones the canvas has the whole window; this much of it lies under the logo, and under the clock and the tabs. */
+const PHONE_COVER = { top: 56, right: 0, bottom: 118, left: 0 };
+export const phoneGlobeArea = (width: number, height: number): CanvasArea => areaWithin({ width, height }, PHONE_COVER);
+
 /** The Earth's disc on the screen. */
 interface Disc {
   x: number;
@@ -51,6 +56,10 @@ export const focalLength = (canvasHeight: number): number => canvasHeight / 2 / 
 /** How far away the camera must be for the Earth's disc to have this radius. */
 const distanceToShow = (radius: number, canvasHeight: number): number =>
   Math.hypot(EARTH_RADIUS, (EARTH_RADIUS * focalLength(canvasHeight)) / radius);
+
+/** On phones the Earth takes as much room as it can get, however tall or wide that is. */
+const PHONE_FILL = 0.44; // its radius, as a share of the shorter side
+export const phoneGlobeDistance = ({ width, height }: CanvasArea): number => distanceToShow(Math.min(width, height) * PHONE_FILL, height);
 
 export interface EarthFraming {
   distance: number;

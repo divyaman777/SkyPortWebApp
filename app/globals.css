@@ -2,6 +2,25 @@
 @import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
+/* The size of a phone, as in lib/phone/phone.ts */
+@custom-variant phone {
+  @media (max-width: 767px), (pointer: coarse) and (max-height: 500px) and (max-width: 1000px) {
+    @slot;
+  }
+}
+
+/* The smallest letters of the panels. app/phone.css makes them larger */
+@theme {
+  --text-pico: 0.5rem;
+  --text-nano: 0.5625rem;
+  --text-micro: 0.625rem;
+  --text-tiny: 0.6875rem;
+}
+
+/* Headings in capitals, in the manner of a terminal. Not on phones */
+@utility caps {
+  text-transform: uppercase;
+}
 
 :root {
   /* Skyport Color Palette */

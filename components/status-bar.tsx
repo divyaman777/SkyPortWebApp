@@ -133,13 +133,6 @@ export function StatusBar({ overheadCount, showOverhead, onOverheadClick, select
           <span className={`text-[#00FF41] flex-shrink-0 ${cursorVisible ? 'opacity-100' : 'opacity-0'}`}>_</span>
         </div>
 
-        {/* Mobile-only: just LIVE indicator on left */}
-        <div className="flex sm:hidden items-center gap-1.5 text-xs flex-shrink-0">
-          <span className="text-[#00FF41]">&gt;</span>
-          <span className="text-[#00FF41]">LIVE</span>
-          <span className={`text-[#00FF41] ${cursorVisible ? 'opacity-100' : 'opacity-0'}`}>_</span>
-        </div>
-
         {/* Center - Mini world map */}
         <div className="hidden lg:block">
           <MiniMap selected={selectedSatellite} />
@@ -158,7 +151,6 @@ export function StatusBar({ overheadCount, showOverhead, onOverheadClick, select
             <span className="text-muted-foreground hidden sm:inline">overhead_now:</span>
             <span className="text-[#00FF41] font-vt323 text-base glow-green">{overheadCount?.toLocaleString('en-US') ?? '?'}</span>
             <span className="text-muted-foreground hidden sm:inline">objects</span>
-            <span className="text-muted-foreground sm:hidden">above you</span>
           </button>}
           <button
             onClick={onViewListClick}
@@ -176,7 +168,6 @@ export function StatusBar({ overheadCount, showOverhead, onOverheadClick, select
             <span className="text-muted-foreground group-hover:text-[#FFB300] transition-colors hidden sm:inline">[</span>
             <span className="text-[#FFB300] group-hover:glow-amber transition-all hidden sm:inline">FUEL_MISSION</span>
             <span className="text-muted-foreground group-hover:text-[#FFB300] transition-colors hidden sm:inline">]</span>
-            <span className="text-[#FFB300] sm:hidden">FUEL</span>
           </button>
         </div>
       </div>
