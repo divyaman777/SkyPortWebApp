@@ -1,0 +1,60 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Manila
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-manila-2027-01-05T11@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270105T111808Z
+DTEND:20270105T112052Z
+SUMMARY:Space station over Manila
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 38° high in the w
+ est\, gone in the west.\nBrighter than any star\, if the sky is clear.\nh
+ ttps://skyport.space/iss/manila
+LOCATION:Manila
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Manila
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-manila-2027-01-05T21@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270105T211304Z
+DTEND:20270105T211728Z
+SUMMARY:Space station over Manila
+DESCRIPTION:Look north-west. 4 minutes in view\, up to 88° high in the e
+ ast\, gone in the south-east.\nVery bright\, more than any star\, if the 
+ sky is clear.\nhttps://skyport.space/iss/manila
+LOCATION:Manila
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Manila
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-manila-2027-01-06T10@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270106T102930Z
+DTEND:20270106T103458Z
+SUMMARY:Space station over Manila
+DESCRIPTION:Look south-west. 5 minutes in view\, up to 80° high in the s
+ outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/manila
+LOCATION:Manila
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Manila
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

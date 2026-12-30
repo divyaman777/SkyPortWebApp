@@ -1,0 +1,94 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Doha
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-doha-2027-01-01T02@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270101T023638Z
+DTEND:20270101T024250Z
+SUMMARY:Space station over Doha
+DESCRIPTION:Look north-west. 6 minutes in view\, up to 38° high in the n
+ orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/doha
+LOCATION:Doha
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Doha
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-doha-2027-01-03T02@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270103T023650Z
+DTEND:20270103T024234Z
+SUMMARY:Space station over Doha
+DESCRIPTION:Look north-west. 6 minutes in view\, up to 44° high in the s
+ outh-west\, gone in the south.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/doha
+LOCATION:Doha
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Doha
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-doha-2027-01-04T01@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270104T015052Z
+DTEND:20270104T015420Z
+SUMMARY:Space station over Doha
+DESCRIPTION:Look north. 3 minutes in view\, up to 78° high in the north-
+ east\, gone in the south-east.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/doha
+LOCATION:Doha
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Doha
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-doha-2027-01-06T15@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270106T151052Z
+DTEND:20270106T151348Z
+SUMMARY:Space station over Doha
+DESCRIPTION:Look south. 3 minutes in view\, up to 28° high in the south-
+ east\, gone in the south-east.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/doha
+LOCATION:Doha
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Doha
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-doha-2027-01-08T15@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270108T151004Z
+DTEND:20270108T151444Z
+SUMMARY:Space station over Doha
+DESCRIPTION:Look south-west. 5 minutes in view\, up to 62° high in the n
+ orth-west\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/doha
+LOCATION:Doha
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Doha
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

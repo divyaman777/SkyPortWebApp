@@ -1,0 +1,111 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Guadalajara
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-guadalajara-2027-01-02T12@skyport.space
+DTSTAMP:20261230T131828Z
+DTSTART:20270102T124038Z
+DTEND:20270102T124646Z
+SUMMARY:Space station over Guadalajara
+DESCRIPTION:Look north. 6 minutes in view\, up to 36° high in the north-
+ east\, gone in the south-east.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/guadalajara
+LOCATION:Guadalajara
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Guadalajara
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-guadalajara-2027-01-04T12@skyport.space
+DTSTAMP:20261230T131828Z
+DTSTART:20270104T124122Z
+DTEND:20270104T124634Z
+SUMMARY:Space station over Guadalajara
+DESCRIPTION:Look north-west. 5 minutes in view\, up to 42° high in the s
+ outh-west\, gone in the south.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/guadalajara
+LOCATION:Guadalajara
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Guadalajara
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-guadalajara-2027-01-05T02@skyport.space
+DTSTAMP:20261230T131828Z
+DTSTART:20270105T020130Z
+DTEND:20270105T020314Z
+SUMMARY:Space station over Guadalajara
+DESCRIPTION:Look south. 2 minutes in view\, up to 25° high in the south\
+ , gone in the south.\nBrighter than any star\, if the sky is clear.\nhttp
+ s://skyport.space/iss/guadalajara
+LOCATION:Guadalajara
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Guadalajara
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-guadalajara-2027-01-05T11@skyport.space
+DTSTAMP:20261230T131828Z
+DTSTART:20270105T115524Z
+DTEND:20270105T115816Z
+SUMMARY:Space station over Guadalajara
+DESCRIPTION:Look south-east. 3 minutes in view\, up to 64° high in the s
+ outh-east\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/guadalajara
+LOCATION:Guadalajara
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Guadalajara
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-guadalajara-2027-01-07T02@skyport.space
+DTSTAMP:20261230T131828Z
+DTSTART:20270107T020108Z
+DTEND:20270107T020420Z
+SUMMARY:Space station over Guadalajara
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 39° high in the n
+ orth-west\, gone in the north-west.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/guadalajara
+LOCATION:Guadalajara
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Guadalajara
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-guadalajara-2027-01-08T01@skyport.space
+DTSTAMP:20261230T131828Z
+DTSTART:20270108T011226Z
+DTEND:20270108T011822Z
+SUMMARY:Space station over Guadalajara
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 86° high in the s
+ outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/guadalajara
+LOCATION:Guadalajara
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Guadalajara
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

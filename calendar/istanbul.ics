@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Istanbul
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-istanbul-2026-12-31T03@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20261231T032222Z
+DTEND:20261231T032454Z
+SUMMARY:Space station over Istanbul
+DESCRIPTION:Look east. 3 minutes in view\, up to 48° high in the east\, 
+ gone in the south-east.\nVery bright\, more than any star\, if the sky is
+  clear.\nhttps://skyport.space/iss/istanbul
+LOCATION:Istanbul
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Istanbul
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

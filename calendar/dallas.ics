@@ -1,0 +1,77 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Dallas
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-dallas-2026-12-31T12@skyport.space
+DTSTAMP:20261230T131827Z
+DTSTART:20261231T123954Z
+DTEND:20261231T124554Z
+SUMMARY:Space station over Dallas
+DESCRIPTION:Look north-west. 6 minutes in view\, up to 81° high in the s
+ outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/dallas
+LOCATION:Dallas
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Dallas
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-dallas-2027-01-01T11@skyport.space
+DTSTAMP:20261230T131827Z
+DTSTART:20270101T115340Z
+DTEND:20270101T115724Z
+SUMMARY:Space station over Dallas
+DESCRIPTION:Look north. 4 minutes in view\, up to 49° high in the north-
+ east\, gone in the south-east.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/dallas
+LOCATION:Dallas
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Dallas
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-dallas-2027-01-03T11@skyport.space
+DTSTAMP:20261230T131827Z
+DTSTART:20270103T115428Z
+DTEND:20270103T115704Z
+SUMMARY:Space station over Dallas
+DESCRIPTION:Look south. 3 minutes in view\, up to 38° high in the south\
+ , gone in the south-east.\nVery bright\, more than any star\, if the sky 
+ is clear.\nhttps://skyport.space/iss/dallas
+LOCATION:Dallas
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Dallas
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-dallas-2027-01-08T01@skyport.space
+DTSTAMP:20261230T131827Z
+DTSTART:20270108T011604Z
+DTEND:20270108T011820Z
+SUMMARY:Space station over Dallas
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 34° high in the s
+ outh\, gone in the south.\nVery bright\, more than any star\, if the sky 
+ is clear.\nhttps://skyport.space/iss/dallas
+LOCATION:Dallas
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Dallas
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,111 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Agra
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-agra-2027-01-01T01@skyport.space
+DTSTAMP:20261230T131829Z
+DTSTART:20270101T010344Z
+DTEND:20270101T011016Z
+SUMMARY:Space station over Agra
+DESCRIPTION:Look north-west. 7 minutes in view\, up to 73° high in the n
+ orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/agra
+LOCATION:Agra
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Agra
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-agra-2027-01-02T00@skyport.space
+DTSTAMP:20261230T131829Z
+DTSTART:20270102T001706Z
+DTEND:20270102T002134Z
+SUMMARY:Space station over Agra
+DESCRIPTION:Look north. 4 minutes in view\, up to 34° high in the north-
+ east\, gone in the east.\nBrighter than any star\, if the sky is clear.\n
+ https://skyport.space/iss/agra
+LOCATION:Agra
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Agra
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-agra-2027-01-04T00@skyport.space
+DTSTAMP:20261230T131829Z
+DTSTART:20270104T001756Z
+DTEND:20270104T002128Z
+SUMMARY:Space station over Agra
+DESCRIPTION:Look west. 4 minutes in view\, up to 55° high in the south-w
+ est\, gone in the south-east.\nVery bright\, more than any star\, if the 
+ sky is clear.\nhttps://skyport.space/iss/agra
+LOCATION:Agra
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Agra
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-agra-2027-01-06T13@skyport.space
+DTSTAMP:20261230T131829Z
+DTSTART:20270106T133844Z
+DTEND:20270106T134052Z
+SUMMARY:Space station over Agra
+DESCRIPTION:Look south. 2 minutes in view\, up to 28° high in the south\
+ , gone in the south.\nBrighter than any star\, if the sky is clear.\nhttp
+ s://skyport.space/iss/agra
+LOCATION:Agra
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Agra
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-agra-2027-01-08T13@skyport.space
+DTSTAMP:20261230T131829Z
+DTSTART:20270108T133804Z
+DTEND:20270108T134148Z
+SUMMARY:Space station over Agra
+DESCRIPTION:Look south-west. 4 minutes in view\, up to 55° high in the n
+ orth-west\, gone in the north.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/agra
+LOCATION:Agra
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Agra
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-agra-2027-01-09T12@skyport.space
+DTSTAMP:20261230T131829Z
+DTSTART:20270109T124930Z
+DTEND:20270109T125542Z
+SUMMARY:Space station over Agra
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 66° high in the s
+ outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/agra
+LOCATION:Agra
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Agra
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

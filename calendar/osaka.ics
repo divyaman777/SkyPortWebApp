@@ -1,0 +1,94 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Osaka
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-osaka-2026-12-30T21@skyport.space
+DTSTAMP:20261230T131832Z
+DTSTART:20261230T211044Z
+DTEND:20261230T211636Z
+SUMMARY:Space station over Osaka
+DESCRIPTION:Look north-west. 6 minutes in view\, up to 87° high in the n
+ orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/osaka
+LOCATION:Osaka
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Osaka
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-osaka-2026-12-31T20@skyport.space
+DTSTAMP:20261230T131832Z
+DTSTART:20261231T202430Z
+DTEND:20261231T202802Z
+SUMMARY:Space station over Osaka
+DESCRIPTION:Look north. 4 minutes in view\, up to 44° high in the north-
+ east\, gone in the south-east.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/osaka
+LOCATION:Osaka
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Osaka
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-osaka-2027-01-01T21@skyport.space
+DTSTAMP:20261230T131832Z
+DTSTART:20270101T211116Z
+DTEND:20270101T211548Z
+SUMMARY:Space station over Osaka
+DESCRIPTION:Look west. 5 minutes in view\, up to 25° high in the south-w
+ est\, gone in the south.\nVery bright\, more than any star\, if the sky i
+ s clear.\nhttps://skyport.space/iss/osaka
+LOCATION:Osaka
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Osaka
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-osaka-2027-01-02T20@skyport.space
+DTSTAMP:20261230T131832Z
+DTSTART:20270102T202510Z
+DTEND:20270102T202750Z
+SUMMARY:Space station over Osaka
+DESCRIPTION:Look south. 3 minutes in view\, up to 45° high in the south\
+ , gone in the south-east.\nVery bright\, more than any star\, if the sky 
+ is clear.\nhttps://skyport.space/iss/osaka
+LOCATION:Osaka
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Osaka
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-osaka-2027-01-09T09@skyport.space
+DTSTAMP:20261230T131832Z
+DTSTART:20270109T094656Z
+DTEND:20270109T094952Z
+SUMMARY:Space station over Osaka
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 68° high in the s
+ outh-west\, gone in the south-west.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/osaka
+LOCATION:Osaka
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Osaka
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

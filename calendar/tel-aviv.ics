@@ -1,0 +1,94 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Tel Aviv
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-tel-aviv-2026-12-31T03@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20261231T032224Z
+DTEND:20261231T032700Z
+SUMMARY:Space station over Tel Aviv
+DESCRIPTION:Look north. 5 minutes in view\, up to 30° high in the north-
+ east\, gone in the east.\nBrighter than any star\, if the sky is clear.\n
+ https://skyport.space/iss/tel-aviv
+LOCATION:Tel Aviv
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Tel Aviv
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-tel-aviv-2027-01-01T04@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270101T040914Z
+DTEND:20270101T041434Z
+SUMMARY:Space station over Tel Aviv
+DESCRIPTION:Look north-west. 5 minutes in view\, up to 35° high in the s
+ outh-west\, gone in the south.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/tel-aviv
+LOCATION:Tel Aviv
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Tel Aviv
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-tel-aviv-2027-01-02T03@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270102T032258Z
+DTEND:20270102T032710Z
+SUMMARY:Space station over Tel Aviv
+DESCRIPTION:Look north-west. 4 minutes in view\, up to 75° high in the s
+ outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/tel-aviv
+LOCATION:Tel Aviv
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Tel Aviv
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-tel-aviv-2027-01-03T02@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270103T023650Z
+DTEND:20270103T023838Z
+SUMMARY:Space station over Tel Aviv
+DESCRIPTION:Look east. 2 minutes in view\, up to 29° high in the east\, 
+ gone in the south-east.\nAs bright as the brightest stars\, if the sky is
+  clear.\nhttps://skyport.space/iss/tel-aviv
+LOCATION:Tel Aviv
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Tel Aviv
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-tel-aviv-2027-01-08T16@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270108T164518Z
+DTEND:20270108T164738Z
+SUMMARY:Space station over Tel Aviv
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 42° high in the w
+ est\, gone in the west.\nBrighter than any star\, if the sky is clear.\nh
+ ttps://skyport.space/iss/tel-aviv
+LOCATION:Tel Aviv
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Tel Aviv
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

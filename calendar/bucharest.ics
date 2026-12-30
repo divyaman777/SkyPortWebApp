@@ -1,0 +1,26 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Bucharest
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-bucharest-2026-12-31T03@skyport.space
+DTSTAMP:20261230T131834Z
+DTSTART:20261231T032222Z
+DTEND:20261231T032354Z
+SUMMARY:Space station over Bucharest
+DESCRIPTION:Look south-east. 2 minutes in view\, up to 26° high in the s
+ outh-east\, gone in the south-east.\nAs bright as the brightest stars\, i
+ f the sky is clear.\nhttps://skyport.space/iss/bucharest
+LOCATION:Bucharest
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Bucharest
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

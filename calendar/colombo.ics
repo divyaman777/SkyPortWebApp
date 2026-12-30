@@ -1,0 +1,94 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Colombo
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-colombo-2027-01-03T14@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270103T142330Z
+DTEND:20270103T142534Z
+SUMMARY:Space station over Colombo
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 28° high in the w
+ est\, gone in the west.\nAs bright as the brightest stars\, if the sky is
+  clear.\nhttps://skyport.space/iss/colombo
+LOCATION:Colombo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Colombo
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-colombo-2027-01-04T13@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270104T133452Z
+DTEND:20270104T133944Z
+SUMMARY:Space station over Colombo
+DESCRIPTION:Look south-west. 5 minutes in view\, up to 84° high in the s
+ outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/colombo
+LOCATION:Colombo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Colombo
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-colombo-2027-01-06T00@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270106T001910Z
+DTEND:20270106T002542Z
+SUMMARY:Space station over Colombo
+DESCRIPTION:Look north-west. 7 minutes in view\, up to 87° high in the w
+ est\, gone in the south-east.\nVery bright\, more than any star\, if the 
+ sky is clear.\nhttps://skyport.space/iss/colombo
+LOCATION:Colombo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Colombo
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-colombo-2027-01-06T23@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270106T233304Z
+DTEND:20270106T233700Z
+SUMMARY:Space station over Colombo
+DESCRIPTION:Look north. 4 minutes in view\, up to 35° high in the north-
+ east\, gone in the south-east.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/colombo
+LOCATION:Colombo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Colombo
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-colombo-2027-01-08T23@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270108T233410Z
+DTEND:20270108T233634Z
+SUMMARY:Space station over Colombo
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 33° high in the s
+ outh-west\, gone in the south.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/colombo
+LOCATION:Colombo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Colombo
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

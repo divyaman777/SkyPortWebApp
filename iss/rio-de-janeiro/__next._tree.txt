@@ -1,0 +1,8 @@
+:HL["/_next/static/chunks/12opnp~d1l8px.css","style"]
+:HL["/_next/static/chunks/02lb13rljqead.css","style"]
+:HL["/_next/static/chunks/0bz_y64w56bfm.css","style"]
+:HL["/_next/static/media/0c8c4ded07fff55c-s.p.0wf336i9wr3zj.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/70bc3e132a0a741e-s.p.1409xf.ylxg8g.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/81cef6a21128489e-s.p.0rb1wy2~c~egv.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/c9bd7381a27f2960-s.p.0nt9ayxdmqydo.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"iss","param":null,"prefetchHints":0,"slots":{"children":{"name":"city","param":{"type":"d","key":"rio-de-janeiro","siblings":null},"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}}}},"staleTime":300,"buildId":"r3sFY9PQIE_lSNRP2xt_Z"}

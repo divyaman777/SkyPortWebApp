@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Madrid
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-madrid-2026-12-31T06@skyport.space
+DTSTAMP:20261230T131833Z
+DTSTART:20261231T062814Z
+DTEND:20261231T063238Z
+SUMMARY:Space station over Madrid
+DESCRIPTION:Look west. 4 minutes in view\, up to 32° high in the south-w
+ est\, gone in the south.\nVery bright\, more than any star\, if the sky i
+ s clear.\nhttps://skyport.space/iss/madrid
+LOCATION:Madrid
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Madrid
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-madrid-2027-01-01T05@skyport.space
+DTSTAMP:20261230T131833Z
+DTSTART:20270101T054200Z
+DTEND:20270101T054432Z
+SUMMARY:Space station over Madrid
+DESCRIPTION:Look south. 3 minutes in view\, up to 45° high in the south\
+ , gone in the south-east.\nVery bright\, more than any star\, if the sky 
+ is clear.\nhttps://skyport.space/iss/madrid
+LOCATION:Madrid
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Madrid
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

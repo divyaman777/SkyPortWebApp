@@ -1,0 +1,94 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Kochi
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-kochi-2027-01-03T14@skyport.space
+DTSTAMP:20261230T131829Z
+DTSTART:20270103T142322Z
+DTEND:20270103T142534Z
+SUMMARY:Space station over Kochi
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 39° high in the s
+ outh-west\, gone in the south-west.\nBrighter than any star\, if the sky 
+ is clear.\nhttps://skyport.space/iss/kochi
+LOCATION:Kochi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Kochi
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-kochi-2027-01-04T13@skyport.space
+DTSTAMP:20261230T131829Z
+DTSTART:20270104T133512Z
+DTEND:20270104T133944Z
+SUMMARY:Space station over Kochi
+DESCRIPTION:Look south. 5 minutes in view\, up to 34° high in the south-
+ east\, gone in the east.\nVery bright\, more than any star\, if the sky i
+ s clear.\nhttps://skyport.space/iss/kochi
+LOCATION:Kochi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Kochi
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-kochi-2027-01-06T00@skyport.space
+DTSTAMP:20261230T131829Z
+DTSTART:20270106T001856Z
+DTEND:20270106T002432Z
+SUMMARY:Space station over Kochi
+DESCRIPTION:Look north-west. 6 minutes in view\, up to 75° high in the n
+ orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/kochi
+LOCATION:Kochi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Kochi
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-kochi-2027-01-06T13@skyport.space
+DTSTAMP:20261230T131829Z
+DTSTART:20270106T133444Z
+DTEND:20270106T134052Z
+SUMMARY:Space station over Kochi
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 40° high in the n
+ orth-west\, gone in the north.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/kochi
+LOCATION:Kochi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Kochi
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-kochi-2027-01-06T23@skyport.space
+DTSTAMP:20261230T131829Z
+DTSTART:20270106T233304Z
+DTEND:20270106T233540Z
+SUMMARY:Space station over Kochi
+DESCRIPTION:Look north-east. 3 minutes in view\, up to 29° high in the n
+ orth-east\, gone in the south-east.\nBrighter than any star\, if the sky 
+ is clear.\nhttps://skyport.space/iss/kochi
+LOCATION:Kochi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Kochi
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

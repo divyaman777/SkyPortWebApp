@@ -1,0 +1,111 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over San Antonio
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-san-antonio-2026-12-31T12@skyport.space
+DTSTAMP:20261230T131826Z
+DTSTART:20261231T123952Z
+DTEND:20261231T124612Z
+SUMMARY:Space station over San Antonio
+DESCRIPTION:Look north-west. 6 minutes in view\, up to 51° high in the n
+ orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/san-antonio
+LOCATION:San Antonio
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over San Antonio
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-san-antonio-2027-01-01T11@skyport.space
+DTSTAMP:20261230T131826Z
+DTSTART:20270101T115342Z
+DTEND:20270101T115718Z
+SUMMARY:Space station over San Antonio
+DESCRIPTION:Look north. 4 minutes in view\, up to 26° high in the north-
+ east\, gone in the east.\nBrighter than any star\, if the sky is clear.\n
+ https://skyport.space/iss/san-antonio
+LOCATION:San Antonio
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over San Antonio
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-san-antonio-2027-01-02T12@skyport.space
+DTSTAMP:20261230T131826Z
+DTSTART:20270102T124030Z
+DTEND:20270102T124546Z
+SUMMARY:Space station over San Antonio
+DESCRIPTION:Look west. 5 minutes in view\, up to 37° high in the south-w
+ est\, gone in the south.\nVery bright\, more than any star\, if the sky i
+ s clear.\nhttps://skyport.space/iss/san-antonio
+LOCATION:San Antonio
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over San Antonio
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-san-antonio-2027-01-03T11@skyport.space
+DTSTAMP:20261230T131826Z
+DTSTART:20270103T115428Z
+DTEND:20270103T115736Z
+SUMMARY:Space station over San Antonio
+DESCRIPTION:Look south. 3 minutes in view\, up to 79° high in the south\
+ , gone in the south-east.\nVery bright\, more than any star\, if the sky 
+ is clear.\nhttps://skyport.space/iss/san-antonio
+LOCATION:San Antonio
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over San Antonio
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-san-antonio-2027-01-08T01@skyport.space
+DTSTAMP:20261230T131826Z
+DTSTART:20270108T011504Z
+DTEND:20270108T011820Z
+SUMMARY:Space station over San Antonio
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 55° high in the s
+ outh-east\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/san-antonio
+LOCATION:San Antonio
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over San Antonio
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-san-antonio-2027-01-09T00@skyport.space
+DTSTAMP:20261230T131826Z
+DTSTART:20270109T002704Z
+DTEND:20270109T003216Z
+SUMMARY:Space station over San Antonio
+DESCRIPTION:Look south. 5 minutes in view\, up to 26° high in the south-
+ east\, gone in the east.\nVery bright\, more than any star\, if the sky i
+ s clear.\nhttps://skyport.space/iss/san-antonio
+LOCATION:San Antonio
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over San Antonio
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

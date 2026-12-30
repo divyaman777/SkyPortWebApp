@@ -1,0 +1,77 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Los Angeles
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-los-angeles-2026-12-31T14@skyport.space
+DTSTAMP:20261230T131826Z
+DTSTART:20261231T141246Z
+DTEND:20261231T141846Z
+SUMMARY:Space station over Los Angeles
+DESCRIPTION:Look north-west. 6 minutes in view\, up to 52° high in the s
+ outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/los-angeles
+LOCATION:Los Angeles
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Los Angeles
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-los-angeles-2027-01-01T13@skyport.space
+DTSTAMP:20261230T131826Z
+DTSTART:20270101T132636Z
+DTEND:20270101T133028Z
+SUMMARY:Space station over Los Angeles
+DESCRIPTION:Look north-west. 4 minutes in view\, up to 77° high in the n
+ orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/los-angeles
+LOCATION:Los Angeles
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Los Angeles
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-los-angeles-2027-01-03T13@skyport.space
+DTSTAMP:20261230T131826Z
+DTSTART:20270103T132724Z
+DTEND:20270103T132940Z
+SUMMARY:Space station over Los Angeles
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 27° high in the s
+ outh-west\, gone in the south.\nBrighter than any star\, if the sky is cl
+ ear.\nhttps://skyport.space/iss/los-angeles
+LOCATION:Los Angeles
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Los Angeles
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-los-angeles-2027-01-08T02@skyport.space
+DTSTAMP:20261230T131826Z
+DTSTART:20270108T024926Z
+DTEND:20270108T025118Z
+SUMMARY:Space station over Los Angeles
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 29° high in the s
+ outh\, gone in the south.\nBrighter than any star\, if the sky is clear.\
+ nhttps://skyport.space/iss/los-angeles
+LOCATION:Los Angeles
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Los Angeles
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

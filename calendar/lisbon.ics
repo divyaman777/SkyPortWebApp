@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Lisbon
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-lisbon-2026-12-31T06@skyport.space
+DTSTAMP:20261230T131833Z
+DTSTART:20261231T062812Z
+DTEND:20261231T063224Z
+SUMMARY:Space station over Lisbon
+DESCRIPTION:Look west. 4 minutes in view\, up to 72° high in the south-w
+ est\, gone in the south-east.\nVery bright\, more than any star\, if the 
+ sky is clear.\nhttps://skyport.space/iss/lisbon
+LOCATION:Lisbon
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Lisbon
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-lisbon-2027-01-01T05@skyport.space
+DTSTAMP:20261230T131833Z
+DTSTART:20270101T054202Z
+DTEND:20270101T054358Z
+SUMMARY:Space station over Lisbon
+DESCRIPTION:Look east. 2 minutes in view\, up to 32° high in the east\, 
+ gone in the south-east.\nBrighter than any star\, if the sky is clear.\nh
+ ttps://skyport.space/iss/lisbon
+LOCATION:Lisbon
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Lisbon
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

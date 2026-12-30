@@ -1,0 +1,77 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Nairobi
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-nairobi-2027-01-01T17@skyport.space
+DTSTAMP:20261230T131829Z
+DTSTART:20270101T172814Z
+DTEND:20270101T173018Z
+SUMMARY:Space station over Nairobi
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 31° high in the w
+ est\, gone in the west.\nAs bright as the brightest stars\, if the sky is
+  clear.\nhttps://skyport.space/iss/nairobi
+LOCATION:Nairobi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Nairobi
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-nairobi-2027-01-02T16@skyport.space
+DTSTAMP:20261230T131829Z
+DTSTART:20270102T163944Z
+DTEND:20270102T164424Z
+SUMMARY:Space station over Nairobi
+DESCRIPTION:Look south-west. 5 minutes in view\, up to 67° high in the s
+ outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/nairobi
+LOCATION:Nairobi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Nairobi
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-nairobi-2027-01-07T02@skyport.space
+DTSTAMP:20261230T131829Z
+DTSTART:20270107T023916Z
+DTEND:20270107T024456Z
+SUMMARY:Space station over Nairobi
+DESCRIPTION:Look north. 6 minutes in view\, up to 27° high in the north-
+ east\, gone in the south-east.\nBrighter than any star\, if the sky is cl
+ ear.\nhttps://skyport.space/iss/nairobi
+LOCATION:Nairobi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Nairobi
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-nairobi-2027-01-09T02@skyport.space
+DTSTAMP:20261230T131829Z
+DTSTART:20270109T024002Z
+DTEND:20270109T024450Z
+SUMMARY:Space station over Nairobi
+DESCRIPTION:Look north-west. 5 minutes in view\, up to 48° high in the s
+ outh-west\, gone in the south.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/nairobi
+LOCATION:Nairobi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Nairobi
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

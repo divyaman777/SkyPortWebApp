@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Ankara
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-ankara-2026-12-31T03@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20261231T032224Z
+DTEND:20261231T032544Z
+SUMMARY:Space station over Ankara
+DESCRIPTION:Look north-east. 3 minutes in view\, up to 83° high in the n
+ orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/ankara
+LOCATION:Ankara
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Ankara
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-ankara-2027-01-02T03@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270102T032256Z
+DTEND:20270102T032504Z
+SUMMARY:Space station over Ankara
+DESCRIPTION:Look south. 2 minutes in view\, up to 28° high in the south\
+ , gone in the south.\nBrighter than any star\, if the sky is clear.\nhttp
+ s://skyport.space/iss/ankara
+LOCATION:Ankara
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Ankara
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

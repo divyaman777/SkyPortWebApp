@@ -1,0 +1,94 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Ludhiana
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-ludhiana-2027-01-01T01@skyport.space
+DTSTAMP:20261230T131828Z
+DTSTART:20270101T010314Z
+DTEND:20270101T010910Z
+SUMMARY:Space station over Ludhiana
+DESCRIPTION:Look north-west. 6 minutes in view\, up to 88° high in the w
+ est\, gone in the south-east.\nVery bright\, more than any star\, if the 
+ sky is clear.\nhttps://skyport.space/iss/ludhiana
+LOCATION:Ludhiana
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Ludhiana
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-ludhiana-2027-01-02T00@skyport.space
+DTSTAMP:20261230T131828Z
+DTSTART:20270102T001706Z
+DTEND:20270102T002038Z
+SUMMARY:Space station over Ludhiana
+DESCRIPTION:Look north. 4 minutes in view\, up to 44° high in the north-
+ east\, gone in the south-east.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/ludhiana
+LOCATION:Ludhiana
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Ludhiana
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-ludhiana-2027-01-04T00@skyport.space
+DTSTAMP:20261230T131828Z
+DTSTART:20270104T001756Z
+DTEND:20270104T002020Z
+SUMMARY:Space station over Ludhiana
+DESCRIPTION:Look south. 2 minutes in view\, up to 37° high in the south\
+ , gone in the south-east.\nVery bright\, more than any star\, if the sky 
+ is clear.\nhttps://skyport.space/iss/ludhiana
+LOCATION:Ludhiana
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Ludhiana
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-ludhiana-2027-01-08T13@skyport.space
+DTSTAMP:20261230T131828Z
+DTSTART:20270108T133826Z
+DTEND:20270108T134150Z
+SUMMARY:Space station over Ludhiana
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 68° high in the s
+ outh-east\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/ludhiana
+LOCATION:Ludhiana
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Ludhiana
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-ludhiana-2027-01-09T12@skyport.space
+DTSTAMP:20261230T131828Z
+DTSTART:20270109T125018Z
+DTEND:20270109T125542Z
+SUMMARY:Space station over Ludhiana
+DESCRIPTION:Look south. 5 minutes in view\, up to 31° high in the south-
+ east\, gone in the east.\nVery bright\, more than any star\, if the sky i
+ s clear.\nhttps://skyport.space/iss/ludhiana
+LOCATION:Ludhiana
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Ludhiana
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

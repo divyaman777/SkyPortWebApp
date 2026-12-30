@@ -1,0 +1,77 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Bangkok
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-bangkok-2027-01-04T12@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270104T120334Z
+DTEND:20270104T120646Z
+SUMMARY:Space station over Bangkok
+DESCRIPTION:Look south. 3 minutes in view\, up to 26° high in the south-
+ east\, gone in the east.\nVery bright\, more than any star\, if the sky i
+ s clear.\nhttps://skyport.space/iss/bangkok
+LOCATION:Bangkok
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Bangkok
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-bangkok-2027-01-05T22@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270105T224602Z
+DTEND:20270105T225054Z
+SUMMARY:Space station over Bangkok
+DESCRIPTION:Look north-west. 5 minutes in view\, up to 62° high in the s
+ outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/bangkok
+LOCATION:Bangkok
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Bangkok
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-bangkok-2027-01-06T12@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270106T120240Z
+DTEND:20270106T120756Z
+SUMMARY:Space station over Bangkok
+DESCRIPTION:Look south-west. 5 minutes in view\, up to 57° high in the n
+ orth-west\, gone in the north.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/bangkok
+LOCATION:Bangkok
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Bangkok
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-bangkok-2027-01-06T22@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270106T220004Z
+DTEND:20270106T220224Z
+SUMMARY:Space station over Bangkok
+DESCRIPTION:Look east. 2 minutes in view\, up to 38° high in the east\, 
+ gone in the south-east.\nBrighter than any star\, if the sky is clear.\nh
+ ttps://skyport.space/iss/bangkok
+LOCATION:Bangkok
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Bangkok
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

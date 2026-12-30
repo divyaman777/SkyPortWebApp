@@ -1,0 +1,94 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Abu Dhabi
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-abu-dhabi-2027-01-01T02@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270101T023708Z
+DTEND:20270101T024120Z
+SUMMARY:Space station over Abu Dhabi
+DESCRIPTION:Look north-west. 4 minutes in view\, up to 50° high in the n
+ orth-east\, gone in the east.\nVery bright\, more than any star\, if the 
+ sky is clear.\nhttps://skyport.space/iss/abu-dhabi
+LOCATION:Abu Dhabi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Abu Dhabi
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-abu-dhabi-2027-01-03T02@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270103T023704Z
+DTEND:20270103T024156Z
+SUMMARY:Space station over Abu Dhabi
+DESCRIPTION:Look north-west. 5 minutes in view\, up to 33° high in the s
+ outh-west\, gone in the south.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/abu-dhabi
+LOCATION:Abu Dhabi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Abu Dhabi
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-abu-dhabi-2027-01-04T01@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270104T015050Z
+DTEND:20270104T015454Z
+SUMMARY:Space station over Abu Dhabi
+DESCRIPTION:Look north-west. 4 minutes in view\, up to 79° high in the s
+ outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/abu-dhabi
+LOCATION:Abu Dhabi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Abu Dhabi
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-abu-dhabi-2027-01-06T15@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270106T151052Z
+DTEND:20270106T151348Z
+SUMMARY:Space station over Abu Dhabi
+DESCRIPTION:Look south. 3 minutes in view\, up to 44° high in the south-
+ east\, gone in the south-east.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/abu-dhabi
+LOCATION:Abu Dhabi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Abu Dhabi
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-abu-dhabi-2027-01-08T15@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270108T151030Z
+DTEND:20270108T151442Z
+SUMMARY:Space station over Abu Dhabi
+DESCRIPTION:Look south-west. 4 minutes in view\, up to 38° high in the n
+ orth-west\, gone in the north.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/abu-dhabi
+LOCATION:Abu Dhabi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Abu Dhabi
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

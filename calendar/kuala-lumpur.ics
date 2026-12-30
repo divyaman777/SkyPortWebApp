@@ -1,0 +1,111 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Kuala Lumpur
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-kuala-lumpur-2027-01-01T12@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270101T124948Z
+DTEND:20270101T125132Z
+SUMMARY:Space station over Kuala Lumpur
+DESCRIPTION:Look south. 2 minutes in view\, up to 26° high in the south\
+ , gone in the south.\nBrighter than any star\, if the sky is clear.\nhttp
+ s://skyport.space/iss/kuala-lumpur
+LOCATION:Kuala Lumpur
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Kuala Lumpur
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-kuala-lumpur-2027-01-03T12@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270103T124938Z
+DTEND:20270103T125238Z
+SUMMARY:Space station over Kuala Lumpur
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 31° high in the n
+ orth-west\, gone in the north-west.\nBrighter than any star\, if the sky 
+ is clear.\nhttps://skyport.space/iss/kuala-lumpur
+LOCATION:Kuala Lumpur
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Kuala Lumpur
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-kuala-lumpur-2027-01-04T12@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270104T120056Z
+DTEND:20270104T120644Z
+SUMMARY:Space station over Kuala Lumpur
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 83° high in the w
+ est\, gone in the north-east.\nVery bright\, more than any star\, if the 
+ sky is clear.\nhttps://skyport.space/iss/kuala-lumpur
+LOCATION:Kuala Lumpur
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Kuala Lumpur
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-kuala-lumpur-2027-01-05T22@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270105T224700Z
+DTEND:20270105T225320Z
+SUMMARY:Space station over Kuala Lumpur
+DESCRIPTION:Look north. 6 minutes in view\, up to 44° high in the north-
+ east\, gone in the south-east.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/kuala-lumpur
+LOCATION:Kuala Lumpur
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Kuala Lumpur
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-kuala-lumpur-2027-01-07T22@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270107T224708Z
+DTEND:20270107T225236Z
+SUMMARY:Space station over Kuala Lumpur
+DESCRIPTION:Look north-west. 5 minutes in view\, up to 29° high in the s
+ outh-west\, gone in the south.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/kuala-lumpur
+LOCATION:Kuala Lumpur
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Kuala Lumpur
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-kuala-lumpur-2027-01-08T22@skyport.space
+DTSTAMP:20261230T131831Z
+DTSTART:20270108T220112Z
+DTEND:20270108T220432Z
+SUMMARY:Space station over Kuala Lumpur
+DESCRIPTION:Look west. 3 minutes in view\, up to 77° high in the south-w
+ est\, gone in the south-east.\nVery bright\, more than any star\, if the 
+ sky is clear.\nhttps://skyport.space/iss/kuala-lumpur
+LOCATION:Kuala Lumpur
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Kuala Lumpur
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

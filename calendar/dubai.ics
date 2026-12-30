@@ -1,0 +1,128 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Dubai
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-dubai-2027-01-01T02@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270101T023708Z
+DTEND:20270101T023852Z
+SUMMARY:Space station over Dubai
+DESCRIPTION:Look north-west. 2 minutes in view\, up to 28° high in the n
+ orth-west\, gone in the north-west.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/dubai
+LOCATION:Dubai
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Dubai
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-dubai-2027-01-02T01@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270102T015000Z
+DTEND:20270102T015448Z
+SUMMARY:Space station over Dubai
+DESCRIPTION:Look north. 5 minutes in view\, up to 29° high in the north-
+ east\, gone in the east.\nBrighter than any star\, if the sky is clear.\n
+ https://skyport.space/iss/dubai
+LOCATION:Dubai
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Dubai
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-dubai-2027-01-03T02@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270103T023712Z
+DTEND:20270103T023928Z
+SUMMARY:Space station over Dubai
+DESCRIPTION:Look north-west. 2 minutes in view\, up to 26° high in the w
+ est\, gone in the west.\nVery bright\, more than any star\, if the sky is
+  clear.\nhttps://skyport.space/iss/dubai
+LOCATION:Dubai
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Dubai
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-dubai-2027-01-04T01@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270104T015050Z
+DTEND:20270104T015454Z
+SUMMARY:Space station over Dubai
+DESCRIPTION:Look west. 4 minutes in view\, up to 64° high in the south-w
+ est\, gone in the south-east.\nVery bright\, more than any star\, if the 
+ sky is clear.\nhttps://skyport.space/iss/dubai
+LOCATION:Dubai
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Dubai
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-dubai-2027-01-05T01@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270105T010452Z
+DTEND:20270105T010624Z
+SUMMARY:Space station over Dubai
+DESCRIPTION:Look south-east. 2 minutes in view\, up to 25° high in the s
+ outh-east\, gone in the south-east.\nAs bright as the brightest stars\, i
+ f the sky is clear.\nhttps://skyport.space/iss/dubai
+LOCATION:Dubai
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Dubai
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-dubai-2027-01-06T15@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270106T151108Z
+DTEND:20270106T151348Z
+SUMMARY:Space station over Dubai
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 43° high in the s
+ outh\, gone in the south.\nVery bright\, more than any star\, if the sky 
+ is clear.\nhttps://skyport.space/iss/dubai
+LOCATION:Dubai
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Dubai
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-dubai-2027-01-08T15@skyport.space
+DTSTAMP:20261230T131830Z
+DTSTART:20270108T151048Z
+DTEND:20270108T151444Z
+SUMMARY:Space station over Dubai
+DESCRIPTION:Look south-west. 4 minutes in view\, up to 37° high in the n
+ orth-west\, gone in the north.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/dubai
+LOCATION:Dubai
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Dubai
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,94 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Skyport//Passes//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Space station over Hong Kong
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-hong-kong-2027-01-02T21@skyport.space
+DTSTAMP:20261230T131832Z
+DTSTART:20270102T215804Z
+DTEND:20270102T220320Z
+SUMMARY:Space station over Hong Kong
+DESCRIPTION:Look north. 5 minutes in view\, up to 39° high in the north-
+ east\, gone in the south-east.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/hong-kong
+LOCATION:Hong Kong
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Hong Kong
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-hong-kong-2027-01-04T21@skyport.space
+DTSTAMP:20261230T131832Z
+DTSTART:20270104T215900Z
+DTEND:20270104T220304Z
+SUMMARY:Space station over Hong Kong
+DESCRIPTION:Look west. 4 minutes in view\, up to 40° high in the south-w
+ est\, gone in the south.\nVery bright\, more than any star\, if the sky i
+ s clear.\nhttps://skyport.space/iss/hong-kong
+LOCATION:Hong Kong
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Hong Kong
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-hong-kong-2027-01-05T21@skyport.space
+DTSTAMP:20261230T131832Z
+DTSTART:20270105T211302Z
+DTEND:20270105T211446Z
+SUMMARY:Space station over Hong Kong
+DESCRIPTION:Look south-east. 2 minutes in view\, up to 29° high in the s
+ outh-east\, gone in the south-east.\nBrighter than any star\, if the sky 
+ is clear.\nhttps://skyport.space/iss/hong-kong
+LOCATION:Hong Kong
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Hong Kong
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-hong-kong-2027-01-07T11@skyport.space
+DTSTAMP:20261230T131832Z
+DTSTART:20270107T111810Z
+DTEND:20270107T112158Z
+SUMMARY:Space station over Hong Kong
+DESCRIPTION:Look south-west. 4 minutes in view\, up to 55° high in the n
+ orth-west\, gone in the north.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/hong-kong
+LOCATION:Hong Kong
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Hong Kong
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-hong-kong-2027-01-08T10@skyport.space
+DTSTAMP:20261230T131832Z
+DTSTART:20270108T102940Z
+DTEND:20270108T103556Z
+SUMMARY:Space station over Hong Kong
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 62° high in the s
+ outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/hong-kong
+LOCATION:Hong Kong
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Hong Kong
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
