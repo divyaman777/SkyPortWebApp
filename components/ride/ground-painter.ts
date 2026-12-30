@@ -20,7 +20,22 @@ const KEEP_MS = 5000;
 const KEEP_FRAMES = 40;
 const UPLOADS_PER_FRAME = 3;
 
-const CHECK_COVERS_EVERY = 30; // frames
+const CHECK_SHARED_EVERY = 30; // frames
+/** Looks this often whether something that got lost can be had by now. */
+const MEND_EVERY = 30; // frames
+
+/** One photo so much wider serves 64 squares, until each has its own and wherever one gets lost. The second is for when the first is lost or late, too. */
+const WIDE_ZOOMS_OUT = [3, 6];
+const WIDE_PATIENCE_MS = 1000;
+/** Share of the squares in view that may still be blurred when the film goes on: a single slow photo must not stop it. */
+const MAY_BE_LATE = 0.1;
+const LOOK_AGAIN_MS = 100;
+/** Heights come from the slowest service. After this time a square is shown flat, and raised when they are there. */
+const HEIGHTS_PATIENCE_MS = 3000;
+/** A move by more than this, against the height of the camera, is a jump to another place. */
+const JUMP = 1;
+/** After a jump the globe alone is shown until there is land everywhere, but not for longer than this. */
+const LONGEST_ARRIVAL_MS = 3000;
 
 interface SharedPicture {
   coming: Promise<THREE.Texture | null>;
@@ -31,8 +46,16 @@ interface SharedPicture {
 
 interface Square {
   mesh: THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial>;
+  /** Of the photo that it shows; -1 = none yet. */
+  photoZoom: number;
+  /** The sharp one, which no other square uses. */
+  ownPhoto: THREE.Texture | null;
+  /** Its heights have not come yet. */
+  isFlat: boolean;
   /** Which photos its clouds are from. */
   clouds: string | null;
+  /** -1 = none of those photos yet. */
+  cloudZoom: number;
   hasLights: boolean;
   lastSeen: number;
   /** By the clock on the wall, ms. */
@@ -49,15 +72,30 @@ export interface Cover {
   lights?: boolean;
 }
 
-/** All files that a square needs. */
-export function piecesOf(tile: Tile, { clouds, lights }: Cover): GroundPiece[] {
+const widerZooms = ({ z }: Tile): number[] => WIDE_ZOOMS_OUT.map(out => Math.max(0, z - out));
+const isHilly = ({ z }: Tile): boolean => z >= FLAT_BELOW_ZOOM;
+
+/** The few files that many squares share. They are enough to have no holes anywhere. */
+export function simplePiecesOf(tile: Tile, { clouds }: Cover): GroundPiece[] {
   return [
+    { layer: 'photo', tile: within(tile, widerZooms(tile)[0]).tile },
+    ...(isHilly(tile) ? [{ layer: 'heights' as const, tile: heightTile(tile) }] : []),
+    ...(clouds ? [{ layer: 'clouds' as const, tile: within(tile, FIRST_CLOUD_ZOOM).tile, photos: clouds }] : []),
+  ];
+}
+
+/** All files that a square needs. */
+export function piecesOf(tile: Tile, cover: Cover): GroundPiece[] {
+  const { clouds, lights } = cover;
+  return [
+    ...simplePiecesOf(tile, cover),
     { layer: 'photo', tile },
-    ...(tile.z >= FLAT_BELOW_ZOOM ? [{ layer: 'heights' as const, tile: heightTile(tile) }] : []),
     ...(clouds ? [{ layer: 'clouds' as const, tile: within(tile, LAST_CLOUD_ZOOM).tile, photos: clouds }] : []),
     ...(lights ? [{ layer: 'lights' as const, tile: within(tile, LAST_LIGHTS_ZOOM).tile }] : []),
   ];
 }
+
+const nothingAfter = (ms: number): Promise<null> => new Promise(resolve => setTimeout(() => resolve(null), ms));
 
 async function readTexture(file: Blob): Promise<THREE.Texture> {
   const texture = new THREE.Texture(await createImageBitmap(file));
@@ -114,75 +152,140 @@ export class GroundPainter {
   private readonly squares = new Map<string, Square>();
   private readonly making = new Map<string, Promise<void>>();
   private readonly heights = new Map<string, Promise<Float32Array | null>>();
-  /** Pictures that several squares share: clouds and lamps. */
-  private readonly covers = new Map<string, SharedPicture>();
+  /** Pictures that several squares share: wide photos, clouds and lamps. */
+  private readonly shared = new Map<string, SharedPicture>();
   private readonly notUploaded: THREE.Texture[] = [];
+  /** Every square that was ever to be made. Others are not missed: while a rocket stands on its site, nobody sees the land. */
+  private readonly asked = new Set<string>();
+  /** Squares of views that are being prepared, and of how many. */
+  private readonly held = new Map<string, number>();
+  private latestCover: Cover = { clouds: null };
+  private readonly lastEye = new THREE.Vector3();
+  /** When the camera last jumped, ms; null once the land there has been complete. */
+  private jumpedAt: number | null = null;
   private frame = 0;
   private isDisposed = false;
 
-  constructor(private readonly gl: THREE.WebGLRenderer, private readonly uniforms: GroundUniforms, private readonly quality: 'high' | 'low') {}
+  constructor(private readonly gl: Pick<THREE.WebGLRenderer, 'initTexture'>, private readonly uniforms: GroundUniforms, private readonly quality: 'high' | 'low') {}
 
+  /** Null if they cannot be had just now: worth asking again later. */
   private readHeights(tile: Tile): Promise<Float32Array | null> {
     const key = tileKey(tile);
-    let heights = this.heights.get(key);
-    if (!heights) {
-      heights = this.loader.file({ layer: 'heights', tile }).then(file => (file ? readHeights(file, (tileKm(tile) * 1000) / TILE_PIXELS) : null)).catch(() => null);
-      this.heights.set(key, heights);
-    }
+    const known = this.heights.get(key);
+    if (known) return known;
+    const heights = this.loader.file({ layer: 'heights', tile }, true).then(file => (file ? readHeights(file, (tileKm(tile) * 1000) / TILE_PIXELS) : null)).catch(() => null);
+    this.heights.set(key, heights);
+    void heights.then(there => { if (!there) this.heights.delete(key); });
     return heights;
   }
 
-  private readCover(piece: GroundPiece): Promise<THREE.Texture | null> {
+  /** Null if it cannot be had just now: worth asking again later. */
+  private readShared(piece: GroundPiece): Promise<THREE.Texture | null> {
     const key = pieceKey(piece);
-    let cover = this.covers.get(key);
-    if (!cover) {
-      const coming = this.loader.file(piece).then(async file => {
+    let shared = this.shared.get(key);
+    if (!shared) {
+      const coming = this.loader.file(piece, true).then(async file => {
         if (!file) return null;
         const texture = await readTexture(file);
         this.notUploaded.push(texture);
         return texture;
       }).catch(() => null);
-      cover = { coming, texture: null, lastWanted: 0 };
-      this.covers.set(key, cover);
-      void coming.then(texture => { cover!.texture = texture; });
+      shared = { coming, texture: null, lastWanted: 0 };
+      this.shared.set(key, shared);
+      void coming.then(texture => {
+        if (texture) shared!.texture = texture;
+        else this.shared.delete(key);
+      });
     }
-    cover.lastWanted = performance.now();
-    return cover.coming;
+    shared.lastWanted = performance.now();
+    return shared.coming;
+  }
+
+  private squareGeometry(tile: Tile, heights: Float32Array | null) {
+    return squareGeometry(tile, heights, this.quality === 'high' ? FINE_STEPS : COARSE_STEPS);
+  }
+
+  /** Bare and invisible at first. */
+  private async squareFor(tile: Tile): Promise<Square | null> {
+    const key = tileKey(tile);
+    const heights = isHilly(tile) && !this.squares.has(key) ? await Promise.race([this.readHeights(heightTile(tile)), nothingAfter(HEIGHTS_PATIENCE_MS)]) : null;
+    const known = this.squares.get(key);
+    if (known || this.isDisposed) return known ?? null;
+    const { geometry, centre } = this.squareGeometry(tile, heights);
+    const mesh = new THREE.Mesh(geometry, createGroundMaterial(this.uniforms, this.quality === 'high' ? 12 : 8));
+    mesh.position.copy(centre);
+    mesh.renderOrder = tile.z;
+    mesh.material.polygonOffset = true;
+    mesh.visible = false;
+    mesh.frustumCulled = false; // chosen by what is in view already
+    this.group.add(mesh);
+    const square: Square = {
+      mesh, photoZoom: -1, ownPhoto: null, isFlat: isHilly(tile) && !heights, clouds: null, cloudZoom: -1, hasLights: false, lastSeen: this.frame, lastWanted: performance.now(),
+    };
+    this.squares.set(key, square);
+    return square;
   }
 
   private async make(tile: Tile, cover: Cover): Promise<void> {
-    const key = tileKey(tile);
-    if (!this.squares.has(key)) {
-      const [file, heights] = await Promise.all([
-        this.loader.file({ layer: 'photo', tile }), tile.z >= FLAT_BELOW_ZOOM ? this.readHeights(heightTile(tile)) : null,
-      ]);
-      if (!file || this.isDisposed) return;
-      const photo = await readTexture(file);
-      const { geometry, centre } = squareGeometry(tile, heights, this.quality === 'high' ? FINE_STEPS : COARSE_STEPS);
-      const mesh = new THREE.Mesh(geometry, createGroundMaterial(this.uniforms, photo, this.quality === 'high' ? 12 : 8));
-      mesh.position.copy(centre);
-      mesh.renderOrder = tile.z;
-      mesh.material.polygonOffset = true;
-      mesh.visible = false;
-      mesh.frustumCulled = false; // chosen by what is in view already
-      this.group.add(mesh);
-      this.notUploaded.push(photo);
-      this.squares.set(key, { mesh, clouds: null, hasLights: false, lastSeen: this.frame, lastWanted: performance.now() });
+    void this.loader.file({ layer: 'photo', tile }, true); // side by side with the heights
+    const square = await this.squareFor(tile);
+    if (!square) return;
+    await Promise.all([
+      square.isFlat && this.raise(square, tile),
+      this.addWidePhoto(square, tile),
+      this.addSharpPhoto(square, tile),
+      cover.clouds && this.addClouds(square, tile, cover.clouds),
+      cover.lights && this.addLights(square, tile),
+    ]);
+  }
+
+  private async raise(square: Square, tile: Tile): Promise<void> {
+    const heights = await this.readHeights(heightTile(tile));
+    if (!heights || !square.isFlat) return;
+    square.isFlat = false;
+    square.mesh.geometry.dispose();
+    square.mesh.geometry = this.squareGeometry(tile, heights).geometry;
+  }
+
+  private async addWidePhoto(square: Square, tile: Tile): Promise<void> {
+    for (const zoom of widerZooms(tile)) {
+      const { tile: wider, scale, left, top } = within(tile, zoom);
+      if (square.photoZoom >= wider.z) return;
+      const coming = this.readShared({ layer: 'photo', tile: wider });
+      const photo = await Promise.race([coming, nothingAfter(WIDE_PATIENCE_MS)]);
+      if (!photo) continue; // if it still comes, mending finds it
+      if (square.photoZoom >= wider.z) return;
+      square.photoZoom = wider.z;
+      const { uniforms } = square.mesh.material;
+      uniforms.uPhoto.value = photo;
+      uniforms.uPhotoPart.value.set(scale, left, top);
+      return;
     }
-    const square = this.squares.get(key)!;
-    await Promise.all([cover.clouds && this.addClouds(square, tile, cover.clouds), cover.lights && this.addLights(square, tile)]);
+  }
+
+  private async addSharpPhoto(square: Square, tile: Tile): Promise<void> {
+    if (square.ownPhoto) return;
+    const file = await this.loader.file({ layer: 'photo', tile }, true);
+    if (!file || square.ownPhoto) return;
+    const photo = await readTexture(file);
+    if (square.ownPhoto || this.squares.get(tileKey(tile)) !== square) return photo.dispose(); // too late
+    this.notUploaded.push(photo);
+    square.ownPhoto = photo;
+    square.photoZoom = tile.z;
+    const { uniforms } = square.mesh.material;
+    uniforms.uPhoto.value = photo;
+    uniforms.uPhotoPart.value.set(1, 0, 0);
   }
 
   /** The coarse clouds as soon as they are there, then the fine ones. */
   private async addClouds(square: Square, tile: Tile, photos: string): Promise<void> {
-    if (square.clouds === photos) return;
-    square.clouds = photos;
-    let shown = -1;
+    if (square.clouds !== photos) Object.assign(square, { clouds: photos, cloudZoom: -1 });
     await Promise.all([FIRST_CLOUD_ZOOM, LAST_CLOUD_ZOOM].map(async zoom => {
       const { tile: wider, scale, left, top } = within(tile, zoom);
-      const clouds = await this.readCover({ layer: 'clouds', tile: wider, photos });
-      if (!clouds || zoom < shown || square.clouds !== photos) return;
-      shown = zoom;
+      if (wider.z <= square.cloudZoom) return;
+      const clouds = await this.readShared({ layer: 'clouds', tile: wider, photos });
+      if (!clouds || wider.z <= square.cloudZoom || square.clouds !== photos) return;
+      square.cloudZoom = wider.z;
       const { uniforms } = square.mesh.material;
       uniforms.uClouds.value = clouds;
       uniforms.uCloudPart.value.set(scale, left, top);
@@ -192,13 +295,19 @@ export class GroundPainter {
 
   private async addLights(square: Square, tile: Tile): Promise<void> {
     if (square.hasLights) return;
-    square.hasLights = true;
     const { tile: wider, scale, left, top } = within(tile, LAST_LIGHTS_ZOOM);
-    const lights = await this.readCover({ layer: 'lights', tile: wider });
+    const lights = await this.readShared({ layer: 'lights', tile: wider });
     if (!lights) return;
+    square.hasLights = true;
     const { uniforms } = square.mesh.material;
     uniforms.uLights.value = lights;
     uniforms.uLightsPart.value.set(scale, left, top);
+  }
+
+  private isFinished(tile: Tile, { clouds, lights }: Cover): boolean {
+    const square = this.squares.get(tileKey(tile));
+    return square !== undefined && square.ownPhoto !== null && !square.isFlat
+      && (!clouds || (square.clouds === clouds && square.cloudZoom === Math.min(tile.z, LAST_CLOUD_ZOOM))) && (!lights || square.hasLights);
   }
 
   /** Downloads everything that this view needs, for later. */
@@ -206,13 +315,56 @@ export class GroundPainter {
     await Promise.all(chooseTiles(view).flatMap(tile => piecesOf(tile, cover)).map(piece => this.loader.file(piece)));
   }
 
-  /** Makes everything that this view needs. Resolves when it is there. */
+  /** Downloads only what this view needs to have no holes. */
+  async fetchSimple(view: GroundView, cover: Cover): Promise<void> {
+    await Promise.all(chooseTiles(view).flatMap(tile => simplePiecesOf(tile, cover)).map(piece => this.loader.file(piece)));
+  }
+
+  /** Makes everything that this view needs. Resolves when it is there, or cannot be had just now. */
   async prepare(view: GroundView, cover: Cover): Promise<void> {
-    await Promise.all(chooseTiles(view).map(tile => {
-      const key = `${tileKey(tile)}+${cover.clouds ?? ''}${cover.lights ? '+lights' : ''}`;
+    this.latestCover = cover;
+    const tiles = chooseTiles(view);
+    await this.hold(tiles, this.finish(tiles, cover));
+  }
+
+  /** The same, but resolves as soon as the view has no holes and nearly all of it is sharp, or cannot get sharper for now. */
+  async prepareNearly(view: GroundView, cover: Cover): Promise<void> {
+    this.latestCover = cover;
+    const tiles = chooseTiles(view);
+    const everything = this.finish(tiles, cover).then(() => true);
+    const isSharp = () => tiles.filter(tile => !this.isFinished(tile, cover)).length <= tiles.length * MAY_BE_LATE;
+    const isGood = () => tiles.every(tile => this.isCovered(tile, cover.clouds)) && (this.loader.isInTrouble || isSharp());
+    const untilGood = async () => {
+      while (!isGood() && !(await Promise.race([everything, nothingAfter(LOOK_AGAIN_MS)])));
+    };
+    await this.hold(tiles, untilGood());
+  }
+
+  /** Keeps the first squares of a view from being thrown away while the last ones are still on their way. */
+  private async hold(tiles: Tile[], work: Promise<void>): Promise<void> {
+    const keys = tiles.map(tileKey);
+    for (const key of keys) this.held.set(key, (this.held.get(key) ?? 0) + 1);
+    await work;
+    for (const key of keys) {
+      const others = this.held.get(key)! - 1;
+      if (others > 0) this.held.set(key, others);
+      else this.held.delete(key);
+      const square = this.squares.get(key);
+      if (square) square.lastWanted = performance.now();
+    }
+  }
+
+  private async finish(tiles: Tile[], cover: Cover): Promise<void> {
+    for (const tile of tiles) {
+      this.asked.add(tileKey(tile));
       const square = this.squares.get(tileKey(tile));
       if (square) Object.assign(square, { lastSeen: this.frame, lastWanted: performance.now() });
-      if (square && (square.clouds === cover.clouds || !cover.clouds) && (square.hasLights || !cover.lights)) return undefined;
+    }
+    const unfinished = tiles.filter(tile => !this.isFinished(tile, cover));
+    // What closes the holes stands in line before what makes them sharp
+    for (const piece of unfinished.flatMap(tile => simplePiecesOf(tile, cover))) void this.loader.file(piece, true);
+    await Promise.all(unfinished.map(tile => {
+      const key = `${tileKey(tile)}+${cover.clouds ?? ''}${cover.lights ? '+lights' : ''}`;
       let making = this.making.get(key);
       if (!making) {
         making = this.make(tile, cover)
@@ -224,53 +376,91 @@ export class GroundPainter {
     }));
   }
 
+  /** The square itself, or a coarser one that holds it. */
+  private showable(tile: Tile): { square: Square; zoom: number } | null {
+    for (let zoom = tile.z; zoom >= 0; zoom--) {
+      const square = this.squares.get(tileKey(within(tile, zoom).tile));
+      if (square && square.photoZoom >= 0) return { square, zoom };
+    }
+    return null;
+  }
+
+  /** The finer squares inside it, as far as they are there: on the way up they were in view a moment ago. */
+  private quartersOf({ z, x, y }: Tile): Square[] {
+    return [[0, 0], [1, 0], [0, 1], [1, 1]].flatMap(([dx, dy]) => {
+      const square = this.squares.get(tileKey({ z: z + 1, x: x * 2 + dx, y: y * 2 + dy }));
+      return square && square.photoZoom >= 0 ? [square] : [];
+    });
+  }
+
+  private reveal(square: Square, offset: number): void {
+    square.mesh.visible = true;
+    square.mesh.material.polygonOffsetFactor = offset;
+    square.lastSeen = this.frame;
+  }
+
+  /** No hole there, neither in the land nor in the clouds. */
+  private isCovered(tile: Tile, clouds: string | null): boolean {
+    const square = this.showable(tile)?.square;
+    return square !== undefined && (!clouds || square.cloudZoom >= 0);
+  }
+
+  /** True after a jump, as long as the land there would be a patchwork. */
+  private isArriving({ eye }: GroundView, tiles: Tile[]): boolean {
+    if (eye.distanceTo(this.lastEye) > JUMP * (eye.length() - EARTH_RADIUS_KM)) this.jumpedAt = performance.now();
+    this.lastEye.copy(eye);
+    if (this.jumpedAt === null) return false;
+    const isWhole = tiles.every(tile => this.isCovered(tile, this.showable(tile)?.square.clouds ?? null));
+    if (isWhole || performance.now() - this.jumpedAt > LONGEST_ARRIVAL_MS) this.jumpedAt = null;
+    return this.jumpedAt !== null;
+  }
+
   /** Shows the squares of this view; where one is missing, a coarser one stands in. */
   show(view: GroundView): void {
     this.frame++;
-    this.hasGap = false;
     for (const { mesh } of this.squares.values()) mesh.visible = false;
-    for (const tile of chooseTiles(view)) {
-      let isCovered = false;
-      for (let zoom = tile.z; zoom >= 0; zoom--) {
-        const square = this.squares.get(tileKey(within(tile, zoom).tile));
-        if (!square) continue;
-        square.mesh.visible = true;
-        square.lastSeen = this.frame;
+    const tiles = chooseTiles(view);
+    this.hasGap = this.isArriving(view, tiles);
+    if (!this.hasGap) {
+      for (const tile of tiles) {
+        const found = this.showable(tile);
         // A coarser square that stands in reaches under finer neighbours, which must stay on top
-        square.mesh.material.polygonOffsetFactor = tile.z - zoom;
-        isCovered = true;
-        break;
+        if (found) this.reveal(found.square, tile.z - found.zoom);
+        else {
+          this.hasGap = true;
+          for (const square of this.quartersOf(tile)) this.reveal(square, 0);
+        }
       }
-      this.hasGap ||= !isCovered;
     }
     // A picture's way to the graphics chip takes time: a few in each frame, before they are seen
     for (const texture of this.notUploaded.splice(0, UPLOADS_PER_FRAME)) this.gl.initTexture(texture);
+    if (this.frame % MEND_EVERY === 0) void this.finish(tiles.filter(tile => this.asked.has(tileKey(tile))), this.latestCover);
     this.throwAway();
   }
 
   private throwAway(): void {
     const now = performance.now();
     for (const [key, square] of this.squares) {
-      if (this.frame - square.lastSeen <= KEEP_FRAMES || now - square.lastWanted <= KEEP_MS) continue;
+      if (this.held.has(key) || this.frame - square.lastSeen <= KEEP_FRAMES || now - square.lastWanted <= KEEP_MS) continue;
       this.discard(square);
       this.squares.delete(key);
     }
-    if (this.frame % CHECK_COVERS_EVERY === 0) this.throwCoversAway(now);
+    if (this.frame % CHECK_SHARED_EVERY === 0) this.throwSharedAway(now);
   }
 
-  private throwCoversAway(now: number): void {
-    const inUse = new Set([...this.squares.values()].flatMap(({ mesh: { material: { uniforms } } }) => [uniforms.uClouds.value, uniforms.uLights.value]));
-    for (const [key, { texture, lastWanted }] of this.covers) {
+  private throwSharedAway(now: number): void {
+    const inUse = new Set([...this.squares.values()].flatMap(({ mesh: { material: { uniforms } } }) => [uniforms.uPhoto.value, uniforms.uClouds.value, uniforms.uLights.value]));
+    for (const [key, { texture, lastWanted }] of this.shared) {
       if (!texture || inUse.has(texture) || now - lastWanted <= KEEP_MS) continue;
       texture.dispose();
-      this.covers.delete(key);
+      this.shared.delete(key);
     }
   }
 
-  private discard({ mesh }: Square): void {
+  private discard({ mesh, ownPhoto }: Square): void {
     this.group.remove(mesh);
     mesh.geometry.dispose();
-    (mesh.material.uniforms.uPhoto.value as THREE.Texture).dispose();
+    ownPhoto?.dispose();
     mesh.material.dispose();
   }
 
@@ -288,6 +478,6 @@ export class GroundPainter {
     this.loader.dispose();
     for (const square of this.squares.values()) this.discard(square);
     this.squares.clear();
-    for (const { coming } of this.covers.values()) void coming.then(texture => texture?.dispose());
+    for (const { coming } of this.shared.values()) void coming.then(texture => texture?.dispose());
   }
 }

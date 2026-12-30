@@ -21,12 +21,13 @@ const VERTEX = /* glsl */ `
 
 const FRAGMENT = /* glsl */ `
   uniform sampler2D uPhoto;
+  uniform vec3 uPhotoPart;    // scale, left and top of this square in the photo, which may be of a wider one
   uniform sampler2D uClouds;
-  uniform vec3 uCloudPart;    // scale, left and top of this square in the one with the clouds
+  uniform vec3 uCloudPart;    // as uPhotoPart
   uniform float uHasClouds;
   uniform float uCloudShare;
   uniform sampler2D uLights;  // lamps at night
-  uniform vec3 uLightsPart;   // as uCloudPart
+  uniform vec3 uLightsPart;   // as uPhotoPart
   uniform vec3 uMoonlight;    // towards the Moon, length = brightness
   uniform float uNight;       // 1 = the camera's eye is open for the night side
   uniform sampler2D uMasks;   // G = water
@@ -89,7 +90,8 @@ const FRAGMENT = /* glsl */ `
     vec3 normal = normalize(vPlace);
     float sunHeight = dot(normal, uSunDirection);
 
-    vec3 photo = texture2D(uPhoto, vUv).rgb;
+    vec2 onPhoto = vUv * uPhotoPart.x + uPhotoPart.yz;
+    vec3 photo = texture2D(uPhoto, onPhoto).rgb;
     vec3 ground = developPhoto(photo);
     // Deep water is blue and dark; shallows, sand and foam stay as photographed
     float sea = texture2D(uMasks, vGlobe).g;
@@ -104,7 +106,7 @@ const FRAGMENT = /* glsl */ `
     float isShallow = isOpenWater(photo);
     if (uEvenSea > 0.0) {
       // One day's haze or glitter in the middle of the sea is a pale square: what lies around it tells what it is
-      vec3 around = texture2D(uPhoto, vUv, 4.5).rgb;
+      vec3 around = texture2D(uPhoto, onPhoto, 4.5).rgb;
       float isWet = smoothstep(1.02, 1.15, max(photo.b, photo.g) / max(photo.r, 0.001)) * smoothstep(0.8, 0.9, photo.b / max(photo.g, 0.001)) * (1.0 - smoothstep(0.25, 0.4, photo.g));
       isShallow = max(isShallow, isOpenWater(around) * isWet);
       ground = mix(ground, developPhoto(around), uEvenSea * 0.7 * isWet);
@@ -154,10 +156,10 @@ export const createGroundUniforms = (sunDirection: THREE.Vector3, moonlight: THR
 });
 export type GroundUniforms = ReturnType<typeof createGroundUniforms>;
 
-export const createGroundMaterial = (shared: GroundUniforms, photo: THREE.Texture, scatterSteps: number): THREE.ShaderMaterial => new THREE.ShaderMaterial({
+export const createGroundMaterial = (shared: GroundUniforms, scatterSteps: number): THREE.ShaderMaterial => new THREE.ShaderMaterial({
   vertexShader: VERTEX,
   fragmentShader: FRAGMENT,
   defines: { SCATTER_STEPS: scatterSteps },
-  uniforms: { ...shared, uPhoto: { value: photo }, uClouds: { value: blank }, uCloudPart: { value: new THREE.Vector3(1, 0, 0) }, uHasClouds: { value: 0 }, uLights: { value: blank }, uLightsPart: { value: new THREE.Vector3(1, 0, 0) } },
+  uniforms: { ...shared, uPhoto: { value: blank }, uPhotoPart: { value: new THREE.Vector3(1, 0, 0) }, uClouds: { value: blank }, uCloudPart: { value: new THREE.Vector3(1, 0, 0) }, uHasClouds: { value: 0 }, uLights: { value: blank }, uLightsPart: { value: new THREE.Vector3(1, 0, 0) } },
   transparent: true,
 });

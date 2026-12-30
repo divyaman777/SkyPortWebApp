@@ -145,7 +145,9 @@ const LOOK_AHEAD = 4; // seconds
 /** Downloads run farther ahead than the making of squares: they need little memory, and the scenes on the pad leave the network idle. */
 const DOWNLOAD_AHEAD = 25;
 const DOWNLOAD_STEPS = 8; // at once
+const FETCH_PATIENCE_MS = 1500;
 const LOOK_STEP = 0.25;
+const SIMPLE_STEP = 1; // between two views whose simple files are downloaded: neighbours share nearly all of them
 const STEPS_AT_ONCE = 3;
 /** Every part is drawn once behind the curtain, because the first time takes long. */
 const REHEARSAL = ['ignition', 'max-q', 'hot-staging', 'satellites', 'plasma', 'home', 'stack'].map(id => {
@@ -155,11 +157,11 @@ const REHEARSAL = ['ignition', 'max-q', 'hot-staging', 'satellites', 'plasma', '
 
 interface Ahead { director: Director; painter: GroundPainter; clouds: CloudVolumes; aspect: number; pixelHeight: number }
 
-/** Loads the land, or on the site the clouds, as they will be seen from a shot. @param how to make its squares, or only to download their files */
-async function loadLand({ director, painter, clouds, aspect, pixelHeight }: Ahead, shot: Shot, how: 'prepare' | 'fetch', softness = 1): Promise<void> {
+/** Loads the land, or on the site the clouds, as they will be seen from a shot. @param how to make all or nearly all of its squares, or only to download all their files or the simple ones */
+async function loadLand({ director, painter, clouds, aspect, pixelHeight }: Ahead, shot: Shot, how: 'prepare' | 'prepareNearly' | 'fetch' | 'fetchSimple', softness = 1): Promise<void> {
   if (shot.isOnSite) {
     // A picture without its clouds is better than none
-    if (how === 'prepare') await clouds.prepare(shot.mission).catch(error => console.warn('[SKYPORT] No clouds:', error));
+    if (how === 'prepare' || how === 'prepareNearly') await clouds.prepare(shot.mission).catch(error => console.warn('[SKYPORT] No clouds:', error));
     return;
   }
   const outside = asRideShot(shot, director.globe, softness);
@@ -239,6 +241,18 @@ function Flying({ flight, site, player, pilot, onReady, studio, onStage, onShot,
   const pose = useRef<Pose | null>(null);
   const word = useRef<GiantWord | null>(null);
   const shotAt = useCallback((time: number, { camera, look }: Pilot = pose.current ?? pilot) => director.at(time, aspect, camera, look), [director, aspect, pilot]);
+  // The few files that leave no holes, for the whole flight: somebody may jump ahead
+  const hasSimpleLand = useRef(false);
+  useEffect(() => {
+    if (!isSiteReady || hasSimpleLand.current) return;
+    hasSimpleLand.current = true;
+    const ahead = { director, painter, clouds: film.clouds, aspect, pixelHeight };
+    for (let time = 0; time < FILM_SECONDS; time += SIMPLE_STEP) {
+      const shot = shotAt(time);
+      void loadLand(ahead, shot, 'fetchSimple', landSoftnessOf(shot));
+    }
+  }, [isSiteReady, director, painter, film, aspect, pixelHeight, shotAt]);
+
   const getRoot = useThree(state => state.get);
   useEffect(() => {
     if (!onStage) return;
@@ -271,7 +285,7 @@ function Flying({ flight, site, player, pilot, onReady, studio, onStage, onShot,
     const { readyUntil } = player;
     const from = Math.max(player.time, Math.min(readyUntil, player.time + LOOK_AHEAD));
     const steps = Array.from({ length: STEPS_AT_ONCE }, (_, k) => from + (k + 1) * LOOK_STEP);
-    await Promise.all(steps.map(time => shotAt(player.viewAt?.(time) ?? time)).map(shot => loadLand(ahead, shot, 'prepare', landSoftnessOf(shot))));
+    await Promise.all(steps.map(time => shotAt(player.viewAt?.(time) ?? time)).map(shot => loadLand(ahead, shot, 'prepareNearly', landSoftnessOf(shot))));
     if (player.readyUntil === readyUntil) player.readyUntil = steps.at(-1)!; // unless somebody has jumped elsewhere
     isLooking.current = false;
   };
@@ -285,7 +299,8 @@ function Flying({ flight, site, player, pilot, onReady, studio, onStage, onShot,
     current.isBusy = true;
     const from = current.until;
     const shots = Array.from({ length: DOWNLOAD_STEPS }, (_, k) => from + (k + 1) * LOOK_STEP).map(time => shotAt(player.viewAt?.(time) ?? time));
-    await Promise.all(shots.map(shot => loadLand(ahead, shot, 'fetch', landSoftnessOf(shot))));
+    // One slow file must not hold up all that comes after it
+    await Promise.race([Promise.all(shots.map(shot => loadLand(ahead, shot, 'fetch', landSoftnessOf(shot)))), new Promise(resolve => setTimeout(resolve, FETCH_PATIENCE_MS))]);
     if (current.until === from) current.until += DOWNLOAD_STEPS * LOOK_STEP; // unless somebody has jumped elsewhere
     current.isBusy = false;
   };

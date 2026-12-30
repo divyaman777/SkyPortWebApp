@@ -9,6 +9,7 @@
  */
 
 import { daysAgo } from '@/lib/gibs';
+import { DownloadLine } from './download-line';
 import { TILE_PIXELS, tileKey, type Tile } from './ground-tiles';
 
 export type GroundLayer = 'photo' | 'heights' | 'clouds' | 'lights';
@@ -39,10 +40,20 @@ const ADDRESS: Record<GroundLayer, (tile: Tile, photos?: string) => string> = {
   lights: ({ z, x, y }) => `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/${z}/${y}/${x}.png`,
 };
 
-/** Downloads at once. Each service has its own, so that the slow one with the heights holds nobody up. */
-const AT_ONCE: Record<GroundLayer, number> = { photo: 20, heights: 6, clouds: 20, lights: 10 };
+/**
+ * Each service has its own line, so that the slow one with the heights holds nobody up.
+ * EOX blocks sudden crowds for a while and asks websites to spread their downloads (cloudless.eox.at/documentation/faq).
+ */
+const newLines = (): Record<GroundLayer, DownloadLine> => ({
+  photo: new DownloadLine(20, 8), heights: new DownloadLine(6, 6), clouds: new DownloadLine(20, 20), lights: new DownloadLine(10, 10),
+});
 const ATTEMPTS = 2;
 const PATIENCE_MS = 12_000;
+/** A file that got lost is asked for again, each time after a longer pause. */
+const FIRST_PAUSE_MS = 1500;
+const LONGEST_PAUSE_MS = 60_000;
+/** Answers that will be the same next time: there is no such file. */
+const NOT_THERE = [400, 404, 410];
 
 export interface GroundPiece {
   layer: GroundLayer;
@@ -52,42 +63,65 @@ export interface GroundPiece {
 }
 export const pieceKey = ({ layer, tile, photos = '' }: GroundPiece): string => `${layer}/${photos}/${tileKey(tile)}`;
 
+interface Loss { times: number; askAgainAt: number }
+
 /** Holds the files as they came: a picture is only unpacked shortly before it is seen. */
 export class GroundLoader {
   private readonly files = new Map<string, Promise<Blob | null>>();
-  private readonly waiting: Record<GroundLayer, (() => void)[]> = { photo: [], heights: [], clouds: [], lights: [] };
-  private readonly running: Record<GroundLayer, number> = { photo: 0, heights: 0, clouds: 0, lights: 0 };
+  private readonly losses = new Map<string, Loss>();
+  private readonly lines = newLines();
   private readonly ending = new AbortController();
-  failed = 0;
 
-  /** Null if it cannot be had. Asking twice downloads once. */
-  file(piece: GroundPiece): Promise<Blob | null> {
+  /**
+   * Null if it cannot be had just now. Asking twice downloads once, unless it got lost a while ago.
+   * @param isUrgent for what is seen soon: goes before everything that is only fetched for later
+   */
+  file(piece: GroundPiece, isUrgent = false): Promise<Blob | null> {
     const key = pieceKey(piece);
-    let file = this.files.get(key);
-    if (!file) {
-      file = this.download(piece);
-      this.files.set(key, file);
+    const known = this.files.get(key);
+    if (known && !this.isDueAgain(key)) {
+      if (isUrgent) this.lines[piece.layer].hurry(key);
+      return known;
     }
+    const file = this.download(piece, key, isUrgent);
+    this.files.set(key, file);
     return file;
   }
 
-  private async download({ layer, tile, photos }: GroundPiece): Promise<Blob | null> {
-    const url = ADDRESS[layer](tile, photos);
-    await this.turn(layer);
-    try {
-      for (let attempt = 1; attempt <= ATTEMPTS && !this.ending.signal.aborted; attempt++) {
-        const file = await this.request(url);
-        if (file) return file;
-      }
-      this.failed++;
-      return null;
-    } finally {
-      this.running[layer]--;
-      this.waiting[layer].shift()?.();
-    }
+  /** One of the services does not answer just now. */
+  get isInTrouble(): boolean {
+    return Object.values(this.lines).some(line => line.isInTrouble);
   }
 
-  private async request(url: string): Promise<Blob | null> {
+  private isDueAgain(key: string): boolean {
+    const loss = this.losses.get(key);
+    return loss !== undefined && performance.now() >= loss.askAgainAt;
+  }
+
+  private async download({ layer, tile, photos }: GroundPiece, key: string, isUrgent: boolean): Promise<Blob | null> {
+    const timesBefore = this.losses.get(key)?.times ?? 0;
+    this.losses.delete(key); // it is on its way again
+    const url = ADDRESS[layer](tile, photos);
+    let asked = 0;
+    const ask = () => {
+      asked++;
+      return this.request(url);
+    };
+    // Whoever was sent home without having asked does not get in line again
+    for (let attempt = 1; attempt <= ATTEMPTS && asked === attempt - 1; attempt++) {
+      const answer = await this.lines[layer].run(key, isUrgent, ask);
+      if (answer === 'not there') {
+        this.losses.set(key, { times: timesBefore, askAgainAt: Infinity });
+        return null;
+      }
+      if (answer) return answer;
+    }
+    const pause = Math.min(LONGEST_PAUSE_MS, FIRST_PAUSE_MS * 2 ** timesBefore);
+    this.losses.set(key, { times: timesBefore + Math.min(1, asked), askAgainAt: performance.now() + pause });
+    return null;
+  }
+
+  private async request(url: string): Promise<Blob | 'not there' | null> {
     // By hand, because AbortSignal.any() is too new for many phones
     const tooSlow = new AbortController();
     const stop = () => tooSlow.abort();
@@ -95,22 +129,19 @@ export class GroundLoader {
     this.ending.signal.addEventListener('abort', stop);
     try {
       const response = await fetch(url, { signal: tooSlow.signal });
+      if (NOT_THERE.includes(response.status)) return 'not there';
       return response.ok ? await response.blob() : null;
     } catch {
-      return null; // no network, or too slow: tried once more
+      return null; // no network, or too slow
     } finally {
       clearTimeout(timer);
       this.ending.signal.removeEventListener('abort', stop);
     }
   }
 
-  private async turn(layer: GroundLayer): Promise<void> {
-    if (this.running[layer] >= AT_ONCE[layer]) await new Promise<void>(resolve => this.waiting[layer].push(resolve));
-    this.running[layer]++;
-  }
-
   dispose(): void {
     this.ending.abort();
+    for (const line of Object.values(this.lines)) line.close();
     this.files.clear();
   }
 }

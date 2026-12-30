@@ -91,25 +91,22 @@ async function untilTrue(isTrue: () => boolean): Promise<void> {
 
 const LOOK_AHEAD = 4; // seconds
 const LOOK_STEP = 0.2;
+const SIMPLE_STEP = 1; // between two views whose simple files are downloaded: neighbours share nearly all of them
 const STEPS_AT_ONCE = 3;
 const FETCHERS = 6; // stretches that are downloaded side by side
+/** One slow file is in the view of all fetchers: after this time they go on without it. */
+const FETCH_PATIENCE_MS = 1500;
 const FIRST_STRETCH = 7; // must be there before the start
 /** Every part is drawn once behind the curtain, because the first time takes long. */
 const REHEARSAL = [0, startOf('station') + 6, startOf('station') + 18, startOf('moon') + 11, startOf('saturn') + 9, startOf('nebula') + 8, FILM_SECONDS - 1];
 
 interface Ahead { director: Director; painter: GroundPainter; aspect: number; pixelHeight: number }
 
-/** Prepares the ground as it will be seen at a film time. */
-async function prepareGround({ director, painter, aspect, pixelHeight }: Ahead, time: number): Promise<void> {
+/** Loads the ground as it will be seen at a film time. @param how to make all or nearly all of its squares, or only to download all their files or the simple ones */
+async function loadGround({ director, painter, aspect, pixelHeight }: Ahead, time: number, how: 'prepare' | 'prepareNearly' | 'fetch' | 'fetchSimple'): Promise<void> {
   const shot = director.at(time);
   const altitude = shot.eye.length() - 6371;
-  if (showsGround(altitude)) await painter.prepare(groundView(shot, aspect, pixelHeight), { clouds: showsClouds(altitude) ? cloudPhotos(cloudDate()) : null });
-}
-
-async function fetchGround({ director, painter, aspect, pixelHeight }: Ahead, time: number): Promise<void> {
-  const shot = director.at(time);
-  const altitude = shot.eye.length() - 6371;
-  if (showsGround(altitude)) await painter.fetch(groundView(shot, aspect, pixelHeight), { clouds: showsClouds(altitude) ? cloudPhotos(cloudDate()) : null });
+  if (showsGround(altitude)) await painter[how](groundView(shot, aspect, pixelHeight), { clouds: showsClouds(altitude) ? cloudPhotos(cloudDate()) : null });
 }
 
 /** Hands out finished pictures of single moments, at the size that the scene has just then. */
@@ -175,17 +172,20 @@ function Ride({ plan, stationAt, player, onProgress, onReady, studio, onStage, s
       const steps = Array.from({ length: Math.round(FIRST_STRETCH / LOOK_STEP) }, (_, k) => k * LOOK_STEP);
       let done = 0;
       await Promise.all(steps.map(async time => {
-        await prepareGround(ahead, time);
+        await loadGround(ahead, time, 'prepare');
         if (isCurrent) onProgress(++done / steps.length);
       }));
       if (!isCurrent) return;
       setGroundReady(true);
+      const end = startOf('moon') + 2;
+      // First the few files that leave no holes, for the whole way: somebody may jump ahead
+      for (let time = 0; time < end; time += SIMPLE_STEP) void loadGround(ahead, time, 'fetchSimple');
       // Only the files, long before they are needed; the squares are made from them later
       let next = FIRST_STRETCH;
       const fetchOn = async () => {
-        for (let time = next; isCurrent && time < startOf('moon') + 2; time = next) {
+        for (let time = next; isCurrent && time < end; time = next) {
           next += LOOK_STEP;
-          await fetchGround(ahead, time);
+          await Promise.race([loadGround(ahead, time, 'fetch'), new Promise(resolve => setTimeout(resolve, FETCH_PATIENCE_MS))]);
         }
       };
       for (let k = 0; k < FETCHERS; k++) void fetchOn();
@@ -206,10 +206,10 @@ function Ride({ plan, stationAt, player, onProgress, onReady, studio, onStage, s
       width: size.width,
       height: size.height,
       director,
-      fetch: async times => { await Promise.all(times.map(time => fetchGround(ahead, time))); },
-      prepare: time => prepareGround(ahead, time),
+      fetch: async times => { await Promise.all(times.map(time => loadGround(ahead, time, 'fetch'))); },
+      prepare: time => loadGround(ahead, time, 'prepare'),
       draw: async (time, clock, title) => {
-        await prepareGround(ahead, time);
+        await loadGround(ahead, time, 'prepare');
         await untilTrue(() => (time < startOf('moon') || time >= startOf('saturn') || isMoonReady.current) && (time < startOf('nebula') || flight.isReady));
         const { viewAt } = player;
         player.viewAt = () => time;
@@ -231,7 +231,7 @@ function Ride({ plan, stationAt, player, onProgress, onReady, studio, onStage, s
     const { readyUntil } = player;
     const from = Math.max(player.time, Math.min(readyUntil, player.time + LOOK_AHEAD));
     const steps = Array.from({ length: STEPS_AT_ONCE }, (_, k) => from + (k + 1) * LOOK_STEP);
-    await Promise.all(steps.map(time => prepareGround(ahead, player.viewAt?.(time) ?? time)));
+    await Promise.all(steps.map(time => loadGround(ahead, player.viewAt?.(time) ?? time, 'prepareNearly')));
     if (player.readyUntil === readyUntil) player.readyUntil = steps.at(-1)!; // unless somebody has jumped elsewhere
     looking.current = false;
   };
