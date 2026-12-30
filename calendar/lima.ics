@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-lima-2026-12-31T01@skyport.space
-DTSTAMP:20261230T131829Z
+DTSTAMP:20261230T203137Z
 DTSTART:20261231T011100Z
 DTEND:20261231T011404Z
 SUMMARY:Space station over Lima
@@ -25,8 +25,8 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-lima-2027-01-01T00@skyport.space
-DTSTAMP:20261230T131829Z
-DTSTART:20270101T002230Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270101T002226Z
 DTEND:20270101T002802Z
 SUMMARY:Space station over Lima
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 74° high in the s
@@ -42,12 +42,12 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-lima-2027-01-09T10@skyport.space
-DTSTAMP:20261230T131829Z
-DTSTART:20270109T102526Z
-DTEND:20270109T102830Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270109T102504Z
+DTEND:20270109T102828Z
 SUMMARY:Space station over Lima
-DESCRIPTION:Look north-west. 3 minutes in view\, up to 76° high in the n
- orth-west\, gone in the north-west.\nVery bright\, more than any star\, i
+DESCRIPTION:Look north-west. 3 minutes in view\, up to 89° high in the n
+ orth-west\, gone in the south-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/lima
 LOCATION:Lima
 TRANSP:TRANSPARENT

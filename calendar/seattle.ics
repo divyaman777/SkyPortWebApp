@@ -6,21 +6,4 @@ METHOD:PUBLISH
 X-WR-CALNAME:Space station over Seattle
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
-BEGIN:VEVENT
-UID:25544-seattle-2026-12-30T13@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20261230T132606Z
-DTEND:20261230T132742Z
-SUMMARY:Space station over Seattle
-DESCRIPTION:Look south-east. 2 minutes in view\, up to 26° high in the s
- outh-east\, gone in the south-east.\nBrighter than any star\, if the sky 
- is clear.\nhttps://skyport.space/iss/seattle
-LOCATION:Seattle
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Seattle
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
 END:VCALENDAR

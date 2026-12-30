@@ -8,9 +8,9 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-lucknow-2027-01-02T00@skyport.space
-DTSTAMP:20261230T131827Z
+DTSTAMP:20261230T203134Z
 DTSTART:20270102T001704Z
-DTEND:20270102T002216Z
+DTEND:20270102T002212Z
 SUMMARY:Space station over Lucknow
 DESCRIPTION:Look north. 5 minutes in view\, up to 45° high in the north-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-lucknow-2027-01-04T00@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270104T001754Z
-DTEND:20270104T002150Z
+DTSTAMP:20261230T203134Z
+DTSTART:20270104T001750Z
+DTEND:20270104T002146Z
 SUMMARY:Space station over Lucknow
 DESCRIPTION:Look west. 4 minutes in view\, up to 38° high in the south-w
  est\, gone in the south.\nVery bright\, more than any star\, if the sky i
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-lucknow-2027-01-04T23@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270104T233156Z
-DTEND:20270104T233336Z
+DTSTAMP:20261230T203134Z
+DTSTART:20270104T233148Z
+DTEND:20270104T233328Z
 SUMMARY:Space station over Lucknow
-DESCRIPTION:Look south-east. 2 minutes in view\, up to 29° high in the s
+DESCRIPTION:Look south-east. 2 minutes in view\, up to 28° high in the s
  outh-east\, gone in the south-east.\nBrighter than any star\, if the sky 
  is clear.\nhttps://skyport.space/iss/lucknow
 LOCATION:Lucknow
@@ -59,11 +59,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-lucknow-2027-01-06T13@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270106T133856Z
-DTEND:20270106T134052Z
+DTSTAMP:20261230T203134Z
+DTSTART:20270106T133844Z
+DTEND:20270106T134040Z
 SUMMARY:Space station over Lucknow
-DESCRIPTION:Look south-west. 2 minutes in view\, up to 30° high in the s
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 31° high in the s
  outh\, gone in the south.\nBrighter than any star\, if the sky is clear.\
  nhttps://skyport.space/iss/lucknow
 LOCATION:Lucknow
@@ -76,11 +76,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-lucknow-2027-01-08T13@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270108T133838Z
-DTEND:20270108T134150Z
+DTSTAMP:20261230T203134Z
+DTSTART:20270108T133818Z
+DTEND:20270108T134130Z
 SUMMARY:Space station over Lucknow
-DESCRIPTION:Look south-west. 3 minutes in view\, up to 36° high in the n
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 37° high in the n
  orth-west\, gone in the north-west.\nBrighter than any star\, if the sky 
  is clear.\nhttps://skyport.space/iss/lucknow
 LOCATION:Lucknow
@@ -93,11 +93,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-lucknow-2027-01-09T12@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270109T124952Z
-DTEND:20270109T125540Z
+DTSTAMP:20261230T203134Z
+DTSTART:20270109T124930Z
+DTEND:20270109T125518Z
 SUMMARY:Space station over Lucknow
-DESCRIPTION:Look south-west. 6 minutes in view\, up to 80° high in the n
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 81° high in the n
  orth-west\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/lucknow
 LOCATION:Lucknow

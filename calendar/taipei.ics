@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-taipei-2026-12-31T21@skyport.space
-DTSTAMP:20261230T131832Z
+DTSTAMP:20261230T203141Z
 DTSTART:20261231T215804Z
 DTEND:20261231T220408Z
 SUMMARY:Space station over Taipei
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-taipei-2027-01-02T21@skyport.space
-DTSTAMP:20261230T131832Z
-DTSTART:20270102T215804Z
-DTEND:20270102T220404Z
+DTSTAMP:20261230T203141Z
+DTSTART:20270102T215802Z
+DTEND:20270102T220358Z
 SUMMARY:Space station over Taipei
 DESCRIPTION:Look north-west. 6 minutes in view\, up to 51° high in the s
  outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-taipei-2027-01-03T21@skyport.space
-DTSTAMP:20261230T131832Z
-DTSTART:20270103T211202Z
-DTEND:20270103T211542Z
+DTSTAMP:20261230T203141Z
+DTSTART:20270103T211156Z
+DTEND:20270103T211536Z
 SUMMARY:Space station over Taipei
-DESCRIPTION:Look north. 4 minutes in view\, up to 68° high in the north-
+DESCRIPTION:Look north. 4 minutes in view\, up to 67° high in the north-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/taipei
 LOCATION:Taipei
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-taipei-2027-01-06T10@skyport.space
-DTSTAMP:20261230T131832Z
-DTSTART:20270106T103216Z
-DTEND:20270106T103500Z
+DTSTAMP:20261230T203141Z
+DTSTART:20270106T103204Z
+DTEND:20270106T103448Z
 SUMMARY:Space station over Taipei
 DESCRIPTION:Look south. 3 minutes in view\, up to 26° high in the south-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
@@ -76,11 +76,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-taipei-2027-01-08T10@skyport.space
-DTSTAMP:20261230T131832Z
-DTSTART:20270108T103122Z
-DTEND:20270108T103558Z
+DTSTAMP:20261230T203141Z
+DTSTART:20270108T103100Z
+DTEND:20270108T103536Z
 SUMMARY:Space station over Taipei
-DESCRIPTION:Look south-west. 5 minutes in view\, up to 67° high in the n
+DESCRIPTION:Look south-west. 5 minutes in view\, up to 68° high in the n
  orth-west\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/taipei
 LOCATION:Taipei
@@ -93,11 +93,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-taipei-2027-01-09T09@skyport.space
-DTSTAMP:20261230T131832Z
-DTSTART:20270109T094556Z
-DTEND:20270109T094924Z
+DTSTAMP:20261230T203141Z
+DTSTART:20270109T094554Z
+DTEND:20270109T094902Z
 SUMMARY:Space station over Taipei
-DESCRIPTION:Look south-east. 3 minutes in view\, up to 52° high in the s
+DESCRIPTION:Look south-east. 3 minutes in view\, up to 51° high in the s
  outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/taipei
 LOCATION:Taipei

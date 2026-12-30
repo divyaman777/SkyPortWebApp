@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-cairo-2027-01-01T04@skyport.space
-DTSTAMP:20261230T131829Z
+DTSTAMP:20261230T203137Z
 DTSTART:20270101T040904Z
 DTEND:20270101T041524Z
 SUMMARY:Space station over Cairo
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-cairo-2027-01-02T03@skyport.space
-DTSTAMP:20261230T131829Z
-DTSTART:20270102T032258Z
-DTEND:20270102T032658Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270102T032254Z
+DTEND:20270102T032654Z
 SUMMARY:Space station over Cairo
 DESCRIPTION:Look north. 4 minutes in view\, up to 52° high in the north-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
@@ -42,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-cairo-2027-01-04T03@skyport.space
-DTSTAMP:20261230T131829Z
-DTSTART:20270104T032346Z
-DTEND:20270104T032626Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270104T032338Z
+DTEND:20270104T032622Z
 SUMMARY:Space station over Cairo
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 35° high in the s
  outh-west\, gone in the south.\nVery bright\, more than any star\, if the
@@ -59,12 +59,29 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-cairo-2027-01-08T16@skyport.space
-DTSTAMP:20261230T131829Z
-DTSTART:20270108T164418Z
-DTEND:20270108T164738Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270108T164400Z
+DTEND:20270108T164720Z
 SUMMARY:Space station over Cairo
-DESCRIPTION:Look south-west. 3 minutes in view\, up to 78° high in the n
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 79° high in the n
  orth-west\, gone in the north-west.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/cairo
+LOCATION:Cairo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Cairo
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-cairo-2027-01-09T15@skyport.space
+DTSTAMP:20261230T203137Z
+DTSTART:20270109T155530Z
+DTEND:20270109T160110Z
+SUMMARY:Space station over Cairo
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 47° high in the s
+ outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/cairo
 LOCATION:Cairo
 TRANSP:TRANSPARENT

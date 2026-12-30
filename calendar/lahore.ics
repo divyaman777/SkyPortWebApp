@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-lahore-2027-01-01T01@skyport.space
-DTSTAMP:20261230T131830Z
+DTSTAMP:20261230T203138Z
 DTSTART:20270101T010314Z
 DTEND:20270101T010850Z
 SUMMARY:Space station over Lahore
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-lahore-2027-01-02T00@skyport.space
-DTSTAMP:20261230T131830Z
+DTSTAMP:20261230T203138Z
 DTSTART:20270102T001704Z
-DTEND:20270102T002012Z
+DTEND:20270102T002008Z
 SUMMARY:Space station over Lahore
 DESCRIPTION:Look north-east. 3 minutes in view\, up to 41° high in the n
  orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-lahore-2027-01-04T00@skyport.space
-DTSTAMP:20261230T131830Z
-DTSTART:20270104T001754Z
-DTEND:20270104T002002Z
+DTSTAMP:20261230T203138Z
+DTSTART:20270104T001750Z
+DTEND:20270104T001954Z
 SUMMARY:Space station over Lahore
-DESCRIPTION:Look south. 2 minutes in view\, up to 34° high in the south\
+DESCRIPTION:Look south. 2 minutes in view\, up to 33° high in the south\
  , gone in the south-east.\nBrighter than any star\, if the sky is clear.\
  nhttps://skyport.space/iss/lahore
 LOCATION:Lahore
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-lahore-2027-01-08T13@skyport.space
-DTSTAMP:20261230T131830Z
-DTSTART:20270108T133822Z
-DTEND:20270108T134150Z
+DTSTAMP:20261230T203138Z
+DTSTART:20270108T133804Z
+DTEND:20270108T134128Z
 SUMMARY:Space station over Lahore
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 51° high in the s
  outh-east\, gone in the south-east.\nVery bright\, more than any star\, i

@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-san-diego-2026-12-31T14@skyport.space
-DTSTAMP:20261230T131827Z
+DTSTAMP:20261230T203134Z
 DTSTART:20261231T141248Z
 DTEND:20261231T141912Z
 SUMMARY:Space station over San Diego
@@ -25,8 +25,8 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-diego-2027-01-01T13@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270101T132638Z
+DTSTAMP:20261230T203134Z
+DTSTART:20270101T132634Z
 DTEND:20270101T133050Z
 SUMMARY:Space station over San Diego
 DESCRIPTION:Look north-west. 4 minutes in view\, up to 71° high in the n
@@ -42,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-diego-2027-01-03T13@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270103T132722Z
-DTEND:20270103T133006Z
+DTSTAMP:20261230T203134Z
+DTSTART:20270103T132716Z
+DTEND:20270103T133004Z
 SUMMARY:Space station over San Diego
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 29° high in the s
  outh-west\, gone in the south.\nVery bright\, more than any star\, if the
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-diego-2027-01-08T02@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270108T024914Z
-DTEND:20270108T025118Z
+DTSTAMP:20261230T203134Z
+DTSTART:20270108T024856Z
+DTEND:20270108T025100Z
 SUMMARY:Space station over San Diego
 DESCRIPTION:Look south-west. 2 minutes in view\, up to 34° high in the s
  outh-west\, gone in the south-west.\nBrighter than any star\, if the sky 
@@ -76,11 +76,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-diego-2027-01-09T02@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270109T020104Z
-DTEND:20270109T020512Z
+DTSTAMP:20261230T203134Z
+DTSTART:20270109T020042Z
+DTEND:20270109T020450Z
 SUMMARY:Space station over San Diego
-DESCRIPTION:Look south. 4 minutes in view\, up to 32° high in the south-
+DESCRIPTION:Look south. 4 minutes in view\, up to 31° high in the south-
  east\, gone in the east.\nVery bright\, more than any star\, if the sky i
  s clear.\nhttps://skyport.space/iss/san-diego
 LOCATION:San Diego

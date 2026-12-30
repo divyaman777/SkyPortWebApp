@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-singapore-2027-01-01T12@skyport.space
-DTSTAMP:20261230T131831Z
+DTSTAMP:20261230T203140Z
 DTSTART:20270101T124934Z
 DTEND:20270101T125130Z
 SUMMARY:Space station over Singapore
@@ -25,8 +25,8 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-singapore-2027-01-02T12@skyport.space
-DTSTAMP:20261230T131831Z
-DTSTART:20270102T120134Z
+DTSTAMP:20261230T203140Z
+DTSTART:20270102T120130Z
 DTEND:20270102T120534Z
 SUMMARY:Space station over Singapore
 DESCRIPTION:Look south. 4 minutes in view\, up to 28° high in the south-
@@ -42,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-singapore-2027-01-04T12@skyport.space
-DTSTAMP:20261230T131831Z
-DTSTART:20270104T120056Z
-DTEND:20270104T120644Z
+DTSTAMP:20261230T203140Z
+DTSTART:20270104T120048Z
+DTEND:20270104T120640Z
 SUMMARY:Space station over Singapore
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 47° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
@@ -59,11 +59,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-singapore-2027-01-08T22@skyport.space
-DTSTAMP:20261230T131831Z
-DTSTART:20270108T220112Z
-DTEND:20270108T220516Z
+DTSTAMP:20261230T203140Z
+DTSTART:20270108T220050Z
+DTEND:20270108T220454Z
 SUMMARY:Space station over Singapore
-DESCRIPTION:Look north-west. 4 minutes in view\, up to 67° high in the s
+DESCRIPTION:Look north-west. 4 minutes in view\, up to 68° high in the s
  outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/singapore
 LOCATION:Singapore

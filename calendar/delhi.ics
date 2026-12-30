@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-delhi-2027-01-01T01@skyport.space
-DTSTAMP:20261230T131826Z
-DTSTART:20270101T010318Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270101T010314Z
 DTEND:20270101T010950Z
 SUMMARY:Space station over Delhi
 DESCRIPTION:Look north-west. 7 minutes in view\, up to 81° high in the n
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-delhi-2027-01-02T00@skyport.space
-DTSTAMP:20261230T131826Z
+DTSTAMP:20261230T203133Z
 DTSTART:20270102T001704Z
-DTEND:20270102T002112Z
+DTEND:20270102T002108Z
 SUMMARY:Space station over Delhi
 DESCRIPTION:Look north. 4 minutes in view\, up to 37° high in the north-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
@@ -42,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-delhi-2027-01-04T00@skyport.space
-DTSTAMP:20261230T131826Z
-DTSTART:20270104T001754Z
-DTEND:20270104T002102Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270104T001750Z
+DTEND:20270104T002054Z
 SUMMARY:Space station over Delhi
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 50° high in the s
  outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-delhi-2027-01-08T13@skyport.space
-DTSTAMP:20261230T131826Z
-DTSTART:20270108T133810Z
-DTEND:20270108T134150Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270108T133752Z
+DTEND:20270108T134128Z
 SUMMARY:Space station over Delhi
 DESCRIPTION:Look south-west. 4 minutes in view\, up to 75° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
@@ -76,11 +76,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-delhi-2027-01-09T12@skyport.space
-DTSTAMP:20261230T131826Z
-DTSTART:20270109T124948Z
-DTEND:20270109T125540Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270109T124922Z
+DTEND:20270109T125518Z
 SUMMARY:Space station over Delhi
-DESCRIPTION:Look south-west. 6 minutes in view\, up to 49° high in the s
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 48° high in the s
  outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/delhi
 LOCATION:Delhi

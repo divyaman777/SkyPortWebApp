@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-washington-2026-12-31T11@skyport.space
-DTSTAMP:20261230T131827Z
+DTSTAMP:20261230T203135Z
 DTSTART:20261231T110656Z
 DTEND:20261231T111116Z
 SUMMARY:Space station over Washington
@@ -25,11 +25,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-washington-2027-01-01T10@skyport.space
-DTSTAMP:20261230T131827Z
+DTSTAMP:20261230T203135Z
 DTSTART:20270101T102046Z
-DTEND:20270101T102258Z
+DTEND:20270101T102254Z
 SUMMARY:Space station over Washington
-DESCRIPTION:Look south-east. 2 minutes in view\, up to 39° high in the s
+DESCRIPTION:Look south-east. 2 minutes in view\, up to 38° high in the s
  outh-east\, gone in the south-east.\nBrighter than any star\, if the sky 
  is clear.\nhttps://skyport.space/iss/washington
 LOCATION:Washington

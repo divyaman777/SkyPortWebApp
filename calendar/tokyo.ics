@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-tokyo-2026-12-30T21@skyport.space
-DTSTAMP:20261230T131832Z
+DTSTAMP:20261230T203141Z
 DTSTART:20261230T211042Z
 DTEND:20261230T211658Z
 SUMMARY:Space station over Tokyo
@@ -25,7 +25,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-tokyo-2026-12-31T20@skyport.space
-DTSTAMP:20261230T131832Z
+DTSTAMP:20261230T203141Z
 DTSTART:20261231T202428Z
 DTEND:20261231T202840Z
 SUMMARY:Space station over Tokyo
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-tokyo-2027-01-01T19@skyport.space
-DTSTAMP:20261230T131832Z
-DTSTART:20270101T193820Z
-DTEND:20270101T194004Z
+DTSTAMP:20261230T203141Z
+DTSTART:20270101T193816Z
+DTEND:20270101T194000Z
 SUMMARY:Space station over Tokyo
-DESCRIPTION:Look east. 2 minutes in view\, up to 26° high in the east\, 
+DESCRIPTION:Look east. 2 minutes in view\, up to 27° high in the east\, 
  gone in the east.\nAs bright as the brightest stars\, if the sky is clear
  .\nhttps://skyport.space/iss/tokyo
 LOCATION:Tokyo
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-tokyo-2027-01-02T20@skyport.space
-DTSTAMP:20261230T131832Z
-DTSTART:20270102T202508Z
-DTEND:20270102T202756Z
+DTSTAMP:20261230T203141Z
+DTSTART:20270102T202504Z
+DTEND:20270102T202752Z
 SUMMARY:Space station over Tokyo
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 28° high in the s
  outh-west\, gone in the south.\nVery bright\, more than any star\, if the
@@ -76,11 +76,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-tokyo-2027-01-09T09@skyport.space
-DTSTAMP:20261230T131832Z
-DTSTART:20270109T094748Z
-DTEND:20270109T094952Z
+DTSTAMP:20261230T203141Z
+DTSTART:20270109T094726Z
+DTEND:20270109T094926Z
 SUMMARY:Space station over Tokyo
-DESCRIPTION:Look south-west. 2 minutes in view\, up to 35° high in the s
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 34° high in the s
  outh-west\, gone in the south-west.\nBrighter than any star\, if the sky 
  is clear.\nhttps://skyport.space/iss/tokyo
 LOCATION:Tokyo

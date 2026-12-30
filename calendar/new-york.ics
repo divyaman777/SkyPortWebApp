@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-new-york-2026-12-31T11@skyport.space
-DTSTAMP:20261230T131826Z
+DTSTAMP:20261230T203133Z
 DTSTART:20261231T110656Z
 DTEND:20261231T111104Z
 SUMMARY:Space station over New York
@@ -25,11 +25,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-new-york-2027-01-01T10@skyport.space
-DTSTAMP:20261230T131826Z
+DTSTAMP:20261230T203133Z
 DTSTART:20270101T102046Z
 DTEND:20270101T102302Z
 SUMMARY:Space station over New York
-DESCRIPTION:Look south. 2 minutes in view\, up to 38° high in the south\
+DESCRIPTION:Look south. 2 minutes in view\, up to 37° high in the south\
  , gone in the south-east.\nVery bright\, more than any star\, if the sky 
  is clear.\nhttps://skyport.space/iss/new-york
 LOCATION:New York

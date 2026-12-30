@@ -8,9 +8,9 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-lyon-2026-12-31T04@skyport.space
-DTSTAMP:20261230T131833Z
+DTSTAMP:20261230T203142Z
 DTSTART:20261231T045518Z
-DTEND:20261231T045654Z
+DTEND:20261231T045650Z
 SUMMARY:Space station over Lyon
 DESCRIPTION:Look south-east. 2 minutes in view\, up to 25° high in the s
  outh-east\, gone in the south-east.\nBrighter than any star\, if the sky 

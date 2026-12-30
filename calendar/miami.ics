@@ -8,11 +8,11 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-miami-2027-01-02T11@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270102T110734Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270102T110730Z
 DTEND:20270102T111302Z
 SUMMARY:Space station over Miami
-DESCRIPTION:Look north-west. 5 minutes in view\, up to 67° high in the n
+DESCRIPTION:Look north-west. 6 minutes in view\, up to 67° high in the n
  orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/miami
 LOCATION:Miami
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-miami-2027-01-03T10@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270103T102130Z
-DTEND:20270103T102418Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270103T102124Z
+DTEND:20270103T102412Z
 SUMMARY:Space station over Miami
 DESCRIPTION:Look north-east. 3 minutes in view\, up to 31° high in the n
  orth-east\, gone in the east.\nBrighter than any star\, if the sky is cle
@@ -42,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-miami-2027-01-04T11@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270104T110826Z
-DTEND:20270104T111214Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270104T110818Z
+DTEND:20270104T111206Z
 SUMMARY:Space station over Miami
 DESCRIPTION:Look west. 4 minutes in view\, up to 26° high in the south-w
  est\, gone in the south.\nVery bright\, more than any star\, if the sky i
@@ -59,11 +59,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-miami-2027-01-05T10@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270105T102228Z
-DTEND:20270105T102416Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270105T102222Z
+DTEND:20270105T102406Z
 SUMMARY:Space station over Miami
-DESCRIPTION:Look south. 2 minutes in view\, up to 29° high in the south\
+DESCRIPTION:Look south. 2 minutes in view\, up to 28° high in the south\
  , gone in the south-east.\nBrighter than any star\, if the sky is clear.\
  nhttps://skyport.space/iss/miami
 LOCATION:Miami
@@ -76,11 +76,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-miami-2027-01-07T00@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270107T002904Z
-DTEND:20270107T003124Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270107T002848Z
+DTEND:20270107T003112Z
 SUMMARY:Space station over Miami
-DESCRIPTION:Look south-west. 2 minutes in view\, up to 43° high in the s
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 44° high in the s
  outh-west\, gone in the south-west.\nBrighter than any star\, if the sky 
  is clear.\nhttps://skyport.space/iss/miami
 LOCATION:Miami
@@ -93,11 +93,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-miami-2027-01-07T23@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270107T234044Z
-DTEND:20270107T234524Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270107T234026Z
+DTEND:20270107T234510Z
 SUMMARY:Space station over Miami
-DESCRIPTION:Look south. 5 minutes in view\, up to 43° high in the south-
+DESCRIPTION:Look south. 5 minutes in view\, up to 42° high in the south-
  east\, gone in the east.\nVery bright\, more than any star\, if the sky i
  s clear.\nhttps://skyport.space/iss/miami
 LOCATION:Miami

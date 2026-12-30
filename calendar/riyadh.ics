@@ -8,9 +8,9 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-riyadh-2027-01-03T02@skyport.space
-DTSTAMP:20261230T131830Z
-DTSTART:20270103T023650Z
-DTEND:20270103T024206Z
+DTSTAMP:20261230T203139Z
+DTSTART:20270103T023646Z
+DTEND:20270103T024202Z
 SUMMARY:Space station over Riyadh
 DESCRIPTION:Look north-west. 5 minutes in view\, up to 86° high in the n
  orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-riyadh-2027-01-04T01@skyport.space
-DTSTAMP:20261230T131830Z
-DTSTART:20270104T015050Z
-DTEND:20270104T015326Z
+DTSTAMP:20261230T203139Z
+DTSTART:20270104T015044Z
+DTEND:20270104T015320Z
 SUMMARY:Space station over Riyadh
 DESCRIPTION:Look east. 3 minutes in view\, up to 35° high in the east\, 
  gone in the south-east.\nBrighter than any star\, if the sky is clear.\nh
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-riyadh-2027-01-07T15@skyport.space
-DTSTAMP:20261230T131830Z
-DTSTART:20270107T155744Z
-DTEND:20270107T160044Z
+DTSTAMP:20261230T203139Z
+DTSTART:20270107T155726Z
+DTEND:20270107T160030Z
 SUMMARY:Space station over Riyadh
-DESCRIPTION:Look south-west. 3 minutes in view\, up to 47° high in the n
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 48° high in the n
  orth-west\, gone in the north-west.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/riyadh
 LOCATION:Riyadh
@@ -59,11 +59,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-riyadh-2027-01-08T15@skyport.space
-DTSTAMP:20261230T131830Z
-DTSTART:20270108T150906Z
-DTEND:20270108T151442Z
+DTSTAMP:20261230T203139Z
+DTSTART:20270108T150848Z
+DTEND:20270108T151424Z
 SUMMARY:Space station over Riyadh
-DESCRIPTION:Look south-west. 6 minutes in view\, up to 74° high in the s
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 73° high in the s
  outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/riyadh
 LOCATION:Riyadh

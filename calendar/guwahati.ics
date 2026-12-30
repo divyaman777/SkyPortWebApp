@@ -8,9 +8,9 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-guwahati-2027-01-02T23@skyport.space
-DTSTAMP:20261230T131830Z
-DTSTART:20270102T233058Z
-DTEND:20270102T233546Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270102T233054Z
+DTEND:20270102T233542Z
 SUMMARY:Space station over Guwahati
 DESCRIPTION:Look north-west. 5 minutes in view\, up to 78° high in the n
  orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -25,11 +25,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-guwahati-2027-01-03T22@skyport.space
-DTSTAMP:20261230T131830Z
-DTSTART:20270103T224500Z
-DTEND:20270103T224704Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270103T224452Z
+DTEND:20270103T224700Z
 SUMMARY:Space station over Guwahati
-DESCRIPTION:Look east. 2 minutes in view\, up to 28° high in the east\, 
+DESCRIPTION:Look east. 2 minutes in view\, up to 29° high in the east\, 
  gone in the south-east.\nAs bright as the brightest stars\, if the sky is
   clear.\nhttps://skyport.space/iss/guwahati
 LOCATION:Guwahati
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-guwahati-2027-01-07T12@skyport.space
-DTSTAMP:20261230T131830Z
-DTSTART:20270107T125156Z
-DTEND:20270107T125452Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270107T125140Z
+DTEND:20270107T125436Z
 SUMMARY:Space station over Guwahati
-DESCRIPTION:Look south-west. 3 minutes in view\, up to 66° high in the w
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 67° high in the w
  est\, gone in the west.\nVery bright\, more than any star\, if the sky is
   clear.\nhttps://skyport.space/iss/guwahati
 LOCATION:Guwahati
@@ -59,11 +59,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-guwahati-2027-01-08T12@skyport.space
-DTSTAMP:20261230T131830Z
-DTSTART:20270108T120334Z
-DTEND:20270108T120854Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270108T120314Z
+DTEND:20270108T120834Z
 SUMMARY:Space station over Guwahati
-DESCRIPTION:Look south. 5 minutes in view\, up to 45° high in the south-
+DESCRIPTION:Look south. 5 minutes in view\, up to 44° high in the south-
  east\, gone in the north-east.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/guwahati
 LOCATION:Guwahati

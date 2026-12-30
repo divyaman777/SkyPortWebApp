@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Denver
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-denver-2026-12-30T13@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20261230T132606Z
-DTEND:20261230T133130Z
-SUMMARY:Space station over Denver
-DESCRIPTION:Look west. 5 minutes in view\, up to 38° high in the south-w
- est\, gone in the south-east.\nVery bright\, more than any star\, if the 
- sky is clear.\nhttps://skyport.space/iss/denver
-LOCATION:Denver
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Denver
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-denver-2026-12-31T12@skyport.space
-DTSTAMP:20261230T131827Z
+DTSTAMP:20261230T203134Z
 DTSTART:20261231T123952Z
 DTEND:20261231T124320Z
 SUMMARY:Space station over Denver

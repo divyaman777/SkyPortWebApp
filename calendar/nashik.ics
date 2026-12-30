@@ -8,9 +8,9 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-nashik-2027-01-03T01@skyport.space
-DTSTAMP:20261230T131828Z
-DTSTART:20270103T010414Z
-DTEND:20270103T011046Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270103T010410Z
+DTEND:20270103T011042Z
 SUMMARY:Space station over Nashik
 DESCRIPTION:Look north-west. 7 minutes in view\, up to 78° high in the n
  orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-nashik-2027-01-04T00@skyport.space
-DTSTAMP:20261230T131828Z
-DTSTART:20270104T001756Z
-DTEND:20270104T002200Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270104T001748Z
+DTEND:20270104T002156Z
 SUMMARY:Space station over Nashik
 DESCRIPTION:Look north. 4 minutes in view\, up to 32° high in the north-
  east\, gone in the south-east.\nBrighter than any star\, if the sky is cl
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-nashik-2027-01-05T14@skyport.space
-DTSTAMP:20261230T131828Z
-DTSTART:20270105T142444Z
-DTEND:20270105T142644Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270105T142434Z
+DTEND:20270105T142638Z
 SUMMARY:Space station over Nashik
-DESCRIPTION:Look south-west. 2 minutes in view\, up to 33° high in the s
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 35° high in the s
  outh-west\, gone in the south-west.\nBrighter than any star\, if the sky 
  is clear.\nhttps://skyport.space/iss/nashik
 LOCATION:Nashik
@@ -59,11 +59,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-nashik-2027-01-06T00@skyport.space
-DTSTAMP:20261230T131828Z
-DTSTART:20270106T001858Z
-DTEND:20270106T002154Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270106T001846Z
+DTEND:20270106T002142Z
 SUMMARY:Space station over Nashik
-DESCRIPTION:Look south-west. 3 minutes in view\, up to 46° high in the s
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 47° high in the s
  outh-west\, gone in the south.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/nashik
 LOCATION:Nashik
@@ -76,11 +76,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-nashik-2027-01-06T13@skyport.space
-DTSTAMP:20261230T131828Z
-DTSTART:20270106T133630Z
-DTEND:20270106T134050Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270106T133614Z
+DTEND:20270106T134038Z
 SUMMARY:Space station over Nashik
-DESCRIPTION:Look south. 4 minutes in view\, up to 42° high in the south-
+DESCRIPTION:Look south. 4 minutes in view\, up to 41° high in the south-
  east\, gone in the east.\nVery bright\, more than any star\, if the sky i
  s clear.\nhttps://skyport.space/iss/nashik
 LOCATION:Nashik
@@ -93,11 +93,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-nashik-2027-01-08T13@skyport.space
-DTSTAMP:20261230T131828Z
-DTSTART:20270108T133608Z
-DTEND:20270108T134148Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270108T133544Z
+DTEND:20270108T134128Z
 SUMMARY:Space station over Nashik
-DESCRIPTION:Look south-west. 6 minutes in view\, up to 37° high in the n
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 38° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/nashik
 LOCATION:Nashik

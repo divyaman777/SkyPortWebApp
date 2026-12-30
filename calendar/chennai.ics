@@ -8,9 +8,9 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-chennai-2027-01-04T00@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270104T001830Z
-DTEND:20270104T002434Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270104T001826Z
+DTEND:20270104T002426Z
 SUMMARY:Space station over Chennai
 DESCRIPTION:Look north. 6 minutes in view\, up to 35° high in the north-
  east\, gone in the south-east.\nBrighter than any star\, if the sky is cl
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-chennai-2027-01-04T13@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270104T133622Z
-DTEND:20270104T133942Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270104T133614Z
+DTEND:20270104T133934Z
 SUMMARY:Space station over Chennai
 DESCRIPTION:Look south. 3 minutes in view\, up to 44° high in the south-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-chennai-2027-01-06T00@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270106T001856Z
-DTEND:20270106T002416Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270106T001844Z
+DTEND:20270106T002404Z
 SUMMARY:Space station over Chennai
-DESCRIPTION:Look north-west. 5 minutes in view\, up to 39° high in the s
+DESCRIPTION:Look north-west. 5 minutes in view\, up to 40° high in the s
  outh-west\, gone in the south.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/chennai
 LOCATION:Chennai
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-chennai-2027-01-06T13@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270106T133612Z
-DTEND:20270106T134052Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270106T133556Z
+DTEND:20270106T134040Z
 SUMMARY:Space station over Chennai
 DESCRIPTION:Look south-west. 5 minutes in view\, up to 32° high in the n
  orth-west\, gone in the north.\nBrighter than any star\, if the sky is cl
@@ -76,11 +76,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-chennai-2027-01-06T23@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270106T233302Z
-DTEND:20270106T233558Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270106T233250Z
+DTEND:20270106T233546Z
 SUMMARY:Space station over Chennai
-DESCRIPTION:Look east. 3 minutes in view\, up to 69° high in the east\, 
+DESCRIPTION:Look east. 3 minutes in view\, up to 67° high in the east\, 
  gone in the south-east.\nVery bright\, more than any star\, if the sky is
   clear.\nhttps://skyport.space/iss/chennai
 LOCATION:Chennai
@@ -93,9 +93,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-chennai-2027-01-07T12@skyport.space
-DTSTAMP:20261230T131827Z
-DTSTART:20270107T124946Z
-DTEND:20270107T125402Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270107T124948Z
+DTEND:20270107T125344Z
 SUMMARY:Space station over Chennai
 DESCRIPTION:Look south-west. 4 minutes in view\, up to 82° high in the n
  orth-west\, gone in the north-east.\nVery bright\, more than any star\, i

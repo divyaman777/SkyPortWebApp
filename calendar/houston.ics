@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-houston-2026-12-31T12@skyport.space
-DTSTAMP:20261230T131826Z
-DTSTART:20261231T124010Z
+DTSTAMP:20261230T203133Z
+DTSTART:20261231T124006Z
 DTEND:20261231T124642Z
 SUMMARY:Space station over Houston
 DESCRIPTION:Look north-west. 7 minutes in view\, up to 79° high in the n
@@ -25,13 +25,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-houston-2027-01-01T11@skyport.space
-DTSTAMP:20261230T131826Z
+DTSTAMP:20261230T203133Z
 DTSTART:20270101T115340Z
-DTEND:20270101T115804Z
+DTEND:20270101T115800Z
 SUMMARY:Space station over Houston
 DESCRIPTION:Look north. 4 minutes in view\, up to 37° high in the north-
- east\, gone in the south-east.\nVery bright\, more than any star\, if the
-  sky is clear.\nhttps://skyport.space/iss/houston
+ east\, gone in the east.\nVery bright\, more than any star\, if the sky i
+ s clear.\nhttps://skyport.space/iss/houston
 LOCATION:Houston
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-houston-2027-01-03T11@skyport.space
-DTSTAMP:20261230T131826Z
-DTSTART:20270103T115426Z
-DTEND:20270103T115758Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270103T115422Z
+DTEND:20270103T115750Z
 SUMMARY:Space station over Houston
-DESCRIPTION:Look west. 4 minutes in view\, up to 52° high in the south-w
+DESCRIPTION:Look west. 3 minutes in view\, up to 52° high in the south-w
  est\, gone in the south-east.\nVery bright\, more than any star\, if the 
  sky is clear.\nhttps://skyport.space/iss/houston
 LOCATION:Houston
@@ -59,11 +59,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-houston-2027-01-08T01@skyport.space
-DTSTAMP:20261230T131826Z
-DTSTART:20270108T011534Z
-DTEND:20270108T011822Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270108T011514Z
+DTEND:20270108T011802Z
 SUMMARY:Space station over Houston
-DESCRIPTION:Look south-west. 3 minutes in view\, up to 61° high in the s
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 60° high in the s
  outh-west\, gone in the south-west.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/houston
 LOCATION:Houston
@@ -76,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-houston-2027-01-09T00@skyport.space
-DTSTAMP:20261230T131826Z
-DTSTART:20270109T002718Z
-DTEND:20270109T003218Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270109T002656Z
+DTEND:20270109T003156Z
 SUMMARY:Space station over Houston
 DESCRIPTION:Look south. 5 minutes in view\, up to 36° high in the south-
  east\, gone in the east.\nVery bright\, more than any star\, if the sky i

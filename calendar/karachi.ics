@@ -8,9 +8,9 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-karachi-2027-01-03T01@skyport.space
-DTSTAMP:20261230T131830Z
-DTSTART:20270103T010354Z
-DTEND:20270103T010838Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270103T010352Z
+DTEND:20270103T010836Z
 SUMMARY:Space station over Karachi
 DESCRIPTION:Look north. 5 minutes in view\, up to 55° high in the north-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-karachi-2027-01-05T01@skyport.space
-DTSTAMP:20261230T131830Z
-DTSTART:20270105T010452Z
-DTEND:20270105T010800Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270105T010444Z
+DTEND:20270105T010752Z
 SUMMARY:Space station over Karachi
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 30° high in the s
  outh-west\, gone in the south.\nVery bright\, more than any star\, if the
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-karachi-2027-01-07T14@skyport.space
-DTSTAMP:20261230T131830Z
-DTSTART:20270107T142418Z
-DTEND:20270107T142750Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270107T142400Z
+DTEND:20270107T142732Z
 SUMMARY:Space station over Karachi
-DESCRIPTION:Look south-west. 4 minutes in view\, up to 77° high in the n
+DESCRIPTION:Look south-west. 4 minutes in view\, up to 78° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/karachi
 LOCATION:Karachi
@@ -59,11 +59,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-karachi-2027-01-08T13@skyport.space
-DTSTAMP:20261230T131830Z
-DTSTART:20270108T133556Z
-DTEND:20270108T134148Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270108T133538Z
+DTEND:20270108T134130Z
 SUMMARY:Space station over Karachi
-DESCRIPTION:Look south. 6 minutes in view\, up to 45° high in the south-
+DESCRIPTION:Look south. 6 minutes in view\, up to 44° high in the south-
  east\, gone in the north-east.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/karachi
 LOCATION:Karachi

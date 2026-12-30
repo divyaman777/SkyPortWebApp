@@ -8,9 +8,9 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-hyderabad-2027-01-04T00@skyport.space
-DTSTAMP:20261230T131826Z
-DTSTART:20270104T001754Z
-DTEND:20270104T002330Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270104T001748Z
+DTEND:20270104T002324Z
 SUMMARY:Space station over Hyderabad
 DESCRIPTION:Look north. 6 minutes in view\, up to 44° high in the north-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
@@ -25,11 +25,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-hyderabad-2027-01-06T00@skyport.space
-DTSTAMP:20261230T131826Z
-DTSTART:20270106T001856Z
-DTEND:20270106T002256Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270106T001844Z
+DTEND:20270106T002244Z
 SUMMARY:Space station over Hyderabad
-DESCRIPTION:Look west. 4 minutes in view\, up to 32° high in the south-w
+DESCRIPTION:Look west. 4 minutes in view\, up to 33° high in the south-w
  est\, gone in the south.\nVery bright\, more than any star\, if the sky i
  s clear.\nhttps://skyport.space/iss/hyderabad
 LOCATION:Hyderabad
@@ -42,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-hyderabad-2027-01-06T13@skyport.space
-DTSTAMP:20261230T131826Z
-DTSTART:20270106T133630Z
-DTEND:20270106T134050Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270106T133618Z
+DTEND:20270106T134038Z
 SUMMARY:Space station over Hyderabad
 DESCRIPTION:Look south-west. 4 minutes in view\, up to 71° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-hyderabad-2027-01-06T23@skyport.space
-DTSTAMP:20261230T131826Z
-DTSTART:20270106T233302Z
-DTEND:20270106T233450Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270106T233248Z
+DTEND:20270106T233432Z
 SUMMARY:Space station over Hyderabad
 DESCRIPTION:Look south-east. 2 minutes in view\, up to 30° high in the s
  outh-east\, gone in the south-east.\nBrighter than any star\, if the sky 
@@ -76,11 +76,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-hyderabad-2027-01-07T12@skyport.space
-DTSTAMP:20261230T131826Z
+DTSTAMP:20261230T203133Z
 DTSTART:20270107T125000Z
-DTEND:20270107T125432Z
+DTEND:20270107T125416Z
 SUMMARY:Space station over Hyderabad
-DESCRIPTION:Look south. 5 minutes in view\, up to 45° high in the south-
+DESCRIPTION:Look south. 4 minutes in view\, up to 45° high in the south-
  east\, gone in the north-east.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/hyderabad
 LOCATION:Hyderabad
@@ -93,13 +93,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-hyderabad-2027-01-09T12@skyport.space
-DTSTAMP:20261230T131826Z
-DTSTART:20270109T125112Z
-DTEND:20270109T125356Z
+DTSTAMP:20261230T203133Z
+DTSTART:20270109T125114Z
+DTEND:20270109T125334Z
 SUMMARY:Space station over Hyderabad
-DESCRIPTION:Look north-west. 3 minutes in view\, up to 33° high in the n
- orth-west\, gone in the north.\nBrighter than any star\, if the sky is cl
- ear.\nhttps://skyport.space/iss/hyderabad
+DESCRIPTION:Look north. 2 minutes in view\, up to 30° high in the north\
+ , gone in the north.\nBrighter than any star\, if the sky is clear.\nhttp
+ s://skyport.space/iss/hyderabad
 LOCATION:Hyderabad
 TRANSP:TRANSPARENT
 BEGIN:VALARM

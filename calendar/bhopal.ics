@@ -8,11 +8,11 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-bhopal-2027-01-01T01@skyport.space
-DTSTAMP:20261230T131828Z
-DTSTART:20270101T010434Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270101T010430Z
 DTEND:20270101T010710Z
 SUMMARY:Space station over Bhopal
-DESCRIPTION:Look north-west. 3 minutes in view\, up to 36° high in the n
+DESCRIPTION:Look north-west. 3 minutes in view\, up to 37° high in the n
  orth-east\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/bhopal
 LOCATION:Bhopal
@@ -25,11 +25,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-bhopal-2027-01-03T01@skyport.space
-DTSTAMP:20261230T131828Z
-DTSTART:20270103T010418Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270103T010414Z
 DTEND:20270103T010746Z
 SUMMARY:Space station over Bhopal
-DESCRIPTION:Look north-west. 3 minutes in view\, up to 41° high in the s
+DESCRIPTION:Look north-west. 4 minutes in view\, up to 41° high in the s
  outh-west\, gone in the south-west.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/bhopal
 LOCATION:Bhopal
@@ -42,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-bhopal-2027-01-04T00@skyport.space
-DTSTAMP:20261230T131828Z
-DTSTART:20270104T001756Z
-DTEND:20270104T002216Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270104T001750Z
+DTEND:20270104T002210Z
 SUMMARY:Space station over Bhopal
 DESCRIPTION:Look north-west. 4 minutes in view\, up to 82° high in the n
  orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -59,11 +59,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-bhopal-2027-01-06T13@skyport.space
-DTSTAMP:20261230T131828Z
-DTSTART:20270106T133740Z
-DTEND:20270106T134052Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270106T133726Z
+DTEND:20270106T134038Z
 SUMMARY:Space station over Bhopal
-DESCRIPTION:Look south-west. 3 minutes in view\, up to 48° high in the s
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 47° high in the s
  outh-east\, gone in the south-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/bhopal
 LOCATION:Bhopal
@@ -76,11 +76,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-bhopal-2027-01-08T13@skyport.space
-DTSTAMP:20261230T131828Z
-DTSTART:20270108T133722Z
-DTEND:20270108T134150Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270108T133704Z
+DTEND:20270108T134128Z
 SUMMARY:Space station over Bhopal
-DESCRIPTION:Look south-west. 4 minutes in view\, up to 35° high in the n
+DESCRIPTION:Look south-west. 4 minutes in view\, up to 36° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/bhopal
 LOCATION:Bhopal
@@ -93,11 +93,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-bhopal-2027-01-09T12@skyport.space
-DTSTAMP:20261230T131828Z
-DTSTART:20270109T124838Z
-DTEND:20270109T125514Z
+DTSTAMP:20261230T203135Z
+DTSTART:20270109T124814Z
+DTEND:20270109T125450Z
 SUMMARY:Space station over Bhopal
-DESCRIPTION:Look south-west. 7 minutes in view\, up to 81° high in the n
+DESCRIPTION:Look south-west. 7 minutes in view\, up to 82° high in the n
  orth-west\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/bhopal
 LOCATION:Bhopal

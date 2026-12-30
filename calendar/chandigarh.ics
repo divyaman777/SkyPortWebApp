@@ -8,9 +8,9 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-chandigarh-2027-01-01T01@skyport.space
-DTSTAMP:20261230T131829Z
-DTSTART:20270101T010316Z
-DTEND:20270101T010924Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270101T010312Z
+DTEND:20270101T010920Z
 SUMMARY:Space station over Chandigarh
 DESCRIPTION:Look north-west. 6 minutes in view\, up to 81° high in the s
  outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-chandigarh-2027-01-02T00@skyport.space
-DTSTAMP:20261230T131829Z
-DTSTART:20270102T001706Z
-DTEND:20270102T002050Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270102T001702Z
+DTEND:20270102T002046Z
 SUMMARY:Space station over Chandigarh
 DESCRIPTION:Look north. 4 minutes in view\, up to 47° high in the north-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
@@ -42,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-chandigarh-2027-01-04T00@skyport.space
-DTSTAMP:20261230T131829Z
-DTSTART:20270104T001754Z
-DTEND:20270104T002026Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270104T001748Z
+DTEND:20270104T002020Z
 SUMMARY:Space station over Chandigarh
 DESCRIPTION:Look south. 3 minutes in view\, up to 37° high in the south\
  , gone in the south.\nVery bright\, more than any star\, if the sky is cl
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-chandigarh-2027-01-08T13@skyport.space
-DTSTAMP:20261230T131829Z
-DTSTART:20270108T133830Z
-DTEND:20270108T134150Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270108T133810Z
+DTEND:20270108T134130Z
 SUMMARY:Space station over Chandigarh
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 78° high in the s
  outh-east\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -76,11 +76,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-chandigarh-2027-01-09T12@skyport.space
-DTSTAMP:20261230T131829Z
-DTSTART:20270109T125018Z
-DTEND:20270109T125542Z
+DTSTAMP:20261230T203137Z
+DTSTART:20270109T124952Z
+DTEND:20270109T125520Z
 SUMMARY:Space station over Chandigarh
-DESCRIPTION:Look south. 5 minutes in view\, up to 36° high in the south-
+DESCRIPTION:Look south. 5 minutes in view\, up to 35° high in the south-
  east\, gone in the east.\nVery bright\, more than any star\, if the sky i
  s clear.\nhttps://skyport.space/iss/chandigarh
 LOCATION:Chandigarh
