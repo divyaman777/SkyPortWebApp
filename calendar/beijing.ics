@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Beijing
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-beijing-2026-12-30T22@skyport.space
-DTSTAMP:20261230T203142Z
-DTSTART:20261230T224336Z
-DTEND:20261230T224844Z
-SUMMARY:Space station over Beijing
-DESCRIPTION:Look west. 5 minutes in view\, up to 28° high in the south-w
- est\, gone in the south.\nVery bright\, more than any star\, if the sky i
- s clear.\nhttps://skyport.space/iss/beijing
-LOCATION:Beijing
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Beijing
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-beijing-2026-12-31T21@skyport.space
-DTSTAMP:20261230T203142Z
+DTSTAMP:20261231T000327Z
 DTSTART:20261231T215722Z
 DTEND:20261231T220042Z
 SUMMARY:Space station over Beijing
