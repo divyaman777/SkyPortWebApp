@@ -53,25 +53,34 @@ export interface Shot extends FilmMoment {
   sun: THREE.Vector3;
 }
 
-const STACK_MIDDLE = 62;
-const BOOSTER_MIDDLE = 36;
-const SHIP_MIDDLE = 26;
+export const STACK_MIDDLE = 62;
+export const BOOSTER_MIDDLE = 36;
+export const SHIP_MIDDLE = 26;
 
 /** What the camera moves are worked out from. */
-interface Scene extends FilmMoment { booster: VehicleState; ship: VehicleState; sun: THREE.Vector3 }
+export interface Scene extends FilmMoment {
+  film: number;
+  date: Date;
+  booster: VehicleState;
+  ship: VehicleState;
+  padTurn: THREE.Quaternion;
+  sun: THREE.Vector3;
+}
+/** A camera, however its place was found. */
+export type Pose = Pick<Shot, 'eye' | 'target' | 'turn' | 'fov'>;
 
 const radians = THREE.MathUtils.degToRad;
 const vector = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 const degreesBetween = (a: THREE.Vector3, b: THREE.Vector3): number => THREE.MathUtils.radToDeg(a.angleTo(b));
 
 /** Seen from a compass direction, `distance` away along the ground. */
-const from = (azimuth: number, distance: number, height: number): THREE.Vector3 =>
+export const from = (azimuth: number, distance: number, height: number): THREE.Vector3 =>
   vector(Math.sin(radians(azimuth)) * distance, height, -Math.cos(radians(azimuth)) * distance);
 
-const middleOf = ({ base, axis }: VehicleState, up: number): THREE.Vector3 => base.clone().addScaledVector(axis, up);
+export const middleOf = ({ base, axis }: VehicleState, up: number): THREE.Vector3 => base.clone().addScaledVector(axis, up);
 
 /** Ahead, up and to the right of something that flies. */
-function directionsOf({ base, speed }: VehicleState): { ahead: THREE.Vector3; up: THREE.Vector3; right: THREE.Vector3 } {
+export function directionsOf({ base, speed }: VehicleState): { ahead: THREE.Vector3; up: THREE.Vector3; right: THREE.Vector3 } {
   const up = upAt(base);
   const ahead = speed.clone().addScaledVector(up, -speed.dot(up));
   if (ahead.lengthSq() < 1) ahead.set(1, 0, 0);
@@ -174,7 +183,7 @@ function onSunnySide(ship: VehicleState, sun: THREE.Vector3, [ahead, up, right]:
 
 // ─── The visitor's own cameras ───────────────────────────────
 
-const isShipsPart = ({ take }: FilmMoment): boolean => ['orbit', 're-entry', 'ship-catch'].includes(take.chapter);
+export const isShipsPart = ({ take }: FilmMoment): boolean => ['orbit', 're-entry', 'ship-catch'].includes(take.chapter);
 
 function chase(scene: Scene): View {
   const isShip = isShipsPart(scene);
@@ -247,32 +256,42 @@ export class Director {
     this.globe = new PadOnGlobe(flight.data.pad);
   }
 
-  /** @param aspect width of the screen by its height */
-  at(film: number, aspect: number, choice: CameraChoice = 'director', look: Look = newLook()): Shot {
+  /** @param states to be filled in; what is returned is only good until they are used again */
+  sceneAt(film: number, states = this.states): Scene {
     const moment = momentAt(film);
     const { mission } = moment;
     const date = this.flight.dateAt(mission);
-    const booster = this.flight.stateOf('booster', mission, this.states.booster);
-    const ship = this.flight.stateOf('ship', mission, this.states.ship);
     const padTurn = this.globe.turnAt(date);
-    const sun = PadOnGlobe.sunAt(date).applyQuaternion(padTurn.clone().invert());
-    const scene: Scene = { ...moment, booster, ship, sun };
-    const chosen = choice !== 'director' && isUseful(choice, scene) ? CHOSEN[choice](scene) : MOVES[moment.take.id](scene);
-    const view = turned(chosen, look);
-    const height = heightAt(view.eye);
-    const isOnSite = height < SITE_CEILING && Math.hypot(view.eye.x, view.eye.z) < SITE_REACH;
-    if (isOnSite && height < LOWEST_EYE) view.eye.y += LOWEST_EYE - height;
-    const up = view.up ?? upAt(view.eye);
-    const fov = lensFor(view, aspect);
     return {
-      ...moment, film, date, padTurn, sun, isOnSite, booster, ship,
-      eye: view.eye, target: view.target,
-      turn: makeRoom(new THREE.Quaternion().setFromRotationMatrix(matrix.lookAt(view.eye, view.target, up)), view.aside ?? 0, fov, aspect),
-      fov,
-      boosterHeight: this.flight.heightOf(booster.base),
-      shipHeight: this.flight.heightOf(ship.base),
-      isStacked: mission < this.flight.data.times.hotStaging,
+      ...moment, film, date, padTurn,
+      booster: this.flight.stateOf('booster', mission, states.booster),
+      ship: this.flight.stateOf('ship', mission, states.ship),
+      sun: PadOnGlobe.sunAt(date).applyQuaternion(padTurn.clone().invert()),
     };
+  }
+
+  /** The picture that a camera takes of a scene. */
+  shotOf(scene: Scene, pose: Pose): Shot {
+    const height = heightAt(pose.eye);
+    return {
+      ...scene, ...pose,
+      isOnSite: height < SITE_CEILING && Math.hypot(pose.eye.x, pose.eye.z) < SITE_REACH,
+      boosterHeight: this.flight.heightOf(scene.booster.base),
+      shipHeight: this.flight.heightOf(scene.ship.base),
+      isStacked: scene.mission < this.flight.data.times.hotStaging,
+    };
+  }
+
+  /** @param aspect width of the screen by its height */
+  at(film: number, aspect: number, choice: CameraChoice = 'director', look: Look = newLook()): Shot {
+    const scene = this.sceneAt(film);
+    const chosen = choice !== 'director' && isUseful(choice, scene) ? CHOSEN[choice](scene) : MOVES[scene.take.id](scene);
+    const { eye, target, up, aside = 0, ...view } = turned(chosen, look);
+    const height = heightAt(eye);
+    if (height < LOWEST_EYE && Math.hypot(eye.x, eye.z) < SITE_REACH) eye.y += LOWEST_EYE - height;
+    const fov = lensFor({ eye, target, ...view }, aspect);
+    const turn = new THREE.Quaternion().setFromRotationMatrix(matrix.lookAt(eye, target, up ?? upAt(eye)));
+    return this.shotOf(scene, { eye, target, turn: makeRoom(turn, aside, fov, aspect), fov });
   }
 }
 

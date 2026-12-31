@@ -12,6 +12,7 @@ import { latchFrameDate, setSimTimeOverride } from '@/lib/sim-clock';
 import { EARTH_RADIUS_KM, UNITS_PER_KM } from '@/lib/space-scale';
 import type { Shot } from '@/lib/starship/director';
 import type { PadOnGlobe } from '@/lib/starship/globe';
+import type { Reach } from '@/lib/vr/optics';
 import { earthCamera, releaseFrame, rideFrame, spaceCamera } from '../ride/ride-frame';
 import { frameState } from '../scene/frame-state';
 import { siteFrame } from '../sites/site-frame';
@@ -77,8 +78,11 @@ const TOWERS = { middle: new THREE.Vector3(183, 60, 30), distance: 380 };
 /** From the side, as this rocket is seen, a bank of clouds is flat sooner than from right above it. */
 const CLOUDS_COME = { from: 7, to: 30 }; // km
 
-/** @param height of the picture in CSS pixels */
-export function applyShot(shot: Shot, globe: PadOnGlobe, aspect: number, height: number, landSoftness = 1): void {
+/**
+ * @param height of the picture in CSS pixels
+ * @param nearest metres from the camera to the first thing that may stand there; left out: worked out from the subject, which it looks at
+ */
+export function applyShot(shot: Shot, globe: PadOnGlobe, aspect: number, height: number, landSoftness = 1, nearest?: number): void {
   stageFrame.shot = shot;
   setSimTimeOverride(shot.date);
   latchFrameDate();
@@ -111,13 +115,27 @@ export function applyShot(shot: Shot, globe: PadOnGlobe, aspect: number, height:
   stageCamera.position.copy(shot.eye).sub(stageFrame.origin);
   stageCamera.quaternion.copy(shot.turn);
   const distance = shot.eye.distanceTo(shot.target);
-  setLens(stageCamera, shot.fov, aspect, THREE.MathUtils.clamp(distance * 0.02, 0.3, 60), shot.isOnSite ? 300_000 : distance + 4000);
+  setLens(stageCamera, shot.fov, aspect, nearest ?? THREE.MathUtils.clamp(distance * 0.02, 0.3, 60), shot.isOnSite ? 300_000 : distance + 4000);
   if (!shot.isOnSite) return;
   // Far above the ground the rocket's own shadow has melted away; the tower's must not be cut off
   if (shot.target.y > SHADOWS_FOLLOW) siteFrame.target.copy(TOWERS.middle);
   else siteFrame.target.copy(shot.target);
   siteFrame.target.sub(stageFrame.origin);
   siteFrame.distance = shot.target.y > SHADOWS_FOLLOW ? TOWERS.distance : THREE.MathUtils.clamp(distance, 110, 420);
+}
+
+/** Lets the cameras see what one eye sees, after `applyShot`. @param aside metres from the middle between the eyes */
+export function lookWithEye({ left, right, up, down }: Reach, aside: number): void {
+  const { shot, origin } = stageFrame;
+  if (!shot) return;
+  // Next to the distance of the Earth and the stars the way between two eyes is nothing
+  stageCamera.position.set(aside, 0, 0).applyQuaternion(shot.turn).add(shot.eye).sub(origin);
+  for (const camera of [spaceCamera, earthCamera, stageCamera]) {
+    const { near, far } = camera;
+    camera.projectionMatrix.makePerspective(-left * near, right * near, up * near, -down * near, near, far);
+    camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+    camera.updateMatrixWorld();
+  }
 }
 
 export function leaveStage(): void {

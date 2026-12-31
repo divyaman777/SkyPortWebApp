@@ -19,7 +19,7 @@ export const CAMERAS: { id: CameraChoice; name: string; hint: string }[] = [
 interface MenuProps { label: string; icon: ReactNode; children: (close: () => void) => ReactNode }
 
 /** A round button that opens a small list above it. */
-function Menu({ label, icon, children }: MenuProps) {
+export function Menu({ label, icon, children }: MenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -45,12 +45,18 @@ function Menu({ label, icon, children }: MenuProps) {
   );
 }
 
-export function CameraMenu({ camera, onChoose }: { camera: CameraChoice; onChoose: (camera: CameraChoice) => void }) {
+/** @param onVr left out where nothing can be turned around */
+export function CameraMenu({ camera, onChoose, onVr }: { camera: CameraChoice; onChoose: (camera: CameraChoice) => void; onVr?: () => void }) {
   return (
     <Menu label="Choose a camera" icon={<SwitchCamera />}>
-      {close => CAMERAS.map(({ id, name, hint }) => (
-        <button key={id} aria-pressed={id === camera} onClick={() => { onChoose(id); close(); }}><b>{name}</b><span>{hint}</span></button>
-      ))}
+      {close => (
+        <>
+          {CAMERAS.map(({ id, name, hint }) => (
+            <button key={id} aria-pressed={id === camera} onClick={() => { onChoose(id); close(); }}><b>{name}</b><span>{hint}</span></button>
+          ))}
+          {onVr && <button onClick={() => { onVr(); close(); }}><b>In VR</b><span>Turn around, and see it all around you</span></button>}
+        </>
+      )}
     </Menu>
   );
 }
@@ -69,7 +75,7 @@ const TURN_PER_PIXEL = 0.0055;
 const [NEAREST, FARTHEST] = [2.6, 0.45]; // zoom
 
 /** One finger or the mouse turns the view, two fingers or the wheel bring it closer. */
-export function useLookAround({ look }: Pilot) {
+export function useLookAround({ look }: Pick<Pilot, 'look'>) {
   const fingers = useRef(new Map<number, { x: number; y: number }>());
   const zoom = (by: number) => { look.zoom = Math.min(NEAREST, Math.max(FARTHEST, look.zoom * by)); };
   const apart = () => {

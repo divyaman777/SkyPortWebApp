@@ -122,7 +122,8 @@ interface ControlsProps {
   player: RidePlayer;
   hasSound: boolean;
   onSoundToggle: () => void;
-  onPhoto: () => void;
+  /** Left out where no picture can be made. */
+  onPhoto?: () => void;
   onClose: () => void;
   guide?: FilmGuide;
   /** More buttons, between the sound and the camera. */
@@ -145,7 +146,7 @@ export function Controls({ player, hasSound, onSoundToggle, onPhoto, onClose, gu
           {hasSound ? <Volume2 /> : <VolumeX />}
         </button>
         {children}
-        <button className="ride-round" onClick={onPhoto} aria-label="Make a picture of this view"><Camera /></button>
+        {onPhoto && <button className="ride-round" onClick={onPhoto} aria-label="Make a picture of this view"><Camera /></button>}
       </div>
     </>
   );

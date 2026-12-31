@@ -145,7 +145,7 @@ const TOP = 100;
 const TAIL = 24; // metres behind the engines
 const WIDTH = 15;
 
-const [eye, sun, wind] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+const [sun, wind] = [new THREE.Vector3(), new THREE.Vector3()];
 const back = new THREE.Quaternion();
 
 export class Vapour {
@@ -154,12 +154,17 @@ export class Vapour {
   private readonly curtain;
   private readonly plumes;
   private readonly ways: Plume[] = [];
+  private readonly rocket = { base: new THREE.Vector3(), back: new THREE.Quaternion() };
 
   /** @param steps along each line of sight */
   constructor(steps: number) {
     this.curtain = volume(CURTAIN, steps, { uWind: vector(), uTanks: { value: TANKS.map(tank => new THREE.Vector4(...tank)) }, uFall: { value: 0 }, uReach: { value: 0 } });
     this.plumes = plumesAt(-1, 0, this.ways).map(() => volume(PLUME, steps, { uWay: { value: Array.from({ length: PLUME_POINTS }, () => new THREE.Vector4()) } }));
     this.root.add(this.curtain, ...this.plumes);
+    // Each eye looks from a place of its own
+    const eyeOf = (camera: THREE.Camera, { uEye }: Record<string, THREE.IUniform>): THREE.Vector3 => uEye.value.setFromMatrixPosition(camera.matrixWorld).sub(this.root.position);
+    this.curtain.onBeforeRender = (_, __, camera) => { eyeOf(camera, this.curtain.material.uniforms).sub(this.rocket.base).applyQuaternion(this.rocket.back); };
+    this.plumes.forEach(plume => { plume.onBeforeRender = (_, __, camera) => { eyeOf(camera, plume.material.uniforms); }; });
   }
 
   setLight({ sunlight, skylight }: SiteLight): void {
@@ -170,7 +175,7 @@ export class Vapour {
   }
 
   /** @param firelight what white paper close to the fire sends back */
-  show({ mission, booster, isOnSite, eye: from }: Shot, light: SiteLight, firelight: THREE.Vector3): void {
+  show({ mission, booster, isOnSite }: Shot, light: SiteLight, firelight: THREE.Vector3): void {
     const amount = isOnSite ? coldShare(mission) : 0;
     this.root.visible = amount > 0;
     if (!this.root.visible) return;
@@ -184,7 +189,8 @@ export class Vapour {
     uniforms.uMiddle.value.set(0, (low + high) / 2, 0);
     uniforms.uHalf.value.set(WIDTH / 2, (high - low) / 2, WIDTH / 2);
     back.copy(booster.turn).invert();
-    uniforms.uEye.value.copy(from).sub(booster.base).applyQuaternion(back);
+    this.rocket.base.copy(booster.base);
+    this.rocket.back.copy(back);
     uniforms.uSun.value.copy(sun.copy(light.sun).applyQuaternion(back));
     uniforms.uWind.value.copy(wind.copy(this.ways[0].wind).sub(booster.speed).applyQuaternion(back));
     // It keeps back a third of the speed of the air
@@ -205,7 +211,6 @@ export class Vapour {
       mesh.position.copy(own.uMiddle.value);
       mesh.scale.copy(own.uHalf.value).multiplyScalar(2);
       points.forEach((point, i) => own.uWay.value[i].copy(point));
-      own.uEye.value.copy(eye.copy(from));
       own.uSun.value.copy(light.sun);
       own.uSeconds.value = mission;
       own.uAmount.value = strength;

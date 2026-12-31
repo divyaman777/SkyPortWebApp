@@ -4,9 +4,10 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { preconnect } from 'react-dom';
-import { ChartSpline, Share2, X } from 'lucide-react';
+import { ChartSpline, RectangleGoggles, Share2, X } from 'lucide-react';
 import { useStudio } from '@/components/share/use-studio';
 import { trackStarship } from '@/lib/analytics';
+import { canPoint } from '@/lib/point/sensors';
 import { PHOTO_HOST } from '@/lib/ride/ground-loader';
 import { usePlayer } from '@/lib/ride/ride-player';
 import { rememberSound, wantsSound } from '@/lib/sound-consent';
@@ -28,6 +29,9 @@ import { loadSiteParts, type SiteParts } from './site';
 import { StarshipScene, type Pilot, type StarshipStage } from './starship-scene';
 import { Telemetry } from './telemetry';
 import { useDataDisplay } from './use-data-display';
+import { useVr } from './use-vr';
+import { VrChooser } from './vr-chooser';
+import { VrScreen } from './vr-screens';
 
 const SKIP_SECONDS = 5;
 const GUIDE: FilmGuide = { label: 'Place in the flight', marks: CHAPTERS.slice(1).map(({ from }) => from), nameAt: time => chapterAt(time).name };
@@ -105,8 +109,19 @@ export default function StarshipView() {
   const pilot = useMemo<Pilot>(() => ({ camera: 'director', look: newLook() }), []);
   const lookAround = useLookAround(pilot);
   const latest = useRef<Shot | null>(null);
+  const hadStarted = useRef(false);
+  const [isChoosingVr, setIsChoosingVr] = useState(false);
+  const vr = useVr({
+    onStart: () => {
+      setIsChoosingVr(false);
+      hadStarted.current = hasStarted;
+      setHasStarted(true);
+    },
+    onLeave: () => setHasStarted(hadStarted.current),
+  });
+  const { session, leave: leaveVr } = vr;
   const curtain = useRef<HTMLDivElement>(null);
-  const sound = useFlightSound(player, loaded?.flight ?? null, latest);
+  const sound = useFlightSound(session?.player ?? player, loaded?.flight ?? null, latest);
   const isFlying = hasStarted && isReady;
   const { studio, onStage, openStage, closeStage } = useStudio<StarshipStage>();
   const [sharing, setSharing] = useState<{ snapshot: Snapshot | null } | null>(null);
@@ -120,15 +135,22 @@ export default function StarshipView() {
   // Lifts off as soon as someone has asked for it and everything is there
   const hasLaunched = useRef(false);
   useEffect(() => {
-    if (!isFlying || hasLaunched.current) return;
+    if (!isFlying || session || hasLaunched.current) return;
     hasLaunched.current = true;
     trackStarship('launch');
     player.play();
-  }, [isFlying, player]);
+  }, [isFlying, session, player]);
+  // Without a viewer nothing has to be put on first
+  useEffect(() => { if (isFlying && session?.mode === 'window') session.player.play(); }, [isFlying, session]);
 
   const start = () => {
     sound.allow();
     setHasStarted(true);
+  };
+  const chooseVr = () => {
+    sound.allow();
+    player.pause();
+    setIsChoosingVr(true);
   };
   const chooseCamera = (next: CameraChoice) => {
     Object.assign(pilot, { camera: next });
@@ -154,45 +176,51 @@ export default function StarshipView() {
     latest.current = shot;
   }, [pilot]);
   // Nobody has to see how the land at the other end of a jump comes together
-  useEachFrame(() => { if (curtain.current) curtain.current.style.opacity = !isFlying || isOver ? '0' : player.isLanding ? '1' : String(1 - lightAt(player.shownTime)); });
+  useEachFrame(() => { if (curtain.current) curtain.current.style.opacity = !isFlying || isOver || session ? '0' : player.isLanding ? '1' : String(1 - lightAt(player.shownTime)); });
 
   useEffect(() => {
-    if (isSharing) return; // the studio has its own keys
+    if (isSharing) return; // it has its own keys
+    const current = session?.player ?? player;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') leave();
-      if (!isFlying || (e.target instanceof HTMLElement && e.target.closest('button, input'))) return;
+      if (e.key === 'Escape') {
+        if (session) leaveVr();
+        else if (isChoosingVr) setIsChoosingVr(false);
+        else leave();
+      }
+      if (!isFlying || isChoosingVr || session?.mode === 'viewer' || (e.target instanceof HTMLElement && e.target.closest('button, input'))) return;
       if (e.code === 'Space') {
         e.preventDefault();
-        if (player.getState().isPlaying) player.pause();
-        else player.play();
+        if (current.getState().isPlaying) current.pause();
+        else current.play();
       }
-      if (e.key === 'ArrowRight') player.seek(player.time + SKIP_SECONDS);
-      if (e.key === 'ArrowLeft') player.seek(player.time - SKIP_SECONDS);
+      if (e.key === 'ArrowRight') current.seek(current.time + SKIP_SECONDS);
+      if (e.key === 'ArrowLeft') current.seek(current.time - SKIP_SECONDS);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [isFlying, isSharing, player]);
+  }, [isFlying, isSharing, isChoosingVr, session, player, leaveVr]);
 
   return (
     <div className="ride starship" data-playing={isPlaying}>
       {loaded && (
-        <div className={`ride-picture ${isReady ? 'is-ready' : ''}`} {...(isFlying ? lookAround : {})}>
-          <StarshipScene flight={loaded.flight} site={loaded.site} player={player} pilot={pilot} onReady={() => setIsReady(true)} onShot={onShot} studio={studio} onStage={onStage} />
+        <div className={`ride-picture ${isReady ? 'is-ready' : ''}`} {...(isFlying && !session ? lookAround : {})}>
+          <StarshipScene flight={loaded.flight} site={loaded.site} player={player} pilot={pilot} onReady={() => setIsReady(true)} onShot={onShot} studio={studio} onStage={onStage} vr={session} />
         </div>
       )}
       <div ref={curtain} className="flight-curtain" />
-      {isFlying && !isOver && (
+      {isFlying && session && <VrScreen session={session} hasSound={sound.hasSound} onSoundToggle={sound.toggle} onLeave={leaveVr} />}
+      {isFlying && !isOver && !session && (
         <>
           <Telemetry shot={latest} flight={loaded!.flight} isOpen={data.isOpen} />
           <Captions captions={CAPTIONS} player={player} />
           <Controls player={player} guide={GUIDE} hasSound={sound.hasSound} onSoundToggle={sound.toggle} onPhoto={() => openSharing({ time: player.shownTime, pose: { camera: pilot.camera, look: { ...pilot.look }, rise: 0 } })} onClose={leave}>
-            <CameraMenu camera={camera} onChoose={chooseCamera} />
+            <CameraMenu camera={camera} onChoose={chooseCamera} onVr={canPoint() ? chooseVr : undefined} />
             <ChapterMenu player={player} />
             <button className="ride-round" onClick={data.toggle} aria-label="All flight data" aria-pressed={data.isOpen}><ChartSpline /></button>
           </Controls>
         </>
       )}
-      {!isFlying && (
+      {!isFlying && !isChoosingVr && (
         <section className="ride-boarding" aria-label="Starship Flight 16">
           <picture className="ride-poster">
             <source media="(max-aspect-ratio: 1/1)" srcSet="/textures/starship/launch-tall.webp" />
@@ -201,7 +229,12 @@ export default function StarshipView() {
           <h1>Starship</h1>
           <p>Fly along with SpaceX’s Flight 16: from the launch pad in Texas to orbit, and back into the arms of the tower. Five minutes, with the real times, the real land and a computed flight. Drag to look around.</p>
           {hasFailed && <p className="ride-problem" role="alert">The flight did not load. Check your connection. <button onClick={retry}>Try again</button></p>}
-          {!hasStarted && !hasFailed && <button className="ride-start" onClick={start}>Launch</button>}
+          {!hasStarted && !hasFailed && (
+            <div className="ride-next flight-ways">
+              <button className="ride-start" onClick={start}>Launch</button>
+              {canPoint() && <button onClick={chooseVr}><RectangleGoggles aria-hidden /> In VR</button>}
+            </div>
+          )}
           {hasStarted && !hasFailed && (
             <div className="ride-loading" role="status">
               <div><div style={{ transform: `scaleX(${0.04 + 0.96 * share})` }} /></div>
@@ -212,19 +245,21 @@ export default function StarshipView() {
           <FlightCredits />
         </section>
       )}
-      {isOver && (
+      {isOver && !session && !isChoosingVr && (
         <section className="ride-boarding ride-end" aria-label="The flight is over">
           <h1>Both came home</h1>
           <p>The booster after six and a half minutes, the ship after 22 and a half hours and 14 trips around the Earth.</p>
           <div className="ride-next">
             <button className="ride-start" onClick={() => openSharing(null)}><Share2 aria-hidden /> Share the flight</button>
             <button onClick={() => player.play()}>Fly again</button>
+            {canPoint() && <button onClick={chooseVr}><RectangleGoggles aria-hidden /> In VR</button>}
             <button onClick={leave}>Explore the Earth</button>
           </div>
           <button className="ride-round ride-close" onClick={leave} aria-label="Back to the globe"><X aria-hidden /></button>
           <FlightCredits />
         </section>
       )}
+      {isChoosingVr && <VrChooser vr={vr} onClose={() => setIsChoosingVr(false)} />}
       {sharing && <FlightShare openStage={openStage} snapshot={sharing.snapshot} onClose={endSharing} />}
     </div>
   );

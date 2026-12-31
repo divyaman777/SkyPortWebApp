@@ -100,7 +100,7 @@ export function ExploreSheet({ activeSimulations, onSimulationToggle, onSupport 
   const isStarlinkOn = activeSimulations.includes('starlink');
   const cards: Card[] = [
     { name: 'Point your phone at the sky', note: 'The name of every star, planet and satellite', picture: 'point', isWide: true, open: openPoint },
-    { name: 'Starship Flight 16', note: 'Launch, orbit and both catches', picture: 'starship', isWide: true, open: () => onSimulationToggle('starship') },
+    { name: 'Starship Flight 16', note: 'Launch, orbit and both catches, also in VR', picture: 'starship', isWide: true, open: () => onSimulationToggle('starship') },
     { name: 'Space sites', note: 'Real launch pads and telescopes', picture: 'sites', open: () => openWorld('site') },
     { name: 'Stand on the Moon', note: 'Where Apollo 11 landed', picture: 'moon', open: () => { visitLanding('apollo-11'); openWorld('landing'); } },
     { name: 'Nebulae in 3D', note: 'And galaxies, up close', picture: 'nebula', open: () => { viewDeepSky('m42'); openWorld('solar'); } },

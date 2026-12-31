@@ -2,7 +2,7 @@
 
 /** The Sun: a disc that darkens towards its edge, and the glare around it. */
 
-import { useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { Vec3 } from '@/lib/frames';
@@ -66,6 +66,7 @@ const GLARE_FRAGMENT = /* glsl */ `
 `;
 
 const [position, projected] = [new THREE.Vector3(), new THREE.Vector3()];
+const STRETCH_X = 0, STRETCH_Y = 5; // places in a projection matrix
 
 /** Share of the Sun that no world covers, as seen from the camera. */
 function uncovered(): number {
@@ -107,9 +108,17 @@ export function SunDisc() {
   );
 }
 
-/** @param shareSeen what is left of it behind something that the solar system knows nothing of, 0 to 1 */
-export function SunGlare({ shareSeen = () => 1 }: { shareSeen?: () => number }) {
+interface GlareProps {
+  /** What is left of it behind something that the solar system knows nothing of, 0 to 1. */
+  shareSeen?: () => number;
+  /** The tangent of its angle; in a very wide picture it would otherwise fill half of the sky. */
+  widest?: number;
+}
+
+export function SunGlare({ shareSeen = () => 1, widest = Infinity }: GlareProps) {
   const mesh = useRef<THREE.Mesh>(null);
+  /** The tangent of its angle. */
+  const spread = useRef(0);
   const glare = useMemo(() => new THREE.ShaderMaterial({
     vertexShader: GLARE_VERTEX,
     fragmentShader: GLARE_FRAGMENT,
@@ -124,22 +133,28 @@ export function SunGlare({ shareSeen = () => 1 }: { shareSeen?: () => number }) 
   useFrame(({ camera, size }) => {
     if (!mesh.current) return;
     toScene([0, 0, 0], position);
-    projected.copy(position).project(camera);
     const isAhead = position.dot(camera.getWorldDirection(ahead)) > 0;
     mesh.current.visible = isAhead;
     if (!isAhead) return;
     const discPx = (solarFrame.pixelsPerTangent * SUN_RADIUS_KM * solarFrame.unitsPerKm) / position.length();
     // Calmer when the Sun itself is what is being looked at
     const isSubject = getSolarView().focusId === 'sun';
-    const reach = Math.max(roomIn(size).height * (isSubject ? 0.1 : 0.42), discPx * 2.2);
-    glare.uniforms.uCentre.value.set(projected.x, projected.y);
-    glare.uniforms.uSize.value.set((reach * 4) / size.width, (reach * 4) / size.height);
+    const reach = Math.max(Math.min(roomIn(size).height * (isSubject ? 0.1 : 0.42), widest * solarFrame.pixelsPerTangent), discPx * 2.2);
+    spread.current = reach / solarFrame.pixelsPerTangent;
     glare.uniforms.uDisc.value = discPx / reach;
     glare.uniforms.uStrength.value = uncovered() * shareSeen();
   });
 
+  /** Only now is it known through which lens it is seen: a picture for two eyes has two. */
+  const fitLens = useCallback((_: unknown, __: unknown, camera: THREE.Camera) => {
+    const { elements } = camera.projectionMatrix;
+    projected.copy(position).project(camera);
+    glare.uniforms.uCentre.value.set(projected.x, projected.y);
+    glare.uniforms.uSize.value.set(elements[STRETCH_X], elements[STRETCH_Y]).multiplyScalar(2 * spread.current);
+  }, [glare]);
+
   return (
-    <mesh ref={mesh} material={glare} frustumCulled={false} renderOrder={20} raycast={() => null}>
+    <mesh ref={mesh} material={glare} frustumCulled={false} renderOrder={20} raycast={() => null} onBeforeRender={fitLens}>
       <planeGeometry />
     </mesh>
   );

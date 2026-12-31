@@ -14,6 +14,7 @@ import { FILM_SECONDS, TAKES } from '@/lib/starship/film';
 import type { Flight } from '@/lib/starship/flight';
 import { plasmaAt } from '@/lib/starship/motions';
 import type { FlightPlayer } from '@/lib/starship/player';
+import { VR_SCENES, VrDirector } from '@/lib/starship/vr-cut';
 import { useView } from '@/lib/view-store';
 import { earthExposure } from '../ride/exposure';
 import type { GroundPainter } from '../ride/ground-painter';
@@ -23,13 +24,15 @@ import type { StudioSize } from '../share/use-studio';
 import { MILKY_WAY_BRIGHTNESS, MilkyWay, STAR_BRIGHTNESS, useStars } from '../scene/sky';
 import { SKY_TURN } from '../solar/solar-frame';
 import { SunDisc, SunGlare } from '../solar/sun';
+import { Eyes } from '../vr/eyes';
 import { Actors, FINE, PLAIN } from './actors';
 import { CloudVolumes } from './cloud-volume';
 import { FilmCamera, type Finish } from './film-camera';
 import { Site, type SiteParts } from './site';
 import type { SiteLight } from './site-light';
 import { SpaceLight } from './space-light';
-import { applyShot, asRideShot, landSoftnessOf, leaveStage, seesNight, stageCamera, stageFrame } from './stage-frame';
+import { applyShot, asRideShot, landSoftnessOf, leaveStage, lookWithEye, seesNight, stageCamera, stageFrame } from './stage-frame';
+import type { VrLens, VrSession } from './vr-session';
 
 // ─── Layers ──────────────────────────────────────────────────
 
@@ -50,9 +53,10 @@ function starlight(): number {
   return smoothSteps(altitudeKm, 60, 200) * (0.06 + 0.8 * (1 - smoothSteps(sunHeight, -0.32, -0.12)));
 }
 
-function Stars() {
+/** @param isForEyes a picture that is seen through a lens has fewer, larger pixels */
+function Stars({ isForEyes }: { isForEyes: boolean }) {
   const pixelRatio = useThree(state => state.viewport.dpr);
-  const { stars, material } = useStars(pixelRatio);
+  const { stars, material } = useStars(isForEyes ? 1 : pixelRatio);
   const milkyWay = useMemo(() => ({ value: 0 }), []);
   useFrame(() => {
     const light = starlight();
@@ -86,6 +90,10 @@ const GLARE_STOPS_DOWN = 0.5;
 const AIRGLOW = 0.3;
 const CLEAR_CLOUDS: Finish = { steps: 84, cloudSharpness: 0.5 };
 const PLAIN_CLOUDS: Finish = { steps: 60, cloudSharpness: 0.36 };
+/** They are drawn twice, once for each eye. */
+const EYES_CLOUDS: Finish = { steps: 40, cloudSharpness: 0.34 };
+/** Tangent: in the wide picture of an eye it would otherwise fill half of the sky. */
+const GLARE_IN_VR = 0.35;
 
 /** A giant word that stands in the picture, behind the rocket. */
 export interface GiantWord {
@@ -95,28 +103,31 @@ export interface GiantWord {
   drawOnSite: (solid: THREE.Texture) => void;
 }
 
-interface PainterProps { layers: Layers; word: RefObject<GiantWord | null>; actors: Actors; film: FilmCamera; isForKeeps: boolean }
+interface PainterProps { layers: Layers; word: RefObject<GiantWord | null>; actors: Actors; film: FilmCamera; isForKeeps: boolean; vr: VrSession | null; lens: VrLens | null }
 
-function LayerPainter({ layers, word, actors, film, isForKeeps }: PainterProps) {
-  useFrame(({ gl }) => {
-    const { shot } = stageFrame;
-    if (!shot) return;
-    gl.autoClear = false;
+function LayerPainter({ layers, word, actors, film, isForKeeps, vr, lens }: PainterProps) {
+  const gl = useThree(state => state.gl);
+  const eyes = useMemo(() => new Eyes(gl), [gl]);
+  useEffect(() => () => eyes.dispose(), [eyes]);
+
+  /** @param out the picture of one eye; null: the screen */
+  const draw = (shot: Shot, out: THREE.WebGLRenderTarget | null) => {
     const paint = (name: LayerName, toneMapping: THREE.ToneMapping, exposure: number) => {
       gl.clearDepth();
       gl.toneMapping = toneMapping;
       gl.toneMappingExposure = exposure;
       gl.render(layers[name], CAMERAS[name]);
     };
-    gl.clear(true, true, true);
     if (shot.isOnSite) {
       if (!actors.light) return;
       film.shoot({
         scene: layers.site, camera: CAMERAS.site, mission: shot.mission, origin: stageFrame.origin, light: actors.light, fire: actors.fire, seconds: stageFrame.seconds, isForKeeps,
         drawWord: word.current?.drawOnSite,
-      });
+      }, out);
       return;
     }
+    gl.setRenderTarget(null);
+    gl.clear(true, true, true);
     // The camera stops down for the glare around the ship
     const exposure = earthExposure() * (1 - GLARE_STOPS_DOWN * plasmaAt(shot.mission, actors.times));
     paint('sky', THREE.NeutralToneMapping, 1);
@@ -124,7 +135,24 @@ function LayerPainter({ layers, word, actors, film, isForKeeps }: PainterProps) 
     word.current?.draw();
     paint('space', THREE.ACESFilmicToneMapping, exposure * SPACECRAFT_EXPOSURE);
     paint('glare', THREE.NoToneMapping, 1);
-    if (!isForKeeps) film.finishDrawing(stageFrame.seconds);
+    if (!isForKeeps) film.finishDrawing(stageFrame.seconds, out);
+  };
+
+  useFrame(() => {
+    const { shot } = stageFrame;
+    if (!shot) return;
+    gl.autoClear = false;
+    if (!vr?.shot || !lens?.plan) {
+      gl.clear(true, true, true);
+      draw(shot, null);
+      return;
+    }
+    const { apart } = vr.shot.place;
+    eyes.show(lens.plan, (eye, out) => {
+      lookWithEye(eye.reach, (eye.side * apart) / 2);
+      draw(shot, out);
+      vr.guide?.draw(gl, eye, out);
+    });
   }, 1);
   return null;
 }
@@ -153,10 +181,12 @@ const LOOK_STEP = 0.25;
 const SIMPLE_STEP = 1; // between two views whose simple files are downloaded: neighbours share nearly all of them
 const STEPS_AT_ONCE = 3;
 /** Every part is drawn once behind the curtain, because the first time takes long. */
-const REHEARSAL = ['ignition', 'max-q', 'hot-staging', 'satellites', 'plasma', 'home', 'stack'].map(id => {
+const REHEARSAL: readonly number[] = ['ignition', 'max-q', 'hot-staging', 'satellites', 'plasma', 'home', 'stack'].map(id => {
   const { start, seconds } = TAKES.find(take => take.id === id)!;
   return start + seconds * 0.75;
 });
+
+const VR_REHEARSAL: readonly number[] = VR_SCENES.map(({ start, seconds }) => start + seconds * 0.6);
 
 interface Ahead { director: Director; painter: GroundPainter; clouds: CloudVolumes; aspect: number; pixelHeight: number }
 
@@ -178,6 +208,8 @@ export interface Pose extends Pilot {
   /** See `stageFrame.rise`. */
   rise: number;
 }
+
+const headTurn = new THREE.Quaternion();
 
 /** Hands out finished pictures of single moments. */
 export interface StarshipStage {
@@ -204,16 +236,30 @@ export interface StarshipSceneProps {
   onStage?: (stage: StarshipStage) => void;
   /** For the bar with speeds and heights. */
   onShot?: (shot: Shot) => void;
+  /** The flight is seen in VR, with a clock and an order of its own. */
+  vr?: VrSession | null;
 }
 
-function Flying({ flight, site, player, pilot, onReady, studio, onStage, onShot, sharpest }: StarshipSceneProps & { sharpest: number }) {
+interface FlyingProps extends StarshipSceneProps {
+  /** Pixels per point that the land is loaded for. */
+  sharpest: number;
+  /** For both eyes together. */
+  eyePixels: number;
+}
+
+function Flying({ flight, site, player: filmPlayer, pilot, onReady, studio, onStage, onShot, vr = null, sharpest, eyePixels }: FlyingProps) {
   const layers = useMemo(createLayers, []);
-  const { size } = useThree();
+  const { size, viewport: { dpr } } = useThree();
   const { quality, reducedMotion } = useView();
-  const aspect = size.width / size.height;
-  const pixelHeight = size.height * (studio?.pixelRatio ?? sharpest);
-  const painter = useGroundPainter(pixelHeight);
+  const player = vr?.player ?? filmPlayer;
+  const lens = useMemo(() => vr && vr.lensFor(size, dpr, eyePixels), [vr, size, dpr, eyePixels]);
+  const isForEyes = Boolean(lens?.plan);
+  const aspect = lens?.aspect ?? size.width / size.height;
+  const pixelHeight = lens?.pixelHeight ?? size.height * (studio?.pixelRatio ?? sharpest);
+  const height = isForEyes ? pixelHeight / dpr : size.height;
+  const painter = useGroundPainter(pixelHeight, aspect);
   const director = useMemo(() => new Director(flight), [flight]);
+  const vrDirector = useMemo(() => new VrDirector(director), [director]);
   const actors = useMemo(() => new Actors(flight.data, quality === 'high' ? FINE : PLAIN), [flight, quality]);
   useEffect(() => () => {
     actors.root.removeFromParent();
@@ -231,6 +277,12 @@ function Flying({ flight, site, player, pilot, onReady, studio, onStage, onShot,
     };
   }, [film]);
 
+  useEffect(() => {
+    if (!isForEyes) return;
+    film.setFinish(EYES_CLOUDS);
+    return () => film.setFinish(quality === 'high' ? CLEAR_CLOUDS : PLAIN_CLOUDS);
+  }, [film, isForEyes, quality]);
+
   // ── Before the start ──
   const [isSiteReady, setSiteReady] = useState(false);
   const siteReady = useCallback(() => {
@@ -238,23 +290,26 @@ function Flying({ flight, site, player, pilot, onReady, studio, onStage, onShot,
     film.clouds.prepare(first.from + first.seconds * 0.75).catch(error => console.warn('[SKYPORT] No clouds:', error)).finally(() => setSiteReady(true));
   }, [film]);
   const rehearsal = useRef<number[] | null>(null);
-  useEffect(() => { if (isSiteReady) rehearsal.current ??= [...REHEARSAL]; }, [isSiteReady]);
+  useEffect(() => { if (isSiteReady) rehearsal.current ??= [...(vr ? VR_REHEARSAL : REHEARSAL)]; }, [isSiteReady, vr]);
 
   /** Null while the visitor holds the camera. */
   const pose = useRef<Pose | null>(null);
   const word = useRef<GiantWord | null>(null);
-  const shotAt = useCallback((time: number, { camera, look }: Pilot = pose.current ?? pilot) => director.at(time, aspect, camera, look), [director, aspect, pilot]);
+  const filmShotAt = useCallback((time: number, { camera, look }: Pilot = pose.current ?? pilot) => director.at(time, aspect, camera, look), [director, aspect, pilot]);
+  const vrShotAt = useCallback((time: number) => vrDirector.at(time, vr!.head(headTurn), lens!.fov), [vrDirector, vr, lens]);
+  const shotAt: (time: number, pilot?: Pilot) => Shot = vr ? vrShotAt : filmShotAt;
   // The few files that leave no holes, for the whole flight: somebody may jump ahead
-  const hasSimpleLand = useRef(false);
+  const hasSimpleLandFor = useRef(new Set<string>());
+  const cut = vr ? 'vr' : 'film';
   useEffect(() => {
-    if (!isSiteReady || hasSimpleLand.current) return;
-    hasSimpleLand.current = true;
+    if (!isSiteReady || hasSimpleLandFor.current.has(cut)) return;
+    hasSimpleLandFor.current.add(cut);
     const ahead = { director, painter, clouds: film.clouds, aspect, pixelHeight };
-    for (let time = 0; time < FILM_SECONDS; time += SIMPLE_STEP) {
+    for (let time = 0; time < player.length; time += SIMPLE_STEP) {
       const shot = shotAt(time);
       void loadLand(ahead, shot, 'fetchSimple', landSoftnessOf(shot));
     }
-  }, [isSiteReady, director, painter, film, aspect, pixelHeight, shotAt]);
+  }, [isSiteReady, cut, player, director, painter, film, aspect, pixelHeight, shotAt]);
 
   const getRoot = useThree(state => state.get);
   useEffect(() => {
@@ -299,7 +354,7 @@ function Flying({ flight, site, player, pilot, onReady, studio, onStage, onShot,
   const downloadAhead = async (ahead: Ahead) => {
     const { current } = downloads;
     if (current.until < player.time || current.until > player.time + DOWNLOAD_AHEAD + DOWNLOAD_STEPS * LOOK_STEP) current.until = player.time; // after a jump
-    if (current.isBusy || current.until >= Math.min(FILM_SECONDS, player.time + DOWNLOAD_AHEAD)) return;
+    if (current.isBusy || current.until >= Math.min(player.length, player.time + DOWNLOAD_AHEAD)) return;
     current.isBusy = true;
     const from = current.until;
     const shots = Array.from({ length: DOWNLOAD_STEPS }, (_, k) => from + (k + 1) * LOOK_STEP).map(time => shotAt(player.viewAt?.(time) ?? time));
@@ -312,17 +367,24 @@ function Flying({ flight, site, player, pilot, onReady, studio, onStage, onShot,
   useFrame((_, delta) => {
     const next = rehearsal.current?.shift();
     if (next !== undefined) {
-      applyShot(shotAt(next), director.globe, aspect, size.height);
+      applyShot(shotAt(next), director.globe, aspect, height);
       if (rehearsal.current!.length === 0) onReady();
       return;
     }
     if (!studio) player.advance(delta);
     const ahead = { director, painter, clouds: film.clouds, aspect, pixelHeight };
-    if (player.readyUntil < Math.min(FILM_SECONDS, player.time + LOOK_AHEAD)) void lookAhead(ahead);
+    if (player.readyUntil < Math.min(player.length, player.time + LOOK_AHEAD)) void lookAhead(ahead);
     if (!studio) void downloadAhead(ahead);
+    if (vr) {
+      const shot = vr.shot = vrShotAt(player.shownTime);
+      applyShot(shot, director.globe, aspect, height, 1, shot.place.nearest);
+      vr.guide?.update(shot, headTurn, delta);
+      onShot?.(shot);
+      return;
+    }
     const shot = shotAt(player.shownTime);
     // Pictures to keep are always sharp
-    applyShot(shot, director.globe, aspect, size.height, studio ? 1 : landSoftnessOf(shot));
+    applyShot(shot, director.globe, aspect, height, studio ? 1 : landSoftnessOf(shot));
     onShot?.(shot);
   }, -100);
   useEffect(() => leaveStage, []);
@@ -330,57 +392,73 @@ function Flying({ flight, site, player, pilot, onReady, studio, onStage, onShot,
   return (
     <>
       <Company actors={actors} layers={layers} isResting={reducedMotion && !studio} />
-      <Layer layers={layers} name="sky"><Stars /><SunDisc /></Layer>
+      <Layer layers={layers} name="sky"><Stars isForEyes={isForEyes} /><SunDisc /></Layer>
       <Layer layers={layers} name="earth"><NearEarth painter={painter} airglow={AIRGLOW} /></Layer>
       <Layer layers={layers} name="space"><SpaceLight /></Layer>
       <Layer layers={layers} name="site"><Site parts={site} flight={flight} onReady={siteReady} onLight={setLight} /></Layer>
-      <Layer layers={layers} name="glare"><SunGlare /></Layer>
-      <LayerPainter layers={layers} word={word} actors={actors} film={film} isForKeeps={Boolean(studio)} />
+      <Layer layers={layers} name="glare"><SunGlare widest={vr ? GLARE_IN_VR : undefined} /></Layer>
+      <LayerPainter layers={layers} word={word} actors={actors} film={film} isForKeeps={Boolean(studio)} vr={vr} lens={lens} />
     </>
   );
 }
 
 const FRAMES_TO_JUDGE = 45;
 const BLURRIER = 0.82;
-/** Seconds for one picture that are too long, and how few pixels per point it may come down to for that. */
-const TOO_SLOW = [{ frame: 1 / 34, lowest: 0.75 }, { frame: 1 / 50, lowest: 1.25 }];
+interface Pace {
+  /** Seconds for one picture that are too long. */
+  frame: number;
+  /** How few pixels per point it may come down to for that, and how few for both eyes in VR. */
+  lowest: number;
+  lowestForEyes: number;
+}
+const TOO_SLOW: Pace[] = [{ frame: 1 / 34, lowest: 0.75, lowestForEyes: 3.4e5 }, { frame: 1 / 50, lowest: 1.25, lowestForEyes: 6e5 }];
 /** More of them cost time and cannot be told apart behind film grain. */
 const MOST_PIXELS = 2.8e6;
+/** For both eyes. The lenses spread them so far that even this many can be told apart; more would cost the smoothness that VR needs. */
+const EYE_PIXELS = 1.1e6;
+/** What the two pictures are joined on may be as sharp as the screen. */
+const SCREEN_PIXELS = 3.4e6;
 
 /** Notices when a device cannot keep up. */
-function PaceKeeper({ player, onSlow }: { player: FlightPlayer; onSlow: (lowest: number) => void }) {
+/** @param isAlways also while the film stands still: in VR nothing may ever be slow */
+function PaceKeeper({ player, isAlways, onSlow }: { player: FlightPlayer; isAlways: boolean; onSlow: (pace: Pace) => void }) {
   const frames = useRef<number[]>([]);
   useFrame((_, delta) => {
     const { isPlaying, isWaiting } = player.getState();
-    if (!isPlaying || isWaiting) return;
+    if (!(isPlaying || isAlways) || isWaiting) return;
     if (frames.current.push(delta) < FRAMES_TO_JUDGE) return;
     const typical = frames.current.sort((a, b) => a - b)[FRAMES_TO_JUDGE >> 1];
     frames.current = [];
     const slow = TOO_SLOW.find(({ frame }) => typical > frame);
-    if (slow) onSlow(slow.lowest);
+    if (slow) onSlow(slow);
   }, -200);
   return null;
 }
 
 export function StarshipScene(props: StarshipSceneProps) {
   const { quality } = useView();
-  const { studio, player } = props;
+  const { studio, vr } = props;
+  const isForEyes = vr?.mode === 'viewer';
   const sharpest = sharpestPicture(quality, MOST_PIXELS);
   const [sharpness, setSharpness] = useState(sharpest);
   // Fewer pixels, but a smooth flight
-  const drawLess = useCallback((lowest: number) => setSharpness(now => Math.max(Math.min(now, lowest), now * BLURRIER)), []);
+  const [eyePixels, setEyePixels] = useState(EYE_PIXELS);
+  const drawLess = useCallback(({ lowest, lowestForEyes }: Pace) => {
+    if (isForEyes) setEyePixels(now => Math.max(Math.min(now, lowestForEyes), now * BLURRIER ** 2));
+    else setSharpness(now => Math.max(Math.min(now, lowest), now * BLURRIER));
+  }, [isForEyes]);
   return (
     <Canvas
       style={studio ? { width: studio.width, height: studio.height } : undefined}
-      dpr={studio?.pixelRatio ?? sharpness}
+      dpr={studio?.pixelRatio ?? (isForEyes ? Math.min(window.devicePixelRatio, Math.sqrt(SCREEN_PIXELS / (window.innerWidth * window.innerHeight))) : sharpness)}
       frameloop={studio ? 'never' : 'always'}
       gl={{ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true }}
       shadows={{ type: THREE.PCFSoftShadowMap }}
       role="img"
       aria-label="Starship Flight 16 in 3D"
     >
-      <Flying {...props} sharpest={sharpest} />
-      {!studio && <PaceKeeper player={player} onSlow={drawLess} />}
+      <Flying {...props} sharpest={sharpest} eyePixels={eyePixels} />
+      {!studio && <PaceKeeper player={vr?.player ?? props.player} isAlways={isForEyes} onSlow={drawLess} />}
     </Canvas>
   );
 }

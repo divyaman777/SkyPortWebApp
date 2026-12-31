@@ -34,6 +34,11 @@ export function trackStarship(step: 'open' | 'launch' | 'home') {
   trackEvent('starship', { event_category: 'starship', step });
 }
 
+/** The same flight in VR: behind the lenses of a viewer, or with the phone as a window. */
+export function trackVr(step: 'choose' | 'start' | 'home', mode?: 'viewer' | 'window') {
+  trackEvent('vr', { event_category: 'starship', step, mode });
+}
+
 /** How far people get when they point their phone at the sky. */
 export function trackPoint(step: 'open' | 'start' | 'camera' | 'found') {
   trackEvent('point', { event_category: 'point', step });

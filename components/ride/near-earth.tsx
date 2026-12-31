@@ -44,8 +44,9 @@ export const showsClouds = (altitudeKm: number): boolean => altitudeKm > CLOUDS_
 /**
  * Made once per ride, so that it can load ahead of the picture.
  * @param pixelHeight the one that squares are prepared for: any other would ask for squares that are not there
+ * @param shape width of what is seen by its height, if that is not the shape of the window
  */
-export function useGroundPainter(pixelHeight: number): GroundPainter {
+export function useGroundPainter(pixelHeight: number, shape?: number): GroundPainter {
   const gl = useThree(state => state.gl);
   const { quality } = useView();
   const [painter, uniforms] = useMemo(() => {
@@ -69,7 +70,7 @@ export function useGroundPainter(pixelHeight: number): GroundPainter {
     uniforms.uNight.value = Number(seesNight);
     uniforms.uEvenSea.value = evenSea;
     painter.group.visible = showsGround(altitudeKm);
-    if (painter.group.visible) painter.show(groundView(shot, size.width / size.height, pixelHeight));
+    if (painter.group.visible) painter.show(groundView(shot, shape ?? size.width / size.height, pixelHeight));
   }, -40);
   return painter;
 }

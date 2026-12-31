@@ -285,7 +285,9 @@ export class FilmCamera {
     uDepth: { value: null as THREE.Texture | null }, uRange: { value: new THREE.Vector2() }, uEye: vector(), uAhead: vector(), uRight: vector(), uUp: vector(),
     uLightA: { value: null as THREE.Texture | null }, uLightB: { value: null as THREE.Texture | null }, uBox: vector(), uShare: { value: 0 }, uSun: vector(), uStrength: { value: 0 }, uFirelight: vector(),
   };
-  private readonly look: Pass;
+  /** The look into the clouds, one for each number of steps: a graphics card takes long to get such a program ready. */
+  private readonly looks = new Map<number, Pass>();
+  private readonly lookUniforms: Record<string, THREE.IUniform>;
   private readonly calm: Pass;
   private readonly composeScene: Pass;
   private readonly composeFront: Pass;
@@ -298,7 +300,7 @@ export class FilmCamera {
     uPicture: { value: null }, uGlow: { value: null }, uHeat: { value: new THREE.Vector4() }, uHeatPower: { value: 0 }, uSeconds: { value: 0 }, uAspect: { value: 1 }, uGrain: { value: 0 }, uVignette: { value: 0 }, uGlowShare: { value: 0 }, uContrast: { value: 0 }, uUnfolded: { value: 0 },
   }, { toneMapped: true });
 
-  constructor(private readonly gl: THREE.WebGLRenderer, readonly clouds: CloudVolumes, private readonly finish: Finish) {
+  constructor(private readonly gl: THREE.WebGLRenderer, readonly clouds: CloudVolumes, private finish: Finish) {
     const light = { type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false } as const;
     this.scene = new THREE.WebGLRenderTarget(4, 4, { ...light, depthBuffer: true, samples: 4, depthTexture: new THREE.DepthTexture(4, 4, THREE.UnsignedIntType) });
     this.picture = new THREE.WebGLRenderTarget(4, 4, light);
@@ -307,18 +309,32 @@ export class FilmCamera {
     this.glow = Array.from({ length: GLOW_LEVELS }, () => new THREE.WebGLRenderTarget(4, 4, light));
     this.view.uDepth.value = this.scene.depthTexture;
     const nothing = { value: null as THREE.Texture | null };
-    this.look = new Pass(CLOUD_FRAGMENT, {
+    this.lookUniforms = {
       ...this.view, uSteamA: { ...nothing }, uSteamB: { ...nothing }, uMotionA: { ...nothing }, uMotionB: { ...nothing }, uClearA: { ...nothing }, uClearB: { ...nothing }, uBillows: { value: billowTexture() },
       uSince: { value: 0 }, uUntil: { value: 0 }, uAge: { value: 0 }, uTime: { value: 0 }, uPixel: { value: 0 }, uFlame: { value: new THREE.Vector2() }, uSunlight: vector(), uSkylight: vector(),
-    }, { defines: { STEPS: finish.steps } });
+    };
     this.calm = new Pass(CALM, { ...this.view, uFront: { value: this.rawCloud.textures[0] }, uBehind: { value: this.rawCloud.textures[1] }, uCloudTexel: { value: new THREE.Vector2() } });
     const compose = () => ({ ...this.view, uScene: { value: this.scene.texture }, uBehind: { value: this.cloud.textures[1] }, uCloudTexel: { value: new THREE.Vector2() }, uHasCloud: { value: 0 }, uSunlight: vector(), uSkylight: vector() });
     this.composeScene = new Pass(COMPOSE_SCENE, compose());
     this.composeFront = new Pass(COMPOSE_FRONT, { ...compose(), uBehind: { value: this.cloud.textures[0] } }, OVER);
   }
 
-  private fit(): void {
-    const size = this.gl.getDrawingBufferSize(new THREE.Vector2());
+  /** Coarser clouds for a picture that has to be there sooner. */
+  setFinish(finish: Finish): void {
+    if (finish === this.finish) return;
+    this.finish = finish;
+    this.scene.setSize(4, 4); // so that all sizes are worked out again
+  }
+
+  private get look(): Pass {
+    const { steps } = this.finish;
+    let look = this.looks.get(steps);
+    if (!look) this.looks.set(steps, look = new Pass(CLOUD_FRAGMENT, this.lookUniforms, { defines: { STEPS: steps } }));
+    return look;
+  }
+
+  private fit(out: THREE.WebGLRenderTarget | null): void {
+    const size = out ? new THREE.Vector2(out.width, out.height) : this.gl.getDrawingBufferSize(new THREE.Vector2());
     if (this.scene.width === size.x && this.scene.height === size.y) return;
     this.scene.setSize(size.x, size.y);
     this.picture.setSize(size.x, size.y);
@@ -352,7 +368,7 @@ export class FilmCamera {
     if (!cloud || !volumes) return false;
     const [a, b]: [Volume, Volume] = volumes;
     const { cells, cell } = CLOUDS[cloud.name];
-    const { view, look: { material: { uniforms } } } = this;
+    const { view, lookUniforms: uniforms } = this;
     view.uLightA.value = a.light.texture;
     view.uLightB.value = b.light.texture;
     view.uBox.value.set(cells[0] * cell, cells[1] * cell, cells[2] * cell);
@@ -394,10 +410,11 @@ export class FilmCamera {
     }
   }
 
-  shoot(exposure: Exposure): void {
+  /** @param out the picture of one eye; null: the screen */
+  shoot(exposure: Exposure, out: THREE.WebGLRenderTarget | null = null): void {
     const { gl, view } = this;
     const { scene, camera, light, fire, seconds, isForKeeps, drawWord, origin } = exposure;
-    this.fit();
+    this.fit(out);
     const [toneMapping, autoClear] = [gl.toneMapping, gl.autoClear];
     gl.autoClear = false;
     gl.toneMapping = THREE.NoToneMapping;
@@ -426,9 +443,10 @@ export class FilmCamera {
     solidView.uChecksSolid.value = 1;
     camera.layers.set(FIRE_LAYER);
     gl.setRenderTarget(this.picture);
+    const { autoUpdate } = gl.shadowMap;
     gl.shadowMap.autoUpdate = false;
     gl.render(scene, camera);
-    gl.shadowMap.autoUpdate = true;
+    gl.shadowMap.autoUpdate = autoUpdate;
     camera.layers.enableAll();
     solidView.uChecksSolid.value = 0;
     if (hasCloud) this.composeFront.draw(gl, this.picture);
@@ -442,8 +460,9 @@ export class FilmCamera {
     uniforms.uGlowShare.value = 0.055;
     uniforms.uSeconds.value = seconds % 100;
     uniforms.uAspect.value = this.scene.width / this.scene.height;
-    uniforms.uGrain.value = isForKeeps ? 0 : 0.011;
-    uniforms.uVignette.value = isForKeeps ? 0 : 0.2;
+    // Grain would be another one for each eye, and seem to float in front of the picture
+    uniforms.uGrain.value = isForKeeps || out ? 0 : 0.011;
+    uniforms.uVignette.value = isForKeeps || out ? 0 : 0.2;
     uniforms.uContrast.value = isForKeeps ? 0 : 0.68;
     // Hot air above and around the flame bends the light
     base.copy(fire.at).sub(origin);
@@ -454,21 +473,27 @@ export class FilmCamera {
     uniforms.uHeat.value.set(base.x * 0.5 + 0.5, 0, 16 / (away * view.uUp.value.length() * 2), base.y * 0.5 + 0.5);
     gl.toneMapping = SITE_TONE_MAPPING;
     gl.toneMappingExposure = isForKeeps ? 1 : EXPOSURE * (1 + OPENS_FOR_LAND * THREE.MathUtils.smoothstep(-camera.getWorldDirection(base).y, 0.25, 0.6));
-    this.develop.draw(gl, null);
+    this.develop.draw(gl, out);
     Object.assign(gl, { toneMapping, autoClear });
   }
 
-  /** Gives a picture that was drawn straight to the screen, as in space, the glow and grain of the same camera. */
-  finishDrawing(seconds: number): void {
-    const { gl } = this;
-    this.fit();
+  /** What is on the screen, as a picture that can be looked up. */
+  private copyOfScreen(): THREE.Texture {
     const { width, height } = this.picture;
     if (this.drawn?.image.width !== width || this.drawn.image.height !== height) {
       this.drawn?.dispose();
       this.drawn = new THREE.FramebufferTexture(width, height);
     }
-    gl.copyFramebufferToTexture(this.drawn);
-    this.unfold.material.uniforms.uPicture.value = this.drawn;
+    this.gl.copyFramebufferToTexture(this.drawn);
+    return this.drawn;
+  }
+
+  /** Gives what has been drawn on the screen, or for one eye in its lower left corner, the glow and grain of the same camera. @param out the picture of that eye; null: the screen */
+  finishDrawing(seconds: number, out: THREE.WebGLRenderTarget | null = null): void {
+    const { gl } = this;
+    this.fit(out);
+    const { width, height } = this.picture;
+    this.unfold.material.uniforms.uPicture.value = this.copyOfScreen();
     const { toneMapping } = gl;
     gl.toneMapping = THREE.NoToneMapping;
     this.unfold.draw(gl, this.picture);
@@ -480,11 +505,11 @@ export class FilmCamera {
     uniforms.uUnfolded.value = WHITEST;
     uniforms.uSeconds.value = seconds % 100;
     uniforms.uAspect.value = width / height;
-    uniforms.uGrain.value = 0.011;
-    uniforms.uVignette.value = 0.2;
+    uniforms.uGrain.value = out ? 0 : 0.011;
+    uniforms.uVignette.value = out ? 0 : 0.2;
     uniforms.uContrast.value = 0.3;
     uniforms.uHeatPower.value = 0;
-    this.develop.draw(gl, null);
+    this.develop.draw(gl, out);
     uniforms.uUnfolded.value = 0;
     gl.toneMapping = toneMapping;
   }
@@ -492,6 +517,6 @@ export class FilmCamera {
   dispose(): void {
     this.drawn?.dispose();
     [this.scene, this.picture, this.rawCloud, this.cloud, ...this.glow].forEach(target => target.dispose());
-    [this.look, this.calm, this.composeScene, this.composeFront, this.halve, this.double, this.unfold, this.develop].forEach(pass => pass.dispose());
+    [...this.looks.values(), this.calm, this.composeScene, this.composeFront, this.halve, this.double, this.unfold, this.develop].forEach(pass => pass.dispose());
   }
 }
