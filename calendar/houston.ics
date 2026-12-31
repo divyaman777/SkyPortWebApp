@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-houston-2026-12-31T12@skyport.space
-DTSTAMP:20261231T000320Z
+DTSTAMP:20261231T045052Z
 DTSTART:20261231T124006Z
 DTEND:20261231T124642Z
 SUMMARY:Space station over Houston
@@ -25,13 +25,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-houston-2027-01-01T11@skyport.space
-DTSTAMP:20261231T000320Z
+DTSTAMP:20261231T045052Z
 DTSTART:20270101T115340Z
-DTEND:20270101T115800Z
+DTEND:20270101T115804Z
 SUMMARY:Space station over Houston
 DESCRIPTION:Look north. 4 minutes in view\, up to 37° high in the north-
- east\, gone in the east.\nVery bright\, more than any star\, if the sky i
- s clear.\nhttps://skyport.space/iss/houston
+ east\, gone in the south-east.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/houston
 LOCATION:Houston
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -42,7 +42,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-houston-2027-01-03T11@skyport.space
-DTSTAMP:20261231T000320Z
+DTSTAMP:20261231T045052Z
 DTSTART:20270103T115422Z
 DTEND:20270103T115750Z
 SUMMARY:Space station over Houston
@@ -59,13 +59,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-houston-2027-01-08T01@skyport.space
-DTSTAMP:20261231T000320Z
+DTSTAMP:20261231T045052Z
 DTSTART:20270108T011514Z
-DTEND:20270108T011802Z
+DTEND:20270108T011806Z
 SUMMARY:Space station over Houston
-DESCRIPTION:Look south-west. 3 minutes in view\, up to 60° high in the s
- outh-west\, gone in the south-west.\nVery bright\, more than any star\, i
- f the sky is clear.\nhttps://skyport.space/iss/houston
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 62° high in the s
+ outh\, gone in the south.\nVery bright\, more than any star\, if the sky 
+ is clear.\nhttps://skyport.space/iss/houston
 LOCATION:Houston
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -76,13 +76,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-houston-2027-01-09T00@skyport.space
-DTSTAMP:20261231T000320Z
+DTSTAMP:20261231T045052Z
 DTSTART:20270109T002656Z
 DTEND:20270109T003156Z
 SUMMARY:Space station over Houston
 DESCRIPTION:Look south. 5 minutes in view\, up to 36° high in the south-
  east\, gone in the east.\nVery bright\, more than any star\, if the sky i
  s clear.\nhttps://skyport.space/iss/houston
+LOCATION:Houston
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Houston
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-houston-2027-01-10T01@skyport.space
+DTSTAMP:20261231T045052Z
+DTSTART:20270110T011512Z
+DTEND:20270110T011840Z
+SUMMARY:Space station over Houston
+DESCRIPTION:Look west. 3 minutes in view\, up to 28° high in the north-w
+ est\, gone in the north.\nBrighter than any star\, if the sky is clear.\n
+ https://skyport.space/iss/houston
 LOCATION:Houston
 TRANSP:TRANSPARENT
 BEGIN:VALARM

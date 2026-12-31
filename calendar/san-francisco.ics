@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-san-francisco-2026-12-31T14@skyport.space
-DTSTAMP:20261231T000321Z
+DTSTAMP:20261231T045053Z
 DTSTART:20261231T141248Z
 DTEND:20261231T141724Z
 SUMMARY:Space station over San Francisco
@@ -25,13 +25,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-francisco-2027-01-01T13@skyport.space
-DTSTAMP:20261231T000321Z
+DTSTAMP:20261231T045053Z
 DTSTART:20270101T132634Z
 DTEND:20270101T132906Z
 SUMMARY:Space station over San Francisco
 DESCRIPTION:Look south-east. 3 minutes in view\, up to 50° high in the s
  outh-east\, gone in the south-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/san-francisco
+LOCATION:San Francisco
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over San Francisco
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-san-francisco-2027-01-10T02@skyport.space
+DTSTAMP:20261231T045053Z
+DTSTART:20270110T024826Z
+DTEND:20270110T025134Z
+SUMMARY:Space station over San Francisco
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 62° high in the s
+ outh\, gone in the south.\nVery bright\, more than any star\, if the sky 
+ is clear.\nhttps://skyport.space/iss/san-francisco
 LOCATION:San Francisco
 TRANSP:TRANSPARENT
 BEGIN:VALARM

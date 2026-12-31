@@ -8,9 +8,9 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-phoenix-2027-01-01T13@skyport.space
-DTSTAMP:20261231T000320Z
+DTSTAMP:20261231T045052Z
 DTSTART:20270101T132636Z
-DTEND:20270101T133124Z
+DTEND:20270101T133128Z
 SUMMARY:Space station over Phoenix
 DESCRIPTION:Look north-west. 5 minutes in view\, up to 56° high in the s
  outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -25,7 +25,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-phoenix-2027-01-02T12@skyport.space
-DTSTAMP:20261231T000320Z
+DTSTAMP:20261231T045052Z
 DTSTART:20270102T124026Z
 DTEND:20270102T124302Z
 SUMMARY:Space station over Phoenix
@@ -42,13 +42,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-phoenix-2027-01-09T02@skyport.space
-DTSTAMP:20261231T000320Z
+DTSTAMP:20261231T045052Z
 DTSTART:20270109T020122Z
-DTEND:20270109T020450Z
+DTEND:20270109T020454Z
 SUMMARY:Space station over Phoenix
-DESCRIPTION:Look south-west. 3 minutes in view\, up to 52° high in the s
+DESCRIPTION:Look south-west. 4 minutes in view\, up to 52° high in the s
  outh-east\, gone in the south-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/phoenix
+LOCATION:Phoenix
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Phoenix
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-phoenix-2027-01-10T01@skyport.space
+DTSTAMP:20261231T045052Z
+DTSTART:20270110T011316Z
+DTEND:20270110T011840Z
+SUMMARY:Space station over Phoenix
+DESCRIPTION:Look south. 5 minutes in view\, up to 26° high in the south-
+ east\, gone in the east.\nVery bright\, more than any star\, if the sky i
+ s clear.\nhttps://skyport.space/iss/phoenix
 LOCATION:Phoenix
 TRANSP:TRANSPARENT
 BEGIN:VALARM

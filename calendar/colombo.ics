@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-colombo-2027-01-03T14@skyport.space
-DTSTAMP:20261231T000324Z
+DTSTAMP:20261231T045057Z
 DTSTART:20270103T142326Z
 DTEND:20270103T142530Z
 SUMMARY:Space station over Colombo
@@ -25,13 +25,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-colombo-2027-01-04T13@skyport.space
-DTSTAMP:20261231T000324Z
+DTSTAMP:20261231T045057Z
 DTSTART:20270104T133444Z
 DTEND:20270104T133936Z
 SUMMARY:Space station over Colombo
-DESCRIPTION:Look south-west. 5 minutes in view\, up to 84° high in the e
- ast\, gone in the north-east.\nVery bright\, more than any star\, if the 
- sky is clear.\nhttps://skyport.space/iss/colombo
+DESCRIPTION:Look south-west. 5 minutes in view\, up to 84° high in the s
+ outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/colombo
 LOCATION:Colombo
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -42,7 +42,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-colombo-2027-01-06T00@skyport.space
-DTSTAMP:20261231T000324Z
+DTSTAMP:20261231T045057Z
 DTSTART:20270106T001900Z
 DTEND:20270106T002532Z
 SUMMARY:Space station over Colombo
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-colombo-2027-01-06T23@skyport.space
-DTSTAMP:20261231T000324Z
-DTSTART:20270106T233250Z
-DTEND:20270106T233646Z
+DTSTAMP:20261231T045057Z
+DTSTART:20270106T233248Z
+DTEND:20270106T233648Z
 SUMMARY:Space station over Colombo
 DESCRIPTION:Look north. 4 minutes in view\, up to 35° high in the north-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
@@ -76,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-colombo-2027-01-08T23@skyport.space
-DTSTAMP:20261231T000324Z
+DTSTAMP:20261231T045057Z
 DTSTART:20270108T233348Z
-DTEND:20270108T233612Z
+DTEND:20270108T233616Z
 SUMMARY:Space station over Colombo
 DESCRIPTION:Look south-west. 2 minutes in view\, up to 34° high in the s
  outh-west\, gone in the south.\nVery bright\, more than any star\, if the
