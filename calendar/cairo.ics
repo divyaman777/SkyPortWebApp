@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Cairo
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-cairo-2027-01-01T04@skyport.space
-DTSTAMP:20261231T045055Z
-DTSTART:20270101T040904Z
-DTEND:20270101T041524Z
-SUMMARY:Space station over Cairo
-DESCRIPTION:Look north-west. 6 minutes in view\, up to 72° high in the s
- outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
- f the sky is clear.\nhttps://skyport.space/iss/cairo
-LOCATION:Cairo
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Cairo
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-cairo-2027-01-02T03@skyport.space
-DTSTAMP:20261231T045055Z
+DTSTAMP:20270101T045109Z
 DTSTART:20270102T032254Z
 DTEND:20270102T032654Z
 SUMMARY:Space station over Cairo
@@ -42,7 +25,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-cairo-2027-01-04T03@skyport.space
-DTSTAMP:20261231T045055Z
+DTSTAMP:20270101T045109Z
 DTSTART:20270104T032342Z
 DTEND:20270104T032622Z
 SUMMARY:Space station over Cairo
@@ -59,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-cairo-2027-01-08T16@skyport.space
-DTSTAMP:20261231T045055Z
-DTSTART:20270108T164400Z
-DTEND:20270108T164720Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270108T164406Z
+DTEND:20270108T164730Z
 SUMMARY:Space station over Cairo
-DESCRIPTION:Look south-west. 3 minutes in view\, up to 79° high in the n
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 78° high in the n
  orth-west\, gone in the north-west.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/cairo
 LOCATION:Cairo
@@ -76,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-cairo-2027-01-09T15@skyport.space
-DTSTAMP:20261231T045055Z
-DTSTART:20270109T155530Z
-DTEND:20270109T160110Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270109T155540Z
+DTEND:20270109T160120Z
 SUMMARY:Space station over Cairo
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 47° high in the s
  outh-east\, gone in the north-east.\nVery bright\, more than any star\, i

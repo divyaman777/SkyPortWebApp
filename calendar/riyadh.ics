@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-riyadh-2027-01-03T02@skyport.space
-DTSTAMP:20261231T045057Z
-DTSTART:20270103T023646Z
+DTSTAMP:20270101T045111Z
+DTSTART:20270103T023650Z
 DTEND:20270103T024202Z
 SUMMARY:Space station over Riyadh
 DESCRIPTION:Look north-west. 5 minutes in view\, up to 86° high in the n
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-riyadh-2027-01-04T01@skyport.space
-DTSTAMP:20261231T045057Z
-DTSTART:20270104T015044Z
-DTEND:20270104T015320Z
+DTSTAMP:20270101T045111Z
+DTSTART:20270104T015048Z
+DTEND:20270104T015324Z
 SUMMARY:Space station over Riyadh
 DESCRIPTION:Look east. 3 minutes in view\, up to 35° high in the east\, 
  gone in the south-east.\nBrighter than any star\, if the sky is clear.\nh
@@ -42,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-riyadh-2027-01-07T15@skyport.space
-DTSTAMP:20261231T045057Z
-DTSTART:20270107T155726Z
-DTEND:20270107T160030Z
+DTSTAMP:20270101T045111Z
+DTSTART:20270107T155734Z
+DTEND:20270107T160038Z
 SUMMARY:Space station over Riyadh
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 47° high in the n
  orth-west\, gone in the north-west.\nVery bright\, more than any star\, i
@@ -59,13 +59,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-riyadh-2027-01-08T15@skyport.space
-DTSTAMP:20261231T045057Z
-DTSTART:20270108T150848Z
-DTEND:20270108T151424Z
+DTSTAMP:20270101T045111Z
+DTSTART:20270108T150856Z
+DTEND:20270108T151432Z
 SUMMARY:Space station over Riyadh
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 73° high in the s
  outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/riyadh
+LOCATION:Riyadh
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Riyadh
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-riyadh-2027-01-10T15@skyport.space
+DTSTAMP:20270101T045111Z
+DTSTART:20270110T150856Z
+DTEND:20270110T151440Z
+SUMMARY:Space station over Riyadh
+DESCRIPTION:Look west. 6 minutes in view\, up to 26° high in the north-w
+ est\, gone in the north.\nBrighter than any star\, if the sky is clear.\n
+ https://skyport.space/iss/riyadh
 LOCATION:Riyadh
 TRANSP:TRANSPARENT
 BEGIN:VALARM

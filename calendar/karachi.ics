@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-karachi-2027-01-03T01@skyport.space
-DTSTAMP:20261231T045056Z
+DTSTAMP:20270101T045109Z
 DTSTART:20270103T010352Z
 DTEND:20270103T010836Z
 SUMMARY:Space station over Karachi
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-karachi-2027-01-05T01@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270105T010444Z
-DTEND:20270105T010752Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270105T010448Z
+DTEND:20270105T010756Z
 SUMMARY:Space station over Karachi
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 30° high in the s
  outh-west\, gone in the south.\nVery bright\, more than any star\, if the
@@ -42,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-karachi-2027-01-07T14@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270107T142404Z
-DTEND:20270107T142736Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270107T142410Z
+DTEND:20270107T142742Z
 SUMMARY:Space station over Karachi
 DESCRIPTION:Look south-west. 4 minutes in view\, up to 78° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
@@ -59,13 +59,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-karachi-2027-01-08T13@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270108T133538Z
-DTEND:20270108T134130Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270108T133548Z
+DTEND:20270108T134136Z
 SUMMARY:Space station over Karachi
 DESCRIPTION:Look south. 6 minutes in view\, up to 44° high in the south-
  east\, gone in the north-east.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/karachi
+LOCATION:Karachi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Karachi
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-karachi-2027-01-10T13@skyport.space
+DTSTAMP:20270101T045109Z
+DTSTART:20270110T133518Z
+DTEND:20270110T134134Z
+SUMMARY:Space station over Karachi
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 39° high in the n
+ orth-west\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/karachi
 LOCATION:Karachi
 TRANSP:TRANSPARENT
 BEGIN:VALARM

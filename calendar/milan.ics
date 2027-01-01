@@ -6,21 +6,4 @@ METHOD:PUBLISH
 X-WR-CALNAME:Space station over Milan
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
-BEGIN:VEVENT
-UID:25544-milan-2026-12-31T04@skyport.space
-DTSTAMP:20261231T045101Z
-DTSTART:20261231T045518Z
-DTEND:20261231T045726Z
-SUMMARY:Space station over Milan
-DESCRIPTION:Look south. 2 minutes in view\, up to 32° high in the south\
- , gone in the south-east.\nBrighter than any star\, if the sky is clear.\
- nhttps://skyport.space/iss/milan
-LOCATION:Milan
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Milan
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
 END:VCALENDAR

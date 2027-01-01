@@ -8,11 +8,11 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-thiruvananthapuram-2027-01-03T14@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270103T142304Z
-DTEND:20270103T142528Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270103T142308Z
+DTEND:20270103T142532Z
 SUMMARY:Space station over Thiruvananthapuram
-DESCRIPTION:Look south-west. 2 minutes in view\, up to 43° high in the s
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 44° high in the s
  outh-west\, gone in the south-west.\nBrighter than any star\, if the sky 
  is clear.\nhttps://skyport.space/iss/thiruvananthapuram
 LOCATION:Thiruvananthapuram
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-thiruvananthapuram-2027-01-04T13@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270104T133444Z
-DTEND:20270104T133936Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270104T133448Z
+DTEND:20270104T133940Z
 SUMMARY:Space station over Thiruvananthapuram
 DESCRIPTION:Look south. 5 minutes in view\, up to 44° high in the south-
  east\, gone in the north-east.\nVery bright\, more than any star\, if the
@@ -42,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-thiruvananthapuram-2027-01-06T00@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270106T001846Z
-DTEND:20270106T002446Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270106T001850Z
+DTEND:20270106T002450Z
 SUMMARY:Space station over Thiruvananthapuram
 DESCRIPTION:Look north-west. 6 minutes in view\, up to 70° high in the n
  orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-thiruvananthapuram-2027-01-06T13@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270106T133430Z
-DTEND:20270106T134026Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270106T133434Z
+DTEND:20270106T134034Z
 SUMMARY:Space station over Thiruvananthapuram
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 31° high in the n
  orth-west\, gone in the north.\nBrighter than any star\, if the sky is cl
@@ -76,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-thiruvananthapuram-2027-01-06T23@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270106T233248Z
-DTEND:20270106T233548Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270106T233256Z
+DTEND:20270106T233552Z
 SUMMARY:Space station over Thiruvananthapuram
 DESCRIPTION:Look north-east. 3 minutes in view\, up to 27° high in the n
  orth-east\, gone in the south-east.\nBrighter than any star\, if the sky 
@@ -93,11 +93,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-thiruvananthapuram-2027-01-08T23@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270108T233346Z
-DTEND:20270108T233534Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270108T233358Z
+DTEND:20270108T233542Z
 SUMMARY:Space station over Thiruvananthapuram
-DESCRIPTION:Look south. 2 minutes in view\, up to 29° high in the south\
+DESCRIPTION:Look south. 2 minutes in view\, up to 28° high in the south\
  , gone in the south.\nBrighter than any star\, if the sky is clear.\nhttp
  s://skyport.space/iss/thiruvananthapuram
 LOCATION:Thiruvananthapuram

@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Islamabad
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-islamabad-2027-01-01T01@skyport.space
-DTSTAMP:20261231T045057Z
-DTSTART:20270101T010314Z
-DTEND:20270101T010810Z
-SUMMARY:Space station over Islamabad
-DESCRIPTION:Look north-west. 5 minutes in view\, up to 84° high in the s
- outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
- f the sky is clear.\nhttps://skyport.space/iss/islamabad
-LOCATION:Islamabad
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Islamabad
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-islamabad-2027-01-02T00@skyport.space
-DTSTAMP:20261231T045057Z
+DTSTAMP:20270101T045110Z
 DTSTART:20270102T001702Z
 DTEND:20270102T001938Z
 SUMMARY:Space station over Islamabad
@@ -42,13 +25,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-islamabad-2027-01-08T13@skyport.space
-DTSTAMP:20261231T045057Z
-DTSTART:20270108T133830Z
-DTEND:20270108T134130Z
+DTSTAMP:20270101T045110Z
+DTSTART:20270108T133838Z
+DTEND:20270108T134138Z
 SUMMARY:Space station over Islamabad
 DESCRIPTION:Look south. 3 minutes in view\, up to 33° high in the south-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/islamabad
+LOCATION:Islamabad
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Islamabad
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-islamabad-2027-01-10T13@skyport.space
+DTSTAMP:20270101T045110Z
+DTSTART:20270110T133748Z
+DTEND:20270110T134208Z
+SUMMARY:Space station over Islamabad
+DESCRIPTION:Look south-west. 4 minutes in view\, up to 65° high in the n
+ orth-west\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/islamabad
 LOCATION:Islamabad
 TRANSP:TRANSPARENT
 BEGIN:VALARM

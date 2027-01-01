@@ -7,27 +7,10 @@ X-WR-CALNAME:Space station over Dubai
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-dubai-2027-01-01T02@skyport.space
-DTSTAMP:20261231T045057Z
-DTSTART:20270101T023708Z
-DTEND:20270101T023852Z
-SUMMARY:Space station over Dubai
-DESCRIPTION:Look north-west. 2 minutes in view\, up to 29° high in the n
- orth-west\, gone in the north-west.\nVery bright\, more than any star\, i
- f the sky is clear.\nhttps://skyport.space/iss/dubai
-LOCATION:Dubai
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Dubai
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-dubai-2027-01-02T01@skyport.space
-DTSTAMP:20261231T045057Z
+DTSTAMP:20270101T045111Z
 DTSTART:20270102T015000Z
-DTEND:20270102T015444Z
+DTEND:20270102T015448Z
 SUMMARY:Space station over Dubai
 DESCRIPTION:Look north. 5 minutes in view\, up to 29° high in the north-
  east\, gone in the east.\nBrighter than any star\, if the sky is clear.\n
@@ -42,7 +25,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-dubai-2027-01-03T02@skyport.space
-DTSTAMP:20261231T045057Z
+DTSTAMP:20270101T045111Z
 DTSTART:20270103T023708Z
 DTEND:20270103T023928Z
 SUMMARY:Space station over Dubai
@@ -59,7 +42,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-dubai-2027-01-04T01@skyport.space
-DTSTAMP:20261231T045057Z
+DTSTAMP:20270101T045111Z
 DTSTART:20270104T015046Z
 DTEND:20270104T015450Z
 SUMMARY:Space station over Dubai
@@ -75,27 +58,10 @@ TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:25544-dubai-2027-01-05T01@skyport.space
-DTSTAMP:20261231T045057Z
-DTSTART:20270105T010444Z
-DTEND:20270105T010616Z
-SUMMARY:Space station over Dubai
-DESCRIPTION:Look south-east. 2 minutes in view\, up to 25° high in the s
- outh-east\, gone in the south-east.\nAs bright as the brightest stars\, i
- f the sky is clear.\nhttps://skyport.space/iss/dubai
-LOCATION:Dubai
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Dubai
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-dubai-2027-01-06T15@skyport.space
-DTSTAMP:20261231T045057Z
-DTSTART:20270106T151052Z
-DTEND:20270106T151336Z
+DTSTAMP:20270101T045111Z
+DTSTART:20270106T151100Z
+DTEND:20270106T151340Z
 SUMMARY:Space station over Dubai
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 42° high in the s
  outh\, gone in the south.\nVery bright\, more than any star\, if the sky 
@@ -110,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-dubai-2027-01-08T15@skyport.space
-DTSTAMP:20261231T045057Z
-DTSTART:20270108T151030Z
-DTEND:20270108T151426Z
+DTSTAMP:20270101T045111Z
+DTSTART:20270108T151038Z
+DTEND:20270108T151434Z
 SUMMARY:Space station over Dubai
 DESCRIPTION:Look south-west. 4 minutes in view\, up to 37° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
@@ -127,9 +93,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-dubai-2027-01-09T14@skyport.space
-DTSTAMP:20261231T045057Z
-DTSTART:20270109T142140Z
-DTEND:20270109T142812Z
+DTSTAMP:20270101T045111Z
+DTSTART:20270109T142148Z
+DTEND:20270109T142824Z
 SUMMARY:Space station over Dubai
 DESCRIPTION:Look south-west. 7 minutes in view\, up to 84° high in the n
  orth-west\, gone in the north-east.\nVery bright\, more than any star\, i

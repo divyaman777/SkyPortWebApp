@@ -7,14 +7,14 @@ X-WR-CALNAME:Space station over Barcelona
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-barcelona-2026-12-31T04@skyport.space
-DTSTAMP:20261231T045101Z
-DTSTART:20261231T045518Z
-DTEND:20261231T045706Z
+UID:25544-barcelona-2027-01-01T05@skyport.space
+DTSTAMP:20270101T045115Z
+DTSTART:20270101T054200Z
+DTEND:20270101T054452Z
 SUMMARY:Space station over Barcelona
-DESCRIPTION:Look east. 2 minutes in view\, up to 29° high in the east\, 
- gone in the east.\nAs bright as the brightest stars\, if the sky is clear
- .\nhttps://skyport.space/iss/barcelona
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 29° high in the s
+ outh-west\, gone in the south.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/barcelona
 LOCATION:Barcelona
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -24,14 +24,14 @@ TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:25544-barcelona-2027-01-01T05@skyport.space
-DTSTAMP:20261231T045101Z
-DTSTART:20270101T054200Z
-DTEND:20270101T054452Z
+UID:25544-barcelona-2027-01-10T18@skyport.space
+DTSTAMP:20270101T045115Z
+DTSTART:20270110T181748Z
+DTEND:20270110T182056Z
 SUMMARY:Space station over Barcelona
-DESCRIPTION:Look south-west. 3 minutes in view\, up to 29° high in the s
- outh-west\, gone in the south.\nVery bright\, more than any star\, if the
-  sky is clear.\nhttps://skyport.space/iss/barcelona
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 40° high in the s
+ outh-east\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/barcelona
 LOCATION:Barcelona
 TRANSP:TRANSPARENT
 BEGIN:VALARM

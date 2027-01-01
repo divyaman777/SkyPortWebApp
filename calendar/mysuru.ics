@@ -8,11 +8,11 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-mysuru-2027-01-03T14@skyport.space
-DTSTAMP:20261231T045056Z
+DTSTAMP:20270101T045109Z
 DTSTART:20270103T142352Z
-DTEND:20270103T142528Z
+DTEND:20270103T142532Z
 SUMMARY:Space station over Mysuru
-DESCRIPTION:Look south-west. 2 minutes in view\, up to 26° high in the s
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 27° high in the s
  outh-west\, gone in the south-west.\nBrighter than any star\, if the sky 
  is clear.\nhttps://skyport.space/iss/mysuru
 LOCATION:Mysuru
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-mysuru-2027-01-04T13@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270104T133548Z
-DTEND:20270104T133936Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270104T133552Z
+DTEND:20270104T133940Z
 SUMMARY:Space station over Mysuru
 DESCRIPTION:Look south. 4 minutes in view\, up to 28° high in the south-
  east\, gone in the east.\nVery bright\, more than any star\, if the sky i
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-mysuru-2027-01-06T00@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270106T001846Z
-DTEND:20270106T002354Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270106T001850Z
+DTEND:20270106T002358Z
 SUMMARY:Space station over Mysuru
-DESCRIPTION:Look north-west. 5 minutes in view\, up to 79° high in the s
+DESCRIPTION:Look north-west. 5 minutes in view\, up to 78° high in the s
  outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/mysuru
 LOCATION:Mysuru
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-mysuru-2027-01-06T13@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270106T133500Z
-DTEND:20270106T134040Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270106T133504Z
+DTEND:20270106T134044Z
 SUMMARY:Space station over Mysuru
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 50° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
@@ -76,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-mysuru-2027-01-06T23@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270106T233248Z
-DTEND:20270106T233512Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270106T233256Z
+DTEND:20270106T233516Z
 SUMMARY:Space station over Mysuru
 DESCRIPTION:Look east. 2 minutes in view\, up to 34° high in the east\, 
  gone in the south-east.\nBrighter than any star\, if the sky is clear.\nh

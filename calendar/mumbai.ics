@@ -8,9 +8,9 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-mumbai-2027-01-03T01@skyport.space
-DTSTAMP:20261231T045052Z
-DTSTART:20270103T010414Z
-DTEND:20270103T011042Z
+DTSTAMP:20270101T045103Z
+DTSTART:20270103T010418Z
+DTEND:20270103T011046Z
 SUMMARY:Space station over Mumbai
 DESCRIPTION:Look north-west. 6 minutes in view\, up to 60° high in the n
  orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -25,8 +25,8 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-mumbai-2027-01-04T00@skyport.space
-DTSTAMP:20261231T045052Z
-DTSTART:20270104T001748Z
+DTSTAMP:20270101T045103Z
+DTSTART:20270104T001752Z
 DTEND:20270104T002148Z
 SUMMARY:Space station over Mumbai
 DESCRIPTION:Look north. 4 minutes in view\, up to 26° high in the north-
@@ -42,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-mumbai-2027-01-05T01@skyport.space
-DTSTAMP:20261231T045052Z
-DTSTART:20270105T010444Z
-DTEND:20270105T010948Z
+DTSTAMP:20270101T045103Z
+DTSTART:20270105T010448Z
+DTEND:20270105T010952Z
 SUMMARY:Space station over Mumbai
 DESCRIPTION:Look west. 5 minutes in view\, up to 26° high in the south-w
  est\, gone in the south.\nVery bright\, more than any star\, if the sky i
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-mumbai-2027-01-05T14@skyport.space
-DTSTAMP:20261231T045052Z
-DTSTART:20270105T142414Z
-DTEND:20270105T142638Z
+DTSTAMP:20270101T045103Z
+DTSTART:20270105T142418Z
+DTEND:20270105T142642Z
 SUMMARY:Space station over Mumbai
 DESCRIPTION:Look south-west. 2 minutes in view\, up to 44° high in the s
  outh-west\, gone in the south-west.\nBrighter than any star\, if the sky 
@@ -76,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-mumbai-2027-01-06T00@skyport.space
-DTSTAMP:20261231T045052Z
-DTSTART:20270106T001846Z
-DTEND:20270106T002150Z
+DTSTAMP:20270101T045103Z
+DTSTART:20270106T001850Z
+DTEND:20270106T002154Z
 SUMMARY:Space station over Mumbai
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 60° high in the s
  outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -93,9 +93,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-mumbai-2027-01-06T13@skyport.space
-DTSTAMP:20261231T045052Z
-DTSTART:20270106T133556Z
-DTEND:20270106T134040Z
+DTSTAMP:20270101T045103Z
+DTSTART:20270106T133600Z
+DTEND:20270106T134044Z
 SUMMARY:Space station over Mumbai
 DESCRIPTION:Look south. 5 minutes in view\, up to 40° high in the south-
  east\, gone in the east.\nVery bright\, more than any star\, if the sky i
@@ -110,9 +110,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-mumbai-2027-01-08T13@skyport.space
-DTSTAMP:20261231T045052Z
-DTSTART:20270108T133526Z
-DTEND:20270108T134130Z
+DTSTAMP:20270101T045103Z
+DTSTART:20270108T133534Z
+DTEND:20270108T134138Z
 SUMMARY:Space station over Mumbai
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 38° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the

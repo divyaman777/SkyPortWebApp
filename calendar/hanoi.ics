@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-hanoi-2027-01-01T22@skyport.space
-DTSTAMP:20261231T045059Z
+DTSTAMP:20270101T045113Z
 DTSTART:20270101T224446Z
 DTEND:20270101T225022Z
 SUMMARY:Space station over Hanoi
@@ -25,11 +25,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-hanoi-2027-01-03T22@skyport.space
-DTSTAMP:20261231T045059Z
-DTSTART:20270103T224452Z
+DTSTAMP:20270101T045113Z
+DTSTART:20270103T224456Z
 DTEND:20270103T225032Z
 SUMMARY:Space station over Hanoi
-DESCRIPTION:Look north-west. 6 minutes in view\, up to 66° high in the s
+DESCRIPTION:Look north-west. 6 minutes in view\, up to 65° high in the s
  outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/hanoi
 LOCATION:Hanoi
@@ -42,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-hanoi-2027-01-04T21@skyport.space
-DTSTAMP:20261231T045059Z
+DTSTAMP:20270101T045113Z
 DTSTART:20270104T215854Z
-DTEND:20270104T220158Z
+DTEND:20270104T220202Z
 SUMMARY:Space station over Hanoi
 DESCRIPTION:Look north-east. 3 minutes in view\, up to 50° high in the n
  orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -59,11 +59,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-hanoi-2027-01-06T12@skyport.space
-DTSTAMP:20261231T045059Z
-DTSTART:20270106T120448Z
-DTEND:20270106T120744Z
+DTSTAMP:20270101T045113Z
+DTSTART:20270106T120456Z
+DTEND:20270106T120748Z
 SUMMARY:Space station over Hanoi
-DESCRIPTION:Look south-west. 3 minutes in view\, up to 58° high in the w
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 57° high in the w
  est\, gone in the west.\nVery bright\, more than any star\, if the sky is
   clear.\nhttps://skyport.space/iss/hanoi
 LOCATION:Hanoi
@@ -76,11 +76,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-hanoi-2027-01-07T11@skyport.space
-DTSTAMP:20261231T045059Z
-DTSTART:20270107T111622Z
-DTEND:20270107T112142Z
+DTSTAMP:20270101T045113Z
+DTSTART:20270107T111630Z
+DTEND:20270107T112150Z
 SUMMARY:Space station over Hanoi
-DESCRIPTION:Look south-west. 5 minutes in view\, up to 51° high in the s
+DESCRIPTION:Look south-west. 5 minutes in view\, up to 52° high in the s
  outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/hanoi
 LOCATION:Hanoi
@@ -93,9 +93,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-hanoi-2027-01-09T11@skyport.space
-DTSTAMP:20261231T045059Z
-DTSTART:20270109T111604Z
-DTEND:20270109T112204Z
+DTSTAMP:20270101T045113Z
+DTSTART:20270109T111612Z
+DTEND:20270109T112216Z
 SUMMARY:Space station over Hanoi
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 32° high in the n
  orth-west\, gone in the north.\nBrighter than any star\, if the sky is cl

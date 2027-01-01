@@ -8,13 +8,30 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-seoul-2027-01-01T21@skyport.space
-DTSTAMP:20261231T045059Z
+DTSTAMP:20270101T045113Z
 DTSTART:20270101T211112Z
-DTEND:20270101T211416Z
+DTEND:20270101T211420Z
 SUMMARY:Space station over Seoul
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 44° high in the s
  outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/seoul
+LOCATION:Seoul
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Seoul
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-seoul-2027-01-10T10@skyport.space
+DTSTAMP:20270101T045113Z
+DTSTART:20270110T103356Z
+DTEND:20270110T103620Z
+SUMMARY:Space station over Seoul
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 40° high in the w
+ est\, gone in the west.\nBrighter than any star\, if the sky is clear.\nh
+ ttps://skyport.space/iss/seoul
 LOCATION:Seoul
 TRANSP:TRANSPARENT
 BEGIN:VALARM

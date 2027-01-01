@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Las Vegas
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-las-vegas-2026-12-31T14@skyport.space
-DTSTAMP:20261231T045054Z
-DTSTART:20261231T141246Z
-DTEND:20261231T141826Z
-SUMMARY:Space station over Las Vegas
-DESCRIPTION:Look west. 6 minutes in view\, up to 28° high in the south-w
- est\, gone in the south.\nVery bright\, more than any star\, if the sky i
- s clear.\nhttps://skyport.space/iss/las-vegas
-LOCATION:Las Vegas
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Las Vegas
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-las-vegas-2027-01-01T13@skyport.space
-DTSTAMP:20261231T045054Z
+DTSTAMP:20270101T045107Z
 DTSTART:20270101T132636Z
 DTEND:20270101T133028Z
 SUMMARY:Space station over Las Vegas
@@ -42,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-las-vegas-2027-01-02T12@skyport.space
-DTSTAMP:20261231T045054Z
+DTSTAMP:20270101T045107Z
 DTSTART:20270102T124026Z
-DTEND:20270102T124202Z
+DTEND:20270102T124206Z
 SUMMARY:Space station over Las Vegas
 DESCRIPTION:Look south-east. 2 minutes in view\, up to 27° high in the s
  outh-east\, gone in the south-east.\nAs bright as the brightest stars\, i
@@ -59,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-las-vegas-2027-01-09T02@skyport.space
-DTSTAMP:20261231T045054Z
-DTSTART:20270109T020152Z
-DTEND:20270109T020452Z
+DTSTAMP:20270101T045107Z
+DTSTART:20270109T020200Z
+DTEND:20270109T020500Z
 SUMMARY:Space station over Las Vegas
 DESCRIPTION:Look south. 3 minutes in view\, up to 27° high in the south-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
@@ -76,13 +59,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-las-vegas-2027-01-10T02@skyport.space
-DTSTAMP:20261231T045054Z
-DTSTART:20270110T024926Z
-DTEND:20270110T025134Z
+DTSTAMP:20270101T045107Z
+DTSTART:20270110T024938Z
+DTEND:20270110T025146Z
 SUMMARY:Space station over Las Vegas
 DESCRIPTION:Look south-west. 2 minutes in view\, up to 32° high in the w
  est\, gone in the west.\nBrighter than any star\, if the sky is clear.\nh
  ttps://skyport.space/iss/las-vegas
+LOCATION:Las Vegas
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Las Vegas
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-las-vegas-2027-01-11T02@skyport.space
+DTSTAMP:20270101T045107Z
+DTSTART:20270111T020056Z
+DTEND:20270111T020528Z
+SUMMARY:Space station over Las Vegas
+DESCRIPTION:Look south-west. 5 minutes in view\, up to 88° high in the n
+ orth\, gone in the north-east.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/las-vegas
 LOCATION:Las Vegas
 TRANSP:TRANSPARENT
 BEGIN:VALARM

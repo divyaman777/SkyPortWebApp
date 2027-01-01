@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Tehran
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-tehran-2027-01-01T02@skyport.space
-DTSTAMP:20261231T045058Z
-DTSTART:20270101T023610Z
-DTEND:20270101T024054Z
-SUMMARY:Space station over Tehran
-DESCRIPTION:Look west. 5 minutes in view\, up to 50° high in the south-w
- est\, gone in the south-east.\nVery bright\, more than any star\, if the 
- sky is clear.\nhttps://skyport.space/iss/tehran
-LOCATION:Tehran
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Tehran
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-tehran-2027-01-02T01@skyport.space
-DTSTAMP:20261231T045058Z
+DTSTAMP:20270101T045112Z
 DTSTART:20270102T015000Z
 DTEND:20270102T015232Z
 SUMMARY:Space station over Tehran
@@ -42,12 +25,29 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-tehran-2027-01-08T15@skyport.space
-DTSTAMP:20261231T045058Z
-DTSTART:20270108T151200Z
-DTEND:20270108T151424Z
+DTSTAMP:20270101T045112Z
+DTSTART:20270108T151212Z
+DTEND:20270108T151432Z
 SUMMARY:Space station over Tehran
 DESCRIPTION:Look south. 2 minutes in view\, up to 30° high in the south-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/tehran
+LOCATION:Tehran
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Tehran
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-tehran-2027-01-10T15@skyport.space
+DTSTAMP:20270101T045112Z
+DTSTART:20270110T151118Z
+DTEND:20270110T151506Z
+SUMMARY:Space station over Tehran
+DESCRIPTION:Look south-west. 4 minutes in view\, up to 71° high in the n
+ orth-west\, gone in the north.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/tehran
 LOCATION:Tehran
 TRANSP:TRANSPARENT

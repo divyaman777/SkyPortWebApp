@@ -8,11 +8,11 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-coimbatore-2027-01-03T14@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270103T142336Z
-DTEND:20270103T142528Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270103T142340Z
+DTEND:20270103T142532Z
 SUMMARY:Space station over Coimbatore
-DESCRIPTION:Look south-west. 2 minutes in view\, up to 31° high in the s
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 32° high in the s
  outh-west\, gone in the south-west.\nBrighter than any star\, if the sky 
  is clear.\nhttps://skyport.space/iss/coimbatore
 LOCATION:Coimbatore
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-coimbatore-2027-01-04T13@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270104T133526Z
-DTEND:20270104T133934Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270104T133530Z
+DTEND:20270104T133938Z
 SUMMARY:Space station over Coimbatore
 DESCRIPTION:Look south. 4 minutes in view\, up to 34° high in the south-
  east\, gone in the east.\nVery bright\, more than any star\, if the sky i
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-coimbatore-2027-01-06T00@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270106T001844Z
-DTEND:20270106T002412Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270106T001852Z
+DTEND:20270106T002416Z
 SUMMARY:Space station over Coimbatore
-DESCRIPTION:Look north-west. 5 minutes in view\, up to 87° high in the s
+DESCRIPTION:Look north-west. 5 minutes in view\, up to 86° high in the s
  outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/coimbatore
 LOCATION:Coimbatore
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-coimbatore-2027-01-06T13@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270106T133452Z
-DTEND:20270106T134040Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270106T133456Z
+DTEND:20270106T134044Z
 SUMMARY:Space station over Coimbatore
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 41° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
@@ -76,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-coimbatore-2027-01-06T23@skyport.space
-DTSTAMP:20261231T045056Z
-DTSTART:20270106T233250Z
-DTEND:20270106T233526Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270106T233254Z
+DTEND:20270106T233534Z
 SUMMARY:Space station over Coimbatore
 DESCRIPTION:Look east. 3 minutes in view\, up to 34° high in the east\, 
  gone in the south-east.\nBrighter than any star\, if the sky is clear.\nh

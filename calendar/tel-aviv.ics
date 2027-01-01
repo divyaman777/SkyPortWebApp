@@ -7,29 +7,12 @@ X-WR-CALNAME:Space station over Tel Aviv
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-tel-aviv-2027-01-01T04@skyport.space
-DTSTAMP:20261231T045058Z
-DTSTART:20270101T040914Z
-DTEND:20270101T041434Z
-SUMMARY:Space station over Tel Aviv
-DESCRIPTION:Look north-west. 5 minutes in view\, up to 35° high in the s
- outh-west\, gone in the south.\nVery bright\, more than any star\, if the
-  sky is clear.\nhttps://skyport.space/iss/tel-aviv
-LOCATION:Tel Aviv
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Tel Aviv
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-tel-aviv-2027-01-02T03@skyport.space
-DTSTAMP:20261231T045058Z
+DTSTAMP:20270101T045111Z
 DTSTART:20270102T032254Z
 DTEND:20270102T032710Z
 SUMMARY:Space station over Tel Aviv
-DESCRIPTION:Look north-west. 4 minutes in view\, up to 75° high in the s
+DESCRIPTION:Look north-west. 4 minutes in view\, up to 76° high in the s
  outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/tel-aviv
 LOCATION:Tel Aviv
@@ -42,11 +25,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-tel-aviv-2027-01-03T02@skyport.space
-DTSTAMP:20261231T045058Z
-DTSTART:20270103T023648Z
-DTEND:20270103T023836Z
+DTSTAMP:20270101T045111Z
+DTSTART:20270103T023650Z
+DTEND:20270103T023838Z
 SUMMARY:Space station over Tel Aviv
-DESCRIPTION:Look east. 2 minutes in view\, up to 29° high in the east\, 
+DESCRIPTION:Look east. 2 minutes in view\, up to 28° high in the east\, 
  gone in the south-east.\nAs bright as the brightest stars\, if the sky is
   clear.\nhttps://skyport.space/iss/tel-aviv
 LOCATION:Tel Aviv
@@ -59,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-tel-aviv-2027-01-08T16@skyport.space
-DTSTAMP:20261231T045058Z
-DTSTART:20270108T164456Z
-DTEND:20270108T164720Z
+DTSTAMP:20270101T045111Z
+DTSTART:20270108T164504Z
+DTEND:20270108T164728Z
 SUMMARY:Space station over Tel Aviv
-DESCRIPTION:Look south-west. 2 minutes in view\, up to 43° high in the w
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 42° high in the w
  est\, gone in the west.\nBrighter than any star\, if the sky is clear.\nh
  ttps://skyport.space/iss/tel-aviv
 LOCATION:Tel Aviv
@@ -76,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-tel-aviv-2027-01-09T15@skyport.space
-DTSTAMP:20261231T045058Z
-DTSTART:20270109T155626Z
-DTEND:20270109T160110Z
+DTSTAMP:20270101T045111Z
+DTSTART:20270109T155634Z
+DTEND:20270109T160118Z
 SUMMARY:Space station over Tel Aviv
 DESCRIPTION:Look south-west. 5 minutes in view\, up to 57° high in the s
  outh-east\, gone in the north-east.\nVery bright\, more than any star\, i

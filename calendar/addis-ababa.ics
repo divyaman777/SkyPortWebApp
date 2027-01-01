@@ -8,11 +8,11 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-addis-ababa-2027-01-04T16@skyport.space
-DTSTAMP:20261231T045055Z
+DTSTAMP:20270101T045110Z
 DTSTART:20270104T164156Z
-DTEND:20270104T164528Z
+DTEND:20270104T164532Z
 SUMMARY:Space station over Addis Ababa
-DESCRIPTION:Look south-west. 4 minutes in view\, up to 47° high in the n
+DESCRIPTION:Look south-west. 4 minutes in view\, up to 46° high in the n
  orth-west\, gone in the north-west.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/addis-ababa
 LOCATION:Addis Ababa
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-addis-ababa-2027-01-05T15@skyport.space
-DTSTAMP:20261231T045055Z
-DTSTART:20270105T155318Z
-DTEND:20270105T155934Z
+DTSTAMP:20270101T045110Z
+DTSTART:20270105T155322Z
+DTEND:20270105T155938Z
 SUMMARY:Space station over Addis Ababa
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 65° high in the s
  outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-addis-ababa-2027-01-07T02@skyport.space
-DTSTAMP:20261231T045055Z
-DTSTART:20270107T023840Z
-DTEND:20270107T024308Z
+DTSTAMP:20270101T045110Z
+DTSTART:20270107T023848Z
+DTEND:20270107T024316Z
 SUMMARY:Space station over Addis Ababa
-DESCRIPTION:Look north-west. 4 minutes in view\, up to 70° high in the s
+DESCRIPTION:Look north-west. 4 minutes in view\, up to 69° high in the s
  outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/addis-ababa
 LOCATION:Addis Ababa
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-addis-ababa-2027-01-08T01@skyport.space
-DTSTAMP:20261231T045055Z
-DTSTART:20270108T015242Z
-DTEND:20270108T015430Z
+DTSTAMP:20270101T045110Z
+DTSTART:20270108T015250Z
+DTEND:20270108T015438Z
 SUMMARY:Space station over Addis Ababa
 DESCRIPTION:Look east. 2 minutes in view\, up to 27° high in the east\, 
  gone in the south-east.\nAs bright as the brightest stars\, if the sky is

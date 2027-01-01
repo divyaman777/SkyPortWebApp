@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-dhaka-2027-01-02T23@skyport.space
-DTSTAMP:20261231T045057Z
+DTSTAMP:20270101T045110Z
 DTSTART:20270102T233058Z
 DTEND:20270102T233554Z
 SUMMARY:Space station over Dhaka
@@ -25,7 +25,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-dhaka-2027-01-04T23@skyport.space
-DTSTAMP:20261231T045057Z
+DTSTAMP:20270101T045110Z
 DTSTART:20270104T233150Z
 DTEND:20270104T233522Z
 SUMMARY:Space station over Dhaka
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-dhaka-2027-01-07T12@skyport.space
-DTSTAMP:20261231T045057Z
-DTSTART:20270107T125056Z
-DTEND:20270107T125440Z
+DTSTAMP:20270101T045110Z
+DTSTART:20270107T125104Z
+DTEND:20270107T125444Z
 SUMMARY:Space station over Dhaka
-DESCRIPTION:Look south-west. 4 minutes in view\, up to 69° high in the n
+DESCRIPTION:Look south-west. 4 minutes in view\, up to 68° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/dhaka
 LOCATION:Dhaka
@@ -59,13 +59,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-dhaka-2027-01-08T12@skyport.space
-DTSTAMP:20261231T045057Z
-DTSTART:20270108T120230Z
-DTEND:20270108T120834Z
+DTSTAMP:20270101T045110Z
+DTSTART:20270108T120238Z
+DTEND:20270108T120842Z
 SUMMARY:Space station over Dhaka
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 50° high in the s
  outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/dhaka
+LOCATION:Dhaka
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Dhaka
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-dhaka-2027-01-10T12@skyport.space
+DTSTAMP:20270101T045110Z
+DTSTART:20270110T120218Z
+DTEND:20270110T120826Z
+SUMMARY:Space station over Dhaka
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 34° high in the n
+ orth-west\, gone in the north.\nBrighter than any star\, if the sky is cl
+ ear.\nhttps://skyport.space/iss/dhaka
 LOCATION:Dhaka
 TRANSP:TRANSPARENT
 BEGIN:VALARM

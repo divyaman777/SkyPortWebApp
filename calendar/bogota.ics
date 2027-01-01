@@ -8,11 +8,11 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-bogota-2027-01-03T00@skyport.space
-DTSTAMP:20261231T045055Z
+DTSTAMP:20270101T045109Z
 DTSTART:20270103T002614Z
-DTEND:20270103T002902Z
+DTEND:20270103T002906Z
 SUMMARY:Space station over Bogotá
-DESCRIPTION:Look south-west. 3 minutes in view\, up to 60° high in the s
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 61° high in the s
  outh-west\, gone in the south-west.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/bogota
 LOCATION:Bogotá
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-bogota-2027-01-03T23@skyport.space
-DTSTAMP:20261231T045055Z
-DTSTART:20270103T233756Z
-DTEND:20270103T234308Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270103T233800Z
+DTEND:20270103T234312Z
 SUMMARY:Space station over Bogotá
 DESCRIPTION:Look south. 5 minutes in view\, up to 40° high in the south-
  east\, gone in the north-east.\nVery bright\, more than any star\, if the
@@ -42,8 +42,8 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-bogota-2027-01-05T10@skyport.space
-DTSTAMP:20261231T045055Z
-DTSTART:20270105T102330Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270105T102334Z
 DTEND:20270105T102910Z
 SUMMARY:Space station over Bogotá
 DESCRIPTION:Look north. 6 minutes in view\, up to 27° high in the north-
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-bogota-2027-01-05T23@skyport.space
-DTSTAMP:20261231T045055Z
-DTSTART:20270105T233734Z
-DTEND:20270105T234338Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270105T233738Z
+DTEND:20270105T234342Z
 SUMMARY:Space station over Bogotá
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 33° high in the n
  orth-west\, gone in the north.\nBrighter than any star\, if the sky is cl
@@ -76,11 +76,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-bogota-2027-01-07T10@skyport.space
-DTSTAMP:20261231T045055Z
-DTSTART:20270107T102322Z
-DTEND:20270107T102858Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270107T102328Z
+DTEND:20270107T102904Z
 SUMMARY:Space station over Bogotá
-DESCRIPTION:Look north-west. 6 minutes in view\, up to 50° high in the s
+DESCRIPTION:Look north-west. 6 minutes in view\, up to 49° high in the s
  outh-west\, gone in the south.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/bogota
 LOCATION:Bogotá
@@ -93,13 +93,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-bogota-2027-01-08T09@skyport.space
-DTSTAMP:20261231T045055Z
-DTSTART:20270108T093724Z
-DTEND:20270108T094028Z
+DTSTAMP:20270101T045109Z
+DTSTART:20270108T093730Z
+DTEND:20270108T094038Z
 SUMMARY:Space station over Bogotá
-DESCRIPTION:Look east. 3 minutes in view\, up to 58° high in the east\, 
- gone in the south-east.\nVery bright\, more than any star\, if the sky is
-  clear.\nhttps://skyport.space/iss/bogota
+DESCRIPTION:Look north-east. 3 minutes in view\, up to 59° high in the n
+ orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/bogota
 LOCATION:Bogotá
 TRANSP:TRANSPARENT
 BEGIN:VALARM

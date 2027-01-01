@@ -8,9 +8,9 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-visakhapatnam-2027-01-04T00@skyport.space
-DTSTAMP:20261231T045054Z
-DTSTART:20270104T001748Z
-DTEND:20270104T002412Z
+DTSTAMP:20270101T045107Z
+DTSTART:20270104T001752Z
+DTEND:20270104T002416Z
 SUMMARY:Space station over Visakhapatnam
 DESCRIPTION:Look north-west. 6 minutes in view\, up to 86° high in the s
  outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -25,11 +25,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-visakhapatnam-2027-01-04T13@skyport.space
-DTSTAMP:20261231T045054Z
-DTSTART:20270104T133744Z
-DTEND:20270104T133936Z
+DTSTAMP:20270101T045107Z
+DTSTART:20270104T133748Z
+DTEND:20270104T133940Z
 SUMMARY:Space station over Visakhapatnam
-DESCRIPTION:Look south. 2 minutes in view\, up to 27° high in the south\
+DESCRIPTION:Look south. 2 minutes in view\, up to 28° high in the south\
  , gone in the south.\nBrighter than any star\, if the sky is clear.\nhttp
  s://skyport.space/iss/visakhapatnam
 LOCATION:Visakhapatnam
@@ -42,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-visakhapatnam-2027-01-04T23@skyport.space
-DTSTAMP:20261231T045054Z
+DTSTAMP:20270101T045107Z
 DTSTART:20270104T233150Z
-DTEND:20270104T233530Z
+DTEND:20270104T233534Z
 SUMMARY:Space station over Visakhapatnam
 DESCRIPTION:Look north. 4 minutes in view\, up to 38° high in the north-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-visakhapatnam-2027-01-06T13@skyport.space
-DTSTAMP:20261231T045054Z
-DTSTART:20270106T133718Z
-DTEND:20270106T134038Z
+DTSTAMP:20270101T045107Z
+DTSTART:20270106T133726Z
+DTEND:20270106T134046Z
 SUMMARY:Space station over Visakhapatnam
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 37° high in the n
  orth-west\, gone in the north-west.\nVery bright\, more than any star\, i
@@ -76,11 +76,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-visakhapatnam-2027-01-06T23@skyport.space
-DTSTAMP:20261231T045054Z
-DTSTART:20270106T233248Z
-DTEND:20270106T233504Z
+DTSTAMP:20270101T045107Z
+DTSTART:20270106T233256Z
+DTEND:20270106T233508Z
 SUMMARY:Space station over Visakhapatnam
-DESCRIPTION:Look south. 2 minutes in view\, up to 32° high in the south\
+DESCRIPTION:Look south. 2 minutes in view\, up to 31° high in the south\
  , gone in the south.\nVery bright\, more than any star\, if the sky is cl
  ear.\nhttps://skyport.space/iss/visakhapatnam
 LOCATION:Visakhapatnam
@@ -93,13 +93,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-visakhapatnam-2027-01-07T12@skyport.space
-DTSTAMP:20261231T045054Z
-DTSTART:20270107T124834Z
-DTEND:20270107T125438Z
+DTSTAMP:20270101T045107Z
+DTSTART:20270107T124840Z
+DTEND:20270107T125444Z
 SUMMARY:Space station over Visakhapatnam
-DESCRIPTION:Look south-west. 6 minutes in view\, up to 88° high in the s
- outh\, gone in the north-east.\nVery bright\, more than any star\, if the
-  sky is clear.\nhttps://skyport.space/iss/visakhapatnam
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 89° high in the n
+ orth-east\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/visakhapatnam
 LOCATION:Visakhapatnam
 TRANSP:TRANSPARENT
 BEGIN:VALARM

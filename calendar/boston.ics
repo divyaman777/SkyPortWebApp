@@ -8,13 +8,30 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-boston-2027-01-01T10@skyport.space
-DTSTAMP:20261231T045053Z
+DTSTAMP:20270101T045106Z
 DTSTART:20270101T102044Z
 DTEND:20270101T102256Z
 SUMMARY:Space station over Boston
 DESCRIPTION:Look south. 2 minutes in view\, up to 28° high in the south\
  , gone in the south.\nBrighter than any star\, if the sky is clear.\nhttp
  s://skyport.space/iss/boston
+LOCATION:Boston
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Boston
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-boston-2027-01-10T22@skyport.space
+DTSTAMP:20270101T045106Z
+DTSTART:20270110T225622Z
+DTEND:20270110T225938Z
+SUMMARY:Space station over Boston
+DESCRIPTION:Look south. 3 minutes in view\, up to 28° high in the south-
+ east\, gone in the south-east.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/boston
 LOCATION:Boston
 TRANSP:TRANSPARENT
 BEGIN:VALARM

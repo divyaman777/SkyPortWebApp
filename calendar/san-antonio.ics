@@ -7,26 +7,9 @@ X-WR-CALNAME:Space station over San Antonio
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-san-antonio-2026-12-31T12@skyport.space
-DTSTAMP:20261231T045053Z
-DTSTART:20261231T123952Z
-DTEND:20261231T124612Z
-SUMMARY:Space station over San Antonio
-DESCRIPTION:Look north-west. 6 minutes in view\, up to 50° high in the n
- orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
- f the sky is clear.\nhttps://skyport.space/iss/san-antonio
-LOCATION:San Antonio
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over San Antonio
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-san-antonio-2027-01-01T11@skyport.space
-DTSTAMP:20261231T045053Z
-DTSTART:20270101T115338Z
+DTSTAMP:20270101T045105Z
+DTSTART:20270101T115342Z
 DTEND:20270101T115718Z
 SUMMARY:Space station over San Antonio
 DESCRIPTION:Look north. 4 minutes in view\, up to 26° high in the north-
@@ -42,13 +25,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-antonio-2027-01-02T12@skyport.space
-DTSTAMP:20261231T045053Z
+DTSTAMP:20270101T045105Z
 DTSTART:20270102T124026Z
-DTEND:20270102T124542Z
+DTEND:20270102T124546Z
 SUMMARY:Space station over San Antonio
-DESCRIPTION:Look west. 5 minutes in view\, up to 37° high in the south-w
- est\, gone in the south.\nVery bright\, more than any star\, if the sky i
- s clear.\nhttps://skyport.space/iss/san-antonio
+DESCRIPTION:Look north-west. 5 minutes in view\, up to 37° high in the s
+ outh-west\, gone in the south.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/san-antonio
 LOCATION:San Antonio
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -59,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-antonio-2027-01-03T11@skyport.space
-DTSTAMP:20261231T045053Z
-DTSTART:20270103T115420Z
+DTSTAMP:20270101T045105Z
+DTSTART:20270103T115424Z
 DTEND:20270103T115732Z
 SUMMARY:Space station over San Antonio
-DESCRIPTION:Look south. 3 minutes in view\, up to 81° high in the south\
+DESCRIPTION:Look south. 3 minutes in view\, up to 80° high in the south\
  , gone in the south-east.\nVery bright\, more than any star\, if the sky 
  is clear.\nhttps://skyport.space/iss/san-antonio
 LOCATION:San Antonio
@@ -76,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-antonio-2027-01-08T01@skyport.space
-DTSTAMP:20261231T045053Z
-DTSTART:20270108T011444Z
-DTEND:20270108T011804Z
+DTSTAMP:20270101T045105Z
+DTSTART:20270108T011452Z
+DTEND:20270108T011812Z
 SUMMARY:Space station over San Antonio
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 55° high in the s
  outh-east\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -93,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-antonio-2027-01-09T00@skyport.space
-DTSTAMP:20261231T045053Z
-DTSTART:20270109T002642Z
-DTEND:20270109T003158Z
+DTSTAMP:20270101T045105Z
+DTSTART:20270109T002652Z
+DTEND:20270109T003204Z
 SUMMARY:Space station over San Antonio
 DESCRIPTION:Look south. 5 minutes in view\, up to 26° high in the south-
  east\, gone in the east.\nVery bright\, more than any star\, if the sky i
@@ -110,13 +93,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-antonio-2027-01-10T01@skyport.space
-DTSTAMP:20261231T045053Z
-DTSTART:20270110T011422Z
-DTEND:20270110T011838Z
+DTSTAMP:20270101T045105Z
+DTSTART:20270110T011434Z
+DTEND:20270110T011850Z
 SUMMARY:Space station over San Antonio
 DESCRIPTION:Look west. 4 minutes in view\, up to 36° high in the north-w
  est\, gone in the north.\nVery bright\, more than any star\, if the sky i
  s clear.\nhttps://skyport.space/iss/san-antonio
+LOCATION:San Antonio
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over San Antonio
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-san-antonio-2027-01-11T00@skyport.space
+DTSTAMP:20270101T045105Z
+DTSTART:20270111T002544Z
+DTEND:20270111T003224Z
+SUMMARY:Space station over San Antonio
+DESCRIPTION:Look south-west. 7 minutes in view\, up to 76° high in the n
+ orth-west\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/san-antonio
 LOCATION:San Antonio
 TRANSP:TRANSPARENT
 BEGIN:VALARM

@@ -7,29 +7,12 @@ X-WR-CALNAME:Space station over Washington
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-washington-2026-12-31T11@skyport.space
-DTSTAMP:20261231T045053Z
-DTSTART:20261231T110656Z
-DTEND:20261231T111116Z
-SUMMARY:Space station over Washington
-DESCRIPTION:Look west. 4 minutes in view\, up to 51° high in the south-w
- est\, gone in the south-east.\nVery bright\, more than any star\, if the 
- sky is clear.\nhttps://skyport.space/iss/washington
-LOCATION:Washington
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Washington
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-washington-2027-01-01T10@skyport.space
-DTSTAMP:20261231T045053Z
+DTSTAMP:20270101T045106Z
 DTSTART:20270101T102046Z
 DTEND:20270101T102254Z
 SUMMARY:Space station over Washington
-DESCRIPTION:Look south-east. 2 minutes in view\, up to 38° high in the s
+DESCRIPTION:Look south-east. 2 minutes in view\, up to 39° high in the s
  outh-east\, gone in the south-east.\nBrighter than any star\, if the sky 
  is clear.\nhttps://skyport.space/iss/washington
 LOCATION:Washington
@@ -42,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-washington-2027-01-09T23@skyport.space
-DTSTAMP:20261231T045053Z
-DTSTART:20270109T234252Z
-DTEND:20270109T234544Z
+DTSTAMP:20270101T045106Z
+DTSTART:20270109T234304Z
+DTEND:20270109T234556Z
 SUMMARY:Space station over Washington
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 43° high in the s
  outh-east\, gone in the south-east.\nVery bright\, more than any star\, i
