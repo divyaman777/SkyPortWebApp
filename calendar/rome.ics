@@ -8,13 +8,30 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-rome-2027-01-10T18@skyport.space
-DTSTAMP:20270101T045116Z
-DTSTART:20270110T181918Z
-DTEND:20270110T182054Z
+DTSTAMP:20270102T045102Z
+DTSTART:20270110T181926Z
+DTEND:20270110T182102Z
 SUMMARY:Space station over Rome
 DESCRIPTION:Look south-west. 2 minutes in view\, up to 26° high in the s
  outh-west\, gone in the south-west.\nAs bright as the brightest stars\, i
  f the sky is clear.\nhttps://skyport.space/iss/rome
+LOCATION:Rome
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Rome
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-rome-2027-01-11T17@skyport.space
+DTSTAMP:20270102T045102Z
+DTSTART:20270111T173056Z
+DTEND:20270111T173440Z
+SUMMARY:Space station over Rome
+DESCRIPTION:Look south-west. 4 minutes in view\, up to 55° high in the s
+ outh-east\, gone in the east.\nVery bright\, more than any star\, if the 
+ sky is clear.\nhttps://skyport.space/iss/rome
 LOCATION:Rome
 TRANSP:TRANSPARENT
 BEGIN:VALARM

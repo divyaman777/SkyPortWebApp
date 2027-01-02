@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-lagos-2027-01-03T19@skyport.space
-DTSTAMP:20270101T045109Z
+DTSTAMP:20270102T045053Z
 DTSTART:20270103T190044Z
 DTEND:20270103T190420Z
 SUMMARY:Space station over Lagos
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-lagos-2027-01-04T18@skyport.space
-DTSTAMP:20270101T045109Z
-DTSTART:20270104T181230Z
-DTEND:20270104T181826Z
+DTSTAMP:20270102T045053Z
+DTSTART:20270104T181234Z
+DTEND:20270104T181830Z
 SUMMARY:Space station over Lagos
 DESCRIPTION:Look south. 6 minutes in view\, up to 36° high in the south-
  east\, gone in the north-east.\nVery bright\, more than any star\, if the
@@ -42,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-lagos-2027-01-06T04@skyport.space
-DTSTAMP:20270101T045109Z
+DTSTAMP:20270102T045053Z
 DTSTART:20270106T045740Z
-DTEND:20270106T050304Z
+DTEND:20270106T050308Z
 SUMMARY:Space station over Lagos
 DESCRIPTION:Look north. 5 minutes in view\, up to 35° high in the north-
  east\, gone in the south-east.\nBrighter than any star\, if the sky is cl
@@ -59,13 +59,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-lagos-2027-01-06T18@skyport.space
-DTSTAMP:20270101T045109Z
+DTSTAMP:20270102T045053Z
 DTSTART:20270106T181204Z
-DTEND:20270106T181816Z
+DTEND:20270106T181820Z
 SUMMARY:Space station over Lagos
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 37° high in the n
- orth-west\, gone in the north.\nVery bright\, more than any star\, if the
-  sky is clear.\nhttps://skyport.space/iss/lagos
+ orth-west\, gone in the north.\nBrighter than any star\, if the sky is cl
+ ear.\nhttps://skyport.space/iss/lagos
 LOCATION:Lagos
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -76,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-lagos-2027-01-08T04@skyport.space
-DTSTAMP:20270101T045109Z
-DTSTART:20270108T045842Z
-DTEND:20270108T050238Z
+DTSTAMP:20270102T045053Z
+DTSTART:20270108T045846Z
+DTEND:20270108T050242Z
 SUMMARY:Space station over Lagos
 DESCRIPTION:Look west. 4 minutes in view\, up to 37° high in the south-w
  est\, gone in the south.\nVery bright\, more than any star\, if the sky i
@@ -93,11 +93,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-lagos-2027-01-09T04@skyport.space
-DTSTAMP:20270101T045109Z
-DTSTART:20270109T041244Z
-DTEND:20270109T041420Z
+DTSTAMP:20270102T045053Z
+DTSTART:20270109T041248Z
+DTEND:20270109T041424Z
 SUMMARY:Space station over Lagos
-DESCRIPTION:Look south-east. 2 minutes in view\, up to 26° high in the s
+DESCRIPTION:Look south-east. 2 minutes in view\, up to 27° high in the s
  outh-east\, gone in the south-east.\nAs bright as the brightest stars\, i
  f the sky is clear.\nhttps://skyport.space/iss/lagos
 LOCATION:Lagos

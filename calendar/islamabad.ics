@@ -7,27 +7,10 @@ X-WR-CALNAME:Space station over Islamabad
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-islamabad-2027-01-02T00@skyport.space
-DTSTAMP:20270101T045110Z
-DTSTART:20270102T001702Z
-DTEND:20270102T001938Z
-SUMMARY:Space station over Islamabad
-DESCRIPTION:Look east. 3 minutes in view\, up to 42° high in the east\, 
- gone in the south-east.\nBrighter than any star\, if the sky is clear.\nh
- ttps://skyport.space/iss/islamabad
-LOCATION:Islamabad
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Islamabad
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-islamabad-2027-01-08T13@skyport.space
-DTSTAMP:20270101T045110Z
-DTSTART:20270108T133838Z
-DTEND:20270108T134138Z
+DTSTAMP:20270102T045055Z
+DTSTART:20270108T133842Z
+DTEND:20270108T134142Z
 SUMMARY:Space station over Islamabad
 DESCRIPTION:Look south. 3 minutes in view\, up to 33° high in the south-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
@@ -42,12 +25,29 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-islamabad-2027-01-10T13@skyport.space
-DTSTAMP:20270101T045110Z
-DTSTART:20270110T133748Z
-DTEND:20270110T134208Z
+DTSTAMP:20270102T045055Z
+DTSTART:20270110T133756Z
+DTEND:20270110T134216Z
 SUMMARY:Space station over Islamabad
 DESCRIPTION:Look south-west. 4 minutes in view\, up to 65° high in the n
  orth-west\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/islamabad
+LOCATION:Islamabad
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Islamabad
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-islamabad-2027-01-11T12@skyport.space
+DTSTAMP:20270102T045055Z
+DTSTART:20270111T124922Z
+DTEND:20270111T125558Z
+SUMMARY:Space station over Islamabad
+DESCRIPTION:Look south-west. 7 minutes in view\, up to 61° high in the s
+ outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/islamabad
 LOCATION:Islamabad
 TRANSP:TRANSPARENT

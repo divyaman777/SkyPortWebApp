@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Osaka
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-osaka-2027-01-01T21@skyport.space
-DTSTAMP:20270101T045114Z
-DTSTART:20270101T211112Z
-DTEND:20270101T211544Z
-SUMMARY:Space station over Osaka
-DESCRIPTION:Look west. 5 minutes in view\, up to 25° high in the south-w
- est\, gone in the south.\nVery bright\, more than any star\, if the sky i
- s clear.\nhttps://skyport.space/iss/osaka
-LOCATION:Osaka
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Osaka
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-osaka-2027-01-02T20@skyport.space
-DTSTAMP:20270101T045114Z
+DTSTAMP:20270102T045100Z
 DTSTART:20270102T202506Z
 DTEND:20270102T202746Z
 SUMMARY:Space station over Osaka
@@ -42,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-osaka-2027-01-09T09@skyport.space
-DTSTAMP:20270101T045114Z
-DTSTART:20270109T094644Z
-DTEND:20270109T094940Z
+DTSTAMP:20270102T045100Z
+DTSTART:20270109T094648Z
+DTEND:20270109T094944Z
 SUMMARY:Space station over Osaka
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 68° high in the s
  outh-west\, gone in the south-west.\nVery bright\, more than any star\, i
@@ -59,13 +42,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-osaka-2027-01-10T08@skyport.space
-DTSTAMP:20270101T045114Z
-DTSTART:20270110T085822Z
-DTEND:20270110T090326Z
+DTSTAMP:20270102T045100Z
+DTSTART:20270110T085826Z
+DTEND:20270110T090330Z
 SUMMARY:Space station over Osaka
 DESCRIPTION:Look south-west. 5 minutes in view\, up to 41° high in the s
  outh-east\, gone in the east.\nVery bright\, more than any star\, if the 
  sky is clear.\nhttps://skyport.space/iss/osaka
+LOCATION:Osaka
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Osaka
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-osaka-2027-01-11T09@skyport.space
+DTSTAMP:20270102T045100Z
+DTSTART:20270111T094646Z
+DTEND:20270111T095010Z
+SUMMARY:Space station over Osaka
+DESCRIPTION:Look west. 3 minutes in view\, up to 30° high in the north-w
+ est\, gone in the north.\nBrighter than any star\, if the sky is clear.\n
+ https://skyport.space/iss/osaka
 LOCATION:Osaka
 TRANSP:TRANSPARENT
 BEGIN:VALARM

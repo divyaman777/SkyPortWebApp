@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Bhubaneswar
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-bhubaneswar-2027-01-02T00@skyport.space
-DTSTAMP:20270101T045108Z
-DTSTART:20270102T001804Z
-DTEND:20270102T002412Z
-SUMMARY:Space station over Bhubaneswar
-DESCRIPTION:Look north. 6 minutes in view\, up to 36° high in the north-
- east\, gone in the south-east.\nVery bright\, more than any star\, if the
-  sky is clear.\nhttps://skyport.space/iss/bhubaneswar
-LOCATION:Bhubaneswar
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Bhubaneswar
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-bhubaneswar-2027-01-04T00@skyport.space
-DTSTAMP:20270101T045108Z
+DTSTAMP:20270102T045053Z
 DTSTART:20270104T001752Z
 DTEND:20270104T002356Z
 SUMMARY:Space station over Bhubaneswar
@@ -42,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-bhubaneswar-2027-01-04T23@skyport.space
-DTSTAMP:20270101T045108Z
-DTSTART:20270104T233152Z
-DTEND:20270104T233540Z
+DTSTAMP:20270102T045053Z
+DTSTART:20270104T233154Z
+DTEND:20270104T233542Z
 SUMMARY:Space station over Bhubaneswar
 DESCRIPTION:Look north. 4 minutes in view\, up to 78° high in the north-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
@@ -59,8 +42,8 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-bhubaneswar-2027-01-06T13@skyport.space
-DTSTAMP:20270101T045108Z
-DTSTART:20270106T133822Z
+DTSTAMP:20270102T045053Z
+DTSTART:20270106T133826Z
 DTEND:20270106T134046Z
 SUMMARY:Space station over Bhubaneswar
 DESCRIPTION:Look south-west. 2 minutes in view\, up to 31° high in the w
@@ -76,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-bhubaneswar-2027-01-07T12@skyport.space
-DTSTAMP:20270101T045108Z
-DTSTART:20270107T124936Z
-DTEND:20270107T125444Z
+DTSTAMP:20270102T045053Z
+DTSTART:20270107T124940Z
+DTEND:20270107T125448Z
 SUMMARY:Space station over Bhubaneswar
 DESCRIPTION:Look south-west. 5 minutes in view\, up to 85° high in the n
  orth-west\, gone in the north-east.\nVery bright\, more than any star\, i

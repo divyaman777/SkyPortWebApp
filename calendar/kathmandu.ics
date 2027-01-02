@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Kathmandu
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-kathmandu-2027-01-02T00@skyport.space
-DTSTAMP:20270101T045110Z
-DTSTART:20270102T001702Z
-DTEND:20270102T002254Z
-SUMMARY:Space station over Kathmandu
-DESCRIPTION:Look north-west. 6 minutes in view\, up to 88° high in the s
- outh\, gone in the south-east.\nVery bright\, more than any star\, if the
-  sky is clear.\nhttps://skyport.space/iss/kathmandu
-LOCATION:Kathmandu
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Kathmandu
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-kathmandu-2027-01-02T23@skyport.space
-DTSTAMP:20270101T045110Z
+DTSTAMP:20270102T045056Z
 DTSTART:20270102T233056Z
 DTEND:20270102T233416Z
 SUMMARY:Space station over Kathmandu
@@ -42,8 +25,8 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-kathmandu-2027-01-04T23@skyport.space
-DTSTAMP:20270101T045110Z
-DTSTART:20270104T233150Z
+DTSTAMP:20270102T045056Z
+DTSTART:20270104T233154Z
 DTEND:20270104T233354Z
 SUMMARY:Space station over Kathmandu
 DESCRIPTION:Look south. 2 minutes in view\, up to 31° high in the south\
@@ -59,8 +42,8 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-kathmandu-2027-01-07T12@skyport.space
-DTSTAMP:20270101T045110Z
-DTSTART:20270107T125118Z
+DTSTAMP:20270102T045056Z
+DTSTART:20270107T125122Z
 DTEND:20270107T125446Z
 SUMMARY:Space station over Kathmandu
 DESCRIPTION:Look south. 3 minutes in view\, up to 36° high in the south-
@@ -76,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-kathmandu-2027-01-09T12@skyport.space
-DTSTAMP:20270101T045110Z
-DTSTART:20270109T125038Z
-DTEND:20270109T125530Z
+DTSTAMP:20270102T045056Z
+DTSTART:20270109T125044Z
+DTEND:20270109T125532Z
 SUMMARY:Space station over Kathmandu
 DESCRIPTION:Look south-west. 5 minutes in view\, up to 51° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
@@ -93,11 +76,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-kathmandu-2027-01-10T12@skyport.space
-DTSTAMP:20270101T045110Z
+DTSTAMP:20270102T045056Z
 DTSTART:20270110T120652Z
-DTEND:20270110T120836Z
+DTEND:20270110T120844Z
 SUMMARY:Space station over Kathmandu
-DESCRIPTION:Look north-east. 2 minutes in view\, up to 29° high in the n
+DESCRIPTION:Look north-east. 2 minutes in view\, up to 31° high in the n
  orth-east\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/kathmandu
 LOCATION:Kathmandu

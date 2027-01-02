@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Shanghai
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-shanghai-2027-01-01T21@skyport.space
-DTSTAMP:20270101T045114Z
-DTSTART:20270101T211114Z
-DTEND:20270101T211430Z
-SUMMARY:Space station over Shanghai
-DESCRIPTION:Look north-east. 3 minutes in view\, up to 38° high in the n
- orth-east\, gone in the east.\nVery bright\, more than any star\, if the 
- sky is clear.\nhttps://skyport.space/iss/shanghai
-LOCATION:Shanghai
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Shanghai
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-shanghai-2027-01-02T21@skyport.space
-DTSTAMP:20270101T045114Z
+DTSTAMP:20270102T045100Z
 DTSTART:20270102T215802Z
 DTEND:20270102T220218Z
 SUMMARY:Space station over Shanghai
@@ -42,11 +25,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-shanghai-2027-01-03T21@skyport.space
-DTSTAMP:20270101T045114Z
+DTSTAMP:20270102T045100Z
 DTSTART:20270103T211200Z
 DTEND:20270103T211420Z
 SUMMARY:Space station over Shanghai
-DESCRIPTION:Look south. 2 minutes in view\, up to 39° high in the south\
+DESCRIPTION:Look south. 2 minutes in view\, up to 40° high in the south\
  , gone in the south-east.\nVery bright\, more than any star\, if the sky 
  is clear.\nhttps://skyport.space/iss/shanghai
 LOCATION:Shanghai
@@ -59,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-shanghai-2027-01-08T10@skyport.space
-DTSTAMP:20270101T045114Z
-DTSTART:20270108T103226Z
-DTEND:20270108T103546Z
+DTSTAMP:20270102T045100Z
+DTSTART:20270108T103230Z
+DTEND:20270108T103550Z
 SUMMARY:Space station over Shanghai
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 53° high in the s
  outh-east\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -76,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-shanghai-2027-01-09T09@skyport.space
-DTSTAMP:20270101T045114Z
-DTSTART:20270109T094426Z
-DTEND:20270109T094938Z
+DTSTAMP:20270102T045100Z
+DTSTART:20270109T094430Z
+DTEND:20270109T094942Z
 SUMMARY:Space station over Shanghai
 DESCRIPTION:Look south. 5 minutes in view\, up to 25° high in the south-
  east\, gone in the east.\nVery bright\, more than any star\, if the sky i
@@ -93,13 +76,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-shanghai-2027-01-10T10@skyport.space
-DTSTAMP:20270101T045114Z
-DTSTART:20270110T103204Z
-DTEND:20270110T103620Z
+DTSTAMP:20270102T045100Z
+DTSTART:20270110T103212Z
+DTEND:20270110T103624Z
 SUMMARY:Space station over Shanghai
-DESCRIPTION:Look south-west. 4 minutes in view\, up to 39° high in the n
- orth-west\, gone in the north.\nVery bright\, more than any star\, if the
-  sky is clear.\nhttps://skyport.space/iss/shanghai
+DESCRIPTION:Look west. 4 minutes in view\, up to 39° high in the north-w
+ est\, gone in the north.\nVery bright\, more than any star\, if the sky i
+ s clear.\nhttps://skyport.space/iss/shanghai
+LOCATION:Shanghai
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Shanghai
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-shanghai-2027-01-11T09@skyport.space
+DTSTAMP:20270102T045100Z
+DTSTART:20270111T094322Z
+DTEND:20270111T095002Z
+SUMMARY:Space station over Shanghai
+DESCRIPTION:Look south-west. 7 minutes in view\, up to 81° high in the n
+ orth-west\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/shanghai
 LOCATION:Shanghai
 TRANSP:TRANSPARENT
 BEGIN:VALARM

@@ -7,27 +7,10 @@ X-WR-CALNAME:Space station over Madrid
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-madrid-2027-01-01T05@skyport.space
-DTSTAMP:20270101T045115Z
-DTSTART:20270101T054200Z
-DTEND:20270101T054432Z
-SUMMARY:Space station over Madrid
-DESCRIPTION:Look south. 3 minutes in view\, up to 45° high in the south\
- , gone in the south-east.\nVery bright\, more than any star\, if the sky 
- is clear.\nhttps://skyport.space/iss/madrid
-LOCATION:Madrid
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Madrid
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-madrid-2027-01-09T19@skyport.space
-DTSTAMP:20270101T045115Z
-DTSTART:20270109T190510Z
-DTEND:20270109T190710Z
+DTSTAMP:20270102T045102Z
+DTSTART:20270109T190518Z
+DTEND:20270109T190714Z
 SUMMARY:Space station over Madrid
 DESCRIPTION:Look south-west. 2 minutes in view\, up to 30° high in the s
  outh\, gone in the south.\nBrighter than any star\, if the sky is clear.\
@@ -42,13 +25,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-madrid-2027-01-10T18@skyport.space
-DTSTAMP:20270101T045115Z
-DTSTART:20270110T181704Z
-DTEND:20270110T182056Z
+DTSTAMP:20270102T045102Z
+DTSTART:20270110T181712Z
+DTEND:20270110T182100Z
 SUMMARY:Space station over Madrid
 DESCRIPTION:Look south. 4 minutes in view\, up to 26° high in the south-
  east\, gone in the east.\nVery bright\, more than any star\, if the sky i
  s clear.\nhttps://skyport.space/iss/madrid
+LOCATION:Madrid
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Madrid
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-madrid-2027-01-11T19@skyport.space
+DTSTAMP:20270102T045102Z
+DTSTART:20270111T190440Z
+DTEND:20270111T190736Z
+SUMMARY:Space station over Madrid
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 54° high in the w
+ est\, gone in the west.\nVery bright\, more than any star\, if the sky is
+  clear.\nhttps://skyport.space/iss/madrid
 LOCATION:Madrid
 TRANSP:TRANSPARENT
 BEGIN:VALARM

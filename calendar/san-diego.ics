@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over San Diego
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-san-diego-2027-01-01T13@skyport.space
-DTSTAMP:20270101T045105Z
-DTSTART:20270101T132634Z
-DTEND:20270101T133050Z
-SUMMARY:Space station over San Diego
-DESCRIPTION:Look north-west. 4 minutes in view\, up to 71° high in the n
- orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
- f the sky is clear.\nhttps://skyport.space/iss/san-diego
-LOCATION:San Diego
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over San Diego
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-san-diego-2027-01-03T13@skyport.space
-DTSTAMP:20270101T045105Z
+DTSTAMP:20270102T045049Z
 DTSTART:20270103T132718Z
 DTEND:20270103T133006Z
 SUMMARY:Space station over San Diego
@@ -42,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-diego-2027-01-08T02@skyport.space
-DTSTAMP:20270101T045105Z
-DTSTART:20270108T024904Z
-DTEND:20270108T025108Z
+DTSTAMP:20270102T045049Z
+DTSTART:20270108T024910Z
+DTEND:20270108T025110Z
 SUMMARY:Space station over San Diego
 DESCRIPTION:Look south-west. 2 minutes in view\, up to 34° high in the s
  outh-west\, gone in the south-west.\nBrighter than any star\, if the sky 
@@ -59,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-diego-2027-01-09T02@skyport.space
-DTSTAMP:20270101T045105Z
-DTSTART:20270109T020052Z
-DTEND:20270109T020500Z
+DTSTAMP:20270102T045049Z
+DTSTART:20270109T020100Z
+DTEND:20270109T020504Z
 SUMMARY:Space station over San Diego
 DESCRIPTION:Look south. 4 minutes in view\, up to 32° high in the south-
  east\, gone in the east.\nVery bright\, more than any star\, if the sky i
@@ -76,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-diego-2027-01-10T02@skyport.space
-DTSTAMP:20270101T045105Z
-DTSTART:20270110T024852Z
-DTEND:20270110T025144Z
+DTSTAMP:20270102T045049Z
+DTSTART:20270110T024856Z
+DTEND:20270110T025152Z
 SUMMARY:Space station over San Diego
 DESCRIPTION:Look west. 3 minutes in view\, up to 34° high in the north-w
  est\, gone in the north-west.\nBrighter than any star\, if the sky is cle
@@ -93,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-diego-2027-01-11T02@skyport.space
-DTSTAMP:20270101T045105Z
-DTSTART:20270111T020000Z
-DTEND:20270111T020528Z
+DTSTAMP:20270102T045049Z
+DTSTART:20270111T020008Z
+DTEND:20270111T020536Z
 SUMMARY:Space station over San Diego
 DESCRIPTION:Look south-west. 5 minutes in view\, up to 67° high in the n
  orth-west\, gone in the north-east.\nVery bright\, more than any star\, i

@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Cairo
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-cairo-2027-01-02T03@skyport.space
-DTSTAMP:20270101T045109Z
-DTSTART:20270102T032254Z
-DTEND:20270102T032654Z
-SUMMARY:Space station over Cairo
-DESCRIPTION:Look north. 4 minutes in view\, up to 52° high in the north-
- east\, gone in the south-east.\nVery bright\, more than any star\, if the
-  sky is clear.\nhttps://skyport.space/iss/cairo
-LOCATION:Cairo
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Cairo
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-cairo-2027-01-04T03@skyport.space
-DTSTAMP:20270101T045109Z
+DTSTAMP:20270102T045053Z
 DTSTART:20270104T032342Z
 DTEND:20270104T032622Z
 SUMMARY:Space station over Cairo
@@ -42,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-cairo-2027-01-08T16@skyport.space
-DTSTAMP:20270101T045109Z
-DTSTART:20270108T164406Z
-DTEND:20270108T164730Z
+DTSTAMP:20270102T045053Z
+DTSTART:20270108T164410Z
+DTEND:20270108T164734Z
 SUMMARY:Space station over Cairo
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 78° high in the n
  orth-west\, gone in the north-west.\nVery bright\, more than any star\, i
@@ -59,12 +42,29 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-cairo-2027-01-09T15@skyport.space
-DTSTAMP:20270101T045109Z
-DTSTART:20270109T155540Z
-DTEND:20270109T160120Z
+DTSTAMP:20270102T045053Z
+DTSTART:20270109T155548Z
+DTEND:20270109T160124Z
 SUMMARY:Space station over Cairo
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 47° high in the s
  outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/cairo
+LOCATION:Cairo
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Cairo
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-cairo-2027-01-11T15@skyport.space
+DTSTAMP:20270102T045053Z
+DTSTART:20270111T155518Z
+DTEND:20270111T160142Z
+SUMMARY:Space station over Cairo
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 42° high in the n
+ orth-west\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/cairo
 LOCATION:Cairo
 TRANSP:TRANSPARENT

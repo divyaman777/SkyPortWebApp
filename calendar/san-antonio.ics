@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over San Antonio
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-san-antonio-2027-01-01T11@skyport.space
-DTSTAMP:20270101T045105Z
-DTSTART:20270101T115342Z
-DTEND:20270101T115718Z
-SUMMARY:Space station over San Antonio
-DESCRIPTION:Look north. 4 minutes in view\, up to 26° high in the north-
- east\, gone in the east.\nBrighter than any star\, if the sky is clear.\n
- https://skyport.space/iss/san-antonio
-LOCATION:San Antonio
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over San Antonio
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-san-antonio-2027-01-02T12@skyport.space
-DTSTAMP:20270101T045105Z
+DTSTAMP:20270102T045048Z
 DTSTART:20270102T124026Z
 DTEND:20270102T124546Z
 SUMMARY:Space station over San Antonio
@@ -42,7 +25,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-antonio-2027-01-03T11@skyport.space
-DTSTAMP:20270101T045105Z
+DTSTAMP:20270102T045048Z
 DTSTART:20270103T115424Z
 DTEND:20270103T115732Z
 SUMMARY:Space station over San Antonio
@@ -59,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-antonio-2027-01-08T01@skyport.space
-DTSTAMP:20270101T045105Z
-DTSTART:20270108T011452Z
-DTEND:20270108T011812Z
+DTSTAMP:20270102T045048Z
+DTSTART:20270108T011456Z
+DTEND:20270108T011816Z
 SUMMARY:Space station over San Antonio
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 55° high in the s
  outh-east\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -76,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-antonio-2027-01-09T00@skyport.space
-DTSTAMP:20270101T045105Z
-DTSTART:20270109T002652Z
-DTEND:20270109T003204Z
+DTSTAMP:20270102T045048Z
+DTSTART:20270109T002656Z
+DTEND:20270109T003212Z
 SUMMARY:Space station over San Antonio
 DESCRIPTION:Look south. 5 minutes in view\, up to 26° high in the south-
  east\, gone in the east.\nVery bright\, more than any star\, if the sky i
@@ -93,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-antonio-2027-01-10T01@skyport.space
-DTSTAMP:20270101T045105Z
-DTSTART:20270110T011434Z
-DTEND:20270110T011850Z
+DTSTAMP:20270102T045048Z
+DTSTART:20270110T011438Z
+DTEND:20270110T011854Z
 SUMMARY:Space station over San Antonio
 DESCRIPTION:Look west. 4 minutes in view\, up to 36° high in the north-w
  est\, gone in the north.\nVery bright\, more than any star\, if the sky i
@@ -110,9 +93,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-san-antonio-2027-01-11T00@skyport.space
-DTSTAMP:20270101T045105Z
-DTSTART:20270111T002544Z
-DTEND:20270111T003224Z
+DTSTAMP:20270102T045048Z
+DTSTART:20270111T002552Z
+DTEND:20270111T003228Z
 SUMMARY:Space station over San Antonio
 DESCRIPTION:Look south-west. 7 minutes in view\, up to 76° high in the n
  orth-west\, gone in the north-east.\nVery bright\, more than any star\, i

@@ -8,9 +8,9 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-athens-2027-01-09T17@skyport.space
-DTSTAMP:20270101T045116Z
-DTSTART:20270109T173226Z
-DTEND:20270109T173414Z
+DTSTAMP:20270102T045103Z
+DTSTART:20270109T173230Z
+DTEND:20270109T173418Z
 SUMMARY:Space station over Athens
 DESCRIPTION:Look south-west. 2 minutes in view\, up to 30° high in the s
  outh-west\, gone in the south-west.\nBrighter than any star\, if the sky 
@@ -25,12 +25,46 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-athens-2027-01-10T16@skyport.space
-DTSTAMP:20270101T045116Z
-DTSTART:20270110T164356Z
-DTEND:20270110T164800Z
+DTSTAMP:20270102T045103Z
+DTSTART:20270110T164404Z
+DTEND:20270110T164804Z
 SUMMARY:Space station over Athens
 DESCRIPTION:Look south-west. 4 minutes in view\, up to 53° high in the s
  outh-east\, gone in the east.\nVery bright\, more than any star\, if the 
+ sky is clear.\nhttps://skyport.space/iss/athens
+LOCATION:Athens
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Athens
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-athens-2027-01-11T15@skyport.space
+DTSTAMP:20270102T045103Z
+DTSTART:20270111T155556Z
+DTEND:20270111T160144Z
+SUMMARY:Space station over Athens
+DESCRIPTION:Look south. 6 minutes in view\, up to 28° high in the south-
+ east\, gone in the east.\nVery bright\, more than any star\, if the sky i
+ s clear.\nhttps://skyport.space/iss/athens
+LOCATION:Athens
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Athens
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-athens-2027-01-11T17@skyport.space
+DTSTAMP:20270102T045103Z
+DTSTART:20270111T173230Z
+DTEND:20270111T173442Z
+SUMMARY:Space station over Athens
+DESCRIPTION:Look west. 2 minutes in view\, up to 27° high in the north-w
+ est\, gone in the north-west.\nAs bright as the brightest stars\, if the 
  sky is clear.\nhttps://skyport.space/iss/athens
 LOCATION:Athens
 TRANSP:TRANSPARENT

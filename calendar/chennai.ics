@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-chennai-2027-01-04T00@skyport.space
-DTSTAMP:20270101T045105Z
+DTSTAMP:20270102T045048Z
 DTSTART:20270104T001826Z
 DTEND:20270104T002430Z
 SUMMARY:Space station over Chennai
@@ -25,7 +25,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-chennai-2027-01-04T13@skyport.space
-DTSTAMP:20270101T045105Z
+DTSTAMP:20270102T045048Z
 DTSTART:20270104T133618Z
 DTEND:20270104T133938Z
 SUMMARY:Space station over Chennai
@@ -42,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-chennai-2027-01-06T00@skyport.space
-DTSTAMP:20270101T045105Z
+DTSTAMP:20270102T045048Z
 DTSTART:20270106T001852Z
-DTEND:20270106T002408Z
+DTEND:20270106T002412Z
 SUMMARY:Space station over Chennai
 DESCRIPTION:Look north-west. 5 minutes in view\, up to 40° high in the s
  outh-west\, gone in the south.\nVery bright\, more than any star\, if the
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-chennai-2027-01-06T13@skyport.space
-DTSTAMP:20270101T045105Z
+DTSTAMP:20270102T045048Z
 DTSTART:20270106T133604Z
-DTEND:20270106T134044Z
+DTEND:20270106T134048Z
 SUMMARY:Space station over Chennai
 DESCRIPTION:Look south-west. 5 minutes in view\, up to 32° high in the n
  orth-west\, gone in the north.\nBrighter than any star\, if the sky is cl
@@ -76,11 +76,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-chennai-2027-01-06T23@skyport.space
-DTSTAMP:20270101T045105Z
-DTSTART:20270106T233254Z
-DTEND:20270106T233550Z
+DTSTAMP:20270102T045048Z
+DTSTART:20270106T233258Z
+DTEND:20270106T233554Z
 SUMMARY:Space station over Chennai
-DESCRIPTION:Look east. 3 minutes in view\, up to 68° high in the east\, 
+DESCRIPTION:Look east. 3 minutes in view\, up to 67° high in the east\, 
  gone in the south-east.\nVery bright\, more than any star\, if the sky is
   clear.\nhttps://skyport.space/iss/chennai
 LOCATION:Chennai
@@ -93,9 +93,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-chennai-2027-01-07T12@skyport.space
-DTSTAMP:20270101T045105Z
+DTSTAMP:20270102T045048Z
 DTSTART:20270107T124946Z
-DTEND:20270107T125350Z
+DTEND:20270107T125354Z
 SUMMARY:Space station over Chennai
 DESCRIPTION:Look south-west. 4 minutes in view\, up to 82° high in the n
  orth-west\, gone in the north-east.\nVery bright\, more than any star\, i

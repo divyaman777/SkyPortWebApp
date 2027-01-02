@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Jaipur
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-jaipur-2027-01-02T00@skyport.space
-DTSTAMP:20270101T045106Z
-DTSTART:20270102T001704Z
-DTEND:20270102T002056Z
-SUMMARY:Space station over Jaipur
-DESCRIPTION:Look north. 4 minutes in view\, up to 26° high in the north-
- east\, gone in the east.\nBrighter than any star\, if the sky is clear.\n
- https://skyport.space/iss/jaipur
-LOCATION:Jaipur
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Jaipur
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-jaipur-2027-01-03T01@skyport.space
-DTSTAMP:20270101T045106Z
+DTSTAMP:20270102T045049Z
 DTSTART:20270103T010354Z
 DTEND:20270103T010918Z
 SUMMARY:Space station over Jaipur
@@ -42,13 +25,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-jaipur-2027-01-04T00@skyport.space
-DTSTAMP:20270101T045106Z
-DTSTART:20270104T001750Z
-DTEND:20270104T002110Z
+DTSTAMP:20270102T045049Z
+DTSTART:20270104T001752Z
+DTEND:20270104T002112Z
 SUMMARY:Space station over Jaipur
-DESCRIPTION:Look west. 3 minutes in view\, up to 78° high in the south-w
- est\, gone in the south-east.\nVery bright\, more than any star\, if the 
- sky is clear.\nhttps://skyport.space/iss/jaipur
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 78° high in the s
+ outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/jaipur
 LOCATION:Jaipur
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -59,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-jaipur-2027-01-08T13@skyport.space
-DTSTAMP:20270101T045106Z
-DTSTART:20270108T133726Z
-DTEND:20270108T134138Z
+DTSTAMP:20270102T045049Z
+DTSTART:20270108T133730Z
+DTEND:20270108T134142Z
 SUMMARY:Space station over Jaipur
-DESCRIPTION:Look south-west. 4 minutes in view\, up to 72° high in the n
+DESCRIPTION:Look south-west. 4 minutes in view\, up to 71° high in the n
  orth-west\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/jaipur
 LOCATION:Jaipur
@@ -76,12 +59,29 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-jaipur-2027-01-09T12@skyport.space
-DTSTAMP:20270101T045106Z
-DTSTART:20270109T124900Z
-DTEND:20270109T125528Z
+DTSTAMP:20270102T045049Z
+DTSTART:20270109T124904Z
+DTEND:20270109T125532Z
 SUMMARY:Space station over Jaipur
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 50° high in the s
  outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/jaipur
+LOCATION:Jaipur
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Jaipur
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-jaipur-2027-01-11T12@skyport.space
+DTSTAMP:20270102T045049Z
+DTSTART:20270111T124842Z
+DTEND:20270111T125454Z
+SUMMARY:Space station over Jaipur
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 37° high in the n
+ orth-west\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/jaipur
 LOCATION:Jaipur
 TRANSP:TRANSPARENT

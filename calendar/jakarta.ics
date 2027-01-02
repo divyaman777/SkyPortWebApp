@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Jakarta
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-jakarta-2027-01-01T12@skyport.space
-DTSTAMP:20270101T045112Z
-DTSTART:20270101T124846Z
-DTEND:20270101T125130Z
-SUMMARY:Space station over Jakarta
-DESCRIPTION:Look south-west. 3 minutes in view\, up to 30° high in the n
- orth-west\, gone in the north-west.\nBrighter than any star\, if the sky 
- is clear.\nhttps://skyport.space/iss/jakarta
-LOCATION:Jakarta
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Jakarta
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-jakarta-2027-01-02T12@skyport.space
-DTSTAMP:20270101T045112Z
+DTSTAMP:20270102T045058Z
 DTSTART:20270102T120000Z
 DTEND:20270102T120532Z
 SUMMARY:Space station over Jakarta
@@ -42,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-jakarta-2027-01-08T22@skyport.space
-DTSTAMP:20270101T045112Z
-DTSTART:20270108T220100Z
-DTEND:20270108T220712Z
+DTSTAMP:20270102T045058Z
+DTSTART:20270108T220104Z
+DTEND:20270108T220716Z
 SUMMARY:Space station over Jakarta
 DESCRIPTION:Look north-west. 6 minutes in view\, up to 83° high in the n
  orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -59,13 +42,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-jakarta-2027-01-09T21@skyport.space
-DTSTAMP:20270101T045112Z
-DTSTART:20270109T211502Z
-DTEND:20270109T211818Z
+DTSTAMP:20270102T045058Z
+DTSTART:20270109T211506Z
+DTEND:20270109T211826Z
 SUMMARY:Space station over Jakarta
 DESCRIPTION:Look north-east. 3 minutes in view\, up to 31° high in the n
  orth-east\, gone in the south-east.\nBrighter than any star\, if the sky 
  is clear.\nhttps://skyport.space/iss/jakarta
+LOCATION:Jakarta
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Jakarta
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-jakarta-2027-01-11T21@skyport.space
+DTSTAMP:20270102T045058Z
+DTSTART:20270111T211552Z
+DTEND:20270111T211800Z
+SUMMARY:Space station over Jakarta
+DESCRIPTION:Look south. 2 minutes in view\, up to 32° high in the south\
+ , gone in the south.\nBrighter than any star\, if the sky is clear.\nhttp
+ s://skyport.space/iss/jakarta
 LOCATION:Jakarta
 TRANSP:TRANSPARENT
 BEGIN:VALARM

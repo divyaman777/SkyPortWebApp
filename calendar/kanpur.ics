@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Kanpur
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-kanpur-2027-01-02T00@skyport.space
-DTSTAMP:20270101T045106Z
-DTSTART:20270102T001704Z
-DTEND:20270102T002208Z
-SUMMARY:Space station over Kanpur
-DESCRIPTION:Look north. 5 minutes in view\, up to 40° high in the north-
- east\, gone in the south-east.\nVery bright\, more than any star\, if the
-  sky is clear.\nhttps://skyport.space/iss/kanpur
-LOCATION:Kanpur
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Kanpur
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-kanpur-2027-01-04T00@skyport.space
-DTSTAMP:20270101T045106Z
+DTSTAMP:20270102T045050Z
 DTSTART:20270104T001750Z
 DTEND:20270104T002150Z
 SUMMARY:Space station over Kanpur
@@ -42,7 +25,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-kanpur-2027-01-04T23@skyport.space
-DTSTAMP:20270101T045106Z
+DTSTAMP:20270102T045050Z
 DTSTART:20270104T233152Z
 DTEND:20270104T233332Z
 SUMMARY:Space station over Kanpur
@@ -59,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-kanpur-2027-01-06T13@skyport.space
-DTSTAMP:20270101T045106Z
+DTSTAMP:20270102T045050Z
 DTSTART:20270106T133840Z
-DTEND:20270106T134044Z
+DTEND:20270106T134048Z
 SUMMARY:Space station over Kanpur
-DESCRIPTION:Look south-west. 2 minutes in view\, up to 32° high in the s
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 33° high in the s
  outh\, gone in the south.\nBrighter than any star\, if the sky is clear.\
  nhttps://skyport.space/iss/kanpur
 LOCATION:Kanpur
@@ -76,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-kanpur-2027-01-08T13@skyport.space
-DTSTAMP:20270101T045106Z
-DTSTART:20270108T133818Z
-DTEND:20270108T134138Z
+DTSTAMP:20270102T045050Z
+DTSTART:20270108T133822Z
+DTEND:20270108T134142Z
 SUMMARY:Space station over Kanpur
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 37° high in the n
  orth-west\, gone in the north-west.\nVery bright\, more than any star\, i
@@ -93,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-kanpur-2027-01-09T12@skyport.space
-DTSTAMP:20270101T045106Z
-DTSTART:20270109T124930Z
-DTEND:20270109T125530Z
+DTSTAMP:20270102T045050Z
+DTSTART:20270109T124934Z
+DTEND:20270109T125534Z
 SUMMARY:Space station over Kanpur
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 83° high in the n
  orth-west\, gone in the north-east.\nVery bright\, more than any star\, i

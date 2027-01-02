@@ -6,4 +6,21 @@ METHOD:PUBLISH
 X-WR-CALNAME:Space station over Budapest
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-budapest-2027-01-11T17@skyport.space
+DTSTAMP:20270102T045103Z
+DTSTART:20270111T173256Z
+DTEND:20270111T173440Z
+SUMMARY:Space station over Budapest
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 25° high in the s
+ outh\, gone in the south.\nBrighter than any star\, if the sky is clear.\
+ nhttps://skyport.space/iss/budapest
+LOCATION:Budapest
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Budapest
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
 END:VCALENDAR

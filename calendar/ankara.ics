@@ -7,14 +7,14 @@ X-WR-CALNAME:Space station over Ankara
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-ankara-2027-01-02T03@skyport.space
-DTSTAMP:20270101T045111Z
-DTSTART:20270102T032256Z
-DTEND:20270102T032504Z
+UID:25544-ankara-2027-01-10T16@skyport.space
+DTSTAMP:20270102T045057Z
+DTSTART:20270110T164544Z
+DTEND:20270110T164804Z
 SUMMARY:Space station over Ankara
-DESCRIPTION:Look south. 2 minutes in view\, up to 28° high in the south\
- , gone in the south.\nBrighter than any star\, if the sky is clear.\nhttp
- s://skyport.space/iss/ankara
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 42° high in the s
+ outh-west\, gone in the south-west.\nBrighter than any star\, if the sky 
+ is clear.\nhttps://skyport.space/iss/ankara
 LOCATION:Ankara
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -24,14 +24,14 @@ TRIGGER:-PT10M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:25544-ankara-2027-01-10T16@skyport.space
-DTSTAMP:20270101T045111Z
-DTSTART:20270110T164540Z
-DTEND:20270110T164800Z
+UID:25544-ankara-2027-01-11T15@skyport.space
+DTSTAMP:20270102T045057Z
+DTSTART:20270111T155718Z
+DTEND:20270111T160146Z
 SUMMARY:Space station over Ankara
-DESCRIPTION:Look south-west. 2 minutes in view\, up to 43° high in the s
- outh-west\, gone in the south-west.\nBrighter than any star\, if the sky 
- is clear.\nhttps://skyport.space/iss/ankara
+DESCRIPTION:Look south-west. 4 minutes in view\, up to 54° high in the s
+ outh-east\, gone in the east.\nVery bright\, more than any star\, if the 
+ sky is clear.\nhttps://skyport.space/iss/ankara
 LOCATION:Ankara
 TRANSP:TRANSPARENT
 BEGIN:VALARM

@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-guadalajara-2027-01-02T12@skyport.space
-DTSTAMP:20270101T045108Z
+DTSTAMP:20270102T045052Z
 DTSTART:20270102T124038Z
 DTEND:20270102T124646Z
 SUMMARY:Space station over Guadalajara
@@ -25,7 +25,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-guadalajara-2027-01-04T12@skyport.space
-DTSTAMP:20270101T045108Z
+DTSTAMP:20270102T045052Z
 DTSTART:20270104T124118Z
 DTEND:20270104T124630Z
 SUMMARY:Space station over Guadalajara
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-guadalajara-2027-01-05T02@skyport.space
-DTSTAMP:20270101T045108Z
+DTSTAMP:20270102T045052Z
 DTSTART:20270105T020126Z
 DTEND:20270105T020310Z
 SUMMARY:Space station over Guadalajara
-DESCRIPTION:Look south. 2 minutes in view\, up to 26° high in the south\
+DESCRIPTION:Look south. 2 minutes in view\, up to 25° high in the south\
  , gone in the south.\nBrighter than any star\, if the sky is clear.\nhttp
  s://skyport.space/iss/guadalajara
 LOCATION:Guadalajara
@@ -59,11 +59,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-guadalajara-2027-01-05T11@skyport.space
-DTSTAMP:20270101T045108Z
-DTSTART:20270105T115522Z
-DTEND:20270105T115810Z
+DTSTAMP:20270102T045052Z
+DTSTART:20270105T115520Z
+DTEND:20270105T115812Z
 SUMMARY:Space station over Guadalajara
-DESCRIPTION:Look south-east. 3 minutes in view\, up to 61° high in the s
+DESCRIPTION:Look south-east. 3 minutes in view\, up to 63° high in the s
  outh-east\, gone in the south-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/guadalajara
 LOCATION:Guadalajara
@@ -76,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-guadalajara-2027-01-07T02@skyport.space
-DTSTAMP:20270101T045108Z
+DTSTAMP:20270102T045052Z
 DTSTART:20270107T020100Z
-DTEND:20270107T020412Z
+DTEND:20270107T020416Z
 SUMMARY:Space station over Guadalajara
 DESCRIPTION:Look south-west. 3 minutes in view\, up to 39° high in the n
  orth-west\, gone in the north-west.\nVery bright\, more than any star\, i
@@ -93,9 +93,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-guadalajara-2027-01-08T01@skyport.space
-DTSTAMP:20270101T045108Z
+DTSTAMP:20270102T045052Z
 DTSTART:20270108T011218Z
-DTEND:20270108T011810Z
+DTEND:20270108T011814Z
 SUMMARY:Space station over Guadalajara
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 86° high in the s
  outh-east\, gone in the north-east.\nVery bright\, more than any star\, i

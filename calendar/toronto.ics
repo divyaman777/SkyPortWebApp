@@ -6,4 +6,21 @@ METHOD:PUBLISH
 X-WR-CALNAME:Space station over Toronto
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-toronto-2027-01-11T23@skyport.space
+DTSTAMP:20270102T045051Z
+DTSTART:20270111T234256Z
+DTEND:20270111T234620Z
+SUMMARY:Space station over Toronto
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 53° high in the s
+ outh-east\, gone in the south-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/toronto
+LOCATION:Toronto
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Toronto
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
 END:VCALENDAR

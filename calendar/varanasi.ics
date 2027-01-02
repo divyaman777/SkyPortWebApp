@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Varanasi
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-varanasi-2027-01-02T00@skyport.space
-DTSTAMP:20270101T045108Z
-DTSTART:20270102T001702Z
-DTEND:20270102T002254Z
-SUMMARY:Space station over Varanasi
-DESCRIPTION:Look north-west. 6 minutes in view\, up to 48° high in the n
- orth-east\, gone in the south-east.\nVery bright\, more than any star\, i
- f the sky is clear.\nhttps://skyport.space/iss/varanasi
-LOCATION:Varanasi
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Varanasi
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-varanasi-2027-01-04T00@skyport.space
-DTSTAMP:20270101T045108Z
+DTSTAMP:20270102T045052Z
 DTSTART:20270104T001750Z
 DTEND:20270104T002222Z
 SUMMARY:Space station over Varanasi
@@ -42,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-varanasi-2027-01-04T23@skyport.space
-DTSTAMP:20270101T045108Z
-DTSTART:20270104T233150Z
-DTEND:20270104T233410Z
+DTSTAMP:20270102T045052Z
+DTSTART:20270104T233152Z
+DTEND:20270104T233412Z
 SUMMARY:Space station over Varanasi
 DESCRIPTION:Look south-east. 2 minutes in view\, up to 44° high in the s
  outh-east\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -59,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-varanasi-2027-01-06T13@skyport.space
-DTSTAMP:20270101T045108Z
+DTSTAMP:20270102T045052Z
 DTSTART:20270106T133844Z
-DTEND:20270106T134044Z
+DTEND:20270106T134048Z
 SUMMARY:Space station over Varanasi
-DESCRIPTION:Look south-west. 2 minutes in view\, up to 34° high in the s
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 35° high in the s
  outh-west\, gone in the south-west.\nBrighter than any star\, if the sky 
  is clear.\nhttps://skyport.space/iss/varanasi
 LOCATION:Varanasi
@@ -76,8 +59,8 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-varanasi-2027-01-07T12@skyport.space
-DTSTAMP:20270101T045108Z
-DTSTART:20270107T125030Z
+DTSTAMP:20270102T045052Z
+DTSTART:20270107T125034Z
 DTEND:20270107T125446Z
 SUMMARY:Space station over Varanasi
 DESCRIPTION:Look south. 4 minutes in view\, up to 35° high in the south-
@@ -93,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-varanasi-2027-01-09T12@skyport.space
-DTSTAMP:20270101T045108Z
-DTSTART:20270109T124948Z
-DTEND:20270109T125528Z
+DTSTAMP:20270102T045052Z
+DTSTART:20270109T124952Z
+DTEND:20270109T125532Z
 SUMMARY:Space station over Varanasi
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 49° high in the n
  orth-west\, gone in the north-east.\nVery bright\, more than any star\, i

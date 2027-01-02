@@ -8,11 +8,11 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-colombo-2027-01-03T14@skyport.space
-DTSTAMP:20270101T045110Z
+DTSTAMP:20270102T045056Z
 DTSTART:20270103T142326Z
-DTEND:20270103T142530Z
+DTEND:20270103T142534Z
 SUMMARY:Space station over Colombo
-DESCRIPTION:Look south-west. 2 minutes in view\, up to 28° high in the w
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 29° high in the w
  est\, gone in the west.\nAs bright as the brightest stars\, if the sky is
   clear.\nhttps://skyport.space/iss/colombo
 LOCATION:Colombo
@@ -25,13 +25,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-colombo-2027-01-04T13@skyport.space
-DTSTAMP:20270101T045110Z
+DTSTAMP:20270102T045056Z
 DTSTART:20270104T133448Z
 DTEND:20270104T133940Z
 SUMMARY:Space station over Colombo
-DESCRIPTION:Look south-west. 5 minutes in view\, up to 84° high in the s
- outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
- f the sky is clear.\nhttps://skyport.space/iss/colombo
+DESCRIPTION:Look south-west. 5 minutes in view\, up to 84° high in the e
+ ast\, gone in the north-east.\nVery bright\, more than any star\, if the 
+ sky is clear.\nhttps://skyport.space/iss/colombo
 LOCATION:Colombo
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -42,13 +42,13 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-colombo-2027-01-06T00@skyport.space
-DTSTAMP:20270101T045110Z
+DTSTAMP:20270102T045056Z
 DTSTART:20270106T001904Z
-DTEND:20270106T002536Z
+DTEND:20270106T002540Z
 SUMMARY:Space station over Colombo
-DESCRIPTION:Look north-west. 7 minutes in view\, up to 88° high in the s
- outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
- f the sky is clear.\nhttps://skyport.space/iss/colombo
+DESCRIPTION:Look north-west. 7 minutes in view\, up to 87° high in the s
+ outh\, gone in the south-east.\nVery bright\, more than any star\, if the
+  sky is clear.\nhttps://skyport.space/iss/colombo
 LOCATION:Colombo
 TRANSP:TRANSPARENT
 BEGIN:VALARM
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-colombo-2027-01-06T23@skyport.space
-DTSTAMP:20270101T045110Z
+DTSTAMP:20270102T045056Z
 DTSTART:20270106T233256Z
-DTEND:20270106T233652Z
+DTEND:20270106T233656Z
 SUMMARY:Space station over Colombo
 DESCRIPTION:Look north. 4 minutes in view\, up to 35° high in the north-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
@@ -76,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-colombo-2027-01-08T23@skyport.space
-DTSTAMP:20270101T045110Z
-DTSTART:20270108T233358Z
-DTEND:20270108T233622Z
+DTSTAMP:20270102T045056Z
+DTSTART:20270108T233402Z
+DTEND:20270108T233626Z
 SUMMARY:Space station over Colombo
 DESCRIPTION:Look south-west. 2 minutes in view\, up to 34° high in the s
  outh-west\, gone in the south.\nVery bright\, more than any star\, if the

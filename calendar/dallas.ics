@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Dallas
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-dallas-2027-01-01T11@skyport.space
-DTSTAMP:20270101T045105Z
-DTSTART:20270101T115340Z
-DTEND:20270101T115720Z
-SUMMARY:Space station over Dallas
-DESCRIPTION:Look north. 4 minutes in view\, up to 49° high in the north-
- east\, gone in the south-east.\nVery bright\, more than any star\, if the
-  sky is clear.\nhttps://skyport.space/iss/dallas
-LOCATION:Dallas
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Dallas
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-dallas-2027-01-03T11@skyport.space
-DTSTAMP:20270101T045105Z
+DTSTAMP:20270102T045049Z
 DTSTART:20270103T115424Z
 DTEND:20270103T115700Z
 SUMMARY:Space station over Dallas
@@ -42,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-dallas-2027-01-08T01@skyport.space
-DTSTAMP:20270101T045105Z
-DTSTART:20270108T011552Z
-DTEND:20270108T011812Z
+DTSTAMP:20270102T045049Z
+DTSTART:20270108T011556Z
+DTEND:20270108T011816Z
 SUMMARY:Space station over Dallas
 DESCRIPTION:Look south-west. 2 minutes in view\, up to 35° high in the s
  outh\, gone in the south.\nVery bright\, more than any star\, if the sky 
@@ -59,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-dallas-2027-01-10T01@skyport.space
-DTSTAMP:20270101T045105Z
-DTSTART:20270110T011518Z
-DTEND:20270110T011850Z
+DTSTAMP:20270102T045049Z
+DTSTART:20270110T011526Z
+DTEND:20270110T011854Z
 SUMMARY:Space station over Dallas
-DESCRIPTION:Look south-west. 4 minutes in view\, up to 48° high in the n
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 48° high in the n
  orth-west\, gone in the north-west.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/dallas
 LOCATION:Dallas
@@ -76,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-dallas-2027-01-11T00@skyport.space
-DTSTAMP:20270101T045105Z
-DTSTART:20270111T002636Z
-DTEND:20270111T003232Z
+DTSTAMP:20270102T045049Z
+DTSTART:20270111T002644Z
+DTEND:20270111T003240Z
 SUMMARY:Space station over Dallas
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 83° high in the s
  outh-east\, gone in the north-east.\nVery bright\, more than any star\, i

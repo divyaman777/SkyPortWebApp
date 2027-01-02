@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Delhi
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-delhi-2027-01-02T00@skyport.space
-DTSTAMP:20270101T045104Z
-DTSTART:20270102T001704Z
-DTEND:20270102T002108Z
-SUMMARY:Space station over Delhi
-DESCRIPTION:Look north. 4 minutes in view\, up to 37° high in the north-
- east\, gone in the south-east.\nVery bright\, more than any star\, if the
-  sky is clear.\nhttps://skyport.space/iss/delhi
-LOCATION:Delhi
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Delhi
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-delhi-2027-01-04T00@skyport.space
-DTSTAMP:20270101T045104Z
+DTSTAMP:20270102T045048Z
 DTSTART:20270104T001750Z
 DTEND:20270104T002058Z
 SUMMARY:Space station over Delhi
@@ -42,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-delhi-2027-01-08T13@skyport.space
-DTSTAMP:20270101T045104Z
-DTSTART:20270108T133800Z
-DTEND:20270108T134136Z
+DTSTAMP:20270102T045048Z
+DTSTART:20270108T133804Z
+DTEND:20270108T134140Z
 SUMMARY:Space station over Delhi
 DESCRIPTION:Look south-west. 4 minutes in view\, up to 75° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
@@ -59,12 +42,29 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-delhi-2027-01-09T12@skyport.space
-DTSTAMP:20270101T045104Z
-DTSTART:20270109T124934Z
-DTEND:20270109T125530Z
+DTSTAMP:20270102T045048Z
+DTSTART:20270109T124940Z
+DTEND:20270109T125532Z
 SUMMARY:Space station over Delhi
-DESCRIPTION:Look south-west. 6 minutes in view\, up to 48° high in the s
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 49° high in the s
  outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/delhi
+LOCATION:Delhi
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Delhi
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-delhi-2027-01-11T12@skyport.space
+DTSTAMP:20270102T045048Z
+DTSTART:20270111T124914Z
+DTEND:20270111T125530Z
+SUMMARY:Space station over Delhi
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 39° high in the n
+ orth-west\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/delhi
 LOCATION:Delhi
 TRANSP:TRANSPARENT

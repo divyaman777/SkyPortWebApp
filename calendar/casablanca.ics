@@ -7,25 +7,8 @@ X-WR-CALNAME:Space station over Casablanca
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-casablanca-2027-01-01T05@skyport.space
-DTSTAMP:20270101T045110Z
-DTSTART:20270101T054158Z
-DTEND:20270101T054446Z
-SUMMARY:Space station over Casablanca
-DESCRIPTION:Look north-east. 3 minutes in view\, up to 32° high in the n
- orth-east\, gone in the east.\nBrighter than any star\, if the sky is cle
- ar.\nhttps://skyport.space/iss/casablanca
-LOCATION:Casablanca
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Casablanca
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-casablanca-2027-01-02T06@skyport.space
-DTSTAMP:20270101T045110Z
+DTSTAMP:20270102T045054Z
 DTSTART:20270102T062844Z
 DTEND:20270102T063300Z
 SUMMARY:Space station over Casablanca
@@ -42,7 +25,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-casablanca-2027-01-03T05@skyport.space
-DTSTAMP:20270101T045110Z
+DTSTAMP:20270102T045054Z
 DTSTART:20270103T054242Z
 DTEND:20270103T054450Z
 SUMMARY:Space station over Casablanca
@@ -59,9 +42,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-casablanca-2027-01-09T19@skyport.space
-DTSTAMP:20270101T045110Z
-DTSTART:20270109T190314Z
-DTEND:20270109T190710Z
+DTSTAMP:20270102T045054Z
+DTSTART:20270109T190318Z
+DTEND:20270109T190714Z
 SUMMARY:Space station over Casablanca
 DESCRIPTION:Look south-west. 4 minutes in view\, up to 83° high in the s
  outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
@@ -76,13 +59,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-casablanca-2027-01-10T18@skyport.space
-DTSTAMP:20270101T045110Z
-DTSTART:20270110T181452Z
-DTEND:20270110T182056Z
+DTSTAMP:20270102T045054Z
+DTSTART:20270110T181500Z
+DTEND:20270110T182100Z
 SUMMARY:Space station over Casablanca
 DESCRIPTION:Look south. 6 minutes in view\, up to 40° high in the south-
  east\, gone in the north-east.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/casablanca
+LOCATION:Casablanca
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Casablanca
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-casablanca-2027-01-11T19@skyport.space
+DTSTAMP:20270102T045054Z
+DTSTART:20270111T190316Z
+DTEND:20270111T190736Z
+SUMMARY:Space station over Casablanca
+DESCRIPTION:Look west. 4 minutes in view\, up to 30° high in the north-w
+ est\, gone in the north.\nBrighter than any star\, if the sky is clear.\n
+ https://skyport.space/iss/casablanca
 LOCATION:Casablanca
 TRANSP:TRANSPARENT
 BEGIN:VALARM

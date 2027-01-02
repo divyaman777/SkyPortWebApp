@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-guwahati-2027-01-02T23@skyport.space
-DTSTAMP:20270101T045109Z
+DTSTAMP:20270102T045054Z
 DTSTART:20270102T233058Z
 DTEND:20270102T233546Z
 SUMMARY:Space station over Guwahati
@@ -25,11 +25,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-guwahati-2027-01-03T22@skyport.space
-DTSTAMP:20270101T045109Z
+DTSTAMP:20270102T045054Z
 DTSTART:20270103T224456Z
 DTEND:20270103T224700Z
 SUMMARY:Space station over Guwahati
-DESCRIPTION:Look east. 2 minutes in view\, up to 28° high in the east\, 
+DESCRIPTION:Look east. 2 minutes in view\, up to 29° high in the east\, 
  gone in the south-east.\nAs bright as the brightest stars\, if the sky is
   clear.\nhttps://skyport.space/iss/guwahati
 LOCATION:Guwahati
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-guwahati-2027-01-07T12@skyport.space
-DTSTAMP:20270101T045109Z
-DTSTART:20270107T125144Z
-DTEND:20270107T125444Z
+DTSTAMP:20270102T045054Z
+DTSTART:20270107T125148Z
+DTEND:20270107T125448Z
 SUMMARY:Space station over Guwahati
-DESCRIPTION:Look south-west. 3 minutes in view\, up to 67° high in the w
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 68° high in the w
  est\, gone in the west.\nVery bright\, more than any star\, if the sky is
   clear.\nhttps://skyport.space/iss/guwahati
 LOCATION:Guwahati
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-guwahati-2027-01-08T12@skyport.space
-DTSTAMP:20270101T045109Z
-DTSTART:20270108T120322Z
-DTEND:20270108T120842Z
+DTSTAMP:20270102T045054Z
+DTSTART:20270108T120326Z
+DTEND:20270108T120846Z
 SUMMARY:Space station over Guwahati
 DESCRIPTION:Look south. 5 minutes in view\, up to 44° high in the south-
  east\, gone in the north-east.\nVery bright\, more than any star\, if the
@@ -76,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-guwahati-2027-01-10T12@skyport.space
-DTSTAMP:20270101T045109Z
-DTSTART:20270110T120252Z
-DTEND:20270110T120912Z
+DTSTAMP:20270102T045054Z
+DTSTART:20270110T120300Z
+DTEND:20270110T120920Z
 SUMMARY:Space station over Guwahati
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 40° high in the n
  orth-west\, gone in the north-east.\nVery bright\, more than any star\, i

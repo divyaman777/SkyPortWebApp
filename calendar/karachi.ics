@@ -8,9 +8,9 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-karachi-2027-01-03T01@skyport.space
-DTSTAMP:20270101T045109Z
-DTSTART:20270103T010352Z
-DTEND:20270103T010836Z
+DTSTAMP:20270102T045055Z
+DTSTART:20270103T010354Z
+DTEND:20270103T010838Z
 SUMMARY:Space station over Karachi
 DESCRIPTION:Look north. 5 minutes in view\, up to 55° high in the north-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
@@ -25,7 +25,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-karachi-2027-01-05T01@skyport.space
-DTSTAMP:20270101T045109Z
+DTSTAMP:20270102T045055Z
 DTSTART:20270105T010448Z
 DTEND:20270105T010756Z
 SUMMARY:Space station over Karachi
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-karachi-2027-01-07T14@skyport.space
-DTSTAMP:20270101T045109Z
-DTSTART:20270107T142410Z
+DTSTAMP:20270102T045055Z
+DTSTART:20270107T142414Z
 DTEND:20270107T142742Z
 SUMMARY:Space station over Karachi
-DESCRIPTION:Look south-west. 4 minutes in view\, up to 78° high in the n
+DESCRIPTION:Look south-west. 3 minutes in view\, up to 78° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/karachi
 LOCATION:Karachi
@@ -59,11 +59,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-karachi-2027-01-08T13@skyport.space
-DTSTAMP:20270101T045109Z
-DTSTART:20270108T133548Z
-DTEND:20270108T134136Z
+DTSTAMP:20270102T045055Z
+DTSTART:20270108T133552Z
+DTEND:20270108T134140Z
 SUMMARY:Space station over Karachi
-DESCRIPTION:Look south. 6 minutes in view\, up to 44° high in the south-
+DESCRIPTION:Look south. 6 minutes in view\, up to 45° high in the south-
  east\, gone in the north-east.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/karachi
 LOCATION:Karachi
@@ -76,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-karachi-2027-01-10T13@skyport.space
-DTSTAMP:20270101T045109Z
-DTSTART:20270110T133518Z
-DTEND:20270110T134134Z
+DTSTAMP:20270102T045055Z
+DTSTART:20270110T133522Z
+DTEND:20270110T134142Z
 SUMMARY:Space station over Karachi
 DESCRIPTION:Look south-west. 6 minutes in view\, up to 39° high in the n
  orth-west\, gone in the north-east.\nVery bright\, more than any star\, i

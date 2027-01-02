@@ -7,27 +7,10 @@ X-WR-CALNAME:Space station over Tehran
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
-UID:25544-tehran-2027-01-02T01@skyport.space
-DTSTAMP:20270101T045112Z
-DTSTART:20270102T015000Z
-DTEND:20270102T015232Z
-SUMMARY:Space station over Tehran
-DESCRIPTION:Look south-east. 3 minutes in view\, up to 51° high in the s
- outh-east\, gone in the south-east.\nVery bright\, more than any star\, i
- f the sky is clear.\nhttps://skyport.space/iss/tehran
-LOCATION:Tehran
-TRANSP:TRANSPARENT
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:Space station over Tehran
-TRIGGER:-PT10M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:25544-tehran-2027-01-08T15@skyport.space
-DTSTAMP:20270101T045112Z
-DTSTART:20270108T151212Z
-DTEND:20270108T151432Z
+DTSTAMP:20270102T045058Z
+DTSTART:20270108T151214Z
+DTEND:20270108T151438Z
 SUMMARY:Space station over Tehran
 DESCRIPTION:Look south. 2 minutes in view\, up to 30° high in the south-
  east\, gone in the south-east.\nVery bright\, more than any star\, if the
@@ -42,13 +25,30 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-tehran-2027-01-10T15@skyport.space
-DTSTAMP:20270101T045112Z
-DTSTART:20270110T151118Z
-DTEND:20270110T151506Z
+DTSTAMP:20270102T045058Z
+DTSTART:20270110T151126Z
+DTEND:20270110T151510Z
 SUMMARY:Space station over Tehran
 DESCRIPTION:Look south-west. 4 minutes in view\, up to 71° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
   sky is clear.\nhttps://skyport.space/iss/tehran
+LOCATION:Tehran
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Tehran
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:25544-tehran-2027-01-11T14@skyport.space
+DTSTAMP:20270102T045058Z
+DTSTART:20270111T142252Z
+DTEND:20270111T142852Z
+SUMMARY:Space station over Tehran
+DESCRIPTION:Look south-west. 6 minutes in view\, up to 58° high in the s
+ outh-east\, gone in the north-east.\nVery bright\, more than any star\, i
+ f the sky is clear.\nhttps://skyport.space/iss/tehran
 LOCATION:Tehran
 TRANSP:TRANSPARENT
 BEGIN:VALARM

@@ -6,4 +6,21 @@ METHOD:PUBLISH
 X-WR-CALNAME:Space station over Minneapolis
 REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:25544-minneapolis-2027-01-12T01@skyport.space
+DTSTAMP:20270102T045051Z
+DTSTART:20270112T011726Z
+DTEND:20270112T011914Z
+SUMMARY:Space station over Minneapolis
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 30° high in the s
+ outh-west\, gone in the south-west.\nBrighter than any star\, if the sky 
+ is clear.\nhttps://skyport.space/iss/minneapolis
+LOCATION:Minneapolis
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Space station over Minneapolis
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
 END:VCALENDAR

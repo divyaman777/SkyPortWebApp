@@ -8,8 +8,8 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-bengaluru-2027-01-04T13@skyport.space
-DTSTAMP:20270101T045104Z
-DTSTART:20270104T133604Z
+DTSTAMP:20270102T045048Z
+DTSTART:20270104T133608Z
 DTEND:20270104T133940Z
 SUMMARY:Space station over Bengaluru
 DESCRIPTION:Look south. 4 minutes in view\, up to 30° high in the south-
@@ -25,9 +25,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-bengaluru-2027-01-06T00@skyport.space
-DTSTAMP:20270101T045104Z
+DTSTAMP:20270102T045048Z
 DTSTART:20270106T001850Z
-DTEND:20270106T002354Z
+DTEND:20270106T002358Z
 SUMMARY:Space station over Bengaluru
 DESCRIPTION:Look north-west. 5 minutes in view\, up to 62° high in the s
  outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -42,8 +42,8 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-bengaluru-2027-01-06T13@skyport.space
-DTSTAMP:20270101T045104Z
-DTSTART:20270106T133522Z
+DTSTAMP:20270102T045048Z
+DTSTART:20270106T133526Z
 DTEND:20270106T134046Z
 SUMMARY:Space station over Bengaluru
 DESCRIPTION:Look south-west. 5 minutes in view\, up to 47° high in the n
@@ -59,11 +59,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-bengaluru-2027-01-06T23@skyport.space
-DTSTAMP:20270101T045104Z
+DTSTAMP:20270102T045048Z
 DTSTART:20270106T233256Z
 DTEND:20270106T233524Z
 SUMMARY:Space station over Bengaluru
-DESCRIPTION:Look east. 2 minutes in view\, up to 40° high in the east\, 
+DESCRIPTION:Look east. 2 minutes in view\, up to 41° high in the east\, 
  gone in the south-east.\nBrighter than any star\, if the sky is clear.\nh
  ttps://skyport.space/iss/bengaluru
 LOCATION:Bengaluru

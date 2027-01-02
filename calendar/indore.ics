@@ -8,9 +8,9 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-indore-2027-01-03T01@skyport.space
-DTSTAMP:20270101T045107Z
+DTSTAMP:20270102T045051Z
 DTSTART:20270103T010400Z
-DTEND:20270103T011024Z
+DTEND:20270103T011028Z
 SUMMARY:Space station over Indore
 DESCRIPTION:Look north-west. 6 minutes in view\, up to 55° high in the s
  outh-west\, gone in the south-east.\nVery bright\, more than any star\, i
@@ -25,7 +25,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-indore-2027-01-04T00@skyport.space
-DTSTAMP:20270101T045107Z
+DTSTAMP:20270102T045051Z
 DTSTART:20270104T001750Z
 DTEND:20270104T002202Z
 SUMMARY:Space station over Indore
@@ -42,7 +42,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-indore-2027-01-06T00@skyport.space
-DTSTAMP:20270101T045107Z
+DTSTAMP:20270102T045051Z
 DTSTART:20270106T001850Z
 DTEND:20270106T002110Z
 SUMMARY:Space station over Indore
@@ -59,11 +59,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-indore-2027-01-06T13@skyport.space
-DTSTAMP:20270101T045107Z
-DTSTART:20270106T133714Z
+DTSTAMP:20270102T045051Z
+DTSTART:20270106T133718Z
 DTEND:20270106T134046Z
 SUMMARY:Space station over Indore
-DESCRIPTION:Look south. 4 minutes in view\, up to 40° high in the south-
+DESCRIPTION:Look south. 3 minutes in view\, up to 40° high in the south-
  east\, gone in the east.\nVery bright\, more than any star\, if the sky i
  s clear.\nhttps://skyport.space/iss/indore
 LOCATION:Indore
@@ -76,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-indore-2027-01-08T13@skyport.space
-DTSTAMP:20270101T045107Z
-DTSTART:20270108T133644Z
-DTEND:20270108T134136Z
+DTSTAMP:20270102T045051Z
+DTSTART:20270108T133648Z
+DTEND:20270108T134140Z
 SUMMARY:Space station over Indore
 DESCRIPTION:Look south-west. 5 minutes in view\, up to 40° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
@@ -93,11 +93,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-indore-2027-01-09T12@skyport.space
-DTSTAMP:20270101T045107Z
-DTSTART:20270109T125248Z
-DTEND:20270109T125440Z
+DTSTAMP:20270102T045051Z
+DTSTART:20270109T125250Z
+DTEND:20270109T125446Z
 SUMMARY:Space station over Indore
-DESCRIPTION:Look north-east. 2 minutes in view\, up to 31° high in the n
+DESCRIPTION:Look north-east. 2 minutes in view\, up to 32° high in the n
  orth-east\, gone in the north-east.\nVery bright\, more than any star\, i
  f the sky is clear.\nhttps://skyport.space/iss/indore
 LOCATION:Indore

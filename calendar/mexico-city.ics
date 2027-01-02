@@ -8,7 +8,7 @@ REFRESH-INTERVAL;VALUE=DURATION:PT12H
 X-PUBLISHED-TTL:PT12H
 BEGIN:VEVENT
 UID:25544-mexico-city-2027-01-02T12@skyport.space
-DTSTAMP:20270101T045107Z
+DTSTAMP:20270102T045051Z
 DTSTART:20270102T124126Z
 DTEND:20270102T124702Z
 SUMMARY:Space station over Mexico City
@@ -25,7 +25,7 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-mexico-city-2027-01-04T12@skyport.space
-DTSTAMP:20270101T045107Z
+DTSTAMP:20270102T045051Z
 DTSTART:20270104T124126Z
 DTEND:20270104T124706Z
 SUMMARY:Space station over Mexico City
@@ -42,11 +42,11 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-mexico-city-2027-01-05T02@skyport.space
-DTSTAMP:20270101T045107Z
-DTSTART:20270105T020136Z
-DTEND:20270105T020308Z
+DTSTAMP:20270102T045051Z
+DTSTART:20270105T020140Z
+DTEND:20270105T020312Z
 SUMMARY:Space station over Mexico City
-DESCRIPTION:Look south-west. 2 minutes in view\, up to 25° high in the s
+DESCRIPTION:Look south-west. 2 minutes in view\, up to 26° high in the s
  outh-west\, gone in the south-west.\nAs bright as the brightest stars\, i
  f the sky is clear.\nhttps://skyport.space/iss/mexico-city
 LOCATION:Mexico City
@@ -59,9 +59,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-mexico-city-2027-01-05T11@skyport.space
-DTSTAMP:20270101T045107Z
+DTSTAMP:20270102T045051Z
 DTSTART:20270105T115522Z
-DTEND:20270105T115902Z
+DTEND:20270105T115906Z
 SUMMARY:Space station over Mexico City
 DESCRIPTION:Look west. 4 minutes in view\, up to 66° high in the south-w
  est\, gone in the south-east.\nVery bright\, more than any star\, if the 
@@ -76,9 +76,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-mexico-city-2027-01-06T01@skyport.space
-DTSTAMP:20270101T045107Z
+DTSTAMP:20270102T045051Z
 DTSTART:20270106T011326Z
-DTEND:20270106T011714Z
+DTEND:20270106T011718Z
 SUMMARY:Space station over Mexico City
 DESCRIPTION:Look south. 4 minutes in view\, up to 35° high in the south-
  east\, gone in the east.\nVery bright\, more than any star\, if the sky i
@@ -93,9 +93,9 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:25544-mexico-city-2027-01-08T01@skyport.space
-DTSTAMP:20270101T045107Z
-DTSTART:20270108T011248Z
-DTEND:20270108T011812Z
+DTSTAMP:20270102T045051Z
+DTSTART:20270108T011252Z
+DTEND:20270108T011816Z
 SUMMARY:Space station over Mexico City
 DESCRIPTION:Look south-west. 5 minutes in view\, up to 44° high in the n
  orth-west\, gone in the north.\nVery bright\, more than any star\, if the
